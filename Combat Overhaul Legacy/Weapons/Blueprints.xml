@@ -1,0 +1,812 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <Item name="" description="" identifier="blueprint_omni" category="weapon" inventoryiconcolor="255,30,30,255" spritecolor="255,30,30" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-25.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="omni_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_57pistol" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.02" minleveldifficulty="15" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.02" minleveldifficulty="15" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.02" minleveldifficulty="15" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.02" minleveldifficulty="15" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="15" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="15" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.02" minleveldifficulty="15" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.02" minleveldifficulty="15" />
+    <Price baseprice="135" minleveldifficulty="10" soldeverywhere="false" buyingpricemultiplier="7">
+      <Price storeidentifier="merchantoutpost" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantresearch" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" minavailable="1" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="pistol57_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_physalloy" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <Price baseprice="190" soldeverywhere="false" buyingpricemultiplier="8" minleveldifficulty="25">
+      <Price storeidentifier="merchantoutpost" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantresearch" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" minavailable="1" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="co_physalloy_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_cps" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <Price baseprice="245" soldeverywhere="false" buyingpricemultiplier="8">
+      <Price storeidentifier="merchantoutpost" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantcity" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantresearch" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="cps_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_939" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="35" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="35" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="35" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="35" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="35" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="35" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="35" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="34" />
+    <Price baseprice="425" soldeverywhere="false" buyingpricemultiplier="8" minleveldifficulty="45">
+      <Price storeidentifier="merchantoutpost" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantresearch" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="939_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_57" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <Price baseprice="315" soldeverywhere="false" buyingpricemultiplier="8" minleveldifficulty="40">
+      <Price storeidentifier="merchantoutpost" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantresearch" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="57_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_12" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <Price baseprice="300" soldeverywhere="false" buyingpricemultiplier="8" minleveldifficulty="15">
+      <Price storeidentifier="merchantoutpost" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantresearch" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" minavailable="1" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="12_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_44" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="10" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="10" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="10" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="10" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="10" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="10" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="10" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="10" />
+    <Price baseprice="250" soldeverywhere="false" buyingpricemultiplier="8" minleveldifficulty="30">
+      <Price storeidentifier="merchantoutpost" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantresearch" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" minavailable="1" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="44_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_45" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <Price baseprice="235" soldeverywhere="false" buyingpricemultiplier="8" minleveldifficulty="20">
+      <Price storeidentifier="merchantoutpost" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantresearch" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" minavailable="1" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="45_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_38" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="10" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="10" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="10" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="10" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="10" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="10" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="10" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="10" />
+    <Price baseprice="210" soldeverywhere="false" buyingpricemultiplier="8" minleveldifficulty="5">
+      <Price storeidentifier="merchantoutpost" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantresearch" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" minavailable="1" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="38_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_melee" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.2" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.1" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.06" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.02" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.02" />
+    <Price baseprice="100" soldeverywhere="false" buyingpricemultiplier="8">
+      <Price storeidentifier="merchantoutpost" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantresearch" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" minavailable="1" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="melee_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_g14" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="60" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="60" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="60" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="60" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="60" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="60" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="60" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="60" />
+    <Price baseprice="725" minleveldifficulty="55" soldeverywhere="false" buyingpricemultiplier="8">
+      <Price storeidentifier="merchantoutpost" multiplier="1" minavailable="1">
+        <Reputation faction="coalition" min="70" />
+      </Price>
+      <Price storeidentifier="merchantcity" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantresearch" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1">
+        <Reputation faction="coalition" min="70" />
+      </Price>
+      <Price storeidentifier="merchantmine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="ar556_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_laser" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <Price baseprice="775" minleveldifficulty="25" soldeverywhere="false" buyingpricemultiplier="8">
+      <Price storeidentifier="merchantoutpost" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantcity" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantresearch" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantmine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="laser_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_mg" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="60" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="60" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="60" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="60" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="60" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="60" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="60" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="60" />
+    <Price baseprice="765" minleveldifficulty="55" soldeverywhere="false" buyingpricemultiplier="8">
+      <Price storeidentifier="merchantoutpost" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantresearch" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" minavailable="1" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="mg_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_rifle_machinegun" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <Price baseprice="765" minleveldifficulty="55" soldeverywhere="false" buyingpricemultiplier="8">
+      <Price storeidentifier="merchantoutpost" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantresearch" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" minavailable="1" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="rifle_machinegun_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_exo" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="20" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="20" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="20" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="20" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="20" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="20" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="20" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="20" />
+    <Price baseprice="1400" minleveldifficulty="60" soldeverywhere="false" buyingpricemultiplier="8">
+      <Price storeidentifier="merchantoutpost" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantresearch" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" minavailable="1" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="exo_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_pistol" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.02" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.02" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.02" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.02" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.03" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.03" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.03" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.03" />
+    <Price baseprice="125" soldeverywhere="false" buyingpricemultiplier="8">
+      <Price storeidentifier="merchantoutpost" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantresearch" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" minavailable="1" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="pistol_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_shotgun" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="50" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <Price baseprice="850" minleveldifficulty="60" soldeverywhere="false" buyingpricemultiplier="8">
+      <Price storeidentifier="merchantoutpost" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantcity" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantresearch" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantmine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="shotgun_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_rifle" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="40" />
+    <Price baseprice="640" minleveldifficulty="50" soldeverywhere="false" buyingpricemultiplier="8">
+      <Price storeidentifier="merchantoutpost" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantcity" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantresearch" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="rifle_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_pdw_9" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" scale="0.46" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <Price baseprice="390" minleveldifficulty="45" soldeverywhere="false" buyingpricemultiplier="8">
+      <Price storeidentifier="merchantoutpost" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantresearch" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" minavailable="1" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="pdw9_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint762" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.03" minleveldifficulty="20" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.03" minleveldifficulty="20" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.02" minleveldifficulty="20" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.04" minleveldifficulty="20" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.05" minleveldifficulty="20" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.03" minleveldifficulty="20" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.05" minleveldifficulty="20" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.03" minleveldifficulty="20" />
+    <Price baseprice="306" soldeverywhere="false" buyingpricemultiplier="8" minleveldifficulty="35">
+      <Price storeidentifier="merchantoutpost" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantresearch" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="762_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_pdw" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.03" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.03" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.02" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.04" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.03" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.03" />
+    <Price baseprice="225" minleveldifficulty="25" soldeverywhere="false" buyingpricemultiplier="8">
+      <Price storeidentifier="merchantoutpost" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantcity" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantresearch" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="pdw_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint556" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="20" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="20" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.02" minleveldifficulty="20" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="20" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="20" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="20" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.05" minleveldifficulty="20" />
+    <PreferredContainer primary="abandonedmedcab" minamount="0" maxamount="1" spawnprobability="0.03" minleveldifficulty="20" />
+    <Price baseprice="430" minleveldifficulty="40" soldeverywhere="false" buyingpricemultiplier="8">
+      <Price storeidentifier="merchantoutpost" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantcity" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantresearch" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="556_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint_kurz" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.02" minleveldifficulty="15" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.02" minleveldifficulty="15" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="15" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.02" minleveldifficulty="15" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.02" minleveldifficulty="15" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="15" />
+    <Price baseprice="310" soldeverywhere="false" buyingpricemultiplier="8" minleveldifficulty="40">
+      <Price storeidentifier="merchantoutpost" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantresearch" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" minavailable="1" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="kurz_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="blueprint919p" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.08" />
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.04" />
+    <PreferredContainer primary="abandonedcrewcab" minamount="0" maxamount="1" spawnprobability="0.03" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.04" />
+    <PreferredContainer primary="wrecmedcab" minamount="0" maxamount="1" spawnprobability="0.03" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.02" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="230" buyingpricemultiplier="8" minleveldifficulty="10">
+      <Price storeidentifier="merchantoutpost" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantresearch" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" minavailable="1" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="9x19_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" description="" identifier="skillbookimprovisedexplosives" category="weapon" subcategory="Blueprints" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="secarmcab" secondary="armcab" />
+    <PreferredContainer secondary="wreckarmcab,abandonedarmcab,piratearmcab" spawnprobability="0" />
+    <Price baseprice="440" buyingpricemultiplier="2.5" minavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" minavailable="0" maxavailable="1" sold="true">
+        <Reputation faction="separatists" min="60" />
+      </Price>
+      <Price storeidentifier="merchantcity" minavailable="0" maxavailable="1" sold="true">
+        <Reputation faction="separatists" min="60" />
+      </Price>
+      <Price storeidentifier="merchantmilitary" minavailable="0" maxavailable="1" sold="true">
+        <Reputation faction="separatists" min="45" />
+      </Price>
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_pistols.png" sourcerect="921,870,39,56" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_pistols.png" sourcerect="909,576,34,39" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="Improvised_Explosives" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+  <Item name="" identifier="blueprint_545" aliases="blueprint 545" category="weapon" subcategory="Blueprints" description="" cargocontaineridentifier="metalcrate" Tags="smallitem,skillbook" maxstacksize="8" Scale="0.45" impactsoundtag="impact_soft">
+    <PreferredContainer primary="storagecab,crewcab" />
+    <PreferredContainer primary="wreckcrewcab" minamount="0" maxamount="1" spawnprobability="0.01" minleveldifficulty="30" />
+    <PreferredContainer primary="wrecengcab" minamount="0" maxamount="1" spawnprobability="0.06" minleveldifficulty="30" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.02" minleveldifficulty="30" />
+    <Price baseprice="406" minleveldifficulty="40" soldeverywhere="false" buyingpricemultiplier="8">
+      <Price storeidentifier="merchantoutpost" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantcity" multiplier="1" sold="false" />
+      <Price storeidentifier="merchantresearch" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantarmory" multiplier="1" minavailable="1" />
+      <Price storeidentifier="merchantmine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="851,764,68,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="975,639,34,95" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="-4,0" holdangle="80" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-15.0" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <GiveTalentInfo talentidentifiers="5.45_craft" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This" Condition="1000" disabledeltatime="true" delay="2" stackable="false" />
+    </Holdable>
+  </Item>
+</Items>

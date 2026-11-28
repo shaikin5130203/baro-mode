@@ -1,0 +1,155 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Override>
+  <Talents>
+    <Talent identifier="bigguns">
+      <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="2,4" sheetelementsize="128,128" />
+      <Description tag="talentdescription.bigguns">
+        <Replace tag="[amount]" value="15" color="gui.green" />
+      </Description>
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="entityname.57_pistol_tallent, text_talentammo.57_firearms" color="gui.orange" />
+      </Description>
+      <AddedRecipe itemidentifier="57_pistol_tallent" />
+      <AddedRecipe itemidentifier="5.7mm_round" />
+      <AddedRecipe itemidentifier="5.7mm_round_lb" />
+      <AbilityGroupEffect abilityeffecttype="OnAttack">
+        <Conditions>
+          <AbilityConditionCharacter targettypes="Enemy,Monster" />
+          <AbilityConditionAttackData tags="pistolammoitem" />
+        </Conditions>
+        <Abilities>
+          <CharacterAbilityModifyAttackData addeddamagemultiplier="0.3" />
+        </Abilities>
+      </AbilityGroupEffect>
+      <AbilityGroupEffect abilityeffecttype="None">
+        <Abilities>
+          <CharacterAbilityGiveStat stattype="DualWieldingPenaltyReduction" value="0.5" />
+        </Abilities>
+      </AbilityGroupEffect>
+    </Talent>
+    <Talent identifier="lonewolf">
+      <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="1,5" sheetelementsize="128,128" />
+      <Description tag="talentdescription.lonewolf" />
+      <Description tag="talentdescription.additionalstattype">
+        <Replace tag="[amount]" value="10" color="gui.green" />
+        <Replace tag="[stattype]" value="stattypenames.physicalresistance" color="gui.orange" />
+      </Description>
+      <Description tag="talentdescription.additionalstattype">
+        <Replace tag="[amount]" value="20" color="gui.green" />
+        <Replace tag="[stattype]" value="stattypenames.stunresistance" color="gui.orange" />
+      </Description>
+      <Description tag="talentdescription.additionalstattype">
+        <Replace tag="[amount]" value="20" color="gui.green" />
+        <Replace tag="[stattype]" value="stattypenames.meleedamagebonus" color="gui.orange" />
+      </Description>
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="entityname.howdah_44" color="gui.orange" />
+      </Description>
+      <AbilityGroupInterval interval="0.9">
+        <Conditions>
+          <AbilityConditionAllyNearby distance="2000" truthywhen="NoCharacterMatches" />
+        </Conditions>
+        <Abilities>
+          <CharacterAbilityApplyStatusEffects>
+            <StatusEffects>
+              <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                <Affliction identifier="lonewolf" amount="1.0" />
+              </StatusEffect>
+            </StatusEffects>
+          </CharacterAbilityApplyStatusEffects>
+        </Abilities>
+      </AbilityGroupInterval>
+      <AddedRecipe itemidentifier="howdah_44" />
+    </Talent>
+    <Talent identifier="gunsmith">
+      <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="5,3" sheetelementsize="128,128" />
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="entityname.revolver_38_talent, text_talentammo.38_firearms" color="gui.orange" />
+      </Description>
+      <AddedRecipe itemidentifier="38_round" />
+      <AddedRecipe itemidentifier="revolver_38_talent" />
+    </Talent>
+    <Talent identifier="quickdraw">
+      <Description tag="talentdescription.quickdraw">
+        <Replace tag="[seconds]" value="8" color="gui.green" />
+        <Replace tag="[damage]" value="30" color="gui.green" />
+      </Description>
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="text_talentammo.explosive" color="gui.orange" />
+      </Description>
+      <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="1,0" sheetelementsize="128,128" />
+      <AbilityGroupInterval interval="1">
+        <Abilities>
+          <CharacterAbilityApplyStatusEffects>
+            <StatusEffects>
+              <StatusEffect type="OnAbility" target="Character" multiplyafflictionsbymaxvitality="true" disabledeltatime="true">
+                <Affliction identifier="quickdrawing" amount="1.0" />
+              </StatusEffect>
+            </StatusEffects>
+          </CharacterAbilityApplyStatusEffects>
+        </Abilities>
+      </AbilityGroupInterval>
+      <AbilityGroupEffect abilityeffecttype="OnAttack">
+        <Conditions>
+          <AbilityConditionHasAffliction afflictionidentifier="quickdrawing" minimumpercentage="1.0" />
+          <AbilityConditionAttackData tags="pistolammoitem" />
+        </Conditions>
+        <Abilities>
+          <CharacterAbilityModifyAttackData addeddamagemultiplier="0.30" />
+        </Abilities>
+      </AbilityGroupEffect>
+      <AbilityGroupEffect abilityeffecttype="OnUseRangedWeapon">
+        <Conditions>
+          <AbilityConditionItem tags="pdw" />
+        </Conditions>
+        <Abilities>
+          <CharacterAbilityApplyStatusEffects>
+            <StatusEffects>
+              <!-- small delay so we don't remove the affliction before the attack is applied -->
+              <StatusEffect type="OnAbility" target="This" delay="0.05" stackable="false" disabledeltatime="true">
+                <ReduceAffliction identifier="quickdrawing" strength="8" />
+              </StatusEffect>
+            </StatusEffects>
+          </CharacterAbilityApplyStatusEffects>
+        </Abilities>
+      </AbilityGroupEffect>
+      <AbilityGroupEffect abilityeffecttype="None">
+        <Abilities>
+          <CharacterAbilityGiveStat stattype="DualWieldingPenaltyReduction" value="0.5" />
+        </Abilities>
+      </AbilityGroupEffect>
+      <AddedRecipe itemidentifier="44_round_explosive" />
+      <AddedRecipe itemidentifier="38_round_explosive" />
+      <AddedRecipe itemidentifier="45_round_explosive" />
+    </Talent>
+    <Talent identifier="bountyhunter">
+      <Description tag="talentdescription.logisticsexpert">
+        <Replace tag="[xpbonus]" value="15" color="gui.green" />
+        <Replace tag="[moneybonus]" value="15" color="gui.green" />
+        <Replace tag="[missiontype1]" value="missiontype.monster" color="gui.orange" />
+        <Replace tag="[missiontype2]" value="missiontype.nest" color="gui.orange" />
+      </Description>
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="entityname.revolver_762" color="gui.orange" />
+      </Description>
+      <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="4,0" sheetelementsize="128,128" />
+      <AbilityGroupEffect abilityeffecttype="OnGainMissionMoney">
+        <Conditions>
+          <AbilityConditionMission missiontype="Monster,Nest" />
+        </Conditions>
+        <Abilities>
+          <CharacterAbilityModifyValue multiplyvalue="1.15" />
+        </Abilities>
+      </AbilityGroupEffect>
+      <AbilityGroupEffect abilityeffecttype="OnGainMissionExperience">
+        <Conditions>
+          <AbilityConditionMission missiontype="Monster,Nest" />
+        </Conditions>
+        <Abilities>
+          <CharacterAbilityModifyValue multiplyvalue="1.15" />
+        </Abilities>
+      </AbilityGroupEffect>
+      <AddedRecipe itemidentifier="revolver_762" />
+    </Talent>
+  </Talents>
+</Override>

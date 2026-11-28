@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<StartItems>
+  <Override>
+    <ItemSet identifier="easy" order="2">
+      <Item identifier="weldingtool" amount="3" />
+      <Item identifier="weldingfueltank" amount="3" />
+      <Item identifier="wrench" />
+      <Item identifier="crowbar" />
+      <Item identifier="screwdriver" amount="2" />
+      <Item identifier="fuelrod" amount="8" />
+      <Item identifier="thoriumfuelrod" amount="1" />
+      <Item identifier="antibleeding1" amount="16" />
+      <!--Morphine-->
+      <Item identifier="antidama1" amount="16" />
+      <Item identifier="antibloodloss1" amount="16" />
+      <Item identifier="calyxanide" amount="3" />
+      <Item identifier="antipsychosis" amount="2" />
+      <Item identifier="antinarc" />
+      <Item identifier="antirad" />
+      <Item identifier="antiparalysis" />
+      <Item identifier="sulphuricacid" />
+      <Item identifier="stabilozine" amount="8" />
+      <Item identifier="ethanol" amount="2" />
+      <Item identifier="opium" amount="2" />
+      <Item identifier="antibiotics" amount="2" />
+      <Item identifier="handheldsonar" />
+      <Item identifier="underwaterscooter" />
+      <Item identifier="flashlight" />
+      <Item identifier="coilgunammobox" />
+      <Item identifier="blueprint_38" amount="1" />
+      <Item identifier="gunpowder" amount="2" />
+      <Item identifier="copper" amount="4" />
+      <Item identifier="steel" amount="4" />
+      <Item identifier="co_militaryfabricator" amount="1" />
+      <Item identifier="laser_t" amount="1" />
+      <Item identifier="medscanner_t" amount="1" />
+      <Item identifier="flashlight_t" amount="1" />
+      <Item identifier="fraggrenade" amount="4" />
+      <Item identifier="co_shootunderwater" />
+      <Item identifier="38_carbine" />
+      <Item identifier="revolver_38_talent" />
+      <Item identifier="38_magazine" amount="2" />
+      <Item identifier="38_round" amount="32" />
+      <Item identifier="stunbaton" />
+      <Item identifier="plasmacutter" amount="2" />
+      <Item identifier="divingknife_m" />
+    </ItemSet>
+    <ItemSet identifier="normal" order="1">
+      <Item identifier="weldingtool" amount="2" />
+      <Item identifier="weldingfueltank" amount="1" />
+      <Item identifier="wrench" />
+      <Item identifier="crowbar" />
+      <Item identifier="screwdriver" />
+      <Item identifier="fuelrod" amount="6" />
+      <Item identifier="antibleeding1" amount="8" />
+      <Item identifier="antidama1" amount="8" />
+      <Item identifier="antibloodloss1" amount="8" />
+      <Item identifier="calyxanide" />
+      <Item identifier="antipsychosis" />
+      <Item identifier="antinarc" />
+      <Item identifier="antirad" />
+      <Item identifier="antiparalysis" />
+      <Item identifier="plasmacutter" />
+      <Item identifier="sulphuricacid" />
+      <Item identifier="stabilozine" amount="5" />
+      <Item identifier="ethanol" amount="2" />
+      <Item identifier="opium" amount="2" />
+      <Item identifier="antibiotics" amount="2" />
+      <Item identifier="handheldsonar" />
+      <Item identifier="fraggrenade" amount="2" />
+      <Item identifier="45_rifle" amount="1" />
+      <Item identifier="clip45" amount="2" />
+      <Item identifier="45_round" amount="20" />
+      <Item identifier="stunbaton" />
+      <Item identifier="divingknife" />
+      <Item identifier="co_shootunderwater" />
+    </ItemSet>
+    <ItemSet identifier="hard" order="0">
+      <Item identifier="fuelrod" amount="2" />
+      <Item identifier="wrench" />
+      <Item identifier="crowbar" />
+      <Item identifier="screwdriver" />
+      <Item identifier="weldingtool" />
+      <Item identifier="uranium" amount="2" />
+      <Item identifier="lead" amount="2" />
+      <Item identifier="steel" amount="2" />
+      <Item identifier="divingknife" />
+      <Item identifier="antibleeding1" amount="3" />
+      <Item identifier="antidama1" amount="3" />
+      <Item identifier="antibloodloss1" amount="3" />
+      <Item identifier="adrenaline" amount="3" />
+      <Item identifier="556_lever" amount="1" />
+      <Item identifier="5.56mm_round" amount="15" />
+      <Item identifier="stunbaton" />
+    </ItemSet>
+  </Override>
+</StartItems>

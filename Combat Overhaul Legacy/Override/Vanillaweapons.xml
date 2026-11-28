@@ -1,0 +1,458 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Here are the overrides for all vanilla weapons, so translation text dont fuck up -->
+<Override>
+  <Items>
+    <Item nameidentifier="exoskeleton5" descriptionidentifier="exoskeleton5" identifier="exosuit" variantof="exoskeleton5" allowasextracargo="false" hideinmenus="true">
+      <PreferredContainer primary="divingsuitlocker" />
+      <Deconstruct time="30">
+        <Item identifier="steel" />
+        <Item identifier="steel" />
+        <Item identifier="exoskeleton_unarmored" />
+        <Item identifier="fpgacircuit" />
+        <Item identifier="ballisticfiber" />
+        <Item identifier="titaniumaluminiumalloy" />
+      </Deconstruct>
+      <Fabricate />
+    </Item>
+    <Item nameidentifier="smg9mm_magazine" descriptionidentifier="smg9mm_magazine" identifier="smgmagazinedepletedfuel" variantof="smg9mm_magazine" allowasextracargo="false" hideinmenus="true">
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <Price />
+      <Fabricate />
+      <Fabricate />
+      <ItemContainer hideitems="true" capacity="5" maxstacksize="5" drawinventory="true" canbeselected="true" showcontainedstateindicator="false" SpawnWithId="9mm_round_ap,9mm_round_ap,9mm_round_ap,9mm_round_ap,9mm_round_ap,9mm_round_ap,9mm_round_ap,9mm_round_ap,9mm_round_ap,9mm_round_ap,9mm_round_ap,9mm_round_ap,9mm_round_ap,9mm_round_ap,9mm_round_ap,9mm_round_ap,9mm_round_ap,9mm_round_ap,9mm_round_ap,9mm_round_ap">
+        <Containable items="9mm_round" />
+        <StatusEffect type="OnUse" target="This" disabledeltatime="true">
+          <ParticleEmitter particle="co_shellcasing_smg" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <RequiredItem items="9mm_round" type="Contained" />
+        </StatusEffect>
+        <StatusEffect type="Always" targettype="This" target="this" tags="loaded" duration="0.05" stackable="false">
+          <RequiredItem items="bullet" type="Contained" />
+        </StatusEffect>
+        <StatusEffect type="Always" targettype="This" target="this" Condition="100" SetValue="true">
+          <Conditional HasStatusTag="loaded" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This" target="this" Condition="0" SetValue="true">
+          <Conditional HasStatusTag="neq loaded" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This" target="this" TimeFrame="0" setvalue="true" comparison="and">
+          <Conditional HasStatusTag="neq emp_mag" />
+          <Conditional HasStatusTag="neq rad_mag" />
+          <Conditional HasTag="gun" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This" target="this" TimeFrame="10" setvalue="true">
+          <Conditional HasStatusTag="emp_mag" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This" target="this" TimeFrame="15" setvalue="true">
+          <Conditional HasStatusTag="rad_mag" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This,Contained" tags="emp" duration="1" interval="1.1">
+          <Conditional TimeFrame="10" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This,Contained" tags="rad" duration="1" interval="1.1">
+          <Conditional TimeFrame="15" />
+        </StatusEffect>
+      </ItemContainer>
+    </Item>
+    <Item nameidentifier="revolver_762" descriptionidentifier="revolver_762" identifier="handcannon" variantof="revolver_762" allowasextracargo="false" hideinmenus="true">
+      <Price />
+      <PreferredContainer />
+      <PreferredContainer />
+      <Fabricate />
+      <Fabricate />
+    </Item>
+    <Item name="" identifier="alienprojectile" nameidentifier="alienturretammo" category="Weapon,Alien" interactthroughwalls="true" cargocontaineridentifier="metalcrate" tags="smallitem,pistolammoitem" impactsoundtag="impact_metal_light" hideinmenus="true" scale="0.5">
+      <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="896,960,64,64" origin="0.5,0.5" />
+      <Sprite texture="Content/Items/Weapons/weapons_new.png" sourcerect="195,282,17,6" depth="0.55" origin="0.5,0.5" />
+      <Body width="40" height="14" density="40" />
+      <Pickable slots="Any" msg="ItemMsgPickUpSelect" />
+      <Projectile characterusable="false" hitscan="true" removeonhit="true">
+        <ParticleEmitter particle="tracernucleargun" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="1,1" colormultiplier="255,200,200,200" />
+        <Attack structuredamage="5" targetforce="5" itemdamage="20" severlimbsprobability="0.1">
+          <Affliction identifier="co_weakness" strength="15" />
+          <Affliction identifier="slow" strength="30" />
+          <Affliction identifier="stun" strength="0.55" />
+        </Attack>
+        <StatusEffect type="OnImpact" target="UseTarget">
+          <ParticleEmitter particle="muzzleflashnucleargun" anglemin="0" anglemax="360" particleamount="10" velocitymin="0" scalemultiplier="0.65,0.65" colormultiplier="255,200,200,200" scalemin="0.0" scalemax="0.7" />
+        </StatusEffect>
+        <!--<StatusEffect type="OnImpact" target="UseTarget">
+        <Conditional entitytype="eq Structure"/>
+        <Conditional hastag="eq door"/>
+        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+      </StatusEffect>-->
+      </Projectile>
+    </Item>
+    <Item nameidentifier="mg_magazine" descriptionidentifier="mg_magazine" identifier="hmgmagazine" variantof="mg_magazine" allowasextracargo="false" hideinmenus="true">
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <Price />
+      <Fabricate />
+      <Fabricate />
+      <ItemContainer hideitems="true" capacity="4" maxstacksize="20" drawinventory="true" canbeselected="true" autofill="true" showcontainedstateindicator="false" SpawnWithId="mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round,mg_round">
+        <Containable items="mg_round" />
+        <StatusEffect type="OnUse" target="This" disabledeltatime="true">
+          <ParticleEmitter particle="co_shellcasing" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <RequiredItem items="mg_round" type="Contained" />
+        </StatusEffect>
+        <StatusEffect type="Always" targettype="This" target="this" tags="loaded" duration="0.05" stackable="false">
+          <RequiredItem items="bullet" type="Contained" />
+        </StatusEffect>
+        <StatusEffect type="Always" targettype="This" target="this" Condition="100" SetValue="true">
+          <Conditional HasStatusTag="loaded" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This" target="this" Condition="0" SetValue="true">
+          <Conditional HasStatusTag="neq loaded" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This" target="this" TimeFrame="0" setvalue="true" comparison="and">
+          <Conditional HasStatusTag="neq emp_mag" />
+          <Conditional HasStatusTag="neq rad_mag" />
+          <Conditional HasTag="gun" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This" target="this" TimeFrame="10" setvalue="true">
+          <Conditional HasStatusTag="emp_mag" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This" target="this" TimeFrame="15" setvalue="true">
+          <Conditional HasStatusTag="rad_mag" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This,Contained" tags="emp" duration="1" interval="1.1">
+          <Conditional TimeFrame="10" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This,Contained" tags="rad" duration="1" interval="1.1">
+          <Conditional TimeFrame="15" />
+        </StatusEffect>
+      </ItemContainer>
+    </Item>
+    <Item nameidentifier="machinegun_alt" descriptionidentifier="machinegun_alt" identifier="hmg" variantof="machinegun_alt" allowasextracargo="false" hideinmenus="true">
+      <Price />
+      <PreferredContainer />
+      <PreferredContainer />
+      <Fabricate />
+      <Fabricate />
+    </Item>
+    <Item nameidentifier="7.62mm_round" descriptionidentifier="7.62mm_round" identifier="handcannonround" variantof="7.62mm_round" allowasextracargo="false" hideinmenus="true">
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <Price />
+      <Fabricate />
+      <Fabricate />
+    </Item>
+    <Item nameidentifier="7.62mm_round" descriptionidentifier="7.62mm_round" identifier="riflebullet" variantof="7.62mm_round" allowasextracargo="false" hideinmenus="true">
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <Price />
+      <Fabricate />
+      <Fabricate />
+    </Item>
+    <Item nameidentifier="38_round" descriptionidentifier="38_round" identifier="revolverround" variantof="38_round" allowasextracargo="false" hideinmenus="true">
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <Price />
+      <Fabricate />
+      <Fabricate />
+    </Item>
+    <Item nameidentifier="38_round_df" descriptionidentifier="38_round_df" identifier="revolverrounddepletedfuel" variantof="38_round_df" allowasextracargo="false" hideinmenus="true">
+      <PreferredContainer />
+      <Price />
+      <Fabricate />
+      <Fabricate />
+    </Item>
+    <Item nameidentifier="9x39_magazine_window" descriptionidentifier="9x39_magazine_window" identifier="assaultriflemagazine" variantof="9x39_magazine_window" allowasextracargo="false" hideinmenus="true">
+      <PreferredContainer />
+      <Price />
+      <Fabricate />
+      <Fabricate />
+      <ItemContainer hideitems="true" capacity="4" maxstacksize="5" drawinventory="true" canbeselected="true" autofill="true" containedstateindicatorstyle="bullet" allowswappingcontaineditems="false" ShowTotalStackCapacityInContainedStateIndicator="true" SpawnWithId="9x39mm_round,9x39mm_round,9x39mm_round,9x39mm_round,9x39mm_round,9x39mm_round,9x39mm_round,9x39mm_round,9x39mm_round,9x39mm_round,9x39mm_round,9x39mm_round,9x39mm_round,9x39mm_round,9x39mm_round,9x39mm_round,9x39mm_round,9x39mm_round,9x39mm_round,9x39mm_round">
+        <Containable items="9x39mm_round" />
+        <StatusEffect type="OnUse" target="This" disabledeltatime="true">
+          <ParticleEmitter particle="co_shellcasing" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <RequiredItem items="9x39mm_round" type="Contained" />
+        </StatusEffect>
+        <StatusEffect type="Always" targettype="This" target="this" tags="loaded" duration="0.05" stackable="false">
+          <RequiredItem items="bullet" type="Contained" />
+        </StatusEffect>
+        <StatusEffect type="Always" targettype="This" target="this" Condition="100" SetValue="true">
+          <Conditional HasStatusTag="loaded" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This" target="this" Condition="0" SetValue="true">
+          <Conditional HasStatusTag="neq loaded" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This" target="this" TimeFrame="0" setvalue="true" comparison="and">
+          <Conditional HasStatusTag="neq sulp_mag" />
+          <Conditional HasStatusTag="neq rad_mag" />
+          <Conditional HasTag="gun" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This" target="this" TimeFrame="10" setvalue="true">
+          <Conditional HasStatusTag="sulp_mag" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This" target="this" TimeFrame="15" setvalue="true">
+          <Conditional HasStatusTag="rad_mag" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This,Contained" tags="sulp" duration="1" interval="1.1">
+          <Conditional TimeFrame="10" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This,Contained" tags="rad" duration="1" interval="1.1">
+          <Conditional TimeFrame="15" />
+        </StatusEffect>
+      </ItemContainer>
+    </Item>
+    <Item nameidentifier="smg9mm_magazine" descriptionidentifier="smg9mm_magazine" identifier="smgmagazine" variantof="smg9mm_magazine" allowasextracargo="false" hideinmenus="true">
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <Price />
+      <Fabricate />
+      <Fabricate />
+      <ItemContainer hideitems="true" capacity="5" maxstacksize="5" drawinventory="true" canbeselected="true" showcontainedstateindicator="false" SpawnWithId="9mm_round,9mm_round,9mm_round,9mm_round,9mm_round,9mm_round,9mm_round,9mm_round,9mm_round,9mm_round,9mm_round,9mm_round,9mm_round,9mm_round,9mm_round,9mm_round,9mm_round,9mm_round,9mm_round,9mm_round">
+        <Containable items="9mm_round" />
+        <StatusEffect type="OnUse" target="This" disabledeltatime="true">
+          <ParticleEmitter particle="co_shellcasing_smg" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <RequiredItem items="9mm_round" type="Contained" />
+        </StatusEffect>
+        <StatusEffect type="Always" targettype="This" target="this" tags="loaded" duration="0.05" stackable="false">
+          <RequiredItem items="bullet" type="Contained" />
+        </StatusEffect>
+        <StatusEffect type="Always" targettype="This" target="this" Condition="100" SetValue="true">
+          <Conditional HasStatusTag="loaded" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This" target="this" Condition="0" SetValue="true">
+          <Conditional HasStatusTag="neq loaded" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This" target="this" TimeFrame="0" setvalue="true" comparison="and">
+          <Conditional HasStatusTag="neq emp_mag" />
+          <Conditional HasStatusTag="neq rad_mag" />
+          <Conditional HasTag="gun" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This" target="this" TimeFrame="10" setvalue="true">
+          <Conditional HasStatusTag="emp_mag" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This" target="this" TimeFrame="15" setvalue="true">
+          <Conditional HasStatusTag="rad_mag" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This,Contained" tags="emp" duration="1" interval="1.1">
+          <Conditional TimeFrame="10" />
+        </StatusEffect>
+        <StatusEffect type="OnContained" targettype="This,Contained" tags="rad" duration="1" interval="1.1">
+          <Conditional TimeFrame="15" />
+        </StatusEffect>
+      </ItemContainer>
+    </Item>
+    <Item nameidentifier="9mm_smg_alt" descriptionidentifier="9mm_smg_alt" identifier="machinepistol" variantof="9mm_smg_alt" allowasextracargo="false" hideinmenus="true">
+      <Price />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <Fabricate />
+    </Item>
+    <Item nameidentifier="nucleargun_alt" descriptionidentifier="nucleargun_alt" identifier="nucleargun" variantof="nucleargun_alt" allowasextracargo="false" hideinmenus="true">
+      <PreferredContainer />
+      <ItemContainer />
+      <CustomInterface />
+      <RangedWeapon />
+      <Price />
+      <Deconstruct />
+      <Fabricate />
+      <Fabricate />
+      <RangedWeapon />
+      <RangedWeapon reload="1.9" barrelpos="50,10" spread="0" unskilledspread="3" weapondamagemodifier="0.7" combatPriority="100" drawhudwhenequipped="true" crosshairscale="0.2" preferredcontaineditems="nucleargun_magazine,attachment_light">
+        <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+        <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+        <Sound file="%ModDir%/Sounds/gauss_shot1.ogg" target="This" type="OnUse" range="3000" />
+        <StatusEffect type="OnUse" target="this">
+          <Explosion range="80.0" force="1.5" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="32.0">
+            <Affliction identifier="radiationsickness" amount="8" />
+          </Explosion>
+        </StatusEffect>
+        <RequiredItems items="nucleargun_magazine" type="Contained" msg="ItemMsgAmmoRequired" />
+        <RequiredSkill identifier="weapons" level="80" />
+        <StatusEffect type="OnUse" target="contained">
+          <Use />
+        </StatusEffect>
+        <StatusEffect type="OnUse" target="this" Condition="95" setvalue="true" />
+        <StatusEffect type="OnUse" target="this" delay="1.5" Condition="100" setvalue="true">
+          <Sound file="%ModDir%/Sounds/gauss_holster.ogg" target="This" type="OnUse" range="3000" />
+        </StatusEffect>
+      </RangedWeapon>
+      <Upgrade>
+        <RangedWeapon reload="1.9" barrelpos="50,10" spread="0" unskilledspread="3" weapondamagemodifier="0.7" combatPriority="100" drawhudwhenequipped="true" crosshairscale="0.2" preferredcontaineditems="nucleargun_magazine,attachment_light">
+          <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+          <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+          <Sound file="%ModDir%/Sounds/gauss_shot1.ogg" target="This" type="OnUse" range="3000" />
+          <StatusEffect type="OnUse" target="this">
+            <Explosion range="80.0" force="1.5" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="32.0">
+              <Affliction identifier="radiationsickness" amount="8" />
+            </Explosion>
+          </StatusEffect>
+          <RequiredItems items="nucleargun_magazine" type="Contained" msg="ItemMsgAmmoRequired" />
+          <RequiredSkill identifier="weapons" level="80" />
+          <StatusEffect type="OnUse" target="contained">
+            <Use />
+          </StatusEffect>
+          <StatusEffect type="OnUse" target="this" Condition="95" setvalue="true" />
+          <StatusEffect type="OnUse" target="this" delay="1.5" Condition="100" setvalue="true">
+            <Sound file="%ModDir%/Sounds/gauss_holster.ogg" target="This" type="OnUse" range="3000" />
+          </StatusEffect>
+        </RangedWeapon>
+      </Upgrade>
+      <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itempos="16,-7" containedspritedepth="0.56" showcontainedstateindicator="false" SpawnWithId="nucleargun_magazine">
+        <Containable items="nucleargun_magazine" itemrotation="20" ExcludeBroken="false">
+          <StatusEffect type="OnInserted" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/light_in.ogg" range="300" loop="false" />
+          </StatusEffect>
+          <StatusEffect type="OnRemoved" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/light_out.ogg" range="300" loop="false" />
+          </StatusEffect>
+        </Containable>
+        <SlotIcon slotindex="1" texture="Content/UI/CampaignUIAtlas2.png" sourcerect="896,536,128,64" origin="0.45,0.5" />
+        <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="128,448,64,64" origin="0.5,0.5" />
+        <SubContainer capacity="1" maxstacksize="1">
+          <Containable items="attachment_light" setactive="true" itempos="20,-3" hide="true" ExcludeBroken="false">
+            <StatusEffect type="OnInserted" forceplaysounds="true" target="Contained">
+              <Sound file="%ModDir%/Sounds/light_in.ogg" range="300" loop="false" />
+            </StatusEffect>
+            <StatusEffect type="OnRemoved" forceplaysounds="true" target="Contained">
+              <Sound file="%ModDir%/Sounds/light_out.ogg" range="300" loop="false" />
+            </StatusEffect>
+          </Containable>
+        </SubContainer>
+      </ItemContainer>
+    </Item>
+    <Item nameidentifier="shotgun_water_unique2" descriptionidentifier="shotgun_water_unique2" identifier="autoshotgun" variantof="shotgun_water_unique2" allowasextracargo="false" hideinmenus="true">
+      <Price />
+      <PreferredContainer />
+      <PreferredContainer />
+      <Fabricate />
+      <Fabricate />
+    </Item>
+    <Item nameidentifier="shotgun_toz" descriptionidentifier="shotgun_toz" identifier="shotgununique" variantof="shotgun_toz" allowasextracargo="false" hideinmenus="true">
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <Price />
+      <Fabricate />
+    </Item>
+    <Item nameidentifier="shotgun_water" descriptionidentifier="shotgun_water" identifier="shotgun" variantof="shotgun_water" allowasextracargo="false" hideinmenus="true">
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <Price />
+      <Deconstruct time="10">
+        <Item identifier="steel" />
+        <Item identifier="titaniumaluminiumalloy" />
+      </Deconstruct>
+      <Fabricate />
+    </Item>
+    <Item nameidentifier="9mm_smg_water" descriptionidentifier="9mm_smg_water" identifier="smg" variantof="9mm_smg_water" allowasextracargo="false" hideinmenus="true">
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <Price />
+      <Fabricate />
+    </Item>
+    <Item nameidentifier="9mm_carbine" descriptionidentifier="9mm_carbine" identifier="smgunique" variantof="9mm_carbine" allowasextracargo="false" hideinmenus="true">
+      <Price />
+      <Fabricate />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+    </Item>
+    <Item nameidentifier="revolver_38_talent" descriptionidentifier="revolver_38_talent" identifier="revolver" variantof="revolver_38_talent" allowasextracargo="false" hideinmenus="true">
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <Price />
+      <Deconstruct time="10">
+        <Item identifier="iron" amount="2" />
+        <Item identifier="carbon" />
+        <Item identifier="titanium" />
+      </Deconstruct>
+      <Fabricate />
+      <Fabricate />
+    </Item>
+    <Item nameidentifier="939_ar_tallent" descriptionidentifier="939_ar_tallent" identifier="assaultrifle" variantof="939_ar_tallent" allowasextracargo="false" hideinmenus="true">
+      <Fabricate />
+      <Fabricate />
+      <PreferredContainer />
+      <PreferredContainer />
+    </Item>
+    <Item nameidentifier="rifle_co" descriptionidentifier="rifle_co" identifier="rifle" variantof="rifle_co" allowasextracargo="false" hideinmenus="true">
+      <Price />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <Fabricate />
+      <Fabricate />
+    </Item>
+    <Item nameidentifier="grenadelauncher_m500" descriptionidentifier="grenadelauncher_m500" identifier="grenadelauncher" variantof="grenadelauncher_m500" allowasextracargo="false" hideinmenus="true">
+      <PreferredContainer />
+      <PreferredContainer />
+      <Price />
+      <Fabricate />
+      <Fabricate />
+    </Item>
+  </Items>
+</Override>

@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Override>
+  <Talents>
+    <Talent identifier="hullfixer">
+      <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="0,2" sheetelementsize="128,128" />
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="entityname.fixfoamgrenade,entityname.handheldstatusmonitor,entityname.shotgunslugfixfoam" color="gui.orange" />
+      </Description>
+      <Description tag="talentdescription.additionalstattype">
+        <Replace tag="[amount]" value="25" color="gui.green" />
+        <Replace tag="[stattype]" value="stattypenames.repairtoolstructurerepairmultiplier" color="gui.orange" />
+      </Description>
+      <AbilityGroupEffect abilityeffecttype="None">
+        <Abilities>
+          <CharacterAbilityGiveStat stattype="RepairToolStructureRepairMultiplier" value="0.25" />
+        </Abilities>
+      </AbilityGroupEffect>
+      <AddedRecipe itemidentifier="fixfoamgrenade" />
+      <AddedRecipe itemidentifier="handheldstatusmonitor" />
+      <AddedRecipe itemidentifier="shotgunslugfixfoam" />
+    </Talent>
+    <Talent identifier="robotics">
+      <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="3,7" sheetelementsize="128,128" />
+      <Description tag="talentdescription.robotics" />
+      <Description tag="talentdescription.roboticsreminder">
+        <Replace tag="[amount]" value="2" color="gui.green" />
+      </Description>
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="entityname.defensebotspawner,text_talentammo.homing" color="gui.orange" />
+      </Description>
+      <AddedRecipe itemidentifier="guidedgrenade" />
+      <AddedRecipe itemidentifier="co_homingrailgunshell" />
+      <AddedRecipe itemidentifier="defensebotspawner" />
+      <AddedRecipe itemidentifier="defensebotammobox" />
+      <AddedRecipe itemidentifier="5.56mm_round_homing" />
+      <AddedRecipe itemidentifier="9x39mm_round_homing" />
+      <AddedRecipe itemidentifier="44_round_homing" />
+      <AddedRecipe itemidentifier="40mmgrenadeguided" />
+      <AddedRecipe itemidentifier="45_round_rifle" />
+    </Talent>
+    <Talent identifier="toolmaintenance">
+      <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="5,5" sheetelementsize="128,128" />
+      <Description tag="talentdescription.toolmaintenance">
+        <Replace tag="[amount]" value="1" color="gui.green" />
+      </Description>
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="text_talentmags.windowed" color="gui.orange" />
+      </Description>
+      <!-- Give once when unlocking the talent -->
+      <AbilityGroupEffect abilityeffecttype="None">
+        <Abilities>
+          <CharacterAbilityGivePermanentStat statidentifier="tool~toolmaintenance" stattype="IncreaseFabricationQuality" value="1" targetallies="true" setvalue="true" />
+        </Abilities>
+      </AbilityGroupEffect>
+      <!-- Give every 60 seconds for late comers -->
+      <AbilityGroupInterval interval="60">
+        <Abilities>
+          <CharacterAbilityGivePermanentStat statidentifier="tool~toolmaintenance" stattype="IncreaseFabricationQuality" value="1" targetallies="true" setvalue="true" />
+        </Abilities>
+      </AbilityGroupInterval>
+      <AddedRecipe itemidentifier="assaultriflemagazine_window" />
+      <AddedRecipe itemidentifier="7.62_magazine_window" />
+      <AddedRecipe itemidentifier="38_magazine_window" />
+      <AddedRecipe itemidentifier="smg9mm_magazine_window" />
+      <AddedRecipe itemidentifier="smg45_magazine_window" />
+      <AddedRecipe itemidentifier="5.45mm_magazine_window" />
+      <AddedRecipe itemidentifier="5.56_magazine_glass" />
+    </Talent>
+    <Talent identifier="powerarmor">
+      <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="5,6" sheetelementsize="128,128" />
+      <Description tag="talentdescription.powerarmor_exoskeleton">
+        <Replace tag="[bonusmovement]" value="10" color="gui.green" />
+      </Description>
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="entityname.exoskeleton,entityname.exoskeleton5" color="gui.orange" />
+      </Description>
+      <AbilityGroupInterval interval="0.9">
+        <Conditions>
+          <AbilityConditionHasItem tags="exo" />
+        </Conditions>
+        <Abilities>
+          <CharacterAbilityModifyStat stattype="MovementSpeed" value="0.1" />
+        </Abilities>
+      </AbilityGroupInterval>
+      <AbilityGroupInterval interval="0.9">
+        <Conditions>
+          <AbilityConditionHasItem tags="deepdivinglarge" />
+        </Conditions>
+        <Abilities>
+          <CharacterAbilityModifyStat stattype="MovementSpeed" value="0.25" />
+        </Abilities>
+      </AbilityGroupInterval>
+      <AddedRecipe itemidentifier="exoskeleton" />
+      <AddedRecipe itemidentifier="exoskeleton5" />
+    </Talent>
+    <Talent identifier="ironstorm">
+      <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="7,5" sheetelementsize="128,128" />
+      <Description tag="talentdescription.ironstorm">
+        <Replace tag="[chance]" value="10" color="gui.green" />
+      </Description>
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="entityname.proximitymine_50,entityname.proximityminelauncher" color="gui.orange" />
+      </Description>
+      <AbilityGroupEffect abilityeffecttype="None">
+        <Abilities>
+          <CharacterAbilitySetMetadataInt identifier="tiermodifieroverride" value="3" />
+        </Abilities>
+      </AbilityGroupEffect>
+      <AddedRecipe itemidentifier="scrapcannon" />
+      <AddedRecipe itemidentifier="proximitymine_50" />
+      <AddedRecipe itemidentifier="proximitymine_50_monster" />
+      <AddedRecipe itemidentifier="proximityminelauncher" />
+    </Talent>
+    <Talent identifier="miner">
+      <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="2,3" sheetelementsize="128,128" />
+      <Description tag="talentdescription.miner">
+        <Replace tag="[probability]" value="20" color="gui.green" />
+      </Description>
+      <Description tag="talentdescription.gainoredetachspeed">
+        <Replace tag="[amount]" value="100" color="gui.green" />
+      </Description>
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="entityname.co_iceax" color="gui.orange" />
+      </Description>
+      <AbilityGroupEffect abilityeffecttype="None">
+        <Abilities>
+          <CharacterAbilityGiveStat stattype="RepairToolDeattachTimeMultiplier" value="1" />
+          <CharacterAbilityGivePermanentStat statidentifier="miner" value="1" />
+        </Abilities>
+      </AbilityGroupEffect>
+      <AbilityGroupInterval interval="5">
+        <Abilities>
+          <CharacterAbilityApplyStatusEffects>
+            <StatusEffects>
+              <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                <Affliction identifier="miner" amount="1.0" />
+              </StatusEffect>
+            </StatusEffects>
+          </CharacterAbilityApplyStatusEffects>
+        </Abilities>
+      </AbilityGroupInterval>
+      <AbilityGroupEffect abilityeffecttype="OnItemDeconstructedMaterial">
+        <Conditions>
+          <AbilityConditionServerRandom randomchance="0.2" />
+          <AbilityConditionItem tags="ore" />
+        </Conditions>
+        <Abilities>
+          <CharacterAbilityModifyValue multiplyvalue="2" />
+        </Abilities>
+      </AbilityGroupEffect>
+      <AddedRecipe itemidentifier="co_iceax" />
+    </Talent>
+    <Talent identifier="ironman">
+      <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="6,6" sheetelementsize="128,128" />
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="entityname.ironhelmet, entityname.makeshiftarmor, entityname.co_crossbow" color="gui.orange" />
+      </Description>
+      <AddedRecipe itemidentifier="ironhelmet" />
+      <AddedRecipe itemidentifier="co_crossbow" />
+      <AddedRecipe itemidentifier="makeshiftarmor" />
+    </Talent>
+    <Talent identifier="oiledmachinery">
+      <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="4,5" sheetelementsize="128,128" />
+      <Description tag="talentdescription.oiledmachinery">
+        <Replace tag="[amount]" value="50" color="gui.green" />
+      </Description>
+      <Description tag="talentdescription.doesnotstack" />
+      <AbilityGroupInterval interval="60">
+        <Abilities>
+          <CharacterAbilityGiveItemStatToTags tags="fabricator" stattype="FabricationSpeed" value="1.5" />
+          <CharacterAbilityGiveItemStatToTags tags="deconstructor" stattype="DeconstructorSpeed" value="1.5" />
+          <CharacterAbilityGiveItemStatToTags tags="milfabricator" stattype="FabricationSpeed" value="1.5" />
+          <CharacterAbilityGiveItemStatToTags tags="upgrader" stattype="FabricationSpeed" value="1.5" />
+        </Abilities>
+      </AbilityGroupInterval>
+      <AbilityGroupEffect abilityeffecttype="None">
+        <Abilities>
+          <CharacterAbilityGiveItemStatToTags tags="fabricator" stattype="FabricationSpeed" value="1.5" />
+          <CharacterAbilityGiveItemStatToTags tags="deconstructor" stattype="DeconstructorSpeed" value="1.5" />
+          <CharacterAbilityGiveItemStatToTags tags="milfabricator" stattype="FabricationSpeed" value="1.5" />
+          <CharacterAbilityGiveItemStatToTags tags="upgrader" stattype="FabricationSpeed" value="1.5" />
+        </Abilities>
+      </AbilityGroupEffect>
+    </Talent>
+  </Talents>
+</Override>

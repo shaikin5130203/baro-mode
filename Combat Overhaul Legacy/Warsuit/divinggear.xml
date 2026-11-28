@@ -1,0 +1,423 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <Item name="Ratio Headset" identifier="co_headset_govna" scale="0.5" hideinmenus="true" category="Equipment" tags="smallitem,mobileradio" description="Batukam." cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="crewcab" secondary="divingcab" />
+    <InventoryIcon texture="%ModDir%/CO_spritelist_anims.png" sourcerect="16,655,64,64" origin="0.5,0.5" />
+    <Sprite name="Headset" texture="%ModDir%/CO_spritelist_anims.png" depth="0.6" sourcerect="108,648,49,62" origin="0.5,0.5" />
+    <Body radius="20" height="20" density="15" />
+    <Deconstruct time="1">
+      <Item identifier="plastic" />
+    </Deconstruct>
+    <WifiComponent range="35000.0" LinkToChat="true" MinChatMessageInterval="0.0">
+      <!--RequiredItems items="mobilebattery" type="Contained" /-->
+    </WifiComponent>
+    <Upgrade gameversion="0.18.0.0">
+      <WifiComponent>
+        <RequiredItems items="" />
+      </WifiComponent>
+    </Upgrade>
+    <Wearable limbtype="Head" slots="Any,Headset" msg="ItemMsgPickUpSelect" displaycontainedstatus="true">
+      <damagemodifier armorsector="0.0,360.0" afflictionidentifiers="concussion" damagemultiplier="0.5" probabilitymultiplier="0.5" />
+      <damagemodifier armorsector="0.0,360.0" afflictionidentifiers="gunshotconcussion,tinnituseffect" damagemultiplier="0.0" probabilitymultiplier="0.0" />
+      <StatusEffect type="OnWearing" target="Character" stackable="false" interval="3" duration="3.1" tags="hasheadset" />
+      <StatusEffect type="OnWearing" target="Character" disabledeltatime="true" indetectable="true" invisibletimer="0.1" comparison="AND" setvalue="true" />
+      <sprite name="Headset Wearable" texture="%ModDir%/CO_spritelist_anims.png" limb="Head" depth="0.1" hidelimb="false" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="0.7" hideotherwearables="false" sourcerect="108,646,51,64" origin="0.5,0.6" />
+    </Wearable>
+  </Item>
+  <Item name="proxyfunny" description="" identifier="honk_proxy_funny" category="weapon" subcategory="Ammunition" interactthroughwalls="true" maxstacksize="1" cargocontaineridentifier="co_ammobox_disp" tags="smallitem" impactsoundtag="impact_metal_light" hideinmenus="true" Scale="0.1">
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="0,0,1,1" depth="0.55" origin="0.5,0.5" />
+    <Pickable slots="Any" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnContained" targettype="Character" disabledeltatime="true" interval="3" delay="0.02">
+        <Affliction identifier="funnysound" strength="10" />
+        <Affliction identifier="blind_hard" strength="40" />
+        <Affliction identifier="sensoryoverload" strength="30" />
+      </StatusEffect>
+      <StatusEffect type="OnSpawn" targettype="This" delay="0.03">
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+    <Upgrade gameversion="0.10.0.0" Scale="0.45" />
+  </Item>
+  <Item name="" identifier="panofaman" addedrepairspeedmultiplier="0.4" hideinmenus="true" category="weapon" subcategory="Melee" Tags="smallitem,tool" cargocontaineridentifier="metalcrate" Scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True">
+    <Preferredcontainer secondary="respawncontainer" spawnprobability="0" notcampaign="true" />
+    <Price baseprice="10" sold="false" />
+    <Deconstruct>
+      <Item identifier="physicorium" />
+    </Deconstruct>
+    <Sprite texture="%ModDir%/CO_spritelist_pistols.png" sourcerect="160,402,133,87" depth="0.55" origin="0.5,0.5" />
+    <Body width="114" height="20" density="30" />
+    <MeleeWeapon slots="RightHand+LeftHand,Any" range="150" reload="1.1" controlpose="true" aimpos="45,10" handle1="-25,0" handle2="-20,5" holdangle="40" combatpriority="20">
+      <Attack structuredamage="0.5" itemdamage="5" targetimpulse="40">
+        <Affliction identifier="blunttrauma" strength="25" />
+        <Affliction identifier="stun" strength="0.5" />
+        <StatusEffect type="OnUse" target="UseTarget">
+          <Sound file="%ModDir%/Sounds/Pan.ogg" range="800" />
+        </StatusEffect>
+      </Attack>
+    </MeleeWeapon>
+    <aitarget sightrange="500" soundrange="5000" fadeouttime="5" />
+  </Item>
+  <Item name="proxyweak" description="" identifier="honk_proxy_weakness" category="weapon" subcategory="Ammunition" interactthroughwalls="true" maxstacksize="1" cargocontaineridentifier="co_ammobox_disp" tags="smallitem" impactsoundtag="impact_metal_light" hideinmenus="true" Scale="0.1">
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="0,0,1,1" depth="0.55" origin="0.5,0.5" />
+    <Pickable slots="Any" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnContained" targettype="Character" disabledeltatime="true" interval="3">
+        <Affliction identifier="co_weakness" strength="25" />
+        <Affliction identifier="dmind" strength="100" />
+      </StatusEffect>
+      <StatusEffect type="OnSpawn" targettype="This" delay="0.03">
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+    <Upgrade gameversion="0.10.0.0" Scale="0.45" />
+  </Item>
+  <Item name="proxyfire" description="" identifier="honk_proxy_fire" category="weapon" subcategory="Ammunition" interactthroughwalls="true" maxstacksize="1" cargocontaineridentifier="co_ammobox_disp" tags="smallitem" impactsoundtag="impact_metal_light" hideinmenus="true" Scale="0.1">
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="0,0,1,1" depth="0.55" origin="0.5,0.5" />
+    <Pickable slots="Any" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnContained" targettype="Character" disabledeltatime="true" interval="3">
+        <Affliction identifier="burning" strength="8" />
+      </StatusEffect>
+      <StatusEffect type="OnSpawn" targettype="This" delay="0.03">
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+    <Upgrade gameversion="0.10.0.0" Scale="0.45" />
+  </Item>
+  <Item name="proxygodmode" description="" identifier="honk_proxy_godmode" category="weapon" subcategory="Ammunition" interactthroughwalls="true" maxstacksize="1" cargocontaineridentifier="co_ammobox_disp" tags="smallitem" impactsoundtag="impact_metal_light" hideinmenus="true" Scale="0.1">
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="0,0,1,1" depth="0.55" origin="0.5,0.5" />
+    <Pickable slots="Any" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnContained" targettype="Character" disabledeltatime="true" interval="3">
+        <Affliction identifier="co_godmode" strength="100" />
+      </StatusEffect>
+      <StatusEffect type="OnSpawn" targettype="This" delay="0.03">
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+    <Upgrade gameversion="0.10.0.0" Scale="0.45" />
+  </Item>
+  <Item name="proxybuff" description="" identifier="honk_proxy_buff" category="weapon" subcategory="Ammunition" interactthroughwalls="true" maxstacksize="1" cargocontaineridentifier="co_ammobox_disp" tags="smallitem" impactsoundtag="impact_metal_light" hideinmenus="true" Scale="0.1">
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="0,0,1,1" depth="0.55" origin="0.5,0.5" />
+    <Pickable slots="Any" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnContained" targettype="Character" disabledeltatime="true" interval="3">
+        <Affliction identifier="strengthen" strength="600" />
+        <Affliction identifier="haste" strength="400" />
+        <Affliction identifier="co_accuraccybuff" strength="400" />
+      </StatusEffect>
+      <StatusEffect type="OnSpawn" targettype="This" delay="0.03">
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+    <Upgrade gameversion="0.10.0.0" Scale="0.45" />
+  </Item>
+  <Item name="proxypoison" description="" identifier="honk_proxy_poison" category="weapon" subcategory="Ammunition" interactthroughwalls="true" maxstacksize="1" cargocontaineridentifier="co_ammobox_disp" tags="smallitem" impactsoundtag="impact_metal_light" hideinmenus="true" Scale="0.1">
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="0,0,1,1" depth="0.55" origin="0.5,0.5" />
+    <Pickable slots="Any" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnContained" targettype="Character" disabledeltatime="true" interval="3">
+        <Affliction identifier="radiationsickness" strength="20" />
+        <Affliction identifier="morbusinepoisoning" strength="40" />
+        <Affliction identifier="sufforinpoisoning" strength="10" />
+      </StatusEffect>
+      <StatusEffect type="OnSpawn" targettype="This" delay="0.03">
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+    <Upgrade gameversion="0.10.0.0" Scale="0.45" />
+  </Item>
+  <Item name="proxydrunk" description="" identifier="honk_proxy_drunk" category="weapon" subcategory="Ammunition" interactthroughwalls="true" maxstacksize="1" cargocontaineridentifier="co_ammobox_disp" tags="smallitem" impactsoundtag="impact_metal_light" hideinmenus="true" Scale="0.1">
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="0,0,1,1" depth="0.55" origin="0.5,0.5" />
+    <Pickable slots="Any" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnContained" targettype="Character" disabledeltatime="true" interval="3">
+        <Affliction identifier="drunk" strength="80" />
+      </StatusEffect>
+      <StatusEffect type="OnSpawn" targettype="This" delay="0.03">
+        <Remove />
+      </StatusEffect>
+    </Pickable>
+    <Upgrade gameversion="0.10.0.0" Scale="0.45" />
+  </Item>
+  <Item name="" identifier="honk_eternal" category="Misc" tags="smallitem,hornitem,clowns,eternalhonk" scale="0.5" cargocontaineridentifier="metalcrate" description="HONK" hideinmenus="true">
+    <PreferredContainer primary="crewcab" secondary="divingcab" />
+    <Price baseprice="115" canbespecial="false" />
+    <Sprite texture="%ModDir%/CO_spritelist_pistols.png" sourcerect="28,457,53,22" depth="0.55" origin="0.5,0.5" />
+    <Body width="50" height="20" density="20" />
+    <Holdable slots="Any,RightHand,LeftHand" aimpos="100,0" handle1="-15,-3" msg="ItemMsgPickUpSelect" />
+    <RangedWeapon reload="180">
+      <Sound file="Content/Items/Weapons/honk.ogg" type="OnUse" range="1000" dontmuffle="true" />
+      <StatusEffect type="OnContained" target="Character">
+        <GiveTalentInfo talentidentifiers="honketernal" />
+      </StatusEffect>
+    </RangedWeapon>
+    <aitarget soundrange="1000" fadeouttime="5" />
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+  </Item>
+  <Item name="" identifier="coiprojectile" category="hidden" hideinmenus="true" scale="0.5">
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="896,960,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Weapons/weapons_new.png" sourcerect="195,282,17,6" depth="0.55" origin="0.5,0.5" />
+    <Body width="40" height="14" density="40" />
+    <Projectile characterusable="false" hitscan="true" removeonhit="true" friendlyfire="false">
+      <Attack structuredamage="1" targetforce="10" itemdamage="100" severlimbsprobability="1" penetration="1">
+        <Affliction identifier="bleeding" strength="70" />
+        <Affliction identifier="gunshotwound" strength="90" />
+        <Affliction identifier="burn" strength="50" />
+      </Attack>
+      <ParticleEmitter particle="tracerpulselaser" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="1,0.5" colormultiplier="0,255,0,255" />
+      <StatusEffect type="OnImpact" target="UseTarget">
+        <ParticleEmitter particle="weldspark" particleamount="2" anglemin="-40" anglemax="40" velocitymin="200" velocitymax="800" colormultiplier="255,255,0,255" />
+        <ParticleEmitter particle="GlowDot" particleamount="2" scalemin="1.1" scalemax="1.3" anglemin="0" anglemax="360" velocitymin="10" velocitymax="50" colormultiplier="255,255,0,255" />
+      </StatusEffect>
+    </Projectile>
+  </Item>
+  <Item name="" identifier="corporalcoin" category="weapon" hideinmenus="true" subcategory="Ammunition" maxstacksize="32" maxstacksizecharacterinventory="12" MaxStackSizeHoldableOrWearableInventory="24" interactthroughwalls="true" cargocontaineridentifier="explosivecrate" tags="smallitem,weapon,coin,bullet" damagedbyprojectiles="true" indestructible="true" health="1" scale="0.375" impactsoundtag="impact_metal_heavy">
+    <PreferredContainer secondary="wreckcrewcab,abandonedcrewcab" minamount="8" maxamount="32" spawnprobability="0.15" />
+    <Price baseprice="100" soldeverywhere="false" />
+    <Deconstruct time="2" />
+    <InventoryIcon texture="%ModDir%/Warsuit/headgears.png" sourcerect="172,253,313,288" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist2.png" sourcerect="56,293,24,24" depth="0.55" origin="0.5,0.5" />
+    <Body width="50" height="50" density="40" />
+    <Pickable slots="Any,RightHand,LeftHand" msg="ItemMsgPickUpSelect" />
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <AiTarget maxsoundrange="10000" maxsightrange="6000" />
+    <Throwable characterusable="false" slots="Any,RightHand,LeftHand" throwforce="2.5" aimpos="35,-10" handle1="0,-10" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" delay="0.1">
+        <Use />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This">
+        <Remove />
+      </StatusEffect>
+    </Throwable>
+    <Projectile characterusable="false" launchimpulse="0.0" sticktocharacters="false" friendlyfire="false">
+      <StatusEffect type="OnImpact" target="This,Usetarget" condition="0" setvalue="true">
+        <Conditional entitytype="eq Structure" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="This" setvalue="true" soundrange="10000" sightrange="6000" />
+      <StatusEffect type="OnDamaged" target="This" disabledeltatime="true" setvalue="true">
+        <ParticleEmitter particle="GlowDot" particleamount="2" scalemin="2" scalemax="2.3" anglemin="0" anglemax="360" velocitymin="0" velocitymax="1" colormultiplier="255,255,0,255" />
+        <SpawnCharacter speciesname="coinshot" count="1" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" Indestructible="false" />
+    </Projectile>
+  </Item>
+  <Item name="" identifier="easterwrench" variantof="wrench" subcategory="Melee" addedrepairspeedmultiplier="0.4" hideinmenus="true" Tags="smallitem,tool,simpletool,mechanicalrepairtool,wrenchitem,mountableweapon,wrench" cargocontaineridentifier="metalcrate" Scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True">
+    <Preferredcontainer secondary="respawncontainer" amount="1" spawnprobability="0.01" notcampaign="true" />
+    <PreferredContainer primary="engcab" />
+    <PreferredContainer secondary="none" spawnprobability="0" />
+    <PreferredContainer primary="wreckengcab,abandonedengcab,pirateengcab,outpostengcab,beaconengcab" amount="1" spawnprobability="0.01" />
+    <PreferredContainer secondary="outpostcrewcabinet" amount="1" spawnprobability="0.01" />
+    <PreferredContainer secondary="outposttrashcan" amount="1" spawnprobability="0.01" />
+    <Price baseprice="10" sold="false" />
+    <Fabricate suitablefabricators="none" requiredtime="0" />
+    <Fabricate suitablefabricators="none1" requiredtime="0" />
+    <Deconstruct>
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Sprite texture="%ModDir%/CO_spritelist_pistols.png" sourcerect="26,390,105,28" depth="0.55" origin="0.5,0.5" />
+    <InventoryIcon texture="%ModDir%/CO_spritelist_pistols.png" sourcerect="26,390,105,28" depth="0.55" origin="0.5,0.5" />
+    <Body width="114" height="20" density="30" />
+    <MeleeWeapon slots="RightHand+LeftHand,Any" range="100" reload="1.1" controlpose="true" aimpos="45,10" handle1="-10,0" handle2="0,5" holdangle="60" combatpriority="20">
+      <StatusEffect type="OnFailure" target="This" reload="1.5" setvalue="true" />
+      <StatusEffect type="OnUse" target="This" reload="1.1" setvalue="true" delay="1.4" />
+      <RequiredSkill identifier="mechanical" level="40" />
+      <Attack targetimpulse="15" structuredamage="-9" itemdamage="-9" empstrength="-10">
+        <Affliction identifier="blunttrauma" strength="25" />
+        <Affliction identifier="stun" strength="1" />
+        <StatusEffect type="OnUse" target="UseTarget">
+          <Conditional entitytype="eq Character" />
+          <Sound file="Content/Items/Weapons/Smack1.ogg" selectionmode="random" range="500" />
+          <Sound file="Content/Items/Weapons/Smack2.ogg" range="500" />
+        </StatusEffect>
+        <StatusEffect type="OnUse" target="Character">
+          <Conditional skillrequirement="true" mechanical="lt 40" />
+          <Affliction identifier="stun" strength="0.3" />
+        </StatusEffect>
+      </Attack>
+      <!-- Use either this or the one above. The effect here has a random factor. The one above is deterministic.
+      <StatusEffect type="OnFailure" target="Character">
+        <Affliction identifier="stun" strength="0.3" />
+      </StatusEffect>
+      -->
+    </MeleeWeapon>
+    <Rangedweapon reload="1.1">
+      <StatusEffect type="OnUse" target="NearbyItems" targettags="reactor,junctionbox,engine,battery,command,geneticresearchstation,supercapacitor" range="130.0" Condition="25" stackable="true">
+        <Conditional condition="lt 99" />
+        <Sound file="Content/Sounds/RepairLoop.ogg" range="300" />
+      </StatusEffect>
+    </Rangedweapon>
+    <SkillRequirementHint identifier="mechanical" level="40" />
+    <aitarget sightrange="500" soundrange="500" fadeouttime="1" />
+  </Item>
+  <Item name="" identifier="ballistichelmet_scst" category="Equipment" tags="smallitem,clothing" cargocontaineridentifier="metalcrate" description="" impactsoundtag="impact_metal_heavy" scale="0.35" hideinmenus="true">
+    <Upgrade gameversion="0.9.6.0" scale="0.325" />
+    <Price baseprice="320">
+      <Price storeidentifier="merchantoutpost" sold="false" multiplier="1.3" />
+      <Price storeidentifier="merchantcity" multiplier="1.2" sold="false" />
+      <Price storeidentifier="merchantresearch" sold="false" />
+      <Price storeidentifier="merchantmilitary" multiplier="0.9" sold="false" />
+      <Price storeidentifier="merchantmine" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="0.9" sold="false" />
+    </Price>
+    <Deconstruct time="10">
+      <Item identifier="ballisticfiber" />
+      <Item identifier="sulphuricacid" />
+    </Deconstruct>
+    <Sprite name="Ballistic Helmet 1" texture="headgears.png" sourcerect="21,78,84,89" depth="0.6" origin="0.5,0.5" />
+    <Body radius="30" density="25" />
+    <Wearable slots="Any,Head" armorvalue="20.0" msg="ItemMsgPickUpSelect">
+      <damagemodifier afflictionidentifiers="blunttrauma,lacerations,gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.2" damagesound="LimbArmor" deflectprojectiles="true" />
+      <damagemodifier afflictionidentifiers="bitewounds" armorsector="0.0,360.0" damagemultiplier="0.3" damagesound="LimbArmor" deflectprojectiles="true" />
+      <damagemodifier afflictiontypes="bleeding" armorsector="0.0,360.0" damagemultiplier="0.1" damagesound="LimbArmor" deflectprojectiles="true" />
+      <damagemodifier afflictionidentifiers="concussion,burn" armorsector="0.0,360.0" damagemultiplier="0.0" damagesound="" deflectprojectiles="true" />
+      <sprite name="Ballistic Helmet scst Wearable" texture="headgears.png" limb="Head" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="0.65" hidewearablesoftype="Hair" sourcerect="21,79,84,88" origin="0.55,0.5" />
+    </Wearable>
+  </Item>
+  <Item name="" identifier="combatdivingsuit_god" description="" hideinmenus="true" category="Diving,Equipment" tags="diving,deepdiving,human" scale="0.5" fireproof="true" allowdroppingonswapwith="diving" impactsoundtag="impact_metal_heavy">
+    <PreferredContainer primary="divingsuitcontainer" />
+    <Sprite name="Combat Diving Suit Item" texture="Combat_DivingSuit_Items.png" sourcerect="0,0,157,121" depth="0.55" origin="0.5,0.5" />
+    <ContainedSprite name="Combat Diving Suit In Vertical Locker" allowedcontainertags="divingsuitcontainervertical" texture="Combat_DivingSuit_Items.png" sourcerect="181,0,70,192" depth="0.55" origin="0.5,0.5" />
+    <ContainedSprite name="Combat Diving Suit Behind Window" allowedcontainertags="divingsuitcontainerwindow" texture="Content/Items/Containers/containers.png" sourcerect="215,379,80,207" depth="0.55" origin="-0.12,-0.14" />
+    <ContainedSprite name="Combat Diving Suit In Horizontal Locker" allowedcontainertags="divingsuitcontainerhorizontal" texture="Combat_DivingSuit_Items.png" sourcerect="0,193,230,63" depth="0.55" origin="0.6,0.5" />
+    <Body radius="45" width="34" density="15" />
+    <Wearable slots="OuterClothes" msg="ItemMsgEquipSelect" displaycontainedstatus="true" canbeselected="false" canbepicked="true" pickkey="Select">
+      <sprite name="Combat Diving Suit Helmet Wearable" texture="headgears.png" limb="Head" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="0.65" hidelimb="true" hideotherwearables="true" sourcerect="326,0,103,103" origin="0.5,0.5" />
+      <sprite name="Combat Diving Suit Torso" texture="combat_DivingSuit.png" limb="Torso" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" hidewearablesoftype="Clothes" />
+      <sprite name="Combat Diving Suit Right Hand" texture="combat_DivingSuit.png" limb="RightHand" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Combat Diving Suit Left Hand" texture="combat_DivingSuit.png" limb="LeftHand" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Combat Diving Suit Right Lower Arm" texture="combat_DivingSuit.png" limb="RightArm" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" depth="0.56" />
+      <sprite name="Combat Diving Suit Left Lower Arm" texture="combat_DivingSuit.png" limb="LeftArm" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Combat Diving Suit Right Upper Arm" texture="combat_DivingSuit.png" limb="RightForearm" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Combat Diving Suit Left Upper Arm" texture="combat_DivingSuit.png" limb="LeftForearm" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Combat Diving Suit Waist" texture="combat_DivingSuit.png" limb="Waist" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Combat Diving Suit Right Thigh" texture="combat_DivingSuit.png" limb="RightThigh" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Combat Diving Suit Left Thigh" texture="combat_DivingSuit.png" limb="LeftThigh" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Combat Diving Suit Right Leg" texture="combat_DivingSuit.png" limb="RightLeg" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Combat Diving Suit Left Leg" texture="combat_DivingSuit.png" limb="LeftLeg" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Combat Diving Suit Left Shoe" texture="combat_DivingSuit.png" limb="LeftFoot" sound="footstep_armor_heavy" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Combat Diving Suit Right Shoe" texture="combat_DivingSuit.png" limb="RightFoot" sound="footstep_armor_heavy" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <StatusEffect type="OnWearing" target="Character" ObstructVisionAmount="0.25" PressureProtection="5750.0" SpeedMultiplier="1.05" LowPassMultiplier="0.2" setvalue="true" disabledeltatime="true">
+        <Sound file="Content/Items/Diving/DivingSuitLoop1.ogg" range="250" loop="true" />
+        <Sound file="Content/Items/Diving/DivingSuitLoop2.ogg" range="250" loop="true" />
+        <TriggerAnimation Type="Walk" FileName="HumanWalkDivingSuit" priority="1" ExpectedSpecies="Human" />
+        <TriggerAnimation Type="Run" FileName="HumanRunDivingSuit" priority="10" ExpectedSpecies="Human" />
+      </StatusEffect>
+      <!-- Refill oxygen when the suit is contained. -->
+      <StatusEffect type="OnContained" target="Contained" Condition="1.0" interval="1" disabledeltatime="true">
+        <Conditional Voltage="gt 0.01" TargetContainer="true" TargetGrandparent="true" targetitemcomponent="Powered" />
+        <RequiredItem items="refillableoxygensource" type="Contained" excludebroken="false" excludefullcondition="true" />
+      </StatusEffect>
+      <StatusEffect type="OnWearing" target="NearbyCharacters,Character" range="2000">
+        <Affliction identifier="co_nearbydanger" strength="400" />
+        <Conditional SpeciesName="Human" />
+        <Conditional IsDead="false" />
+      </StatusEffect>
+      <StatusEffect type="OnWearing" target="Character">
+        <Affliction identifier="co_danger" strength="400" />
+      </StatusEffect>
+      <StatusEffect type="OnWearing" target="Character,This" tags="wornbydead" duration="0.05">
+        <Conditional IsDead="true" />
+      </StatusEffect>
+      <StatusEffect type="OnWearing" target="NearbyCharacters,This" range="2000">
+        <Conditional HasStatusTag="wornbydead" />
+        <Affliction identifier="co_dangerdead" strength="400" />
+      </StatusEffect>
+      <StatusEffect type="OnWearing" target="Contained,Character" OxygenAvailable="1500.0" Condition="-0.35">
+        <Conditional IsDead="false" />
+        <RequiredItem items="incendiumfueltank" type="Contained" />
+        <ReduceAffliction type="damage" amount="0.5" />
+        <ReduceAffliction type="burn" amount="0.2" />
+        <ReduceAffliction identifier="bleeding" amount="0.7" />
+      </StatusEffect>
+      <StatusEffect type="OnWearing" target="Contained,Character" OxygenAvailable="1500.0" Condition="-0.01" comparison="Or">
+        <Conditional IsDead="false" />
+        <RequiredItem items="oxygenitetank" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnWearing" target="Contained,Character" SpeedMultiplier="1.5" setvalue="true" comparison="Or">
+        <Conditional IsDead="false" />
+        <RequiredItem items="oxygenitetank" type="Contained" />
+      </StatusEffect>
+      <damagemodifier armorsector="0.0,360.0" afflictionidentifiers="bitewounds,gunshotwound,bleeding,bloodloss,blunttrauma,lacerations" damagemultiplier="0.85" damagesound="LimbArmor" deflectprojectiles="true" />
+      <damagemodifier armorsector="0.0,360.0" afflictiontypes="stun" damagemultiplier="0" damagesound="" deflectprojectiles="true" />
+      <damagemodifier armorsector="0.0,360.0" afflictionidentifiers="huskinfection" damagemultiplier="0.0" probabilitymultiplier="0.0" damagesound="LimbArmor" />
+      <damagemodifier armorsector="0.0,360.0" afflictionidentifiers="radiationsickness" damagemultiplier="0.1" probabilitymultiplier="0.2" damagesound="LimbArmor" />
+      <damagemodifier armorsector="0.0,360.0" afflictionidentifiers="burn,co_nearbydanger" damagemultiplier="0.0" probabilitymultiplier="0.0" damagesound="LimbArmor" />
+    </Wearable>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorstyle="tank">
+      <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <Containable items="oxygensource,weldingtoolfuel" excludeditems="oxygenitetank" />
+      <Containable items="oxygensource">
+        <StatusEffect type="OnWearing" target="Character" OxygenAvailable="1000.0" />
+        <StatusEffect type="OnWearing" target="Contained" Condition="-0.3" comparison="And">
+          <Conditional TargetContainer="true" TargetGrandparent="true" IsDead="false" />
+          <Conditional TargetContainer="true" TargetGrandparent="true" DecreasedOxygenConsumption="lt 99" />
+          <Conditional TargetContainer="true" TargetGrandparent="true" NeedsAir="true" />
+        </StatusEffect>
+        <StatusEffect type="OnWearing" target="Contained">
+          <Conditional condition="lt 5.0" />
+          <Sound file="Content/Items/WarningBeepSlow.ogg" range="250" loop="true" />
+        </StatusEffect>
+      </Containable>
+      <Containable items="oxygenitetank">
+        <StatusEffect type="OnWearing" target="Character" SpeedMultiplier="1.2" setvalue="true" targetslot="0" comparison="And">
+          <Conditional IsDead="false" />
+          <Conditional DecreasedOxygenConsumption="lt 99" />
+          <Conditional NeedsAir="true" />
+        </StatusEffect>
+      </Containable>
+      <Containable items="weldingfueltank" blameequipperfordeath="true">
+        <StatusEffect type="OnWearing" target="Contained" Condition="-0.5" comparison="And">
+          <Conditional TargetContainer="true" TargetGrandparent="true" IsDead="false" />
+          <Conditional TargetContainer="true" TargetGrandparent="true" DecreasedOxygenConsumption="lt 99" />
+          <Conditional TargetContainer="true" TargetGrandparent="true" NeedsAir="true" />
+        </StatusEffect>
+        <StatusEffect type="OnWearing" target="Character" OxygenAvailable="-100.0" Oxygen="-5.0" comparison="And">
+          <Conditional IsDead="false" />
+          <Conditional DecreasedOxygenConsumption="lt 99" />
+          <Conditional NeedsAir="true" />
+        </StatusEffect>
+      </Containable>
+      <Containable items="incendiumfueltank" blameequipperfordeath="true">
+        <StatusEffect type="OnWearing" target="Contained" OxygenAvailable="1500.0" Condition="-0.35" comparison="And">
+          <Conditional TargetContainer="true" TargetGrandparent="true" IsDead="false" />
+          <Conditional TargetContainer="true" TargetGrandparent="true" DecreasedOxygenConsumption="lt 99" />
+          <Conditional TargetContainer="true" TargetGrandparent="true" NeedsAir="true" />
+          <ReduceAffliction type="damage" amount="0.5" />
+          <ReduceAffliction type="burn" amount="0.2" />
+          <ReduceAffliction identifier="bleeding" amount="0.7" />
+        </StatusEffect>
+        <StatusEffect type="OnWearing" target="Character" OxygenAvailable="-100.0" comparison="And" targetlimb="Torso">
+          <Affliction identifier="burn" amount="20.0" />
+          <Conditional IsDead="false" />
+          <Conditional DecreasedOxygenConsumption="lt 99" />
+          <Conditional NeedsAir="true" />
+        </StatusEffect>
+      </Containable>
+      <StatusEffect type="OnWearing" target="Contained" playsoundonrequireditemfailure="true">
+        <RequiredItem items="oxygensource" type="Contained" matchonempty="true" />
+        <Conditional condition="lte 0.0" />
+        <Sound file="Content/Items/WarningBeep.ogg" range="250" loop="true" />
+      </StatusEffect>
+    </ItemContainer>
+  </Item>
+  <Item name="" description="" identifier="sword_murza" hideinmenus="true" category="Weapon" subcategory="Melee" Tags="smallitem,weapon,gunsmith" cargocontaineridentifier="metalcrate" scale="0.35" impactsoundtag="impact_metal_light" RequireAimToUse="True">
+    <PreferredContainer primary="armcab" />
+    <Deconstruct time="10">
+      <Item identifier="titanium" />
+      <Item identifier="fulgurium" />
+    </Deconstruct>
+    <InventoryIcon texture="headgears.png" sourcerect="39,659,149,149" origin="0.5,0.5" />
+    <Sprite texture="headgears.png" sourcerect="34,943,332,33" depth="0.55" origin="0.5,0.5" />
+    <Body width="65" height="15" density="50" />
+    <MeleeWeapon slots="Any,RightHand+LeftHand" aimpos="50,40" holdpos="40,-80" handle1="-35,5" handle2="-45,-5" holdangle="70" reload="0.85" range="780" combatPriority="100" msg="ItemMsgPickUpSelect">
+      <Attack targetimpulse="150" severlimbsprobability="0.8" itemdamage="100" structuredamage="0" structuresoundtype="StructureSlash" penetration="1">
+        <Affliction identifier="lacerations" strength="165" />
+        <Affliction identifier="bleeding" strength="35" />
+        <Affliction identifier="stun" strength="2" />
+        <StatusEffect type="OnUse" target="This" forceplaysounds="true">
+          <Sound file="%ModDir%/Sounds/swing2.ogg" type="OnUse" range="2000" />
+        </StatusEffect>
+      </Attack>
+    </MeleeWeapon>
+    <aitarget sightrange="500" soundrange="250" fadeouttime="1" />
+    <Quality>
+      <QualityStat stattype="StrikingPowerMultiplier" value="0.1" />
+    </Quality>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+  </Item>
+</Items>

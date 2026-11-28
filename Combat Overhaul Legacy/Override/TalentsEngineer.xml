@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Override>
+  <Talents>
+    <Talent identifier="unstoppablecuriosity">
+      <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="0,7" sheetelementsize="128,128" />
+      <Description tag="talentdescription.gainforcedoorsopenspeed">
+        <Replace tag="[amount]" value="50" color="gui.green" />
+      </Description>
+      <Description tag="talentdescription.phdinnuclearphysics">
+        <Replace tag="[powerincrease]" value="100" color="gui.green" />
+      </Description>
+      <AbilityGroupEffect abilityeffecttype="OnAttack">
+        <Conditions>
+          <AbilityConditionHasTalent identifier="phdinnuclearphysics" invert="true" />
+          <AbilityConditionAttackData tags="crowbaritem" />
+        </Conditions>
+        <Abilities>
+          <CharacterAbilityModifyAttackData addeddamagemultiplier="1" />
+        </Abilities>
+      </AbilityGroupEffect>
+      <AbilityGroupEffect abilityeffecttype="OnItemPicked">
+        <Conditions>
+          <AbilityConditionItem tags="door,aliendoor" />
+        </Conditions>
+        <Abilities>
+          <CharacterAbilityModifyValue multiplyvalue="0.5" />
+        </Abilities>
+      </AbilityGroupEffect>
+    </Talent>
+    <Talent identifier="pyromaniac">
+      <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="7,2" sheetelementsize="128,128" />
+      <Description tag="talentdescription.pyromaniac">
+        <Replace tag="[burnincrease]" value="10" color="gui.green" />
+      </Description>
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="entityname.flamer_co" color="gui.orange" />
+      </Description>
+      <AbilityGroupEffect abilityeffecttype="OnAddDamageAffliction">
+        <Abilities>
+          <CharacterAbilityModifyAffliction afflictionidentifiers="burn" addedmultiplier="0.25" />
+        </Abilities>
+      </AbilityGroupEffect>
+      <AbilityGroupEffect abilityeffecttype="None">
+        <Abilities>
+          <CharacterAbilityGiveStat stattype="BallastFloraDamageMultiplier" value="0.5" />
+        </Abilities>
+      </AbilityGroupEffect>
+      <AddedRecipe itemidentifier="flamer_co" />
+    </Talent>
+    <Talent identifier="lightningwizard">
+      <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="4,0" sheetelementsize="128,128" />
+      <Description tag="talentdescription.electrochemist">
+        <Replace tag="[seconds]" value="10" color="gui.green" />
+        <Replace tag="[powerreduction]" value="80" color="gui.green" />
+      </Description>
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="entityname.pyrogenrifle, entityname.pyrogentank" color="gui.orange" />
+      </Description>
+      <AbilityGroupInterval interval="1">
+        <Abilities>
+          <CharacterAbilityApplyStatusEffects>
+            <StatusEffects>
+              <StatusEffect type="OnAbility" target="This" multiplyafflictionsbymaxvitality="true" disabledeltatime="true">
+                <Affliction identifier="guarded" amount="1.0" />
+              </StatusEffect>
+            </StatusEffects>
+          </CharacterAbilityApplyStatusEffects>
+        </Abilities>
+      </AbilityGroupInterval>
+      <AbilityGroupEffect abilityeffecttype="OnAttacked">
+        <Conditions>
+          <AbilityConditionHasAffliction afflictionidentifier="guarded" minimumpercentage="1.0" />
+          <AbilityConditionAttackData ignorenonharmfulattacks="true" weapontype="NoWeapon,Melee" />
+        </Conditions>
+        <Abilities>
+          <CharacterAbilityApplyStatusEffectsToAttacker>
+            <StatusEffects>
+              <StatusEffect type="OnAbility" target="Character">
+                <Affliction identifier="co_weakness" amount="25.0" />
+                <ParticleEmitter particle="ElectricShock" distancemin="0" distancemax="50" particleamount="5" anglemin="0" anglemax="360" scalemin="0.1" scalemax="0.2" />
+                <sound file="Content/Items/Weapons/WEAPONS_electricalDischarge1.ogg" range="500" />
+              </StatusEffect>
+            </StatusEffects>
+          </CharacterAbilityApplyStatusEffectsToAttacker>
+        </Abilities>
+      </AbilityGroupEffect>
+      <AbilityGroupEffect abilityeffecttype="OnAttackedResult">
+        <Abilities>
+          <CharacterAbilityApplyStatusEffects>
+            <StatusEffects>
+              <StatusEffect type="OnAbility" target="This">
+                <ReduceAffliction identifier="guarded" strength="10.0" />
+              </StatusEffect>
+            </StatusEffects>
+          </CharacterAbilityApplyStatusEffects>
+        </Abilities>
+      </AbilityGroupEffect>
+      <AddedRecipe itemidentifier="pyrogenrifle" />
+      <AddedRecipe itemidentifier="pyrogentank" />
+    </Talent>
+    <Talent identifier="militaryapplications">
+      <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="7,6" sheetelementsize="128,128" />
+      <Description tag="talentdescription.skillbonus">
+        <Replace tag="[amount]" value="20" color="gui.green" />
+        <Replace tag="[skillname]" value="skillname.weapons" color="gui.orange" />
+      </Description>
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="entityname.depletedfuel, entityname.coilgunammoboxdepletedfuel, entityname.chaingunammobox_depletedfuel," color="gui.orange" />
+      </Description>
+      <AbilityGroupEffect abilityeffecttype="None">
+        <Abilities>
+          <CharacterAbilityGiveStat stattype="WeaponsSkillBonus" value="20" />
+        </Abilities>
+      </AbilityGroupEffect>
+      <AddedRecipe itemidentifier="depletedfuel" />
+      <AddedRecipe itemidentifier="coilgunammoboxdepletedfuel" />
+      <AddedRecipe itemidentifier="chaingunammobox_depletedfuel" />
+    </Talent>
+    <Talent identifier="weaponartisan">
+      <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="0,3" sheetelementsize="128,128" />
+      <Description tag="talentdescription.crafthighqualityweapons">
+        <Replace tag="[qualitybonus]" value="1" color="gui.green" />
+      </Description>
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="entityname.guidedgrenade" color="gui.orange" />
+      </Description>
+      <AbilityGroupEffect abilityeffecttype="None">
+        <Abilities>
+          <CharacterAbilityGivePermanentStat statidentifier="weapon" stattype="IncreaseFabricationQuality" value="1" />
+        </Abilities>
+      </AbilityGroupEffect>
+      <AddedRecipe itemidentifier="guidedgrenade" />
+    </Talent>
+    <Talent identifier="armsrace">
+      <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="4,7" sheetelementsize="128,128" />
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="text_talentammo.depleted" color="gui.orange" />
+      </Description>
+      <AddedRecipe itemidentifier="5.56mm_round_df" />
+      <AddedRecipe itemidentifier="7.62mm_round_df" />
+      <AddedRecipe itemidentifier="38_round_df" />
+      <AddedRecipe itemidentifier="44_round_df" />
+      <AddedRecipe itemidentifier="9x39mm_round_df" />
+      <AddedRecipe itemidentifier="5.7mm_round_piercing" />
+      <AddedRecipe itemidentifier="co_shotgunslug" />
+      <AddedRecipe itemidentifier="mg_round_ripper" />
+    </Talent>
+    <Talent identifier="nuclearoption">
+      <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="3,7" sheetelementsize="128,128" />
+      <Description tag="talentdescription.nuclearoption" />
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="entityname.nucleargun_alt" color="gui.orange" />
+      </Description>
+      <AddedRecipe itemidentifier="nucleargun_alt" />
+      <AddedRecipe itemidentifier="nucleargun_magazine" />
+      <AddedRecipe itemidentifier="nuclearshellcheap" />
+      <AddedRecipe itemidentifier="nucleardepthchargecheap" />
+      <AddedRecipe itemidentifier="nucleardepthdecoycheap" />
+    </Talent>
+    <Talent identifier="phdinnuclearphysics">
+      <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="3,1" sheetelementsize="128,128" />
+      <Description tag="talentdescription.phdinnuclearphysics">
+        <Replace tag="[powerincrease]" value="100" color="gui.green" />
+      </Description>
+      <Description tag="talentdescription.doesnotstackwith">
+        <Replace tag="[talentname]" value="talentname.unstoppablecuriosity" color="gui.orange" />
+      </Description>
+      <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="entityname.pucs" color="gui.orange" />
+      </Description>
+      <AbilityGroupEffect abilityeffecttype="OnAttack">
+        <Conditions>
+          <AbilityConditionAttackData tags="crowbaritem" />
+        </Conditions>
+        <Abilities>
+          <CharacterAbilityModifyAttackData addeddamagemultiplier="2" />
+        </Abilities>
+      </AbilityGroupEffect>
+      <!--<AbilityGroupInterval interval="0.5" >
+      <Conditions>
+        <AbilityConditionHasSkill skillidentifier="electrical" minvalue="100"/>
+      </Conditions>
+      <Abilities>
+        <CharacterAbilityModifyStat stattype="MaxRepairConditionMultiplierElectrical" value="0.4"/>
+      </Abilities>
+    </AbilityGroupInterval>-->
+      <AddedRecipe itemidentifier="pucs" />
+    </Talent>
+  </Talents>
+</Override>

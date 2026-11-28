@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="Russian" nowhitespace="false" translatedname="Russian">
+  <Override>
+    <orderoptions.loaditems>Зарядить батареи, Наполнить кислородные баллоны, Перезарядить орудия, Снарядить оружие боеприпасами</orderoptions.loaditems>
+  </Override>
+  <ordername.restandrecover>Отдых и Востановление</ordername.restandrecover>
+  <orderdialog.restandrecover>[name], ты должен отдохнуть чуток.</orderdialog.restandrecover>
+  <orderdialog.restandrecover>[name], Сейчас тебе лучше отдохнуть в койке!</orderdialog.restandrecover>
+  <orderdialogself.restandrecover>Я чуток отдохну пока.</orderdialogself.restandrecover>
+  <orderdialog.loaditems.weaponammo>[name], убедись что все оружие заряжано!</orderdialog.loaditems.weaponammo>
+  <orderdialog.loaditems.weaponammo>[name], заряди магазины и оружие боеприпасами!</orderdialog.loaditems.weaponammo>
+  <orderdialogself.loaditems.weaponammo>Я займусь снаряжением оружия боеприпасами.</orderdialogself.loaditems.weaponammo>
+  <EventText.explosivemishap2.c1>Вы слышите двух разговаривающих неподалеку ученых: "Значит, мне просто нажать и держать эту кнопку?"</EventText.explosivemishap2.c1>
+  <EventText.explosivemishap2.o1>Прислушаться.</EventText.explosivemishap2.o1>
+  <EventText.explosivemishap2.o1.o1.o1>Что это за звук?</EventText.explosivemishap2.o1.o1.o1>
+  <EventText.explosivemishap2.o1.o1.o1.c1>Что-то взорвалось!</EventText.explosivemishap2.o1.o1.o1.c1>
+  <EventText.explosivemishap2.securitycheck>Охранник указывает вам остановиться: "Эй ты, что это был за взрыв? Удалось увидеть, что случилось?"</EventText.explosivemishap2.securitycheck>
+  <EventText.explosivemishap2.didntseeanything>Не-а, вообще нет.</EventText.explosivemishap2.didntseeanything>
+  <EventText.explosivemishap2.noticedweapon>Охранник замечает оружие: "У меня здесь подозреваемый с неустановленным энергетическим устройством!"</EventText.explosivemishap2.noticedweapon>
+  <EventText.explosivemishap2.noweapon>Что за бардак... – произносит охранник, включая рацию. – Высылайте команду очистки, она здесь пригодится.</EventText.explosivemishap2.noweapon>
+  <EventText.explosivemishap2.o1.c1>Вдали слышался негромкий гул, как от старинного пылесоса. "Да. Однако нельзя допустить перегрева".</EventText.explosivemishap2.o1.c1>
+  <EventText.explosivemishap2.o1.o1.c1>"Перегрева?" Гул становился все громче и пронзительнее.</EventText.explosivemishap2.o1.o1.c1>
+  <EventText.explosivemishap2.o1.o1.o1.o1>Заглянуть внутрь.</EventText.explosivemishap2.o1.o1.o1.o1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.c1>В лаборатории как будто взорвалась бомба. Дорогие приборы разбросаны по полу, некогда белые стены заляпаны багровой жижей и кусками мозгового вещества. На полу лежат два дымящихся тела и какое-то энергетическое устройство. Неподалеку кто-то зовет охрану.</EventText.explosivemishap2.o1.o1.o1.o1.c1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1>Осмотреть устройство, пока не пришла охрана.</EventText.explosivemishap2.o1.o1.o1.o1.o1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.c1>Устройство тяжелое, оно сделано из черного металла. На нем есть ручка, за которую удобно держать, и кнопка точно под указательным пальцем.</EventText.explosivemishap2.o1.o1.o1.o1.o1.c1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.o1>Нажать кнопку.</EventText.explosivemishap2.o1.o1.o1.o1.o1.o1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.c1>Ничего не происходит. Если катастрофа в лаборатории произошла из-за этого устройства, значит, его заряд уже израсходован.</EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.c1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1>Поискать в лаборатории что-нибудь полезное.</EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.c1>Вы нашли странную батарейку, идеально входящую в гнездо на нижней стороне устройства. Послышались приближающиеся шаги. Если вы хотите оставить устройство себе, пора сьебывать ноги.</EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.c1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.o1>Унести устройство.</EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.o1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.o2>Сдать оружие властям.</EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.o2>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.o2.c1>Охрана с радостью принимает от вас опасное устройство. И обещает замолвить за вас слово перед начальством.</EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.o2.c1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.c2>Вы ничего не нашли. Вы решили оставить устройство себе и уйти, пока не явилась охрана.</EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.c2>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o2>Унести устройство.</EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o2>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o2>Уйти.</EventText.explosivemishap2.o1.o1.o1.o1.o2>
+  <missionname.abandonedoutpostrebels>Подавить Восстание</missionname.abandonedoutpostrebels>
+  <missiondescription.abandonedoutpostrebels>Мы потеряли связь с аванпостом [location1], кажется его захлестнул бунт. Уничтожьте реактор аванпоста, чтобы задавить все намеки на мятеж в этом секторе.</missiondescription.abandonedoutpostrebels>
+  <missionsuccess.abandonedoutpostrebels>Захватчики навсегда покинули аванпост.</missionsuccess.abandonedoutpostrebels>
+  <missionfailure.abandonedoutpostrebels>Уничтожить реактор аванпоста не удалось.</missionfailure.abandonedoutpostrebels>
+  <missionheader0.abandonedoutpostrebels>Реактор уничтожен</missionheader0.abandonedoutpostrebels>
+  <missionmessage0.abandonedoutpostrebels>Реактор был уничтожен. Никакие повстанцы больше не попытаются занять этот аванпост. Отплывите от аванпоста, чтобы завершить задание.</missionmessage0.abandonedoutpostrebels>
+  <missionname.abandonedoutpostmercenaries>Наемники-Нелегалы</missionname.abandonedoutpostmercenaries>
+  <missiondescription.abandonedoutpostmercenaries>Мы потеряли связь с аванпостом [location1], кажется, его захватила группа нелегальных наемников. Уничтожьте реактор аванпоста, чтобы избавиться от убежища наемников в этом секторе.</missiondescription.abandonedoutpostmercenaries>
+  <missionsuccess.abandonedoutpostmercenaries>Захватчики навсегда покинули аванпост.</missionsuccess.abandonedoutpostmercenaries>
+  <missionfailure.abandonedoutpostmercenaries>Уничтожить реактор аванпоста не удалось.</missionfailure.abandonedoutpostmercenaries>
+  <missionheader0.abandonedoutpostmercenaries>Реактор уничтожен</missionheader0.abandonedoutpostmercenaries>
+  <missionmessage0.abandonedoutpostmercenaries>Реактор был уничтожен. Никакие наемники больше не попытаются занять этот аванпост. Отплывите от аванпоста, чтобы завершить задание.</missionmessage0.abandonedoutpostmercenaries>
+  <missionname.abandonedoutpostpirate>Пиратская База</missionname.abandonedoutpostpirate>
+  <missiondescription.abandonedoutpostpirate>Мы потеряли связь с аванпостом [location1], и судя по всему, шайка пиратов использует его как свою базу. Убейте капитана пиратов и дезорганизуйте их банду.</missiondescription.abandonedoutpostpirate>
+  <missionsuccess.abandonedoutpostpirate>Пиратская команда навсегда покинула аванпост.</missionsuccess.abandonedoutpostpirate>
+  <missionfailure.abandonedoutpostpirate>Уничтожить реактор аванпоста не удалось.</missionfailure.abandonedoutpostpirate>
+  <missionheader0.abandonedoutpostpirate>Капитан пиратов убит.</missionheader0.abandonedoutpostpirate>
+  <missionmessage0.abandonedoutpostpirate>Капитан пиратов был убит. Теперь остатки их банды перебьют друг друга в борьбе за всласть. Отплывите от аванпоста, чтобы завершить задание.</missionmessage0.abandonedoutpostpirate>
+  <missionname.abandonedoutpostmarines>Морпехи-Дезертиры</missionname.abandonedoutpostmarines>
+  <missiondescription.abandonedoutpostmarines>Мы потеряли связь с аванпостом [location1], и судя по всему, его взяли под контроль морпехи-дезертиры, восставшие против Коалиции. Уничтожте их логово, подорвав реактор.</missiondescription.abandonedoutpostmarines>
+  <missionsuccess.abandonedoutpostmarines>Команда отступников навсегда покинула аванпост.</missionsuccess.abandonedoutpostmarines>
+  <missionfailure.abandonedoutpostmarines>Уничтожить реактор аванпоста не удалось.</missionfailure.abandonedoutpostmarines>
+  <missionheader0.abandonedoutpostmarines>Реактор уничтожен</missionheader0.abandonedoutpostmarines>
+  <missionmessage0.abandonedoutpostmarines>Реактор был уничтожен. Никакие дезертиры больше не попытаются занять этот аванпост. Отплывите от аванпоста, чтобы завершить задание.</missionmessage0.abandonedoutpostmarines>
+</infotexts>
