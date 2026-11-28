@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Configuration>
+  <Settings>
+    <Setting Name="ExemptFromLockItems" Type="string" Value="none" NetSync="ServerAuthority" />
+    <Setting Name="ForceLockItems" Type="string" Value="none" NetSync="ServerAuthority" />
+  </Settings>
+</Configuration>

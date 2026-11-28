@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Configuration>
+  <Settings>
+    <Setting Name="ReloadKey" Type="control" Value="R" />
+    <Setting Name="FlashlightToggleKey" Type="control" Value="F" />
+  </Settings>
+</Configuration>

@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="Traditional Chinese" nowhitespace="true" translatedname="中文(繁體)">
+  <!-- ReloadKey -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayName>裝填</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.Tooltip>使用可用的最佳彈藥/耐久度為手持物品裝填。</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.Tooltip>
+  <!-- FlashlightToggleKey -->
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayName>切換手電筒</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.Tooltip>開啟或關閉裝備在手電筒欄位中的物品。</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.Tooltip>
+  <!-- 個人儲存面板標題(醫療介面) -->
+  <api.storagepaneltitle>物品欄</api.storagepaneltitle>
+  <api.storagesortbutton>整理</api.storagesortbutton>
+  <api.storagesortbuttontooltip>在每個容器各自的儲物格內整理並堆疊相似物品。物品會留在原本的容器中。</api.storagesortbuttontooltip>
+  <api.windowlockbutton>鎖定</api.windowlockbutton>
+  <api.windowlockbuttontooltip>將醫療介面(及其錨定的物品欄)鎖定在目前位置。</api.windowlockbuttontooltip>
+  <api.patientinventoryprivate>無法存取物品欄</api.patientinventoryprivate>
+  <api.patientinventoryprivatehint>僅在此人昏迷或被束縛時可用。將你自己物品欄中的醫療物品拖曳到身體部位上即可進行治療。</api.patientinventoryprivatehint>
+  <!-- ExemptFromLockItems -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayName>永不鎖定這些物品</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Description>其自身欄位永遠不應被清空到個人物品欄中的穿戴物品。</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Description>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Tooltip>以逗號分隔的物品識別碼或標籤(取代"none")。列出的穿戴物品會保持其自身欄位(電池、氧氣瓶、潛水服密封件等)正常運作：這些欄位會顯示在物品欄面板中，而不是被清空到個人儲物空間。多人遊戲中使用伺服器的設定值。</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Tooltip>
+  <!-- ForceLockItems -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayName>一律鎖定這些物品</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Description>即使API偵測到功能性容器也必須鎖定的穿戴物品。</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Description>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Tooltip>以逗號分隔的物品識別碼或標籤(取代"none")，即使API認為物品需要其內容物，也會將內容物移至個人儲物空間。僅用於修正錯誤的偵測。多人遊戲中使用伺服器的設定值。</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Tooltip>
+  <api.windowunlockbutton>解鎖</api.windowunlockbutton>
+  <api.windowunlockbuttontooltip>解鎖醫療介面,使其可以再次透過拖動把手移動。</api.windowunlockbuttontooltip>
+  <!-- API Storage (內部使用，正常遊戲中不會生成) -->
+  <entityname.apistorage>API 儲存空間</entityname.apistorage>
+  <entitydescription.apistorage>Advanced Personnal Inventory 模組的內部儲存空間 -- 在正常遊戲中不應可見或可拾取。</entitydescription.apistorage>
+</infotexts>

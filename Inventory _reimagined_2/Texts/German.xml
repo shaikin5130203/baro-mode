@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="German" nowhitespace="false" translatedname="Deutsch">
+  <!-- ReloadKey -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayName>Nachladen</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.Tooltip>Lädt das gehaltene Item mit der besten verfügbaren Munition/Haltbarkeit nach.</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.Tooltip>
+  <!-- FlashlightToggleKey -->
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayName>Taschenlampe umschalten</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.Tooltip>Schaltet das im Taschenlampen-Slot ausgerüstete Item ein oder aus.</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.Tooltip>
+  <!-- Titel des persönlichen Lagerpanels (medizinisches Fenster) -->
+  <api.storagepaneltitle>Inventar</api.storagepaneltitle>
+  <api.storagesortbutton>Sortieren</api.storagesortbutton>
+  <api.storagesortbuttontooltip>Sortiert und stapelt ähnliche Gegenstände in den Lagerplätzen jedes Behälters. Gegenstände bleiben in ihrem eigenen Behälter.</api.storagesortbuttontooltip>
+  <api.windowlockbutton>Sperren</api.windowlockbutton>
+  <api.windowlockbuttontooltip>Sperrt das Medizinfenster (und das daran verankerte Inventar) an seiner aktuellen Position.</api.windowlockbuttontooltip>
+  <api.patientinventoryprivate>Inventar nicht zugänglich</api.patientinventoryprivate>
+  <api.patientinventoryprivatehint>Nur verfügbar, solange diese Person bewusstlos oder gefesselt ist. Ziehe medizinische Gegenstände aus deinem eigenen Inventar auf ein Körperteil, um es zu behandeln.</api.patientinventoryprivatehint>
+  <!-- ExemptFromLockItems -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayName>Diese Gegenstände nie sperren</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Description>Getragene Gegenstände, deren eigene Slots niemals ins persönliche Inventar geleert werden dürfen.</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Description>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Tooltip>Durch Kommas getrennte Item-IDs oder Tags ("none" ersetzen). Aufgeführte getragene Gegenstände behalten ihre eigenen Slots (Batterie, Sauerstoffflasche, Anzugdichtung...) funktionsfähig: Diese Slots werden im Inventarfenster angezeigt, statt ins persönliche Lager geleert zu werden. Im Mehrspielermodus gilt der Wert des Servers.</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Tooltip>
+  <!-- ForceLockItems -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayName>Diese Gegenstände immer sperren</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Description>Getragene Gegenstände, die gesperrt werden müssen, auch wenn API einen funktionalen Behälter erkennt.</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Description>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Tooltip>Durch Kommas getrennte Item-IDs oder Tags ("none" ersetzen), deren Inhalt ins persönliche Lager verschoben wird, auch wenn API meint, dass der Gegenstand ihn braucht. Nur verwenden, um eine falsche Erkennung zu korrigieren. Im Mehrspielermodus gilt der Wert des Servers.</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Tooltip>
+  <api.windowunlockbutton>Entsperren</api.windowunlockbutton>
+  <api.windowunlockbuttontooltip>Entsperrt das Medizinfenster, damit es wieder mit dem Griff verschoben werden kann.</api.windowunlockbuttontooltip>
+  <!-- API Storage (intern, wird im normalen Spiel nie erzeugt) -->
+  <entityname.apistorage>API-Lager</entityname.apistorage>
+  <entitydescription.apistorage>Interner Speicher des Advanced Personnal Inventory-Mods -- sollte im normalen Spiel niemals sichtbar oder aufhebbar sein.</entitydescription.apistorage>
+</infotexts>

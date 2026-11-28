@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="Brazilian Portuguese" nowhitespace="false" translatedname="Português brasileiro">
+  <!-- ReloadKey -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayName>Recarregar</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.Tooltip>Recarrega o item em mãos com a melhor munição/durabilidade disponível.</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.Tooltip>
+  <!-- FlashlightToggleKey -->
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayName>Alternar Lanterna</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.Tooltip>Liga ou desliga o item equipado no slot de lanterna.</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.Tooltip>
+  <!-- Título do painel de armazenamento pessoal (janela médica) -->
+  <api.storagepaneltitle>Inventário</api.storagepaneltitle>
+  <api.storagesortbutton>Ordenar</api.storagesortbutton>
+  <api.storagesortbuttontooltip>Ordena e empilha itens semelhantes nos espaços de armazenamento de cada contêiner. Os itens permanecem no próprio contêiner.</api.storagesortbuttontooltip>
+  <api.windowlockbutton>Travar</api.windowlockbutton>
+  <api.windowlockbuttontooltip>Trava a interface médica (e o inventário ancorado a ela) na posição atual.</api.windowlockbuttontooltip>
+  <api.patientinventoryprivate>Inventário inacessível</api.patientinventoryprivate>
+  <api.patientinventoryprivatehint>Disponível apenas enquanto esta pessoa estiver inconsciente ou contida. Arraste itens médicos do seu próprio inventário para uma parte do corpo para tratá-la.</api.patientinventoryprivatehint>
+  <!-- ExemptFromLockItems -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayName>Nunca travar estes itens</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Description>Itens vestidos cujos próprios slots nunca devem ser esvaziados no inventário pessoal.</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Description>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Tooltip>Identificadores ou tags de itens separados por vírgulas (substitua "none"). Os itens vestidos listados mantêm seus próprios slots (bateria, tanque de oxigênio, vedação do traje...) funcionando: esses slots aparecem no painel do inventário em vez de serem esvaziados no armazenamento pessoal. No multijogador, o valor do servidor é usado.</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Tooltip>
+  <!-- ForceLockItems -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayName>Sempre travar estes itens</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Description>Itens vestidos que devem ser travados mesmo que o API detecte um contêiner funcional.</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Description>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Tooltip>Identificadores ou tags de itens separados por vírgulas (substitua "none") cujo conteúdo é movido para o armazenamento pessoal mesmo que o API ache que o item precisa dele. Use apenas para corrigir uma detecção errada. No multijogador, o valor do servidor é usado.</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Tooltip>
+  <api.windowunlockbutton>Destravar</api.windowunlockbutton>
+  <api.windowunlockbuttontooltip>Destrava a interface médica para que possa ser movida novamente pela alça.</api.windowunlockbuttontooltip>
+  <!-- API Storage (interno, nunca gerado em jogo normal) -->
+  <entityname.apistorage>Armazenamento API</entityname.apistorage>
+  <entitydescription.apistorage>Armazenamento interno do mod Advanced Personnal Inventory -- nunca deve ficar visível ou ser coletável durante o jogo normal.</entitydescription.apistorage>
+</infotexts>

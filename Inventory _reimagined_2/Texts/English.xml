@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="English" nowhitespace="false" translatedname="English">
+  <!-- ReloadKey -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayName>Reload</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.Tooltip>Reloads the held item with the best available ammo/durability.</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.Tooltip>
+  <!-- FlashlightToggleKey -->
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayName>Toggle Flashlight</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.Tooltip>Turns the item equipped in the flashlight slot on or off.</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.Tooltip>
+  <!-- Personal storage panel title (medical/health window) -->
+  <api.storagepaneltitle>Inventory</api.storagepaneltitle>
+  <api.storagesortbutton>Sort</api.storagesortbutton>
+  <api.storagesortbuttontooltip>Sorts and stacks similar items inside each container's storage slots. Items stay in their own container.</api.storagesortbuttontooltip>
+  <api.windowlockbutton>Lock</api.windowlockbutton>
+  <api.windowlockbuttontooltip>Locks the medical interface (and the inventory anchored to it) at its current position.</api.windowlockbuttontooltip>
+  <api.patientinventoryprivate>Inventory not accessible</api.patientinventoryprivate>
+  <api.patientinventoryprivatehint>Only available while this person is unconscious or restrained. Drag medical items from your own inventory onto a body part to treat them.</api.patientinventoryprivatehint>
+  <!-- ExemptFromLockItems -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayName>Never lock these items</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Description>Worn items whose own slots must never be emptied into the personal inventory.</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Description>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Tooltip>Comma-separated item identifiers or tags (replace "none"). Listed worn items keep their own slots (battery, oxygen tank, suit seal...) working: those slots are shown in the inventory panel instead of being emptied into personal storage. In multiplayer the server's value is used.</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Tooltip>
+  <!-- ForceLockItems -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayName>Always lock these items</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Description>Worn items that must be locked even if API detects a functional container.</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Description>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Tooltip>Comma-separated item identifiers or tags (replace "none") whose contents are moved to personal storage even if API thinks the item needs them. Only use this to fix a wrong detection. In multiplayer the server's value is used.</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Tooltip>
+  <api.windowunlockbutton>Unlock</api.windowunlockbutton>
+  <api.windowunlockbuttontooltip>Unlocks the medical interface so it can be dragged again using the handle.</api.windowunlockbuttontooltip>
+  <!-- API Storage (internal, never spawned in normal play) -->
+  <entityname.apistorage>API Storage</entityname.apistorage>
+  <entitydescription.apistorage>Internal storage used by the Advanced Personnal Inventory mod -- should never be visible or pickable in normal play.</entitydescription.apistorage>
+</infotexts>

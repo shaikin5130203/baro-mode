@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="Japanese" nowhitespace="true" translatedname="日本語">
+  <!-- ReloadKey -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayName>リロード</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.Tooltip>手に持っているアイテムを、使用可能な最良の弾薬/耐久度でリロードします。</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.Tooltip>
+  <!-- FlashlightToggleKey -->
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayName>懐中電灯の切り替え</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.Tooltip>懐中電灯スロットに装備したアイテムのオン/オフを切り替えます。</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.Tooltip>
+  <!-- 個人ストレージパネルのタイトル(医療ウィンドウ) -->
+  <api.storagepaneltitle>インベントリ</api.storagepaneltitle>
+  <api.storagesortbutton>整理</api.storagesortbutton>
+  <api.storagesortbuttontooltip>各コンテナの収納スロット内で似たアイテムを並べ替えてスタックします。アイテムは元のコンテナから移動しません。</api.storagesortbuttontooltip>
+  <api.windowlockbutton>ロック</api.windowlockbutton>
+  <api.windowlockbuttontooltip>医療インターフェース(およびそれに連動するインベントリ)を現在の位置に固定します。</api.windowlockbuttontooltip>
+  <api.patientinventoryprivate>インベントリにアクセスできません</api.patientinventoryprivate>
+  <api.patientinventoryprivatehint>この人物が意識不明または拘束されている間のみ利用できます。治療するには、自分のインベントリから医療アイテムを体の部位にドラッグしてください。</api.patientinventoryprivatehint>
+  <!-- ExemptFromLockItems -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayName>これらのアイテムをロックしない</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Description>専用スロットの中身を個人インベントリに移してはならない装備アイテム。</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Description>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Tooltip>アイテムIDまたはタグをカンマ区切りで入力します("none"を置き換えてください)。記載された装備アイテムは専用スロット(バッテリー、酸素ボンベ、スーツのシールなど)が機能したままになります。これらのスロットは個人ストレージに移される代わりに、インベントリパネルに表示されます。マルチプレイではサーバーの値が使用されます。</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Tooltip>
+  <!-- ForceLockItems -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayName>これらのアイテムを常にロックする</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Description>APIが機能的なコンテナを検出した場合でもロックする装備アイテム。</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Description>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Tooltip>アイテムIDまたはタグをカンマ区切りで入力します("none"を置き換えてください)。APIがアイテムに必要だと判断した場合でも、その中身を個人ストレージに移します。誤った検出を修正する場合にのみ使用してください。マルチプレイではサーバーの値が使用されます。</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Tooltip>
+  <api.windowunlockbutton>ロック解除</api.windowunlockbutton>
+  <api.windowunlockbuttontooltip>医療インターフェースのロックを解除し、ハンドルで再び移動できるようにします。</api.windowunlockbuttontooltip>
+  <!-- API Storage (内部用、通常プレイでは生成されません) -->
+  <entityname.apistorage>APIストレージ</entityname.apistorage>
+  <entitydescription.apistorage>Advanced Personnal Inventory Mod内部用のストレージです -- 通常のプレイで表示されたり拾得できたりすることはありません。</entitydescription.apistorage>
+</infotexts>

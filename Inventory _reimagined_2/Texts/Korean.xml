@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="Korean" nowhitespace="true" translatedname="한국어">
+  <!-- ReloadKey -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayName>재장전</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.Tooltip>손에 든 아이템을 사용 가능한 최고의 탄약/내구도로 재장전합니다.</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.Tooltip>
+  <!-- FlashlightToggleKey -->
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayName>손전등 전환</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.Tooltip>손전등 슬롯에 장착된 아이템을 켜거나 끕니다.</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.Tooltip>
+  <!-- 개인 보관함 패널 제목 (의료 창) -->
+  <api.storagepaneltitle>인벤토리</api.storagepaneltitle>
+  <api.storagesortbutton>정렬</api.storagesortbutton>
+  <api.storagesortbuttontooltip>각 컨테이너의 보관 칸 안에서 비슷한 아이템을 정렬하고 쌓습니다. 아이템은 원래 컨테이너에 그대로 남습니다.</api.storagesortbuttontooltip>
+  <api.windowlockbutton>잠금</api.windowlockbutton>
+  <api.windowlockbuttontooltip>의료 인터페이스(및 이에 고정된 인벤토리)를 현재 위치에 고정합니다.</api.windowlockbuttontooltip>
+  <api.patientinventoryprivate>인벤토리에 접근할 수 없음</api.patientinventoryprivate>
+  <api.patientinventoryprivatehint>이 사람이 의식을 잃었거나 구속된 동안에만 사용할 수 있습니다. 치료하려면 자신의 인벤토리에서 의료 아이템을 신체 부위로 끌어다 놓으세요.</api.patientinventoryprivatehint>
+  <!-- ExemptFromLockItems -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayName>이 아이템은 절대 잠그지 않기</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Description>자체 슬롯을 개인 인벤토리로 비워서는 안 되는 착용 아이템입니다.</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Description>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Tooltip>쉼표로 구분한 아이템 식별자 또는 태그입니다("none"을 바꿔 입력). 목록에 있는 착용 아이템은 자체 슬롯(배터리, 산소 탱크, 잠수복 씰...)이 계속 작동합니다. 이 슬롯은 개인 보관함으로 비워지는 대신 인벤토리 패널에 표시됩니다. 멀티플레이에서는 서버의 값이 사용됩니다.</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Tooltip>
+  <!-- ForceLockItems -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayName>이 아이템은 항상 잠그기</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Description>API가 기능성 컨테이너를 감지하더라도 잠가야 하는 착용 아이템입니다.</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Description>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Tooltip>쉼표로 구분한 아이템 식별자 또는 태그입니다("none"을 바꿔 입력). API가 아이템에 내용물이 필요하다고 판단하더라도 내용물을 개인 보관함으로 옮깁니다. 잘못된 감지를 바로잡을 때만 사용하세요. 멀티플레이에서는 서버의 값이 사용됩니다.</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Tooltip>
+  <api.windowunlockbutton>잠금 해제</api.windowunlockbutton>
+  <api.windowunlockbuttontooltip>의료 인터페이스의 잠금을 해제하여 손잡이로 다시 이동할 수 있게 합니다.</api.windowunlockbuttontooltip>
+  <!-- API Storage (내부용, 일반 플레이에서는 생성되지 않음) -->
+  <entityname.apistorage>API 보관함</entityname.apistorage>
+  <entitydescription.apistorage>Advanced Personnal Inventory 모드의 내부 저장소입니다 -- 일반 플레이에서는 절대 보이거나 주울 수 없어야 합니다.</entitydescription.apistorage>
+</infotexts>

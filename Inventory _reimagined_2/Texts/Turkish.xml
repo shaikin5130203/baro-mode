@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="Turkish" nowhitespace="false" translatedname="Türkçe">
+  <!-- ReloadKey -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayName>Yeniden Doldur</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.Tooltip>Elde tutulan eşyayı mevcut en iyi mühimmat/dayanıklılıkla yeniden doldurur.</Advanced_x0020_Personnal_x0020_Inventory.ReloadKey.Tooltip>
+  <!-- FlashlightToggleKey -->
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayName>El Fenerini Aç/Kapat</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.Tooltip>El feneri yuvasına takılı eşyayı açar veya kapatır.</Advanced_x0020_Personnal_x0020_Inventory.FlashlightToggleKey.Tooltip>
+  <!-- Kişisel depo paneli başlığı (tıbbi pencere) -->
+  <api.storagepaneltitle>Envanter</api.storagepaneltitle>
+  <api.storagesortbutton>Sırala</api.storagesortbutton>
+  <api.storagesortbuttontooltip>Her kabın depolama bölmelerindeki benzer eşyaları sıralar ve istifler. Eşyalar kendi kaplarında kalır.</api.storagesortbuttontooltip>
+  <api.windowlockbutton>Kilitle</api.windowlockbutton>
+  <api.windowlockbuttontooltip>Tıbbi arayüzü (ve ona bağlı envanteri) mevcut konumunda kilitler.</api.windowlockbuttontooltip>
+  <api.patientinventoryprivate>Envantere erişilemiyor</api.patientinventoryprivate>
+  <api.patientinventoryprivatehint>Yalnızca bu kişi baygın veya bağlıyken kullanılabilir. Tedavi etmek için kendi envanterindeki tıbbi eşyaları bir vücut bölgesine sürükle.</api.patientinventoryprivatehint>
+  <!-- ExemptFromLockItems -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayName>Bu eşyaları asla kilitleme</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Description>Kendi yuvaları asla kişisel envantere boşaltılmaması gereken giyilen eşyalar.</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Description>
+  <Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Tooltip>Virgülle ayrılmış eşya kimlikleri veya etiketleri ("none" yerine yazın). Listelenen giyilen eşyaların kendi yuvaları (pil, oksijen tüpü, giysi contası...) çalışmaya devam eder: bu yuvalar kişisel depoya boşaltılmak yerine envanter panelinde gösterilir. Çok oyunculu modda sunucunun değeri kullanılır.</Advanced_x0020_Personnal_x0020_Inventory.ExemptFromLockItems.Tooltip>
+  <!-- ForceLockItems -->
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayName>Bu eşyaları her zaman kilitle</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayName>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayCategory>API</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.DisplayCategory>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Description>API işlevsel bir kap algılasa bile kilitlenmesi gereken giyilen eşyalar.</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Description>
+  <Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Tooltip>Virgülle ayrılmış eşya kimlikleri veya etiketleri ("none" yerine yazın). API eşyanın içeriğe ihtiyacı olduğunu düşünse bile içerik kişisel depoya taşınır. Yalnızca hatalı bir algılamayı düzeltmek için kullanın. Çok oyunculu modda sunucunun değeri kullanılır.</Advanced_x0020_Personnal_x0020_Inventory.ForceLockItems.Tooltip>
+  <api.windowunlockbutton>Kilidi Aç</api.windowunlockbutton>
+  <api.windowunlockbuttontooltip>Tıbbi arayüzün kilidini açar, böylece tutamaçla tekrar taşınabilir.</api.windowunlockbuttontooltip>
+  <!-- API Storage (dahili, normal oyunda asla oluşturulmaz) -->
+  <entityname.apistorage>API Deposu</entityname.apistorage>
+  <entitydescription.apistorage>Advanced Personnal Inventory modunun dahili deposu -- normal oyunda asla görünür veya alınabilir olmamalıdır.</entitydescription.apistorage>
+</infotexts>
