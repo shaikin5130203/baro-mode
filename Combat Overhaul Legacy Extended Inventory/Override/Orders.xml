@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Orders>
+  <Override>
+    <Order name="Rest and recover" identifier="restandrecover" assignmentpriority="10" mustsettarget="true" targetitems="medbed,bunk,bunkwrecked,opdeco_bunkbeds,opdeco_bunks1,opdeco_prisonbed" targetitemtype="controller" appropriatejobs="assistant" appropriateskill="medical" category="operate">
+      <Sprite name="Command_Rest" texture="Content/UI/CommandUIAtlas.png" sourcerect="0,128,128,128" />
+    </Order>
+  </Override>
+</Orders>

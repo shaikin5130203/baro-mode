@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<infotexts language="French" nowhitespace="false" translatedname="Français">
+  <Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.ReloadKey.DisplayName>Recharger</Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.ReloadKey.DisplayName>
+  <Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.ReloadKey.DisplayCategory>API</Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.ReloadKey.DisplayCategory>
+  <Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.ReloadKey.Tooltip>Recharge l'objet tenu en main avec la meilleure munition/durabilité disponible.</Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.ReloadKey.Tooltip>
+  <Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.FlashlightToggleKey.DisplayName>Allumer/éteindre la lampe torche</Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.FlashlightToggleKey.DisplayName>
+  <Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.FlashlightToggleKey.DisplayCategory>API</Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.FlashlightToggleKey.DisplayCategory>
+  <Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.FlashlightToggleKey.Tooltip>Allume ou éteint l'objet équipé dans l'emplacement lampe torche.</Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.FlashlightToggleKey.Tooltip>
+</infotexts>

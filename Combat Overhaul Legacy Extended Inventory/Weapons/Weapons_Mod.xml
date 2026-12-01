@@ -1,0 +1,1371 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <Item name="" description="" identifier="laser_t" category="weapon" subcategory="Attachments" Tags="smallitem,tool,provocative,attachment_light,flashlight" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="armcab" />
+    <PreferredContainer primary="flashlight_weapon" minamount="0" maxamount="1" spawnprobability="0.08" />
+    <Price baseprice="420" minleveldifficulty="15">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" minavailable="1" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="2" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="titanium" />
+      <Item identifier="lightcomponent" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="15">
+      <RequiredSkill identifier="electrical" level="40" />
+      <RequiredItem tag="lightcomponent" />
+      <RequiredItem identifier="plastic" />
+      <RequiredItem identifier="copper" />
+      <RequiredItem identifier="titanium" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod.png" sourcerect="891,788,106,56" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="613,544,52,18" depth="0.56" origin="0.5,0.5" />
+    <ContainedSprite name="laser attached pistol" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="pistolitem" depth="0.56" scale="0.2" sourcerect="615,522,38,15" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand,Head" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" preferredcontaineditems="mobilebattery">
+      <LightComponent IsOn="true" range="1200" LightColor="1,200,1,255" Flicker="0.2" powerconsumption="10" ignorecontinuoustoggle="true">
+        <LightTexture texture="%ModDir%/laser.png" origin="0, 0.5" size="1.0,0.25" alpha="1.0" />
+        <StatusEffect type="OnActive" targettype="Contained" target="Contained" Condition="-0.2">
+          <RequiredItem items="mobilebattery" type="Contained" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="Parent" tags="laser" duration="0.1" stackable="false" disabledeltatime="true" setvalue="true" />
+      </LightComponent>
+      <StatusEffect type="Always" target="This" IsOn="true">
+        <Conditional HasStatusTag="on" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="This" IsOn="false">
+        <Conditional HasStatusTag="off" />
+      </StatusEffect>
+    </Holdable>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorstyle="battery">
+      <Containable items="mobilebattery">
+        <StatusEffect type="OnContaining" targettype="This" target="this" Voltage="1.0" setvalue="true" />
+      </Containable>
+    </ItemContainer>
+    <AiTarget sightrange="3000" />
+    <Upgrade gameversion="0.10.0.0" Scale="0.45" />
+  </Item>
+  <Item name="" description="" identifier="flashlight_t" category="weapon" subcategory="Attachments" Tags="smallitem,tool,provocative,attachment_light,flashlight" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="armcab" />
+    <PreferredContainer primary="armcab" minamount="2" maxamount="2" spawnprobability="1" notcampaign="true" />
+    <PreferredContainer primary="flashlight_weapon" minamount="0" maxamount="1" spawnprobability="0.1" />
+    <Price baseprice="235">
+      <Price locationtype="outpost" multiplier="1" minavailable="2" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="2" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="aluminium" />
+      <Item identifier="titanium" />
+      <Item identifier="lightcomponent" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="15">
+      <RequiredSkill identifier="mechanical" level="35" />
+      <RequiredItem identifier="flashlight" />
+      <RequiredItem identifier="carbon" />
+      <RequiredItem identifier="titanium" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod.png" sourcerect="18,20,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="323,509,52,18" depth="0.56" origin="0.5,0.5" />
+    <ContainedSprite name="Flashlight attached pistol" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="pistolitem" depth="0.56" scale="0.2" sourcerect="320,487,38,15" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand,Head" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" preferredcontaineditems="mobilebattery">
+      <LightComponent LightColor="0.5,0.5,0.5,1.0" Flicker="0.02" range="1400" powerconsumption="10" IsOn="true">
+        <LightTexture texture="Content/Lights/lightcone.png" origin="0.0, 0.5" size="2.0,2.0" />
+        <StatusEffect type="OnActive" targettype="Contained" target="Contained" Condition="-0.2">
+          <RequiredItem items="mobilebattery" type="Contained" />
+        </StatusEffect>
+      </LightComponent>
+      <StatusEffect type="Always" target="This" IsOn="true">
+        <Conditional HasStatusTag="on" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="This" IsOn="false">
+        <Conditional HasStatusTag="off" />
+      </StatusEffect>
+    </Holdable>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorstyle="battery">
+      <Containable items="mobilebattery">
+        <StatusEffect type="OnContaining" targettype="This" target="this" Voltage="1.0" setvalue="true" />
+      </Containable>
+    </ItemContainer>
+    <AiTarget sightrange="3000" />
+    <Upgrade gameversion="0.10.0.0" Scale="0.45" />
+  </Item>
+  <Item name="" description="" identifier="medscanner_t" category="weapon" subcategory="Attachments" Tags="smallitem,tool,provocative,attachment_light,flashlight" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="armcab" />
+    <PreferredContainer primary="flashlight_weapon" minamount="0" maxamount="1" spawnprobability="0.08" />
+    <Price baseprice="185">
+      <Price locationtype="outpost" multiplier="1" minavailable="2" />
+      <Price locationtype="city" multiplier="1.1" sold="false" />
+      <Price locationtype="research" multiplier="0.9" minavailable="2" />
+      <Price locationtype="military" multiplier="1.25" sold="false" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="healthscanner" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="10">
+      <RequiredSkill identifier="medical" level="15" />
+      <RequiredItem identifier="healthscanner" />
+      <RequiredItem identifier="steel" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod.png" sourcerect="12,98,70,40" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="393,504,52,18" depth="0.56" origin="0.5,0.52" />
+    <ContainedSprite name="medscan attached pistol" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="pistolitem" depth="0.56" scale="0.2" sourcerect="392,481,38,15" origin="0.52,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" preferredcontaineditems="mobilebattery">
+      <LightComponent LightColor="0.5,0.5,0.5,1.0" Flicker="0.0" range="0" CastShadows="false" powerconsumption="10" IsOn="true">
+        <LightTexture texture="Content/Lights/lightcone.png" origin="0.0, 0.5" size="2.0,2.0" />
+        <StatusEffect type="OnActive" targettype="Contained" target="Contained" Condition="-0.15">
+          <RequiredItem items="mobilebattery" type="Contained" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="Parent" tags="medical" duration="0.1" stackable="false" disabledeltatime="true" setvalue="true" />
+      </LightComponent>
+      <StatusEffect type="Always" target="This" IsOn="true">
+        <Conditional HasStatusTag="on" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="This" IsOn="false">
+        <Conditional HasStatusTag="off" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="This" showtexts="false" stackable="false" setvalue="true">
+        <Conditional Voltage="lte 0" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="This" showtexts="true" stackable="false" setvalue="true">
+        <Conditional Voltage="gt 0" />
+      </StatusEffect>
+    </Holdable>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorstyle="battery">
+      <Containable items="mobilebattery">
+        <StatusEffect type="OnContaining" targettype="This" target="this" Voltage="1.0" setvalue="true" />
+      </Containable>
+    </ItemContainer>
+    <StatusHUD drawhudwhenequipped="true" range="2700" thermalgoggles="false" showdeadcharacters="false" showtexts="true" overlaycolor="0,0,0,0" />
+    <Upgrade gameversion="0.10.0.0" Scale="0.45" />
+  </Item>
+  <Item name="" description="" identifier="accuraccyattachment" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_kurz,attachment_suppressor_45" cargocontaineridentifier="metalcrate" Scale="0.35" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <Price baseprice="289" minleveldifficulty="65" buyingpricemultiplier="4">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" sold="false" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="titanium" />
+      <Item identifier="physicorium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="8">
+      <RequiredSkill identifier="weapons" level="80" />
+      <RequiredSkill identifier="helm" level="40" />
+      <RequiredSkill identifier="mechanical" level="38" />
+      <RequiredItem identifier="physicorium" />
+      <RequiredItem identifier="sulphuriteshard" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+      <RequiredItem identifier="fpgacircuit" amount="2" />
+      <RequiredItem identifier="fpgacircuit" amount="1" />
+      <RequiredItem identifier="steel" amount="3" />
+      <RequiredItem identifier="ballisticfiber" amount="2" />
+      <RequiredItem identifier="barrelmodule_base" amount="1" />
+    </Fabricate>
+    <Sprite texture="%ModDir%/CO_spritelist_mod2.png" sourcerect="310,877,127,27" depth="0.56" origin="0.5,0.5" />
+    <ContainedSprite name="shockattached" texture="%ModDir%/CO_spritelist_mod2.png" allowedcontainertags="gun" depth="0.56" scale="0.2" sourcerect="2,2,1,1" origin="0.5,0.5" />
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod2.png" sourcerect="136,541,132,66" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="vampireattachment" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_rifle,vampattachment" cargocontaineridentifier="metalcrate" Scale="0.35" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <Price baseprice="264" minleveldifficulty="65" buyingpricemultiplier="4">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" minavailable="1" />
+      <Price locationtype="military" multiplier="1.25" sold="false" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="titanium" />
+      <Item identifier="physicorium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="weapons" level="60" />
+      <RequiredSkill identifier="electrical" level="30" />
+      <RequiredSkill identifier="medical" level="20" />
+      <RequiredItem identifier="oxygeniteshard" />
+      <RequiredItem identifier="sulphuriteshard" />
+      <RequiredItem identifier="titaniumaluminiumalloy" amount="2" />
+      <RequiredItem identifier="fpgacircuit" amount="2" />
+      <RequiredItem identifier="fpgacircuit" amount="1" />
+      <RequiredItem identifier="steel" amount="3" />
+      <RequiredItem identifier="ballisticfiber" amount="2" />
+      <RequiredItem identifier="barrelmodule_base" amount="1" />
+    </Fabricate>
+    <Sprite texture="%ModDir%/CO_spritelist_mod2.png" sourcerect="310,877,127,27" depth="0.56" origin="0.5,0.5" />
+    <ContainedSprite name="shockattached" texture="%ModDir%/CO_spritelist_mod2.png" allowedcontainertags="gun" depth="0.56" scale="0.2" sourcerect="2,2,1,1" origin="0.5,0.5" />
+    <InventoryIcon texture="%ModDir%/CO_spritelist_anims.png" sourcerect="20,33,132,66" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="resistattachment" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_rifle,defattachment" cargocontaineridentifier="metalcrate" Scale="0.35" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <Price baseprice="273" minleveldifficulty="65" buyingpricemultiplier="4">
+      <Price locationtype="outpost" multiplier="1" sold="false" />
+      <Price locationtype="city" multiplier="0.9" minavailable="1" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" sold="false" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="titanium" />
+      <Item identifier="physicorium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="weapons" level="60" />
+      <RequiredSkill identifier="electrical" level="30" />
+      <RequiredSkill identifier="mechanical" level="20" />
+      <RequiredItem identifier="physicorium" />
+      <RequiredItem identifier="dementonite" />
+      <RequiredItem identifier="titaniumaluminiumalloy" amount="2" />
+      <RequiredItem identifier="fpgacircuit" amount="1" />
+      <RequiredItem identifier="fpgacircuit" amount="1" />
+      <RequiredItem identifier="steel" amount="3" />
+      <RequiredItem identifier="ballisticfiber" amount="2" />
+      <RequiredItem identifier="barrelmodule_base" amount="1" />
+    </Fabricate>
+    <Sprite texture="%ModDir%/CO_spritelist_mod2.png" sourcerect="310,877,127,27" depth="0.56" origin="0.5,0.5" />
+    <ContainedSprite name="shockattached" texture="%ModDir%/CO_spritelist_mod2.png" allowedcontainertags="gun" depth="0.56" scale="0.2" sourcerect="2,2,1,1" origin="0.5,0.5" />
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod2.png" sourcerect="886,249,132,66" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="critattachment" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_919,attachment_kurz,attachment_suppressor_57,attachment_suppressor_38" cargocontaineridentifier="metalcrate" Scale="0.35" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <Price baseprice="289" minleveldifficulty="65" buyingpricemultiplier="4">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" sold="false" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="titanium" />
+      <Item identifier="physicorium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="8">
+      <RequiredSkill identifier="weapons" level="80" />
+      <RequiredSkill identifier="helm" level="40" />
+      <RequiredSkill identifier="mechanical" level="38" />
+      <RequiredItem identifier="physicorium" amount="2" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+      <RequiredItem identifier="fpgacircuit" amount="2" />
+      <RequiredItem identifier="fpgacircuit" amount="1" />
+      <RequiredItem identifier="steel" amount="3" />
+      <RequiredItem identifier="ballisticfiber" amount="2" />
+      <RequiredItem identifier="barrelmodule_base" amount="1" />
+    </Fabricate>
+    <Sprite texture="%ModDir%/CO_spritelist_mod2.png" sourcerect="310,877,127,27" depth="0.56" origin="0.5,0.5" />
+    <ContainedSprite name="shockattached" texture="%ModDir%/CO_spritelist_mod2.png" allowedcontainertags="gun" depth="0.56" scale="0.2" sourcerect="2,2,1,1" origin="0.5,0.5" />
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod2.png" sourcerect="467,99,132,66" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="sulpationattachment" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_545,attachment_suppressor_556,attachment_suppressor_939" cargocontaineridentifier="metalcrate" Scale="0.35" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <Price baseprice="289" minleveldifficulty="65" buyingpricemultiplier="4">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" sold="false" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="titanium" />
+      <Item identifier="sulphuriteshard" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="8">
+      <RequiredSkill identifier="weapons" level="55" />
+      <RequiredSkill identifier="medical" level="55" />
+      <RequiredItem identifier="sulphuriteshard" amount="2" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+      <RequiredItem identifier="fpgacircuit" amount="2" />
+      <RequiredItem identifier="fpgacircuit" amount="1" />
+      <RequiredItem identifier="steel" amount="3" />
+      <RequiredItem identifier="ballisticfiber" amount="2" />
+      <RequiredItem identifier="barrelmodule_base" amount="1" />
+    </Fabricate>
+    <Sprite texture="%ModDir%/CO_spritelist_mod2.png" sourcerect="310,877,127,27" depth="0.56" origin="0.5,0.5" />
+    <ContainedSprite name="shockattached" texture="%ModDir%/CO_spritelist_mod2.png" allowedcontainertags="gun" depth="0.56" scale="0.2" sourcerect="2,2,1,1" origin="0.5,0.5" />
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod2.png" sourcerect="465,179,132,66" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="radiationattachment" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_38,attachment_suppressor_44,attachment_rifle,radattachment,attachment_suppressor_545,attachment_suppressor_556,attachment_suppressor_939,attachment_suppressor_919,attachment_suppressor_45,attachment_kurz,attachment_suppressor_57" cargocontaineridentifier="metalcrate" Scale="0.35" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <Price baseprice="260" minleveldifficulty="35" buyingpricemultiplier="3">
+      <Price locationtype="outpost" multiplier="1" sold="false" />
+      <Price locationtype="city" multiplier="0.9" minavailable="1" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" sold="false" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="titanium" />
+      <Item identifier="depletedfuel" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="8">
+      <RequiredSkill identifier="weapons" level="55" />
+      <RequiredSkill identifier="mechanical" level="38" />
+      <RequiredItem identifier="depletedfuel" amount="2" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+      <RequiredItem identifier="fpgacircuit" amount="2" />
+      <RequiredItem identifier="fpgacircuit" amount="1" />
+      <RequiredItem identifier="steel" amount="3" />
+      <RequiredItem identifier="ballisticfiber" amount="2" />
+      <RequiredItem identifier="barrelmodule_base" amount="1" />
+    </Fabricate>
+    <Sprite texture="%ModDir%/CO_spritelist_mod2.png" sourcerect="310,877,127,27" depth="0.56" origin="0.5,0.5" />
+    <ContainedSprite name="shockattached" texture="%ModDir%/CO_spritelist_mod2.png" allowedcontainertags="gun" depth="0.56" scale="0.2" sourcerect="2,2,1,1" origin="0.5,0.5" />
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod2.png" sourcerect="504,510,132,66" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="fireattachment" category="weapon" subcategory="Attachments" Tags="smallitem,tool,fireattachment,attachment_suppressor_12" cargocontaineridentifier="metalcrate" Scale="0.35" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <Price baseprice="460" minleveldifficulty="65" buyingpricemultiplier="4">
+      <Price locationtype="outpost" multiplier="1" sold="false" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" sold="false" />
+      <Price locationtype="mine" multiplier="1" minavailable="1" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="titanium" />
+      <Item identifier="incendium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="12" requiresrecipe="true">
+      <RequiredSkill identifier="weapons" level="95" />
+      <RequiredItem identifier="incendium" amount="2" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+      <RequiredItem identifier="fpgacircuit" amount="2" />
+      <RequiredItem identifier="fpgacircuit" amount="1" />
+      <RequiredItem identifier="steel" amount="3" />
+      <RequiredItem identifier="ballisticfiber" amount="2" />
+      <RequiredItem identifier="barrelmodule_base" amount="1" />
+    </Fabricate>
+    <Sprite texture="%ModDir%/CO_spritelist_mod2.png" sourcerect="310,877,127,27" depth="0.56" origin="0.5,0.5" />
+    <ContainedSprite name="shockattached" texture="%ModDir%/CO_spritelist_mod2.png" allowedcontainertags="gun" depth="0.56" scale="0.2" sourcerect="2,2,1,1" origin="0.5,0.5" />
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod2.png" sourcerect="505,441,131,64" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="shockattachment" category="weapon" subcategory="Attachments" Tags="smallitem,tool,empattachment,attachment_suppressor_919,attachment_suppressor_45,attachment_kurz,attachment_suppressor_57" cargocontaineridentifier="metalcrate" Scale="0.35" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <Price baseprice="460" minleveldifficulty="65" buyingpricemultiplier="4">
+      <Price locationtype="outpost" multiplier="1" sold="false" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" minavailable="1" />
+      <Price locationtype="military" multiplier="1.25" sold="false" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="titanium" />
+      <Item identifier="fulgurium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="15">
+      <RequiredSkill identifier="weapons" level="75" />
+      <RequiredSkill identifier="electrical" level="80" />
+      <RequiredItem identifier="fulgurium" amount="2" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+      <RequiredItem identifier="fpgacircuit" amount="2" />
+      <RequiredItem identifier="fpgacircuit" amount="1" />
+      <RequiredItem identifier="steel" amount="3" />
+      <RequiredItem identifier="ballisticfiber" amount="2" />
+      <RequiredItem identifier="barrelmodule_base" amount="1" />
+    </Fabricate>
+    <Sprite texture="%ModDir%/CO_spritelist_mod2.png" sourcerect="310,877,127,27" depth="0.56" origin="0.5,0.5" />
+    <ContainedSprite name="shockattached" texture="%ModDir%/CO_spritelist_mod2.png" allowedcontainertags="gun" depth="0.56" scale="0.2" sourcerect="2,2,1,1" origin="0.5,0.5" />
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod2.png" sourcerect="467,265,131,65" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="co_riflecoil" category="weapon" subcategory="Attachments" Tags="smallitem,tool,coilattachment" cargocontaineridentifier="metalcrate" Scale="0.35" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="44_weapon,38_weapon,762_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="460" minleveldifficulty="50" buyingpricemultiplier="4">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="titanium" />
+      <Item identifier="copper" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="12">
+      <RequiredSkill identifier="weapons" level="55" />
+      <RequiredSkill identifier="electrical" level="80" />
+      <RequiredItem identifier="fulgurium" />
+      <RequiredItem identifier="copper" amount="3" />
+      <RequiredItem identifier="titanium" />
+    </Fabricate>
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="924,730,90,27" depth="0.56" origin="0.5,0.5" />
+    <ContainedSprite name="coilattached" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="gun" depth="0.56" scale="0.2" sourcerect="2,2,1,1" origin="0.5,0.5" />
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod.png" sourcerect="924,730,90,27" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand,Head" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" preferredcontaineditems="mobilebattery">
+      <LightComponent IsOn="true" range="1" LightColor="0,0,0,0" Flicker="0.03" powerconsumption="10" ignorecontinuoustoggle="true">
+        <LightTexture texture="%ModDir%/laser.png" origin="0, 0.5" size="1.0,0.25" alpha="1.0" />
+        <StatusEffect type="OnActive" target="Parent" tags="coil" duration="0.1" stackable="false" disabledeltatime="true" setvalue="true" />
+      </LightComponent>
+      <StatusEffect type="OnUse" target="Contained" disabledeltatime="true" stackable="false" condition="-34" />
+    </Holdable>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorstyle="battery">
+      <Containable items="mobilebattery">
+        <StatusEffect type="OnContaining" targettype="This" target="this" Voltage="1.0" setvalue="true" />
+      </Containable>
+    </ItemContainer>
+  </Item>
+  <Item name="" description="" identifier="co_bolt" category="weapon" subcategory="Attachments" Tags="smallitem,tool,boltattachment" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="bolt_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="215" minleveldifficulty="40" buyingpricemultiplier="4">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="titanium" />
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="weapons" level="60" />
+      <RequiredSkill identifier="mechanical" level="45" />
+      <RequiredItem identifier="physicorium" />
+      <RequiredItem identifier="plastic" />
+      <RequiredItem identifier="copper" />
+      <RequiredItem identifier="boltactionreciever" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod.png" sourcerect="692,413,91,55" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="599,373,51,22" depth="0.56" origin="0.5,0.5" />
+    <ContainedSprite name="boltattached" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="gun" depth="0.56" scale="0.2" sourcerect="2,2,1,1" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" identifier="co_trigger" category="weapon" subcategory="Attachments" Tags="smallitem,tool,triggerattachment" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="trigger_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="375" minleveldifficulty="45" buyingpricemultiplier="2">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" minavailable="1" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="titanium" />
+      <Item identifier="copper" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="weapons" level="45" />
+      <RequiredSkill identifier="mechanical" level="30" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+      <RequiredItem identifier="copper" amount="2" />
+      <RequiredItem identifier="triggerassembly" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="531,310,142,80" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="540,589,48,35" depth="0.56" origin="0.5,0.5" />
+    <ContainedSprite name="triggerattached" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="gun" depth="0.56" scale="0.2" sourcerect="2,2,1,1" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" identifier="kurz_extender" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_kurz" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="kurz_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="280" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" amount="2" />
+      <Item identifier="aluminium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="mechanical" level="30" />
+      <RequiredSkill identifier="weapons" level="30" />
+      <RequiredItem identifier="steel" amount="2" />
+      <RequiredItem identifier="aluminium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="709,619,101,45" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="476,445,44,17" depth="0.56" origin="0.4386364,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" descriptionidentifier="extender" identifier="57_extender" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_57" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="57_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="280" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" amount="2" />
+      <Item identifier="aluminium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="mechanical" level="30" />
+      <RequiredSkill identifier="weapons" level="30" />
+      <RequiredItem identifier="steel" amount="2" />
+      <RequiredItem identifier="aluminium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="863,618,89,35" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="238,416,62,18" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" descriptionidentifier="extender" identifier="38_extender" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_38" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="38_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="280" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" amount="2" />
+      <Item identifier="aluminium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="mechanical" level="30" />
+      <RequiredSkill identifier="weapons" level="30" />
+      <RequiredItem identifier="steel" amount="2" />
+      <RequiredItem identifier="aluminium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="854,650,78,43" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="236,741,43,19" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" descriptionidentifier="extender" identifier="939_extender" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_939" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="939_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="280" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" amount="2" />
+      <Item identifier="aluminium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="mechanical" level="30" />
+      <RequiredSkill identifier="weapons" level="30" />
+      <RequiredItem identifier="steel" amount="2" />
+      <RequiredItem identifier="aluminium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="908,805,112,59" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="236,723,71,19" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" descriptionidentifier="extender" identifier="44_extender" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_44" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="44_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="280" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" amount="2" />
+      <Item identifier="aluminium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="mechanical" level="30" />
+      <RequiredSkill identifier="weapons" level="30" />
+      <RequiredItem identifier="steel" amount="2" />
+      <RequiredItem identifier="aluminium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="849,918,112,59" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="236,706,43,19" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" descriptionidentifier="extender" identifier="45_extender" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_45" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="45_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="280" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" amount="2" />
+      <Item identifier="aluminium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="mechanical" level="30" />
+      <RequiredSkill identifier="weapons" level="30" />
+      <RequiredItem identifier="steel" amount="2" />
+      <RequiredItem identifier="aluminium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="846,857,112,68" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="236,690,51,19" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" descriptionidentifier="extender" identifier="919_extender" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_919" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="919_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="280" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" amount="2" />
+      <Item identifier="aluminium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="mechanical" level="30" />
+      <RequiredSkill identifier="weapons" level="30" />
+      <RequiredItem identifier="steel" amount="2" />
+      <RequiredItem identifier="aluminium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="852,706,107,42" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="236,673,52,18" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" descriptionidentifier="extender" identifier="545_extender" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_545" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="545_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="280" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" amount="2" />
+      <Item identifier="aluminium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="mechanical" level="30" />
+      <RequiredSkill identifier="weapons" level="30" />
+      <RequiredItem identifier="steel" amount="2" />
+      <RequiredItem identifier="aluminium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="852,753,109,42" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="237,655,52,18" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="556_extender" descriptionidentifier="extender" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_556" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="556_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="280" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" amount="2" />
+      <Item identifier="aluminium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="mechanical" level="30" />
+      <RequiredSkill identifier="weapons" level="30" />
+      <RequiredItem identifier="steel" amount="2" />
+      <RequiredItem identifier="aluminium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="700,738,143,66" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="236,637,69,19" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="co_boostercoil" category="weapon" subcategory="Attachments" Tags="smallitem,tool,40attachment" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="grenadelauncher" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="435" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" sold="false" />
+      <Price locationtype="city" multiplier="0.9" minavailable="1" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="copper" />
+      <Item identifier="aluminium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="weapons" level="40" />
+      <RequiredSkill identifier="electrical" level="20" />
+      <RequiredItem identifier="copper" amount="3" />
+      <RequiredItem identifier="aluminium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="700,814,110,54" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_icons.png" sourcerect="848,821,54,30" depth="0.56" origin="0.5,0.5" />
+    <ContainedSprite name="coilattached" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="gun" depth="0.56" scale="0.2" sourcerect="2,2,1,1" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="co_choke" category="weapon" subcategory="Attachments" Tags="smallitem,tool,chokeattachment" cargocontaineridentifier="metalcrate" Scale="0.35" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="12_weapon" minamount="0" maxamount="1" spawnprobability="0.08" />
+    <Price baseprice="348" minleveldifficulty="15">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="2" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" />
+      <Item identifier="aluminium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="weapons" level="35" />
+      <RequiredSkill identifier="mechanical" level="15" />
+      <RequiredItem identifier="steel" />
+      <RequiredItem identifier="titanium" />
+      <RequiredItem identifier="aluminium" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="699,680,103,53" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="505,573,42,15" depth="0.56" origin="0.5,0.5" />
+    <ContainedSprite name="choke12" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="12_gun" depth="0.56" scale="1" sourcerect="558,577,19,8" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="co_shootunderwater" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_uw,co_shootunderwater" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <Price baseprice="455">
+      <Price locationtype="outpost" multiplier="1" sold="false" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" sold="false" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="tin" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="20" requiresrecipe="true">
+      <RequiredSkill identifier="weapons" level="75" />
+      <RequiredSkill identifier="mechanical" level="25" />
+      <RequiredItem identifier="fpgacircuit" />
+      <RequiredItem identifier="dementonite" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="714,912,95,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="454,479,42,15" depth="0.56" origin="0.5,0.5" />
+    <ContainedSprite name="uw545" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="545_gun" depth="0.56" scale="0.2" sourcerect="454,477,52,18" origin="0.5,0.5" />
+    <ContainedSprite name="uw556" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="556_gun" depth="0.56" scale="0.2" sourcerect="455,477,69,19" origin="0.5,0.5" />
+    <ContainedSprite name="uw38" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="38_gun" depth="0.56" scale="0.2" sourcerect="454,477,43,19" origin="0.5,0.5" />
+    <ContainedSprite name="uw_kurz" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="kurz_gun" depth="0.56" scale="0.2" sourcerect="454,478,40,17" origin="0.5,0.5" />
+    <ContainedSprite name="uw57" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="57_gun" depth="0.56" scale="0.2" sourcerect="454,478,62,18" origin="0.5,0.5" />
+    <ContainedSprite name="uw12" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="12_gun" depth="0.56" scale="0.2" sourcerect="455,479,82,30" origin="0.5,0.5" />
+    <ContainedSprite name="uw45" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="45_gun" depth="0.56" scale="0.2" sourcerect="454,477,51,19" origin="0.5,0.5" />
+    <ContainedSprite name="uw19" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="919_gun" depth="0.56" scale="0.2" sourcerect="455,477,52,18" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="co_riflegrenade" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_gl,545_ammo,556_ammo" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="wreckarmcab" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.08" />
+    <PreferredContainer primary="abandonedarmcab" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <PreferredContainer primary="939_weapon,545_weapon,556_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="300" minleveldifficulty="45">
+      <Price locationtype="outpost" multiplier="1" minavailable="1" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="15" requiresrecipe="true">
+      <RequiredSkill identifier="mechanical" level="35" />
+      <RequiredItem identifier="steel" amount="2" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+      <RequiredItem identifier="plastic" />
+    </Fabricate>
+    <ItemContainer hideitems="true" capacity="1" maxstacksize="1" drawinventory="true" canbeselected="true" autofill="true">
+      <Containable items="grenade" hide="true" ExcludeBroken="false">
+        <StatusEffect type="OnInserted" forceplaysounds="true" target="Contained">
+          <Sound file="%ModDir%/Sounds/40mm_load.ogg" range="300" />
+        </StatusEffect>
+        <StatusEffect type="OnRemoved" forceplaysounds="true" target="Contained">
+          <Sound file="%ModDir%/Sounds/40mm_unload.ogg" range="300" loop="false" />
+        </StatusEffect>
+      </Containable>
+      <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="448,448,64,64" origin="0.5,0.5" />
+      <StatusEffect type="Always" targettype="This" target="this" tags="loaded" duration="0.05" stackable="false">
+        <RequiredItem items="bullet" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="Always" targettype="This" target="this" Condition="100" SetValue="true">
+        <Conditional HasStatusTag="loaded" />
+      </StatusEffect>
+      <StatusEffect type="OnContained" targettype="This" target="this" Condition="0" SetValue="true">
+        <Conditional HasStatusTag="neq loaded" />
+      </StatusEffect>
+    </ItemContainer>
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="502,527,52,24" depth="0.56" origin="0.5,0.5" />
+    <ContainedSprite name="gl545" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="545_gun" depth="0.56" scale="0.2" sourcerect="502,527,52,24" origin="0.6,0.5" />
+    <ContainedSprite name="gl556" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="556_gun" depth="0.56" scale="0.2" sourcerect="500,527,68,24" origin="0.6,0.5" />
+    <ContainedSprite name="gl939" texture="%ModDir%/CO_spritelist_mod.png" allowedcontainertags="939_gun" depth="0.56" scale="0.2" sourcerect="500,527,71,24" origin="0.6,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" preferredcontaineditems="grenade" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="thermalsight" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_rifle,attachment_thermal" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="762_weapon" minamount="0" maxamount="1" spawnprobability="0.025" />
+    <Price baseprice="850" minleveldifficulty="30">
+      <Price locationtype="outpost" multiplier="1" sold="false" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" sold="false" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="fpgacircuit" />
+      <Item identifier="titanium" />
+      <Item identifier="silicon" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="electrical" level="50" />
+      <RequiredSkill identifier="weapons" level="35" />
+      <RequiredItem identifier="thermalgoggles" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+      <RequiredItem identifier="scope" />
+    </Fabricate>
+    <Sprite texture="%ModDir%/CO_spritelist_mod2.png" sourcerect="19,26,64,23" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,LeftHand,RightHand" controlpose="true" usehandrotationforholdangle="true" aimpos="37,24" handle1="0,0" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" thermalgoggles="true" overlaycolor="176,0,0,120" stackable="false" setvalue="true" tags="aimin" duration="0.05" />
+      <StatusEffect type="OnActive" target="This" thermalgoggles="false" stackable="false" setvalue="true" overlaycolor="176,0,0,0">
+        <Conditional HasStatusTag="neq aimin" />
+      </StatusEffect>
+    </Holdable>
+    <StatusHUD drawhudwhenequipped="true" range="2700" thermalgoggles="false" showdeadcharacters="false" showtexts="true" overlaycolor="0,0,0,0" />
+  </Item>
+  <Item name="" description="" identifier="939_compensator" descriptionidentifier="compensator" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_939" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="939_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="300" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" sold="false" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="mechanical" level="20" />
+      <RequiredSkill identifier="weapons" level="40" />
+      <RequiredItem identifier="iron" amount="2" />
+      <RequiredItem identifier="titanium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="557,501,121,70" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="238,437,71,19" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="kurz_compensator" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_kurz" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="kurz_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="300" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" sold="false" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="mechanical" level="20" />
+      <RequiredSkill identifier="weapons" level="40" />
+      <RequiredItem identifier="iron" amount="2" />
+      <RequiredItem identifier="titanium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="563,588,106,66" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="238,459,37,17" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="57_compensator" descriptionidentifier="compensator" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_57" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="57_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="300" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" sold="false" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="mechanical" level="20" />
+      <RequiredSkill identifier="weapons" level="40" />
+      <RequiredItem identifier="iron" amount="2" />
+      <RequiredItem identifier="titanium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="433,668,106,66" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="238,502,62,18" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="38_compensator" descriptionidentifier="compensator" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_38" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="38_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="300" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" sold="false" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="mechanical" level="20" />
+      <RequiredSkill identifier="weapons" level="40" />
+      <RequiredItem identifier="iron" amount="2" />
+      <RequiredItem identifier="titanium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="301,738,106,66" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="237,479,43,19" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="44_compensator" descriptionidentifier="compensator" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_44" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="44_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="300" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" sold="false" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="mechanical" level="20" />
+      <RequiredSkill identifier="weapons" level="40" />
+      <RequiredItem identifier="iron" amount="2" />
+      <RequiredItem identifier="titanium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="430,492,96,67" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="236,613,43,19" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="45_compensator" descriptionidentifier="compensator" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_45" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="45_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="300" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" sold="false" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="mechanical" level="20" />
+      <RequiredSkill identifier="weapons" level="40" />
+      <RequiredItem identifier="iron" amount="2" />
+      <RequiredItem identifier="titanium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="427,586,112,68" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="237,524,51,19" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="9x19_compensator" descriptionidentifier="compensator" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_919" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="919_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="300" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" sold="false" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="mechanical" level="20" />
+      <RequiredSkill identifier="weapons" level="40" />
+      <RequiredItem identifier="iron" amount="2" />
+      <RequiredItem identifier="titanium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="299,665,112,68" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="238,543,52,18" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="545_compensator" descriptionidentifier="compensator" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_545" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="545_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="300" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" sold="false" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="mechanical" level="20" />
+      <RequiredSkill identifier="weapons" level="40" />
+      <RequiredItem identifier="iron" amount="2" />
+      <RequiredItem identifier="titanium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="301,584,120,67" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="237,565,52,18" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="556_compensator" descriptionidentifier="compensator" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_556" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="556_weapon" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <Price baseprice="300" minleveldifficulty="20">
+      <Price locationtype="outpost" multiplier="1" sold="false" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="1" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="iron" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="10">
+      <RequiredSkill identifier="mechanical" level="20" />
+      <RequiredSkill identifier="weapons" level="40" />
+      <RequiredItem identifier="iron" amount="2" />
+      <RequiredItem identifier="titanium" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="297,492,120,67" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="238,590,69,19" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="12_suppressor" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_12" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="12_weapon" minamount="0" maxamount="1" spawnprobability="0.1" />
+    <Price baseprice="235">
+      <Price locationtype="outpost" multiplier="1" minavailable="2" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="2" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="carbon" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="15">
+      <RequiredSkill identifier="mechanical" level="35" />
+      <RequiredItem identifier="carbon" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod.png" sourcerect="501,950,148,72" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="386,529,82,30" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="57_suppressor" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_57" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="57_weapon" minamount="0" maxamount="1" spawnprobability="0.1" />
+    <Price baseprice="235">
+      <Price locationtype="outpost" multiplier="1" minavailable="2" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="2" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="carbon" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="15">
+      <RequiredSkill identifier="mechanical" level="35" />
+      <RequiredItem identifier="carbon" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod.png" sourcerect="31,696,137,67" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="399,592,62,18" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="45_suppressor" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_45" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="45_weapon" minamount="0" maxamount="1" spawnprobability="0.1" />
+    <Price baseprice="235">
+      <Price locationtype="outpost" multiplier="1" minavailable="2" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="2" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="carbon" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="15">
+      <RequiredSkill identifier="mechanical" level="35" />
+      <RequiredItem identifier="carbon" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod.png" sourcerect="326,288,113,67" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="386,565,51,19" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="38_suppressor" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_38" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="38_weapon" minamount="0" maxamount="1" spawnprobability="0.1" />
+    <Price baseprice="235">
+      <Price locationtype="outpost" multiplier="1" minavailable="2" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="2" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="carbon" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="15">
+      <RequiredSkill identifier="mechanical" level="35" />
+      <RequiredItem identifier="carbon" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod.png" sourcerect="24,624,116,69" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="373,619,43,19" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="44_suppressor" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_44" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="44_weapon" minamount="0" maxamount="1" spawnprobability="0.1" />
+    <Price baseprice="235">
+      <Price locationtype="outpost" multiplier="1" minavailable="2" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="2" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="carbon" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="15">
+      <RequiredSkill identifier="mechanical" level="35" />
+      <RequiredItem identifier="carbon" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod.png" sourcerect="28,538,116,69" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="323,621,43,19" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="556_suppressor" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_556" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="556_weapon" minamount="0" maxamount="1" spawnprobability="0.1" />
+    <Price baseprice="235">
+      <Price locationtype="outpost" multiplier="1" minavailable="2" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="2" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="carbon" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="15">
+      <RequiredSkill identifier="mechanical" level="35" />
+      <RequiredItem identifier="carbon" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod.png" sourcerect="22,440,158,68" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="322,591,69,19" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="9x19_suppressor" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_919" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="919_weapon" minamount="0" maxamount="1" spawnprobability="0.1" />
+    <Price baseprice="235">
+      <Price locationtype="outpost" multiplier="1" minavailable="2" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="2" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="carbon" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="15">
+      <RequiredSkill identifier="mechanical" level="35" />
+      <RequiredItem identifier="carbon" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod.png" sourcerect="331,345,120,66" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="323,566,52,18" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="545_suppressor" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_545" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="545_weapon" minamount="0" maxamount="1" spawnprobability="0.1" />
+    <Price baseprice="235">
+      <Price locationtype="outpost" multiplier="1" minavailable="2" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="2" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="carbon" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="15">
+      <RequiredSkill identifier="mechanical" level="35" />
+      <RequiredItem identifier="carbon" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod.png" sourcerect="334,397,120,66" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="322,538,52,18" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" description="" identifier="939_suppressor" category="weapon" subcategory="Attachments" Tags="smallitem,tool,attachment_suppressor_939" cargocontaineridentifier="metalcrate" Scale="0.45" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="locker" />
+    <PreferredContainer primary="939_weapon" minamount="0" maxamount="1" spawnprobability="0.1" />
+    <Price baseprice="235">
+      <Price locationtype="outpost" multiplier="1" minavailable="2" />
+      <Price locationtype="city" multiplier="0.9" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1.25" minavailable="2" />
+      <Price locationtype="mine" multiplier="1" sold="false" />
+    </Price>
+    <Deconstruct time="5">
+      <Item identifier="carbon" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="mod_arsenal" requiredtime="0" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="15">
+      <RequiredSkill identifier="mechanical" level="35" />
+      <RequiredItem identifier="carbon" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="545,914,131,52" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="429,620,71,19" depth="0.56" origin="0.5,0.5" />
+    <Body width="48" height="15" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-50" aimpos="60,0" handle1="-20,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+</Items>

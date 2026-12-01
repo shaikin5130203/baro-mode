@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<infotexts language="Castilian Spanish" nowhitespace="false" translatedname="Castellano">
+  <Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.ReloadKey.DisplayName>Recargar</Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.ReloadKey.DisplayName>
+  <Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.ReloadKey.DisplayCategory>API</Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.ReloadKey.DisplayCategory>
+  <Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.ReloadKey.Tooltip>Recarga el objeto en mano con la mejor munición/durabilidad disponible.</Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.ReloadKey.Tooltip>
+  <Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.FlashlightToggleKey.DisplayName>Alternar Linterna</Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.FlashlightToggleKey.DisplayName>
+  <Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.FlashlightToggleKey.DisplayCategory>API</Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.FlashlightToggleKey.DisplayCategory>
+  <Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.FlashlightToggleKey.Tooltip>Enciende o apaga el objeto equipado en la ranura de la linterna.</Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.FlashlightToggleKey.Tooltip>
+</infotexts>

@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DisembarkPerks>
+  <Override>
+    <!-- Diving gear -->
+    <DisembarkPerk identifier="airlockbasic" cost="0" sortcategory="Diving">
+      <SpawnItemPerk identifier="underwaterscooter" MinAmount="1" />
+      <SpawnItemPerk identifier="batterycell" MinAmount="1" PriorityContainerTag="underwaterscooter" />
+      <SpawnItemPerk identifier="plasmacutter" MinAmount="2" perplayer="0.2" />
+      <SpawnItemPerk identifier="oxygentank" MinAmount="2" perplayer="0.2" PriorityContainerTag="plasmacutter" />
+      <SpawnItemPerk identifier="flashlight" MinAmount="2" perplayer="0.2" />
+      <SpawnItemPerk identifier="batterycell" MinAmount="2" perplayer="0.2" PriorityContainerTag="flashlight" />
+      <SpawnItemPerk identifier="handheldsonar" MinAmount="1" />
+      <SpawnItemPerk identifier="batterycell" MinAmount="1" PriorityContainerTag="handheldsonar" />
+      <SpawnItemPerk identifier="sonarbeacon" MinAmount="1" />
+      <SpawnItemPerk identifier="batterycell" MinAmount="1" PriorityContainerTag="sonarbeacon" />
+      <SpawnItemPerk identifier="crowbar" MinAmount="1" />
+      <SpawnItemPerk identifier="combatdivingsuit" MinAmount="2" perplayer="0.5" />
+    </DisembarkPerk>
+    <DisembarkPerk identifier="mobilitypack" cost="2" sortcategory="Diving">
+      <SpawnItemPerk identifier="underwaterscooter" MinAmount="1" perplayer="1" />
+      <SpawnItemPerk identifier="batterycell" MinAmount="1" perplayer="1" PriorityContainerTag="underwaterscooter" />
+      <SpawnItemPerk identifier="slipsuit" MinAmount="1" perplayer="1" />
+      <SpawnItemPerk identifier="oxygentank" MinAmount="1" perplayer="1" PriorityContainerTag="combatdivingsuit" />
+      <SpawnItemPerk identifier="harpoongun" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="spear" MinAmount="6" perplayer="3" PriorityContainerTag="harpoongun" />
+    </DisembarkPerk>
+    <DisembarkPerk identifier="boardingkits" cost="3" sortcategory="Diving">
+      <SpawnItemPerk identifier="crowbar" MinAmount="1" perplayer="1" />
+      <SpawnItemPerk identifier="exoskeleton" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="batterycell" MinAmount="1" perplayer="1" PriorityContainerTag="exoskeleton" />
+      <SpawnItemPerk identifier="oxygentank" MinAmount="1" perplayer="1" PriorityContainerTag="slipsuit" />
+      <SpawnItemPerk identifier="co_crossbow" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="crossbowboltexplosive" MinAmount="2" perplayer="1" PriorityContainerTag="co_crossbow" />
+      <SpawnItemPerk identifier="co_disposablerocketlaucnher" MinAmount="1" perplayer="0.25" />
+      <SpawnItemPerk identifier="boardingpod" MinAmount="2" perplayer="0.1" />
+    </DisembarkPerk>
+    <!-- Armory -->
+    <DisembarkPerk identifier="armorysmall" cost="0" sortcategory="Armory">
+      <SpawnItemPerk identifier="militaryclothes_weak" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="ballistichelmet_bandit_alt" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="co_magazinepouch" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="co_bulletpouch" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="co_headset_protective" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="bandolier" MinAmount="1" perplayer="0.25" />
+      <SpawnItemPerk identifier="9mm_pistol_water" MinAmount="1" perplayer="1" />
+      <SpawnItemPerk identifier="pistol9mm_magazine" MinAmount="2" perplayer="2" PriorityContainerTag="9mm_pistol_water" />
+      <SpawnItemPerk identifier="9mm_round" MinAmount="20" perplayer="20" PriorityContainerTag="pistol9mm_magazine" />
+      <SpawnItemPerk identifier="revolver_44" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="44_round" MinAmount="6" perplayer="6" PriorityContainerTag="revolver_44" />
+      <SpawnItemPerk identifier="divingknife_m" MinAmount="1" perplayer="1" />
+    </DisembarkPerk>
+    <DisembarkPerk identifier="armoryclosequarters" cost="2" sortcategory="Armory">
+      <SpawnItemPerk identifier="militaryclothes_merc" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="light_tachelm" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="co_headset_protective" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="bandolier" MinAmount="1" perplayer="0.25" />
+      <SpawnItemPerk identifier="co_magazinepouch" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="co_bulletpouch" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="shotgun_water" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="shotgunshell" MinAmount="12" perplayer="6" PriorityContainerTag="shotgun_water" />
+      <SpawnItemPerk identifier="machinegun_unique" MinAmount="1" perplayer="0" />
+      <SpawnItemPerk identifier="mg_magazine" MinAmount="1" perplayer="0" PriorityContainerTag="machinegun_unique" />
+      <SpawnItemPerk identifier="mg_round_noff" MinAmount="80" perplayer="0" PriorityContainerTag="mg_magazine" />
+      <SpawnItemPerk identifier="57_pistol" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="57_magazine" MinAmount="2" perplayer="1" PriorityContainerTag="57_pistol" />
+      <SpawnItemPerk identifier="5.7mm_round" MinAmount="30" perplayer="15" PriorityContainerTag="57_magazine" />
+    </DisembarkPerk>
+    <DisembarkPerk identifier="armorylongrange" cost="3" sortcategory="Armory">
+      <SpawnItemPerk identifier="militaryclothes" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="tacticalhelmet" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="co_headset_protective" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="bandolier" MinAmount="1" perplayer="0.25" />
+      <SpawnItemPerk identifier="co_magazinepouch" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="co_bulletpouch" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="556_ar" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="5.56_magazine" MinAmount="2" perplayer="1" PriorityContainerTag="556_ar" />
+      <SpawnItemPerk identifier="5.56mm_round" MinAmount="60" perplayer="30" PriorityContainerTag="5.56_magazine" />
+      <SpawnItemPerk identifier="762_rifle" MinAmount="2" perplayer="1" />
+      <SpawnItemPerk identifier="7.62mm_round_noff" MinAmount="16" perplayer="8" PriorityContainerTag="762_rifle" />
+    </DisembarkPerk>
+    <DisembarkPerk identifier="armorypeacekeeping" cost="2" sortcategory="Armory">
+      <SpawnItemPerk identifier="militaryclothes_weak" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="heavyriothelmet" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="co_magazinepouch" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="co_bulletpouch" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="co_headset_protective" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="stunbaton" MinAmount="2" perplayer="0.5" />
+      <SpawnItemPerk identifier="batterycell" MinAmount="2" perplayer="0.5" PriorityContainerTag="stunbaton" />
+      <SpawnItemPerk identifier="grenadelauncher_m500" MinAmount="1" perplayer="0.25" />
+      <SpawnItemPerk identifier="40mmstungrenade" MinAmount="2" perplayer="0.5" PriorityContainerTag="grenadelauncher_m500" />
+      <SpawnItemPerk identifier="consucssion_carbine" MinAmount="2" perplayer="0.5" />
+      <SpawnItemPerk identifier="concussion_round" MinAmount="16" perplayer="4" PriorityContainerTag="concussion_carbine" />
+      <SpawnItemPerk identifier="stungun" MinAmount="2" perplayer="0.5" />
+      <SpawnItemPerk identifier="stungundart" MinAmount="6" perplayer="2" PriorityContainerTag="stungun" />
+      <SpawnItemPerk identifier="stungrenade" MinAmount="4" perplayer="2" />
+    </DisembarkPerk>
+    <!-- Medbay -->
+    <DisembarkPerk identifier="medbayfirstaid" cost="0" sortcategory="Medbay">
+      <SpawnItemPerk identifier="antibleeding1" MinAmount="8" perplayer="4" />
+      <SpawnItemPerk identifier="antibloodloss1" MinAmount="8" perplayer="4" />
+      <SpawnItemPerk identifier="opium" MinAmount="8" perplayer="4" />
+    </DisembarkPerk>
+    <DisembarkPerk identifier="medbaylifesavers" cost="2" sortcategory="Medbay">
+      <SpawnItemPerk identifier="antidama1" MinAmount="8" perplayer="4" />
+      <SpawnItemPerk identifier="antibloodloss2" MinAmount="8" perplayer="4" />
+      <SpawnItemPerk identifier="antinarc" MinAmount="8" perplayer="4" />
+      <SpawnItemPerk identifier="combatstimulantsyringe" MinAmount="1" perplayer="1" />
+    </DisembarkPerk>
+    <DisembarkPerk identifier="medbaycombatdrugs" cost="2" sortcategory="Medbay">
+      <SpawnItemPerk identifier="meth" MinAmount="2" perplayer="1" />
+      <SpawnItemPerk identifier="steroids" MinAmount="2" perplayer="1" />
+      <SpawnItemPerk identifier="hyperzine" MinAmount="2" perplayer="1" />
+      <SpawnItemPerk identifier="dontfallstim" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="combatstimulantsyringe" MinAmount="2" perplayer="1" />
+    </DisembarkPerk>
+    <!-- Engineering -->
+    <DisembarkPerk identifier="engineeringsabotage" cost="2" sortcategory="Engineering">
+      <SpawnItemPerk identifier="co_remotedet_proxy" MinAmount="1" />
+      <SpawnItemPerk identifier="co_chargekit_proxy" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="timeddetonator" MinAmount="1" perplayer="1" />
+      <SpawnItemPerk identifier="uex" MinAmount="2" perplayer="2" PriorityContainerTag="timeddetonator" />
+      <SpawnItemPerk identifier="redwire" MinAmount="8" />
+      <SpawnItemPerk identifier="greenwire" MinAmount="8" />
+      <SpawnItemPerk identifier="blackwire" MinAmount="8" />
+      <SpawnItemPerk identifier="bluewire" MinAmount="8" />
+      <SpawnItemPerk identifier="orangewire" MinAmount="8" />
+      <SpawnItemPerk identifier="screwdriver" MinAmount="4" />
+      <SpawnItemPerk identifier="motiondetector" MinAmount="8" />
+      <SpawnItemPerk identifier="button" MinAmount="8" />
+    </DisembarkPerk>
+    <DisembarkPerk identifier="engineeringincendiumpack" cost="2" sortcategory="Engineering">
+      <SpawnItemPerk identifier="flamer_co" MinAmount="1" perplayer="0.5" />
+      <SpawnItemPerk identifier="incendiumfueltank" MinAmount="3" perplayer="1.5" PriorityContainerTag="flamer" />
+      <SpawnItemPerk identifier="incendiumgrenade" MinAmount="3" perplayer="1.5" />
+    </DisembarkPerk>
+    <DisembarkPerk identifier="engineeringexosuit" cost="2" sortcategory="Engineering">
+      <SpawnItemPerk identifier="exoskeleton4" MinAmount="1" />
+      <SpawnItemPerk identifier="fulguriumbatterycell" MinAmount="2" PriorityContainerTag="exoskeleton4" />
+      <SpawnItemPerk identifier="oxygenitetank" MinAmount="2" PriorityContainerTag="exoskeleton4" />
+    </DisembarkPerk>
+  </Override>
+</DisembarkPerks>

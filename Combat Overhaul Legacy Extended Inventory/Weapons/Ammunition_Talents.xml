@@ -1,0 +1,579 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Talents>
+  <Talent identifier="helm_debufftalent">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="7,4" sheetelementsize="128,128" />
+    <AbilityGroupInterval interval="0.75">
+      <Conditions>
+        <AbilityConditionHasItem tags="tacticalhelmet_cap_upgrade_debuff" requireall="true" />
+      </Conditions>
+      <Abilities>
+        <CharacterAbilityApplyStatusEffectToNonHumans maxdistance="600">
+          <StatusEffects>
+            <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="helmetdebuff" strength="1.0" />
+            </StatusEffect>
+          </StatusEffects>
+        </CharacterAbilityApplyStatusEffectToNonHumans>
+      </Abilities>
+    </AbilityGroupInterval>
+  </Talent>
+  <Talent identifier="helm_bufftalent">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="7,4" sheetelementsize="128,128" />
+    <AbilityGroupInterval interval="1">
+      <Conditions>
+        <AbilityConditionHasItem tags="tacticalhelmet_cap_upgrade_buff" requireall="true" />
+      </Conditions>
+      <Abilities>
+        <CharacterAbilityApplyStatusEffectsToAllies maxdistance="600" allowself="false">
+          <StatusEffects>
+            <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="helmetbuff" strength="1.0" />
+              <Affliction identifier="helmet_vuln" strength="1.0" />
+            </StatusEffect>
+          </StatusEffects>
+        </CharacterAbilityApplyStatusEffectsToAllies>
+      </Abilities>
+    </AbilityGroupInterval>
+  </Talent>
+  <Talent identifier="kill_pill">
+    <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="4,0" sheetelementsize="128,128" />
+    <AbilityGroupEffect abilityeffecttype="OnAttack">
+      <Conditions>
+        <AbilityConditionAttackData weapontype="Turret" />
+      </Conditions>
+      <Abilities>
+        <CharacterAbilityApplyStatusEffects>
+          <StatusEffects>
+            <StatusEffect type="OnAbility" target="This">
+              <Affliction identifier="killpill_limit_hard" strength="9000.0" />
+            </StatusEffect>
+          </StatusEffects>
+        </CharacterAbilityApplyStatusEffects>
+      </Abilities>
+    </AbilityGroupEffect>
+    <AbilityGroupEffect abilityeffecttype="OnKillCharacter" effectdelay="0.2">
+      <Conditions>
+        <AbilityConditionCharacter targettypes="Enemy" />
+        <AbilityConditionHasAffliction afflictionidentifier="killpill_limit" />
+        <AbilityConditionHasAffliction afflictionidentifier="killpill_limit_hard" invert="true" />
+      </Conditions>
+      <Abilities>
+        <CharacterAbilityGivePermanentStat statidentifier="balls" value="1" />
+      </Abilities>
+    </AbilityGroupEffect>
+    <AbilityGroupInterval effectdelay="1" interval="1">
+      <Conditions>
+        <AbilityConditionHasPermanentStat statidentifier="balls" min="1" />
+      </Conditions>
+      <Abilities>
+        <CharacterAbilityApplyStatusEffects>
+          <StatusEffects>
+            <StatusEffect type="OnAbility" target="Character" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="killpill_afl" amount="2" />
+            </StatusEffect>
+          </StatusEffects>
+        </CharacterAbilityApplyStatusEffects>
+        <CharacterAbilityResetPermanentStat statidentifier="balls" />
+      </Abilities>
+    </AbilityGroupInterval>
+    <AbilityGroupInterval>
+      <Abilities>
+        <CharacterAbilityPsychoClown stattype="MovementSpeed" maxvalue="0.25" afflictionidentifier="killpill_afl" />
+        <CharacterAbilityPsychoClown stattype="SwimmingSpeed" maxvalue="0.25" afflictionidentifier="killpill_afl" />
+        <CharacterAbilityPsychoClown stattype="MaximumHealthMultiplier" maxvalue="0.25" afflictionidentifier="killpill_afl" />
+      </Abilities>
+    </AbilityGroupInterval>
+  </Talent>
+  <Talent identifier="stim_dontfall">
+    <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="2,3" sheetelementsize="128,128" />
+    <AbilityGroupInterval>
+      <Conditions>
+        <AbilityConditionAboveVitality invert="true" vitalitypercentage="0" />
+        <AbilityConditionHasAffliction afflictionidentifier="dontfall_afl" />
+      </Conditions>
+      <Abilities>
+        <CharacterAbilityApplyStatusEffects>
+          <StatusEffects>
+            <StatusEffect type="OnAbility" target="Character" setvalue="true">
+              <Affliction identifier="dontfall_buff" amount="2.0" />
+            </StatusEffect>
+            <StatusEffect type="OnAbility" target="Character">
+              <ReduceAffliction identifier="dontfall_afl" strength="6.0" />
+            </StatusEffect>
+          </StatusEffects>
+        </CharacterAbilityApplyStatusEffects>
+      </Abilities>
+    </AbilityGroupInterval>
+  </Talent>
+  <Talent identifier="honketernal">
+    <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="6,7" sheetelementsize="128,128" />
+    <AbilityGroupEffect abilityeffecttype="OnUseRangedWeapon">
+      <Conditions>
+        <AbilityConditionItem tags="eternalhonk" />
+        <!--  <AbilityConditionServerRandom randomchance="0.5" /> -->
+      </Conditions>
+      <Abilities>
+        <CharacterAbilityApplyStatusEffectsToAllies maxdistance="1000" allowself="false">
+          <StatusEffects>
+            <StatusEffect type="OnAbility" target="UseTarget" spawnitemrandomly="true">
+              <SpawnItem identifiers="honk_proxy_drunk" spawnposition="ThisInventory" />
+              <SpawnItem identifiers="honk_proxy_poison" spawnposition="ThisInventory" />
+              <SpawnItem identifiers="honk_proxy_buff" spawnposition="ThisInventory" />
+              <SpawnItem identifiers="honk_proxy_godmode" spawnposition="ThisInventory" />
+              <SpawnItem identifiers="honk_proxy_fire" spawnposition="ThisInventory" />
+              <SpawnItem identifiers="honk_proxy_funny" spawnposition="ThisInventory" />
+              <SpawnItem identifiers="honk_proxy_weakness" spawnposition="ThisInventory" />
+            </StatusEffect>
+          </StatusEffects>
+        </CharacterAbilityApplyStatusEffectsToAllies>
+      </Abilities>
+    </AbilityGroupEffect>
+  </Talent>
+  <Talent identifier="co_dashing">
+    <Description tag="talentdescription.co_dashing" />
+    <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="5,2" sheetelementsize="128,128" />
+    <AbilityGroupInterval>
+      <Conditions>
+        <AbilityConditionInWater />
+        <AbilityConditionHasItem tags="dashsuit" />
+      </Conditions>
+      <Abilities>
+        <CharacterAbilityApplyStatusEffects>
+          <StatusEffects>
+            <StatusEffect type="OnAbility" target="Character">
+              <Affliction identifier="co_dashing_afl" amount="0.7" />
+            </StatusEffect>
+          </StatusEffects>
+        </CharacterAbilityApplyStatusEffects>
+      </Abilities>
+    </AbilityGroupInterval>
+    <AbilityGroupEffect AbilityEffectType="OnRagdoll">
+      <Conditions>
+        <AbilityConditionInWater />
+        <AbilityConditionHasAffliction afflictionidentifier="co_dashing_afl" minimumpercentage="1" />
+        <AbilityConditionHasItem tags="dashsuit" />
+      </Conditions>
+      <Abilities>
+        <CharacterAbilityApplyStatusEffects>
+          <StatusEffects>
+            <StatusEffect type="OnAbility" target="Character" delay="0.05" stackable="false" disabledeltatime="true">
+              <ReduceAffliction identifier="co_dashing_afl" strength="2" />
+              <Affliction identifier="co_dashing_afl_start" amount="1.0" />
+            </StatusEffect>
+          </StatusEffects>
+        </CharacterAbilityApplyStatusEffects>
+      </Abilities>
+    </AbilityGroupEffect>
+    <AbilityGroupInterval>
+      <Conditions>
+        <AbilityConditionInWater />
+        <AbilityConditionHasItem tags="dashsuit" />
+        <AbilityConditionHasAffliction afflictionidentifier="co_dashing_afl_start" />
+      </Conditions>
+      <Abilities>
+        <CharacterAbilityApplyForce maxvelocity="50" force="300" />
+        <CharacterAbilityApplyStatusEffects>
+          <StatusEffects>
+            <StatusEffect type="OnAbility" target="Character">
+              <Sound file="%ModDir%/Sounds/suit_dash1.ogg" range="600" selectionmode="Random" />
+              <Sound file="%ModDir%/Sounds/suit_dash2.ogg" range="600" />
+            </StatusEffect>
+          </StatusEffects>
+        </CharacterAbilityApplyStatusEffects>
+      </Abilities>
+    </AbilityGroupInterval>
+  </Talent>
+  <Talent identifier="slipsuit_stealth">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,4" sheetelementsize="128,128" />
+    <Description tag="talentdescription.slipstealth">
+      <Replace tag="[sec]" value="1" color="gui.green" />
+      <Replace tag="[suit]" value="entityname.slipsuit" color="gui.green" />
+    </Description>
+    <AbilityGroupInterval effectdelay="1">
+      <Conditions>
+        <AbilityConditionHasAffliction afflictionidentifier="co_stealth" minimumpercentage="1.0" />
+      </Conditions>
+      <Abilities>
+        <CharacterAbilityModifyFlag flagtype="IgnoredByEnemyAI" />
+      </Abilities>
+    </AbilityGroupInterval>
+  </Talent>
+  <Talent identifier="omni_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="COL content" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="shotgun_water_unique2" />
+    <AddedRecipe itemidentifier="5.7mm_round_hp" />
+    <AddedRecipe itemidentifier="divingknife_thermal" />
+    <AddedRecipe itemidentifier="divingknife_m" />
+    <AddedRecipe itemidentifier="co_mace" />
+    <AddedRecipe itemidentifier="co_shootunderwater" />
+    <AddedRecipe itemidentifier="44_round" />
+    <AddedRecipe itemidentifier="shotgunshell" />
+    <AddedRecipe itemidentifier="9x39mm_round" />
+    <AddedRecipe itemidentifier="9x39mm_round_hs" />
+    <AddedRecipe itemidentifier="38_round" />
+    <AddedRecipe itemidentifier="5.7mm_round" />
+    <AddedRecipe itemidentifier="45_round" />
+    <AddedRecipe itemidentifier="mg_round" />
+    <AddedRecipe itemidentifier="556_ar_burst" />
+    <AddedRecipe itemidentifier="5.45mm_round" />
+    <AddedRecipe itemidentifier="5.45mm_round_sb" />
+    <AddedRecipe itemidentifier="9mm_round" />
+    <AddedRecipe itemidentifier="7.62mm_round" />
+    <AddedRecipe itemidentifier="7.62mm_round_light" />
+    <AddedRecipe itemidentifier="5.56mm_round" />
+    <AddedRecipe itemidentifier="45_smg_uw" />
+    <AddedRecipe itemidentifier="9mm_smg_blueprint" />
+    <AddedRecipe itemidentifier="7.62mm_round" />
+    <AddedRecipe itemidentifier="7.62mm_round_light" />
+    <AddedRecipe itemidentifier="762_rifle_s" />
+    <AddedRecipe itemidentifier="545_ar_burst" />
+    <AddedRecipe itemidentifier="lasergun_co" />
+    <AddedRecipe itemidentifier="machinegun_alt" />
+    <AddedRecipe itemidentifier="exoskeleton" />
+    <AddedRecipe itemidentifier="762_rifle_s" />
+    <AddedRecipe itemidentifier="45_pistol_uw2" />
+    <AddedRecipe itemidentifier="powersword" />
+    <AddedRecipe itemidentifier="bikehorn_919" />
+    <AddedRecipe itemidentifier="57_pistol_tallent" />
+    <AddedRecipe itemidentifier="5.7mm_round" />
+    <AddedRecipe itemidentifier="5.7mm_round_lb" />
+    <AddedRecipe itemidentifier="38_round" />
+    <AddedRecipe itemidentifier="revolver_38_talent" />
+    <AddedRecipe itemidentifier="44_round_explosive" />
+    <AddedRecipe itemidentifier="38_round_explosive" />
+    <AddedRecipe itemidentifier="45_round_explosive" />
+    <AddedRecipe itemidentifier="revolver_762" />
+    <AddedRecipe itemidentifier="flamer_co" />
+    <AddedRecipe itemidentifier="556_compensator" />
+    <AddedRecipe itemidentifier="545_compensator" />
+    <AddedRecipe itemidentifier="44_compensator" />
+    <AddedRecipe itemidentifier="45_compensator" />
+    <AddedRecipe itemidentifier="9x19_compensator" />
+    <AddedRecipe itemidentifier="57_compensator" />
+    <AddedRecipe itemidentifier="38_compensator" />
+    <AddedRecipe itemidentifier="kurz_compensator" />
+    <AddedRecipe itemidentifier="939_compensator" />
+    <AddedRecipe itemidentifier="pyrogenrifle" />
+    <AddedRecipe itemidentifier="pyrogentank" />
+    <AddedRecipe itemidentifier="depletedfuel" />
+    <AddedRecipe itemidentifier="guidedgrenade" />
+    <AddedRecipe itemidentifier="coilgunammoboxdepletedfuel" />
+    <AddedRecipe itemidentifier="chaingunammobox_depletedfuel" />
+    <AddedRecipe itemidentifier="7.62mm_round_df" />
+    <AddedRecipe itemidentifier="38_round_df" />
+    <AddedRecipe itemidentifier="44_round_df" />
+    <AddedRecipe itemidentifier="9x39mm_round_df" />
+    <AddedRecipe itemidentifier="5.7mm_round_piercing" />
+    <AddedRecipe itemidentifier="co_shotgunslug" />
+    <AddedRecipe itemidentifier="nucleargun_alt" />
+    <AddedRecipe itemidentifier="nucleargun_magazine" />
+    <AddedRecipe itemidentifier="5.56mm_round_homing" />
+    <AddedRecipe itemidentifier="9x39mm_round_homing" />
+    <AddedRecipe itemidentifier="44_round_homing" />
+    <AddedRecipe itemidentifier="assaultriflemagazine_window" />
+    <AddedRecipe itemidentifier="7.62_magazine_window" />
+    <AddedRecipe itemidentifier="38_magazine_window" />
+    <AddedRecipe itemidentifier="smg9mm_magazine_window" />
+    <AddedRecipe itemidentifier="smg45_magazine_window" />
+    <AddedRecipe itemidentifier="5.45mm_magazine_window" />
+    <AddedRecipe itemidentifier="5.56_magazine_glass" />
+    <AddedRecipe itemidentifier="exoskeleton" />
+    <AddedRecipe itemidentifier="exoskeleton2" />
+    <AddedRecipe itemidentifier="proximitymine_50" />
+    <AddedRecipe itemidentifier="proximitymine_50_monster" />
+    <AddedRecipe itemidentifier="proximityminelauncher" />
+    <AddedRecipe itemidentifier="co_iceax" />
+    <AddedRecipe itemidentifier="co_crossbow" />
+    <AddedRecipe itemidentifier="makeshiftarmor" />
+    <AddedRecipe itemidentifier="advancedsyringegun" />
+    <AddedRecipe itemidentifier="carbine_medic" />
+    <AddedRecipe itemidentifier="co_bulletpouch_large" />
+    <AddedRecipe itemidentifier="co_magazinepouch_large" />
+    <AddedRecipe itemidentifier="sturmfaust" />
+    <AddedRecipe itemidentifier="545_carbine" />
+    <AddedRecipe itemidentifier="mg_round_hp" />
+    <AddedRecipe itemidentifier="5.56mm_round_hp" />
+    <AddedRecipe itemidentifier="5.45mm_round_hp" />
+    <AddedRecipe itemidentifier="shotgun_assalt" />
+    <AddedRecipe itemidentifier="stungundartfulgurium" />
+    <AddedRecipe itemidentifier="riotshield" />
+    <AddedRecipe itemidentifier="thermalgoggles" />
+    <AddedRecipe itemidentifier="boardingaxe" />
+    <AddedRecipe itemidentifier="harpooncoilrifle" />
+    <AddedRecipe itemidentifier="bandolier" />
+    <AddedRecipe itemidentifier="shotgunslugexplosive" />
+    <AddedRecipe itemidentifier="45_carbine" />
+    <AddedRecipe itemidentifier="co_riflegrenade" />
+    <AddedRecipe itemidentifier="grenadelauncher_m500" />
+    <AddedRecipe itemidentifier="939_ar_tallent" />
+    <AddedRecipe itemidentifier="shotgun_talent" />
+    <AddedRecipe itemidentifier="rifle_co" />
+    <AddedRecipe itemidentifier="7.62mm_round_incendiary" />
+    <AddedRecipe itemidentifier="5.45mm_round_incendiary" />
+    <AddedRecipe itemidentifier="45_round" />
+    <AddedRecipe itemidentifier="shotgunshell" />
+    <AddedRecipe itemidentifier="38_magazine_extended" />
+    <AddedRecipe itemidentifier="57_magazine_extended" />
+    <AddedRecipe itemidentifier="7.62_magazine_extended" />
+    <AddedRecipe itemidentifier="smg45_magazine_extended" />
+    <AddedRecipe itemidentifier="smg9mm_magazine_extended" />
+    <AddedRecipe itemidentifier="pistol45_magazine_extended" />
+    <AddedRecipe itemidentifier="pistol9mm_magazine_extended" />
+    <AddedRecipe itemidentifier="9x39_magazine_extended" />
+    <AddedRecipe itemidentifier="5.45mm_magazine_extended" />
+    <AddedRecipe itemidentifier="5.56_magazine_extended" />
+    <AddedRecipe itemidentifier="45_round_rifle" />
+    <AddedRecipe itemidentifier="sturmfaustrocket_cluster" />
+    <AddedRecipe itemidentifier="sturmfaustrocket_grapeshot" />
+    <AddedRecipe itemidentifier="sturmfaustrocket_heat" />
+    <AddedRecipe itemidentifier="sturmfaustrocket" />
+    <AddedRecipe itemidentifier="slipsuit" />
+    <AddedRecipe itemidentifier="shotgun_db_hook" />
+    <AddedRecipe itemidentifier="shotgunslugfixfoam" />
+    <AddedRecipe itemidentifier="40mmgrenadeguided" />
+    <AddedRecipe itemidentifier="40mmchemgrenade" />
+    <AddedRecipe itemidentifier="chemgrenade" />
+    <AddedRecipe itemidentifier="44_round_sg" />
+    <AddedRecipe itemidentifier="40mmnuke" />
+    <AddedRecipe itemidentifier="exoskeleton5" />
+    <AddedRecipe itemidentifier="howdah_44" />
+    <AddedRecipe itemidentifier="57_pistol_blueprint" />
+    <AddedRecipe itemidentifier="rifle_machinegun" />
+    <AddedRecipe itemidentifier="mg_round_ripper" />
+    <AddedRecipe itemidentifier="5.56mm_round_df" />
+    <AddedRecipe itemidentifier="5.56_magazine_glass" />
+    <AddedRecipe itemidentifier="9x39_magazine_window" />
+    <AddedRecipe itemidentifier="co_physalloy" />
+    <AddedRecipe itemidentifier="co_shotgunslug_acid" />
+    <AddedRecipe itemidentifier="necroacidsyringe" />
+    <AddedRecipe itemidentifier="9mm_round_acid" />
+    <AddedRecipe itemidentifier="45_round_acid" />
+    <AddedRecipe itemidentifier="38_round_acid" />
+    <AddedRecipe itemidentifier="44_round_acid" />
+    <AddedRecipe itemidentifier="5.45mm_round_acid" />
+    <AddedRecipe itemidentifier="5.56mm_round_acid" />
+    <AddedRecipe itemidentifier="7.62mm_round_acid" />
+    <AddedRecipe itemidentifier="5.7mm_round_acid" />
+    <AddedRecipe itemidentifier="mg_round_acid" />
+    <AddedRecipe itemidentifier="9x39mm_round_acid" />
+    <AddedRecipe itemidentifier="co_shotgunslug_acid" />
+    <AddedRecipe itemidentifier="alienspear" />
+    <AddedRecipe itemidentifier="dontfallstim" />
+    <AddedRecipe itemidentifier="sulphuricacidsyringe" />
+    <AddedRecipe itemidentifier="europabrew" />
+    <AddedRecipe itemidentifier="incendiumgrenade" />
+    <AddedRecipe itemidentifier="ic4block" />
+    <AddedRecipe itemidentifier="divingknifehardened" />
+    <AddedRecipe itemidentifier="co_homingrailgunshell" />
+    <AddedRecipe itemidentifier="40mmgrenadeincendiary_co" />
+    <AddedRecipe itemidentifier="acidrailgunshell" />
+    <AddedRecipe itemidentifier="chemicalammobox" />
+    <AddedRecipe itemidentifier="incendiaryammobox" />
+    <AddedRecipe itemidentifier="co_airgunround_incendiary" />
+    <AddedRecipe itemidentifier="5.56_magazine_window" />
+    <AddedRecipe itemidentifier="9mm_round_hs" />
+    <AddedRecipe itemidentifier="makeshiftrailgunshellrack" />
+    <AddedRecipe itemidentifier="makeshiftammoboxshelf" />
+    <AddedRecipe itemidentifier="co_electromedicgun" />
+  </Talent>
+  <Talent identifier="co_physalloy_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.co_physalloy" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="co_physalloy" />
+  </Talent>
+  <Talent identifier="melee_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.co_mace, entityname.divingknife_m, entityname.divingknife_thermal" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="divingknife_thermal" />
+    <AddedRecipe itemidentifier="divingknife_m" />
+    <AddedRecipe itemidentifier="co_mace" />
+  </Talent>
+  <Talent identifier="cps_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.co_shootunderwater" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="co_shootunderwater" />
+  </Talent>
+  <Talent identifier="44_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.44_round" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="44_round" />
+    <AddedRecipe itemidentifier="44_round_sg" />
+  </Talent>
+  <Talent identifier="12_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.shotgunshell" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="shotgunshell" />
+  </Talent>
+  <Talent identifier="939_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.9x39mm_round, entityname.9x39mm_round_hs" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="9x39mm_round" />
+    <AddedRecipe itemidentifier="9x39mm_round_hs" />
+  </Talent>
+  <Talent identifier="38_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.38_round" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="38_round" />
+  </Talent>
+  <Talent identifier="57_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.5.7mm_round" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="5.7mm_round" />
+  </Talent>
+  <Talent identifier="45_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.45_round" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="45_round" />
+  </Talent>
+  <Talent identifier="kurz_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.mg_round" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="mg_round" />
+  </Talent>
+  <Talent identifier="ar556_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.556_ar_burst" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="556_ar_burst" />
+  </Talent>
+  <Talent identifier="5.45_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.5.45mm_round, entityname.5.45mm_round_sb" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="5.45mm_round" />
+    <AddedRecipe itemidentifier="5.45mm_round_sb" />
+  </Talent>
+  <Talent identifier="Improvised_Explosives" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.molotovcoctail, entityname.dirtybomb, entityname.40mmnuke" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="molotovcoctail" />
+    <AddedRecipe itemidentifier="dirtybomb" />
+    <AddedRecipe itemidentifier="40mmnuke" />
+  </Talent>
+  <Talent identifier="9x19_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.9mm_round" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="9mm_round" />
+  </Talent>
+  <Talent identifier="556_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.5.56mm_round" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="5.56mm_round" />
+  </Talent>
+  <Talent identifier="pdw_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.45_smg_uw" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="45_smg_uw" />
+  </Talent>
+  <Talent identifier="pdw9_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.9mm_smg_blueprint" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="9mm_smg_blueprint" />
+  </Talent>
+  <Talent identifier="762_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.7.62mm_round, entityname.7.62mm_round_light" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="7.62mm_round" />
+    <AddedRecipe itemidentifier="7.62mm_round_light" />
+  </Talent>
+  <Talent identifier="rifle_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.762_rifle_s" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="762_rifle_s" />
+  </Talent>
+  <Talent identifier="shotgun_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.shotgun_water_unique2" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="shotgun_water_unique2" />
+  </Talent>
+  <Talent identifier="pistol57_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.57_pistol_blueprint" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="57_pistol_blueprint" />
+  </Talent>
+  <Talent identifier="pistol_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.45_pistol_uw2" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="45_pistol_uw2" />
+  </Talent>
+  <Talent identifier="exo_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.exoskeleton" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="exoskeleton" />
+  </Talent>
+  <Talent identifier="mg_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.machinegun_alt" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="machinegun_alt" />
+  </Talent>
+  <Talent identifier="rifle_machinegun_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.rifle_machinegun" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="rifle_machinegun" />
+  </Talent>
+  <Talent identifier="laser_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.lasergun_co" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="lasergun_co" />
+  </Talent>
+  <Talent identifier="ak_craft" name="">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="entityname.545_ar_burst" color="gui.orange" />
+    </Description>
+    <AddedRecipe itemidentifier="545_ar_burst" />
+  </Talent>
+</Talents>

@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="English" nowhitespace="false" translatedname="English">
+  <Override>
+    <orderoptions.loaditems>Recharge battery cells, Refill oxygen tanks, Reload ammo, Weapon Ammo</orderoptions.loaditems>
+  </Override>
+  <ordername.restandrecover>Rest and Recover</ordername.restandrecover>
+  <orderdialog.restandrecover>[name], rest for bit.</orderdialog.restandrecover>
+  <orderdialog.restandrecover>[name], you should rest in bed right now!</orderdialog.restandrecover>
+  <orderdialogself.restandrecover>I'll rest for a time being.</orderdialogself.restandrecover>
+  <orderdialog.loaditems.weaponammo>[name], make sure the handheld weapons don't run out of ammo!</orderdialog.loaditems.weaponammo>
+  <orderdialog.loaditems.weaponammo>[name], load ammo for the handheld weapons!</orderdialog.loaditems.weaponammo>
+  <orderdialogself.loaditems.weaponammo>I'll load ammo for the handheld weapons.</orderdialogself.loaditems.weaponammo>
+  <EventText.explosivemishap2.securitycheck>A security guard signals you to stop. "Hey you, what was that explosion? Did you see what happened?"</EventText.explosivemishap2.securitycheck>
+  <EventText.explosivemishap2.didntseeanything>Nope, not at all.</EventText.explosivemishap2.didntseeanything>
+  <EventText.explosivemishap2.noticedweapon>The guard notices the weapon. "I've got a suspect carrying an unidentified energy device!"</EventText.explosivemishap2.noticedweapon>
+  <EventText.explosivemishap2.noweapon>"What a mess..." The guard calls over the radio: "We need viscera cleanup detail over here."</EventText.explosivemishap2.noweapon>
+  <EventText.explosivemishap2.c1>You hear two scientists talking nearby. “…so I just hold down this button?”</EventText.explosivemishap2.c1>
+  <EventText.explosivemishap2.o1>Listen.</EventText.explosivemishap2.o1>
+  <EventText.explosivemishap2.o1.o1.o1>What is that sound?</EventText.explosivemishap2.o1.o1.o1>
+  <EventText.explosivemishap2.o1.o1.o1.c1>Something just exploded!</EventText.explosivemishap2.o1.o1.o1.c1>
+  <EventText.explosivemishap2.o1.c1>A low humming voice can be heard in the background, like an old-timey vacuum cleaner. “Basically. Though you should be careful not to overheat it.”</EventText.explosivemishap2.o1.c1>
+  <EventText.explosivemishap2.o1.o1.c1>“Overheat?” The humming noise grows louder and louder, increasing in pitch.</EventText.explosivemishap2.o1.o1.c1>
+  <EventText.explosivemishap2.o1.o1.o1.o1>Look inside.</EventText.explosivemishap2.o1.o1.o1.o1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.c1>It looks as if a bomb had gone off inside the laboratory. Expensive instruments are strewn broken on the floor and the once-white walls are decorated with streaks of dark red and pieces of brain matter. Two smoking corpses lie on the floor, along with an energy device of some kind. Someone nearby is yelling for a security guard.</EventText.explosivemishap2.o1.o1.o1.o1.c1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1>Examine the device before security gets here.</EventText.explosivemishap2.o1.o1.o1.o1.o1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.c1>The device is made of black metallic material and is heavy to hold. There is a handle that your hand fits into, and a button that lies directly under your index finger.</EventText.explosivemishap2.o1.o1.o1.o1.o1.c1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.o1>Pull the trigger.</EventText.explosivemishap2.o1.o1.o1.o1.o1.o1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.c1>Nothing happens. It seems if this item indeed is the cause of the mess here, it has run dry of its destructive power.</EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.c1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1>Look for anything else useful in the lab.</EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.c1>You find a weird battery that fits into a slot on the underside of the device. You hear footsteps approaching. If you want to keep the device for yourself, it's time to bounce.</EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.c1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.o1>Hightail it.</EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.o1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.o2>Surrender the weapon to the authorities.</EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.o2>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.o2.c1>Security is happy to take the dangerous device off your hands. They promise to put in a good word for you in the office.</EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.o2.c1>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.c2>You find nothing. You decide to hold on to the device and leave before security gets here.</EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.c2>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o2>Hightail it.</EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o2>
+  <EventText.explosivemishap2.o1.o1.o1.o1.o2>Leave.</EventText.explosivemishap2.o1.o1.o1.o1.o2>
+  <missionname.abandonedoutpostrebels>Supress The Rebellion</missionname.abandonedoutpostrebels>
+  <missiondescription.abandonedoutpostrebels>Contact with [location1] was recently lost, and it's suspected to have been taken over by rebels. Destroy the outpost's reactor to drive away any rebellion forces and ensure they don't return.</missiondescription.abandonedoutpostrebels>
+  <missionsuccess.abandonedoutpostrebels>The squatters were driven away from the outpost successfully.</missionsuccess.abandonedoutpostrebels>
+  <missionfailure.abandonedoutpostrebels>Destroying the outpost's reactor failed.</missionfailure.abandonedoutpostrebels>
+  <missionheader0.abandonedoutpostrebels>Reactor destroyed</missionheader0.abandonedoutpostrebels>
+  <missionmessage0.abandonedoutpostrebels>The reactor has been destroyed. This should make sure rebel forces won't try to take over the outpost again. Undock from the outpost to complete the mission.</missionmessage0.abandonedoutpostrebels>
+  <missionname.abandonedoutpostmercenaries>Outlaws Mercenaries</missionname.abandonedoutpostmercenaries>
+  <missiondescription.abandonedoutpostmercenaries>Contact with [location1] was recently lost, and it's suspected to have been taken over by illegal mercenary organization. Destroy the outpost's reactor to drive away any outlaws and ensure they don't return.</missiondescription.abandonedoutpostmercenaries>
+  <missionsuccess.abandonedoutpostmercenaries>The squatters were driven away from the outpost successfully.</missionsuccess.abandonedoutpostmercenaries>
+  <missionfailure.abandonedoutpostmercenaries>Destroying the outpost's reactor failed.</missionfailure.abandonedoutpostmercenaries>
+  <missionheader0.abandonedoutpostmercenaries>Reactor destroyed</missionheader0.abandonedoutpostmercenaries>
+  <missionmessage0.abandonedoutpostmercenaries>The reactor has been destroyed. This should make mercenaries won't try to take over the outpost again. Undock from the outpost to complete the mission.</missionmessage0.abandonedoutpostmercenaries>
+  <missionname.abandonedoutpostpirate>Disembarked Pirate Crew</missionname.abandonedoutpostpirate>
+  <missiondescription.abandonedoutpostpirate>Contact with [location1] was recently lost, and it's suspected to have been taken over by pirate crew who made it their temporary base of operations. Kill the pirate captain to disorganize their criminal activities. </missiondescription.abandonedoutpostpirate>
+  <missionsuccess.abandonedoutpostpirate>The pirates were driven away from the outpost successfully.</missionsuccess.abandonedoutpostpirate>
+  <missionfailure.abandonedoutpostpirate>Destroying the outpost's reactor failed.</missionfailure.abandonedoutpostpirate>
+  <missionheader0.abandonedoutpostpirate>Pirate Captain Killed</missionheader0.abandonedoutpostpirate>
+  <missionmessage0.abandonedoutpostpirate>Pirate captain has been eliminated. Now the remains of his gang will kill eachother for the vacant leader position. Undock from the outpost to complete the mission.</missionmessage0.abandonedoutpostpirate>
+  <missionname.abandonedoutpostmarines>Renegade Marines</missionname.abandonedoutpostmarines>
+  <missiondescription.abandonedoutpostmarines>Contact with [location1] was recently lost, and it's suspected to have been taken over by ex-coalition military who made it their temporary base of operations. Destroy the outpost's reactor to drive away the crew and ensure they don't return.</missiondescription.abandonedoutpostmarines>
+  <missionsuccess.abandonedoutpostmarines>The rogues were driven away from the outpost successfully.</missionsuccess.abandonedoutpostmarines>
+  <missionfailure.abandonedoutpostmarines>Destroying the outpost's reactor failed.</missionfailure.abandonedoutpostmarines>
+  <missionheader0.abandonedoutpostmarines>Reactor destroyed</missionheader0.abandonedoutpostmarines>
+  <missionmessage0.abandonedoutpostmarines>The reactor has been destroyed. This should make sure renegades won't try to take over the outpost again. Undock from the outpost to complete the mission.</missionmessage0.abandonedoutpostmarines>
+</infotexts>

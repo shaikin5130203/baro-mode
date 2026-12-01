@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Charactervariant inherit="Human_target" speciesname="Human_target_heavy" speciestranslationoverride="Human">
+  <inventory arrowslot="9" slots="Card, Headset, Head, InnerClothes, OuterClothes, LeftHand, RightHand, Bag, Any, Any, Any, Any, Any, Any, Any, Any, Any, Any, HealthInterface, 16384, 32768, 65536, 131072, 262144">
+    <Item identifier="militaryclothes_noninteractable" slot="InnerClothes" />
+    <Item identifier="bodyarmor_m_upgrade_coverage" slot="OuterClothes" />
+    <Item identifier="tacticalhelmet" slot="Head" />
+  </inventory>
+</Charactervariant>

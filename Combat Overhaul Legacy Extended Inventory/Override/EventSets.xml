@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Randomevents>
+  <!--EVENT SETS-->
+  <EventSet identifier="outpostevents_col" leveltype="outpost" locationtype="outpost,city,research,military,mine" additive="true" selectalways="true" allowatstart="true" minleveldifficulty="0" maxleveldifficulty="80" chooserandom="false" ignorecooldown="true">
+    <!-- Events specific to research outposts -->
+    <EventSet identifier="outpostevent.research.randomevents" minleveldifficulty="50" maxleveldifficulty="80" locationtype="research" allowatstart="true" chooserandom="true" onceperoutpost="true">
+      <!-- 50% chance of getting a research-specific event (TODO: increase if/when we have more of these available?) -->
+      <ScriptedEvent identifier="explosivemishap2" commonness="100" probability="0.2" />
+    </EventSet>
+    <!-- Events specific to research outposts -->
+    <EventSet identifier="outpostevent.research.randomevents_col" minleveldifficulty="0" maxleveldifficulty="80" locationtype="research" allowatstart="true" chooserandom="true" onceperoutpost="true">
+      <!-- 50% chance of getting a research-specific event (TODO: increase if/when we have more of these available?) -->
+      <ScriptedEvent identifier="explosivemishap2" commonness="100" probability="0.4" />
+    </EventSet>
+    <EventSet identifier="outpostevents.any.optionalmodules_col" minleveldifficulty="0" maxleveldifficulty="80" allowatstart="true" chooserandom="false" onceperoutpost="true">
+      <EventSet identifier="engineeringstorage" minleveldifficulty="0" maxleveldifficulty="80" allowatstart="true" chooserandom="true" onceperoutpost="true">
+        <ScriptedEvent identifier="malfunctioningdefensebot2" commonness="100" probability="0.4" />
+      </EventSet>
+    </EventSet>
+  </EventSet>
+</Randomevents>

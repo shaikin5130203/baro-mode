@@ -1,0 +1,1788 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <Item name="" description="" identifier="57_pistol_blueprint" category="weapon" subcategory="57_firearms" cargocontaineridentifier="metalcrate" tags="smallitem,pistolitem,weapon,mountableweapon,gun,pistolitem,gunsmith,pdw,57_gun,57_weapon,flashlight_weapon" Scale="0.45" impactsoundtag="smallwepimpact">
+    <Price baseprice="415" soldeverywhere="false" buyingpricemultiplier="3.5" minleveldifficulty="35">
+      <Price storeidentifier="merchantoutpost" multiplier="1.2" sold="false" />
+      <Price storeidentifier="merchantcity" multiplier="1.25" sold="false" />
+      <Price storeidentifier="merchantresearch" multiplier="1.25" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="0.9" sold="false" />
+      <Price storeidentifier="merchantmine" multiplier="1.25" sold="false" />
+      <Price storeidentifier="merchantmilitary" multiplier="0.85" sold="false" />
+    </Price>
+    <PreferredContainer primary="armcab" />
+    <PreferredContainer secondary="secarmcab" />
+    <PreferredContainer primary="weaponholder" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="wreckarmcab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <PreferredContainer primary="wreckstoragecab" minamount="0" maxamount="1" spawnprobability="0.01" />
+    <Deconstruct time="10">
+      <Item identifier="titanium" />
+      <Item identifier="plastic" />
+      <Item identifier="iron" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="milfabricator" requiredtime="20" requiresrecipe="true">
+      <RequiredSkill identifier="weapons" level="50" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+      <RequiredItem identifier="plastic" />
+      <RequiredItem identifier="ballisticfiber" />
+      <RequiredItem identifier="steel" />
+      <RequiredItem identifier="pistolbarrel" />
+      <RequiredItem identifier="triggerassembly" />
+    </Fabricate>
+    <GreaterComponent TimeFrame="0" MaxOutputLength="0" />
+    <Fabricate suitablefabricators="weaponry_arsenal" requiredtime="0" />
+    <Sprite texture="%ModDir%/CO_spritelist_anims2.png" sourcerect="30,334,90,50" depth="0.55" origin="0.5,0.5" scale="0.45" />
+    <BrokenSprite texture="%ModDir%/CO_spritelist_anims2.png" sourcerect="16,396,104,50" depth="0.55" scale="0.45" origin="0.55,0.5" maxcondition="98" />
+    <Body width="72" height="40" density="50" />
+    <Holdable slots="Any,RightHand" controlpose="true" aimpos="64,12" holdpos="0,0" handle1="-20,-8" handle2="-20,-10" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnActive" targettype="This" targetitemcomponent="CustomInterface" drawhudwhenequipped="false" stackable="false" setvalue="true">
+        <RequiredItem tags="attachment_light" type="Contained" RequireEmpty="true" TargetSlot="1" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="This" targetitemcomponent="CustomInterface" drawhudwhenequipped="true" stackable="false" setvalue="true">
+        <RequiredItem items="attachment_light" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" targettype="This" target="this" tags="provocativetohumanai" duration="0.1" setvalue="true" stackable="false">
+        <RequiredItem items="57_suppressor" type="Contained" RequireEmpty="true" TargetSlot="2" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="This" barrelpos="74,7" stackable="false" setvalue="true">
+        <Conditional HasStatusTag="suppressed" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="This" barrelpos="32,7" stackable="false" setvalue="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Conditional HasStatusTag="neq extended" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" targettype="This" target="this" tags="suppressed" duration="0.05" setvalue="true">
+        <RequiredItem items="57_suppressor" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" targettype="This" target="this" tags="compensated" duration="0.05" setvalue="true">
+        <RequiredItem items="57_compensator" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="this" showtexts="false" disabledeltatime="true" setvalue="true" conditional="or">
+        <Conditional hasstatustag="neq medical" />
+        <Conditional hasstatustag="worn" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="this" showtexts="true" disabledeltatime="true" setvalue="true" comparison="AND">
+        <Conditional hasstatustag="medical" />
+        <RequiredItems items="medscanner_t" type="Contained" />
+        <Conditional hasstatustag="neq worn" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" targettype="Contained" target="Contained" tags="medattached" duration="0.05" stackable="false" />
+      <StatusEffect type="OnSecondaryUse" targettype="This" target="this" tags="extended" barrelpos="70,7" duration="0.05" setvalue="true">
+        <RequiredItem items="57_extender" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="Contained,This" tags="rad_mag" duration="0.05" setvalue="true">
+        <RequiredItems items="radiationattachment" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="Contained,This" tags="emp_mag" duration="0.05" setvalue="true">
+        <RequiredItems items="empattachment" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="Character,This" disabledeltatime="true" targetlimb="head" setvalue="true">
+        <Affliction identifier="crit" amount="1" />
+        <RequiredItems items="critattachment" type="Contained" />
+        <GiveTalentInfo talentidentifiers="critboosted" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="Character,This" SpeedMultiplier="0.75" setvalue="true" disabledeltatime="true" stackable="false">
+        <Conditional HasStatusTag="neq laser" TargetItemComponent="Holdable" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" tags="firin" duration="0.05" stackable="false" setvalue="true">
+        <Conditional IsBot="false" targetcontainer="true" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="This" reloadtimer="0.1" setvalue="true" stackable="false" disabledeltatime="true">
+        <Conditional HasStatusTag="firin" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="This" reloadtimer="0.0" setvalue="true" disabledeltatime="true" comparison="and">
+        <Conditional HasStatusTag="neq firin" />
+        <Conditional HasStatusTag="neq cantfire" />
+        <Conditional IsBot="false" targetcontainer="true" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="This" timeframe="1" stackable="false" setvalue="true">
+        <RequiredItem tags="57_magazine" type="Contained" RequireEmpty="true" TargetSlot="0" />
+      </StatusEffect>
+    </Holdable>
+    <SkillRequirementHint identifier="weapons" level="55" />
+    <StatusHUD drawhudwhenequipped="true" range="2700" thermalgoggles="false" showdeadcharacters="false" showtexts="false" overlaycolor="0,0,0,0" />
+    <RangedWeapon reload="0.28" barrelpos="28,2" spread="5" weapondamagemodifier="0.9" unskilledspread="10" DualWieldAccuracyPenalty="5" combatPriority="59" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <StatusEffect type="OnUse" target="This" tags="cantfire" duration="0.28" stackable="false" setvalue="true">
+        <Conditional IsBot="false" targetcontainer="true" />
+      </StatusEffect>
+      <StatusEffect type="Always" oneshot="true" target="This" noninteractable="False" TimeFrame="0" MaxOutputLength="0" aimpos="64,12" holdpos="0,0" handle1="-20,-8" handle2="-20,-10" aimangle="0" holdangle="0" setvalue="true" comparison="and" allowwhenbroken="true" />
+      <StatusEffect type="Always" oneshot="true" target="Contained" noninteractable="False" setvalue="true" comparison="and" allowwhenbroken="true" disableineditor="true" />
+      <StatusEffect type="OnUse" target="This" stackable="false" disabledeltatime="true" forceplaysounds="true">
+        <Sound file="%ModDir%/Sounds/57_pistol_blueprint1.ogg" type="OnUse" volume="1.2" range="3000" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/57_pistol_blueprint2.ogg" type="OnUse" volume="1.2" range="3000" />
+        <ParticleEmitter particle="impactfirearm" particleamount="1" velocitymin="60" velocitymax="90" scalemultiplier="10.0,8.0" colormultiplier="255,255,100,100" distancemin="20" distancemax="20" copyentityangle="true" anglemin="3" anglemax="3" />
+        <ParticleEmitter particle="GlowDot_co" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="15,15" colormultiplier="215,215,215,115" distancemin="35" distancemax="35" copyentityangle="true" anglemin="3" anglemax="3" />
+        <ParticleEmitter particle="muzzleflash" particleamount="1" velocitymin="10" velocitymax="10" distancemin="20" distancemax="20" colormultiplier="215,180,180,100" copyentityangle="true" anglemin="3" anglemax="3" scalemultiplier="1.5,1.75" />
+        <ParticleEmitter particle="swirlysmoke_co" particleamount="1" velocitymin="10" velocitymax="10" distancemin="20" distancemax="20" colormultiplier="215,180,180,135" copyentityangle="true" anglemin="-8" anglemax="4" scalemultiplier="1,1" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" OnlyInside="True" disabledeltatime="true" forceplaysounds="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_distant1.ogg" type="OnUse" range="8200" volume="2.5" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_distant2.ogg" type="OnUse" range="8200" volume="2.5" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_distant3.ogg" type="OnUse" range="8200" volume="2.5" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" OnlyInside="True" disabledeltatime="true" forceplaysounds="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_close1.ogg" type="OnUse" range="2000" volume="1.65" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_close2.ogg" type="OnUse" range="2000" volume="1.65" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_close3.ogg" type="OnUse" range="2000" volume="1.65" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" OnlyOutside="True" disabledeltatime="true" forceplaysounds="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Sound file="%ModDir%/Sounds/uw_bass_rifle1.ogg" type="OnUse" range="2000" volume="1.5" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/uw_bass_rifle2.ogg" type="OnUse" range="2000" volume="1.5" />
+        <Sound file="%ModDir%/Sounds/uw_bass_rifle3.ogg" type="OnUse" range="2000" volume="1.5" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" disabledeltatime="true" forceplaysounds="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Conditional HasStatusTag="neq extended" />
+        <ParticleEmitter particle="muzzleflash_co" particleamount="1" velocitymin="10" velocitymax="90" distancemin="20" distancemax="20" colormultiplier="200,200,130,105" copyentityangle="true" anglemin="3" anglemax="3" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" disabledeltatime="true" forceplaysounds="true">
+        <Sound file="%ModDir%/Sounds/57_pistol_blueprint_sil.ogg" range="1100" volume="0.8" />
+        <Conditional HasStatusTag="suppressed" />
+        <ParticleEmitter particle="steam" particleamount="2" velocitymin="10" velocitymax="60" scalemultiplier="0.6,0.5" distancemin="40" distancemax="40" copyentityangle="true" anglemin="-2" anglemax="2" colormultiplier="200,200,200,250" />
+      </StatusEffect>
+      <ParticleEmitter particle="bubbles" particleamount="6" velocitymin="20" velocitymax="110" anglemin="-15" anglemax="45" scalemultiplier="0.5,0.2" />
+      <StatusEffect type="OnUse" target="this" aimangle="0" setvalue="true" delay="0.25" disabledeltatime="true" />
+      <RequiredItems items="57_ammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="55" />
+      <StatusEffect type="OnUse" target="contained">
+        <Use />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" aimangle="14" setvalue="true" disabledeltatime="true" comparison="and">
+        <Conditional skillrequirement="true" weapons="lte 55" targetcontainer="true" />
+        <Conditional des15_effect="lte 0" targetcontainer="true" />
+        <Explosion range="150.0" force="1.7" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="0.0" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" aimangle="8" setvalue="true" disabledeltatime="true" conditional="or">
+        <Conditional skillrequirement="true" weapons="gt 55" targetcontainer="true" />
+        <Conditional des15_effect="gt 0" targetcontainer="true" />
+        <Explosion range="150.0" force="0.92" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="0.0" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This,Contained" timeframe="0" setvalue="true" stackable="false" delay="0.15" comparison="and" checkconditionalalways="true">
+        <RequiredItems items="5.7mm_round" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" Condition="100" stackable="false" delay="0.225" SetValue="true" />
+      <StatusEffect type="OnUse" target="this" Condition="95" timeframe="1" stackable="false" SetValue="true" />
+      <StatusEffect type="OnUse" target="this" tags="nrecoil" duration="0.28" stackable="false" setvalue="true" disabledeltatime="true" />
+      <StatusEffect type="Always" target="this" spread="-1" unskilledspread="-1" stackable="true" disabledeltatime="true" setvalue="false" comparison="AND" interval="0.05">
+        <Conditional Spread="gt 5" />
+        <Conditional HasStatusTag="neq extended" />
+        <Conditional HasStatusTag="neq nrecoil" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="this" spread="-1" unskilledspread="-1" stackable="true" disabledeltatime="true" setvalue="false" comparison="AND" interval="0.05">
+        <Conditional Spread="gt 3" />
+        <Conditional HasStatusTag="extended" />
+        <Conditional HasStatusTag="neq nrecoil" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" spread="4" unskilledspread="4" stackable="true" setvalue="false" disabledeltatime="true" comparison="and">
+        <Conditional Spread="lt 40" />
+        <Conditional HasStatusTag="neq compensated" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" spread="3" unskilledspread="3" stackable="true" setvalue="false" disabledeltatime="true" comparison="and">
+        <Conditional Spread="lt 30" />
+        <Conditional HasStatusTag="compensated" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="this" spread="0.25" unskilledspread="0.25" stackable="true" disabledeltatime="true" setvalue="false" comparison="AND" interval="0.1">
+        <Conditional Spread="lt 5" />
+        <Conditional HasStatusTag="neq extended" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This">
+        <Explosion range="620" structuredamage="0" itemdamage="0" smoke="false" flames="false" force="0" sparks="false" shockwave="false" underwaterbubble="false" camerashake="15" flash="false" playtinnitus="false">
+          <Affliction identifier="gunshotconcussion" strength="12" />
+        </Explosion>
+        <Conditional HasStatusTag="neq suppressed" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This">
+        <Explosion range="620" structuredamage="0" itemdamage="0" smoke="false" flames="false" force="0" sparks="false" shockwave="false" underwaterbubble="false" camerashake="15" flash="false" playtinnitus="false"></Explosion>
+        <Conditional HasStatusTag="suppressed" />
+      </StatusEffect>
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="false" showcontainedstateindicator="false" autofill="true" containedspritedepths="0.551">
+      <Containable items="57_magazine" hide="false" ExcludeBroken="false" itempos="-9,-2">
+        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional Timeframe="gt 0" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="1.5" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional Timeframe="0" />
+        </StatusEffect>
+        <!-- hide and show magazines -->
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,0" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,255" delay="0.85" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
+        </StatusEffect>
+        <!-- lock the magazine to awoid spamming -->
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true" delay="0.01"></StatusEffect>
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+        <!-- spawn proxy item for the second arm-->
+        <StatusEffect type="OnInserted" target="This" setvalue="true" comparison="and" delay="0.1">
+          <SpawnItem identifiers="animatedarm_pilot_reload" spawnposition="SameInventory" count="1" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="0" targetcontainer="true" />
+        </StatusEffect>
+        <!-- spawn proxy item for the second arm (version for the full reload)-->
+        <StatusEffect type="OnInserted" target="This" setvalue="true" comparison="and" delay="0.1">
+          <SpawnItem identifiers="animatedarm_pilot_reload_long" spawnposition="SameInventory" count="1" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional animsucc="0" targetcontainer="true" />
+          <Conditional Timeframe="gt 0" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" forceplaysounds="true" target="This" delay="0.75" stackable="false" disabledeltatime="true" comparison="and">
+          <Sound file="%ModDir%/Sounds/magin_57.ogg" range="300" loop="false" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional animsucc="0" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" forceplaysounds="true" delay="0.1" target="This" stackable="false" disabledeltatime="true" comparison="and">
+          <Sound file="%ModDir%/Sounds/magin_57.ogg" range="300" loop="false" />
+          <Conditional IsActive="false" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <!-- prep pose hands free  -->
+        <StatusEffect type="OnInserted" target="This" aimpos="55,4" holdpos="55,-2" aimangle="10" holdangle="10" stackable="false" setvalue="true" disabledeltatime="true" comparison="and">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional animsucc="0" targetcontainer="true" />
+        </StatusEffect>
+        <!-- prep pose one-handed -->
+        <StatusEffect type="OnInserted" target="This" aimpos="35,2" holdpos="35,-4" aimangle="15" holdangle="15" stackable="false" setvalue="true" disabledeltatime="true" comparison="and">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+        </StatusEffect>
+        <!-- one-handed short -->
+        <StatusEffect type="OnInserted" target="This" aimpos="35,-12" holdpos="35,-18" aimangle="15" holdangle="15" stackable="false" setvalue="true" disabledeltatime="true" delay="0.25" comparison="and">
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="25,-19" holdpos="25,-25" aimangle="5" holdangle="5" stackable="false" setvalue="true" disabledeltatime="true" delay="0.5" comparison="and">
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="25,-29" holdpos="25,-35" aimangle="8" holdangle="8" stackable="false" setvalue="true" disabledeltatime="true" delay="0.75" comparison="and" forceplaysounds="true">
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Sound file="%ModDir%/Sounds/magin_57.ogg" range="300" loop="false" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="25,-19" holdpos="25,-25" aimangle="5" holdangle="5" stackable="false" setvalue="true" disabledeltatime="true" delay="1" comparison="and">
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="64,12" holdpos="0,0" aimangle="0" holdangle="0" stackable="false" setvalue="true" disabledeltatime="true" delay="1.25" comparison="and">
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <!-- one-handed long -->
+        <StatusEffect type="OnInserted" target="This" aimpos="35,-12" holdpos="32,-18" aimangle="15" holdangle="15" stackable="false" setvalue="true" disabledeltatime="true" delay="0.25" comparison="and">
+          <Conditional Timeframe="gt 0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="25,-19" holdpos="20,-25" aimangle="5" holdangle="5" stackable="false" setvalue="true" disabledeltatime="true" delay="0.5" comparison="and">
+          <Conditional Timeframe="gt 0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="25,-29" holdpos="20,-40" aimangle="8" holdangle="8" stackable="false" setvalue="true" disabledeltatime="true" delay="0.75" comparison="and" forceplaysounds="true">
+          <Conditional Timeframe="gt 0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Sound file="%ModDir%/Sounds/magin_57.ogg" range="300" loop="false" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="25,-19" holdpos="20,-25" aimangle="5" holdangle="5" stackable="false" setvalue="true" disabledeltatime="true" delay="1" comparison="and">
+          <Conditional Timeframe="gt 0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="5,-19" holdpos="10,-25" aimangle="-40" holdangle="5" stackable="false" setvalue="true" disabledeltatime="true" delay="1.25" comparison="and">
+          <Conditional Timeframe="gt 0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="12,-35" holdpos="35,-30" aimangle="-90" holdangle="-5" condition="95" stackable="false" setvalue="true" disabledeltatime="true" delay="1.5" comparison="and">
+          <Conditional Timeframe="gt 0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Sound file="%ModDir%/Sounds/pistol_unjam_modern.ogg" type="OnUse" target="this" range="300" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="5,-19" holdpos="10,-25" aimangle="-10" holdangle="5" condition="100" Timeframe="0" stackable="false" setvalue="true" disabledeltatime="true" delay="1.75" comparison="and">
+          <Conditional Timeframe="gt 0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" aimpos="64,12" holdpos="0,0" handle1="-20,-8" handle2="-20,-10" aimangle="0" holdangle="0" stackable="false" setvalue="true" disabledeltatime="true" delay="2" comparison="and">
+          <Conditional Timeframe="gt 0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <!-- hands free short -->
+        <StatusEffect type="OnInserted" target="This" aimpos="55,2" holdpos="55,-4" aimangle="10" holdangle="10" stackable="false" setvalue="true" disabledeltatime="true" delay="0.25" comparison="and">
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="55,6" holdpos="55,0" aimangle="15" holdangle="15" stackable="false" setvalue="true" disabledeltatime="true" delay="0.75" comparison="and">
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="55,2" holdpos="55,-4" aimangle="10" holdangle="10" stackable="false" setvalue="true" disabledeltatime="true" delay="0.9" comparison="and">
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" noninteractable="False" target="This" aimpos="64,12" holdpos="0,0" aimangle="0" holdangle="0" stackable="false" setvalue="true" disabledeltatime="true" delay="1.25" comparison="and">
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <!-- hands free long -->
+        <StatusEffect type="OnInserted" target="This" aimpos="45,8" holdpos="55,2" aimangle="10" holdangle="10" stackable="false" setvalue="true" disabledeltatime="true" delay="1" comparison="and">
+          <Conditional animsucc="0" targetcontainer="true" />
+          <Conditional Timeframe="gt 0" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="45,8" holdpos="50,-2" aimangle="30" holdangle="30" Condition="95" stackable="false" setvalue="true" disabledeltatime="true" delay="1.25" comparison="and">
+          <Conditional Timeframe="gt 0" />
+          <Sound file="%ModDir%/Sounds/pistol_unjam_modern.ogg" type="OnUse" target="this" range="300" />
+          <Conditional animsucc="0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="50,7" holdpos="55,2" aimangle="10" holdangle="10" Condition="100" stackable="false" setvalue="true" disabledeltatime="true" delay="1.5" comparison="and">
+          <Conditional animsucc="0" targetcontainer="true" />
+          <Conditional Timeframe="gt 0" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" noninteractable="False" target="This" aimpos="64,12" holdpos="0,0" aimangle="0" holdangle="0" stackable="false" setvalue="true" Timeframe="0" disabledeltatime="true" delay="1.75" comparison="and">
+          <Conditional animsucc="0" targetcontainer="true" />
+          <Conditional Timeframe="gt 0" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnRemoved" forceplaysounds="true" target="Contained">
+          <Sound file="%ModDir%/Sounds/magout_57.ogg" range="300" loop="false" />
+        </StatusEffect>
+      </Containable>
+      <SlotIcon slotindex="0" texture="%ModDir%/magazineicons.png" sourcerect="20,27,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="1" texture="Content/UI/CampaignUIAtlas2.png" sourcerect="896,536,128,64" origin="0.45,0.5" />
+      <SlotIcon slotindex="2" texture="%ModDir%/magazineicons.png" sourcerect="872,55,240,240" origin="0.45,0.5" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="attachment_light" setactive="true" itempos="15,3" hide="false" ExcludeBroken="false">
+          <StatusEffect type="OnInserted" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/light_in.ogg" range="300" loop="false" />
+          </StatusEffect>
+          <StatusEffect type="OnRemoved" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/light_out.ogg" range="300" loop="false" />
+          </StatusEffect>
+        </Containable>
+      </SubContainer>
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="attachment_suppressor_57" itempos="33,7.5" spritedepth="0.54" ExcludeBroken="false">
+          <StatusEffect type="OnInserted" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/attachment_in.ogg" range="300" loop="false" />
+          </StatusEffect>
+          <StatusEffect type="OnRemoved" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/attachment_out.ogg" range="300" loop="false" />
+          </StatusEffect>
+        </Containable>
+      </SubContainer>
+    </ItemContainer>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="false">
+      <GuiFrame relativesize="0.12,0.08" anchor="BottomLeft" absoluteoffset="20,128" style="ItemUI" />
+      <TickBox text="text_taclight">
+        <StatusEffect type="OnUse" target="Contained" tags="on" duration="0.05" disabledeltatime="true" />
+        <StatusEffect type="OnSecondaryUse" target="Contained" tags="off" duration="0.05" disabledeltatime="true" />
+      </TickBox>
+    </CustomInterface>
+    <aitarget sightrange="3000" soundrange="4000" fadeouttime="2">
+      <StatusEffect type="Always" target="This" sightrange="30" soundrange="40" stackable="false" setvalue="true">
+        <Conditional HasStatusTag="suppressed" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="This" sightrange="3000" soundrange="4000" stackable="false" setvalue="true">
+        <Conditional HasStatusTag=" neq suppressed" />
+      </StatusEffect>
+    </aitarget>
+    <Upgrade gameversion="0.10.0.0" Scale="0.45" />
+  </Item>
+  <Item name="" description="" identifier="57_pistol" category="weapon" subcategory="57_firearms" cargocontaineridentifier="metalcrate" tags="smallitem,pistolitem,weapon,mountableweapon,gun,pistolitem,gunsmith,pdw,57_gun,57_weapon,flashlight_weapon" Scale="0.45" impactsoundtag="smallwepimpact">
+    <Price baseprice="625" soldeverywhere="false" buyingpricemultiplier="3.5" minleveldifficulty="35">
+      <Price storeidentifier="merchantoutpost" multiplier="1.2" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1.25" sold="false" />
+      <Price storeidentifier="merchantresearch" multiplier="1.25" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="0.9" minavailable="2" />
+      <Price storeidentifier="merchantmine" multiplier="1.25" sold="false" />
+      <Price storeidentifier="merchantmilitary" multiplier="0.85" minavailable="1" />
+    </Price>
+    <PreferredContainer primary="armcab" />
+    <PreferredContainer secondary="secarmcab" />
+    <PreferredContainer primary="weaponholder" minamount="0" maxamount="1" spawnprobability="0.05" />
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.06" />
+    <PreferredContainer primary="abandonedsecarmcab" minamount="0" maxamount="1" spawnprobability="0.06" />
+    <PreferredContainer primary="wreckarmcab" minamount="0" maxamount="1" spawnprobability="0.06" />
+    <Deconstruct time="10">
+      <Item identifier="titanium" />
+      <Item identifier="aluminium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="weaponry_arsenal" requiredtime="0" />
+    <InventoryIcon texture="%ModDir%/CO_spritelist.png" sourcerect="879,41,101,69" origin="0.5,0.5" scale="0.35" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="893,53,77,47" depth="0.55" origin="0.5,0.5" scale="0.45" />
+    <BrokenSprite texture="%ModDir%/CO_spritelist_pistols.png" sourcerect="902,51,85,48" depth="0.55" scale="0.45" origin="0.56941175,0.5375" maxcondition="98" />
+    <Body width="72" height="40" density="50" />
+    <Holdable slots="Any,RightHand" controlpose="true" aimpos="64,12" handle1="-20,-8" handle2="-20,-10" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnActive" targettype="This" targetitemcomponent="CustomInterface" drawhudwhenequipped="false" stackable="false" setvalue="true">
+        <RequiredItem tags="attachment_light" type="Contained" RequireEmpty="true" TargetSlot="1" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="This" targetitemcomponent="CustomInterface" drawhudwhenequipped="true" stackable="false" setvalue="true">
+        <RequiredItem items="attachment_light" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" targettype="This" target="this" tags="provocativetohumanai" duration="0.1" setvalue="true" stackable="false">
+        <RequiredItem items="57_suppressor" type="Contained" RequireEmpty="true" TargetSlot="2" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="This" barrelpos="78,2" stackable="false" setvalue="true">
+        <Conditional HasStatusTag="suppressed" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="This" barrelpos="28,2" stackable="false" setvalue="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Conditional HasStatusTag="neq extended" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" targettype="This" target="this" tags="suppressed" duration="0.05" setvalue="true">
+        <RequiredItem items="57_suppressor" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" targettype="This" target="this" tags="compensated" duration="0.05" setvalue="true">
+        <RequiredItem items="57_compensator" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="this" showtexts="false" disabledeltatime="true" setvalue="true" conditional="or">
+        <Conditional hasstatustag="neq medical" />
+        <Conditional hasstatustag="worn" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="this" showtexts="true" disabledeltatime="true" setvalue="true" comparison="AND">
+        <Conditional hasstatustag="medical" />
+        <RequiredItems items="medscanner_t" type="Contained" />
+        <Conditional hasstatustag="neq worn" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" targettype="Contained" target="Contained" tags="medattached" duration="0.05" stackable="false" />
+      <StatusEffect type="OnSecondaryUse" targettype="This" target="this" tags="extended" barrelpos="68,2" duration="0.05" setvalue="true">
+        <RequiredItem items="57_extender" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="Contained,This" tags="rad_mag" duration="0.05" setvalue="true">
+        <RequiredItems items="radiationattachment" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="Contained,This" tags="emp_mag" duration="0.05" setvalue="true">
+        <RequiredItems items="empattachment" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="Character,This" disabledeltatime="true" targetlimb="head" setvalue="true">
+        <Affliction identifier="crit" amount="1" />
+        <RequiredItems items="critattachment" type="Contained" />
+        <GiveTalentInfo talentidentifiers="critboosted" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="Character,This" SpeedMultiplier="0.75" setvalue="true" disabledeltatime="true" stackable="false">
+        <Conditional HasStatusTag="neq laser" TargetItemComponent="Holdable" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" tags="firin" duration="0.05" stackable="false" setvalue="true">
+        <Conditional IsBot="false" targetcontainer="true" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="This" reloadtimer="0.1" setvalue="true" stackable="false" disabledeltatime="true">
+        <Conditional HasStatusTag="firin" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="This" reloadtimer="0.0" setvalue="true" disabledeltatime="true" comparison="and">
+        <Conditional HasStatusTag="neq firin" />
+        <Conditional HasStatusTag="neq cantfire" />
+        <Conditional IsBot="false" targetcontainer="true" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="This" timeframe="1" stackable="false" setvalue="true">
+        <RequiredItem tags="57_magazine" type="Contained" RequireEmpty="true" TargetSlot="0" />
+      </StatusEffect>
+    </Holdable>
+    <GreaterComponent TimeFrame="0" MaxOutputLength="0" />
+    <SkillRequirementHint identifier="weapons" level="40" />
+    <StatusHUD drawhudwhenequipped="true" range="2700" thermalgoggles="false" showdeadcharacters="false" showtexts="false" overlaycolor="0,0,0,0" />
+    <RangedWeapon reload="0.25" barrelpos="28,2" spread="4" unskilledspread="8" DualWieldAccuracyPenalty="5" combatPriority="59" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <StatusEffect type="OnUse" target="This" tags="cantfire" duration="0.25" stackable="false" setvalue="true">
+        <Conditional IsBot="false" targetcontainer="true" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" disabledeltatime="true" forceplaysounds="true">
+        <Sound file="%ModDir%/Sounds/57_pistol1.ogg" type="OnUse" range="3000" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/57_pistol2.ogg" type="OnUse" range="3000" />
+        <Conditional HasStatusTag="neq suppressed" />
+        <ParticleEmitter particle="impactfirearm" particleamount="1" velocitymin="60" velocitymax="90" scalemultiplier="10.0,8.0" colormultiplier="255,255,100,100" distancemin="15" distancemax="15" copyentityangle="true" anglemin="2" anglemax="2" />
+        <ParticleEmitter particle="GlowDot_co" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="15,15" colormultiplier="215,215,215,115" distancemin="40" distancemax="40" copyentityangle="true" anglemin="2" anglemax="2" />
+        <ParticleEmitter particle="muzzleflash" particleamount="1" velocitymin="10" velocitymax="10" distancemin="15" distancemax="15" colormultiplier="215,180,180,100" copyentityangle="true" anglemin="2" anglemax="2" scalemultiplier="1.5,1.75" />
+        <ParticleEmitter particle="swirlysmoke_co" particleamount="1" velocitymin="10" velocitymax="10" distancemin="15" distancemax="15" colormultiplier="215,180,180,135" copyentityangle="true" anglemin="-4" anglemax="8" scalemultiplier="1,1" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" OnlyInside="True" disabledeltatime="true" forceplaysounds="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_distant1.ogg" type="OnUse" range="8200" volume="2.5" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_distant2.ogg" type="OnUse" range="8200" volume="2.5" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_distant3.ogg" type="OnUse" range="8200" volume="2.5" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" OnlyInside="True" disabledeltatime="true" forceplaysounds="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_close1.ogg" type="OnUse" range="2000" volume="1.65" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_close2.ogg" type="OnUse" range="2000" volume="1.65" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_close3.ogg" type="OnUse" range="2000" volume="1.65" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" OnlyOutside="True" disabledeltatime="true" forceplaysounds="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Sound file="%ModDir%/Sounds/uw_bass_rifle1.ogg" type="OnUse" range="2000" volume="1.5" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/uw_bass_rifle2.ogg" type="OnUse" range="2000" volume="1.5" />
+        <Sound file="%ModDir%/Sounds/uw_bass_rifle3.ogg" type="OnUse" range="2000" volume="1.5" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" disabledeltatime="true" forceplaysounds="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Conditional HasStatusTag="neq extended" />
+        <ParticleEmitter particle="muzzleflash_co" particleamount="1" velocitymin="10" velocitymax="90" distancemin="15" distancemax="15" colormultiplier="200,200,130,105" copyentityangle="true" anglemin="2" anglemax="2" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" disabledeltatime="true" forceplaysounds="true">
+        <Sound file="%ModDir%/Sounds/fne_sup.ogg" target="this" range="1100" volume="1.1" />
+        <Conditional HasStatusTag="suppressed" />
+        <ParticleEmitter particle="steam" particleamount="2" velocitymin="10" velocitymax="60" scalemultiplier="0.6,0.5" distancemin="40" distancemax="40" copyentityangle="true" anglemin="-1" anglemax="2" colormultiplier="200,200,200,250" />
+      </StatusEffect>
+      <ParticleEmitter particle="bubbles" particleamount="6" velocitymin="20" velocitymax="110" anglemin="-15" anglemax="45" scalemultiplier="0.5,0.2" />
+      <StatusEffect type="OnUse" target="this" aimangle="12" setvalue="true" disabledeltatime="true" comparison="and">
+        <Conditional skillrequirement="true" weapons="lte 40" targetcontainer="true" />
+        <Conditional des15_effect="lte 0" targetcontainer="true" />
+        <Explosion range="150.0" force="1.7" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="0.0" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" aimangle="9" setvalue="true" disabledeltatime="true" conditional="or">
+        <Conditional skillrequirement="true" weapons="gt 40" targetcontainer="true" />
+        <Conditional des15_effect="gt 0" targetcontainer="true" />
+        <Explosion range="150.0" force="0.92" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="0.0" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" aimangle="0" setvalue="true" delay="0.18" disabledeltatime="true" />
+      <RequiredItems items="57_ammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="40" />
+      <StatusEffect type="OnUse" target="contained">
+        <Use />
+      </StatusEffect>
+      <StatusEffect type="Always" oneshot="true" target="This" noninteractable="False" TimeFrame="0" MaxOutputLength="0" aimpos="64,12" holdpos="0,0" handle1="-20,-8" handle2="-20,-10" aimangle="0" holdangle="0" setvalue="true" comparison="and" allowwhenbroken="true" />
+      <StatusEffect type="Always" oneshot="true" target="Contained" noninteractable="False" setvalue="true" comparison="and" allowwhenbroken="true" disableineditor="true" />
+      <StatusEffect type="OnUse" target="This,Contained" timeframe="0" setvalue="true" stackable="false" delay="0.15" comparison="and" checkconditionalalways="true">
+        <RequiredItems items="5.7mm_round" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" Condition="100" stackable="false" delay="0.225" SetValue="true" />
+      <StatusEffect type="OnUse" target="this" Condition="95" timeframe="1" stackable="false" SetValue="true" />
+      <StatusEffect type="OnUse" target="this" tags="nrecoil" duration="0.25" stackable="false" setvalue="true" disabledeltatime="true" />
+      <StatusEffect type="Always" target="this" spread="-1" unskilledspread="-1" stackable="true" disabledeltatime="true" setvalue="false" comparison="AND" interval="0.05">
+        <Conditional Spread="gt 4" />
+        <Conditional HasStatusTag="neq extended" />
+        <Conditional HasStatusTag="neq nrecoil" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="this" spread="-1" unskilledspread="-1" stackable="true" disabledeltatime="true" setvalue="false" comparison="AND" interval="0.05">
+        <Conditional Spread="gt 2" />
+        <Conditional HasStatusTag="extended" />
+        <Conditional HasStatusTag="neq nrecoil" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" spread="5" unskilledspread="5" stackable="true" setvalue="false" disabledeltatime="true" comparison="and">
+        <Conditional Spread="lt 40" />
+        <Conditional HasStatusTag="neq compensated" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" spread="4" unskilledspread="4" stackable="true" setvalue="false" disabledeltatime="true" comparison="and">
+        <Conditional Spread="lt 30" />
+        <Conditional HasStatusTag="compensated" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="this" spread="0.25" unskilledspread="0.25" stackable="true" disabledeltatime="true" setvalue="false" comparison="AND" interval="0.1">
+        <Conditional Spread="lt 4" />
+        <Conditional HasStatusTag="neq extended" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This">
+        <Explosion range="620" structuredamage="0" itemdamage="0" smoke="false" flames="false" force="0" sparks="false" shockwave="false" underwaterbubble="false" camerashake="15" flash="false" playtinnitus="false">
+          <Affliction identifier="gunshotconcussion" strength="12" />
+        </Explosion>
+        <Conditional HasStatusTag="neq suppressed" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This">
+        <Explosion range="620" structuredamage="0" itemdamage="0" smoke="false" flames="false" force="0" sparks="false" shockwave="false" underwaterbubble="false" camerashake="15" flash="false" playtinnitus="false"></Explosion>
+        <Conditional HasStatusTag="suppressed" />
+      </StatusEffect>
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="false" showcontainedstateindicator="false" autofill="true" containedspritedepths="0.551">
+      <Containable items="57_magazine" hide="false" ExcludeBroken="false" itempos="-11,-3">
+        <StatusEffect type="OnInserted" target="This" tags="doreload" duration="1.25" stackable="false" setvalue="true" disabledeltatime="true" comparison="and">
+          <Conditional Timeframe="0" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" tags="doreload" duration="2" stackable="false" setvalue="true" disabledeltatime="true" comparison="and">
+          <Conditional Timeframe="gt 0" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional Timeframe="gt 0" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="1.5" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional Timeframe="0" />
+        </StatusEffect>
+        <!-- hide and show magazines -->
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,0" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,255" delay="0.85" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
+        </StatusEffect>
+        <!-- lock the magazine to awoid spamming -->
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true" delay="0.01"></StatusEffect>
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+        <!-- spawn proxy item for the second arm-->
+        <StatusEffect type="OnInserted" target="This" setvalue="true" comparison="and" delay="0.1">
+          <SpawnItem identifiers="animatedarm_pilot_reload" spawnposition="SameInventory" count="1" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="0" targetcontainer="true" />
+        </StatusEffect>
+        <!-- spawn proxy item for the second arm (version for the full reload)-->
+        <StatusEffect type="OnInserted" target="This" setvalue="true" comparison="and" delay="0.1">
+          <SpawnItem identifiers="animatedarm_pilot_reload_long" spawnposition="SameInventory" count="1" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional animsucc="0" targetcontainer="true" />
+          <Conditional Timeframe="gt 0" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" forceplaysounds="true" target="This" delay="0.75" stackable="false" disabledeltatime="true" comparison="and">
+          <Sound file="%ModDir%/Sounds/magin_57.ogg" range="300" loop="false" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional animsucc="0" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" forceplaysounds="true" delay="0.1" target="This" stackable="false" disabledeltatime="true" comparison="and">
+          <Sound file="%ModDir%/Sounds/magin_57.ogg" range="300" loop="false" />
+          <Conditional IsActive="false" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <!-- prep pose hands free  -->
+        <StatusEffect type="OnInserted" target="This" aimpos="55,4" holdpos="55,-2" aimangle="10" holdangle="10" stackable="false" setvalue="true" disabledeltatime="true" comparison="and">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional animsucc="0" targetcontainer="true" />
+        </StatusEffect>
+        <!-- prep pose one-handed -->
+        <StatusEffect type="OnInserted" target="This" aimpos="35,2" holdpos="35,-4" aimangle="15" holdangle="15" stackable="false" setvalue="true" disabledeltatime="true" comparison="and">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+        </StatusEffect>
+        <!-- one-handed short -->
+        <StatusEffect type="OnInserted" target="This" aimpos="35,-12" holdpos="35,-18" aimangle="15" holdangle="15" stackable="false" setvalue="true" disabledeltatime="true" delay="0.25" comparison="and">
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="25,-19" holdpos="25,-25" aimangle="5" holdangle="5" stackable="false" setvalue="true" disabledeltatime="true" delay="0.5" comparison="and">
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="25,-29" holdpos="25,-35" aimangle="8" holdangle="8" stackable="false" setvalue="true" disabledeltatime="true" delay="0.75" comparison="and" forceplaysounds="true">
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Sound file="%ModDir%/Sounds/magin_57.ogg" range="300" loop="false" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="25,-19" holdpos="25,-25" aimangle="5" holdangle="5" stackable="false" setvalue="true" disabledeltatime="true" delay="1" comparison="and">
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" aimpos="64,12" holdpos="0,0" aimangle="0" holdangle="0" stackable="false" setvalue="true" disabledeltatime="true" delay="1.25" comparison="and">
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <!-- one-handed long -->
+        <StatusEffect type="OnInserted" target="This" aimpos="35,-12" holdpos="32,-18" aimangle="15" holdangle="15" stackable="false" setvalue="true" disabledeltatime="true" delay="0.25" comparison="and">
+          <Conditional Timeframe="gt 0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="25,-19" holdpos="20,-25" aimangle="5" holdangle="5" stackable="false" setvalue="true" disabledeltatime="true" delay="0.5" comparison="and">
+          <Conditional Timeframe="gt 0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="25,-29" holdpos="20,-40" aimangle="8" holdangle="8" stackable="false" setvalue="true" disabledeltatime="true" delay="0.75" comparison="and" forceplaysounds="true">
+          <Conditional Timeframe="gt 0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Sound file="%ModDir%/Sounds/magin_57.ogg" range="300" loop="false" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="25,-19" holdpos="20,-25" aimangle="5" holdangle="5" stackable="false" setvalue="true" disabledeltatime="true" delay="1" comparison="and">
+          <Conditional Timeframe="gt 0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="5,-19" holdpos="10,-25" aimangle="-40" holdangle="5" stackable="false" setvalue="true" disabledeltatime="true" delay="1.25" comparison="and">
+          <Conditional Timeframe="gt 0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="12,-35" holdpos="35,-30" aimangle="-90" holdangle="-5" condition="95" stackable="false" setvalue="true" disabledeltatime="true" delay="1.5" comparison="and">
+          <Conditional Timeframe="gt 0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Sound file="%ModDir%/Sounds/pistol_unjam_modern.ogg" type="OnUse" target="this" range="300" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="5,-19" holdpos="10,-25" aimangle="-10" holdangle="5" condition="100" Timeframe="0" stackable="false" setvalue="true" disabledeltatime="true" delay="1.75" comparison="and">
+          <Conditional Timeframe="gt 0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" aimpos="64,12" holdpos="0,0" handle1="-20,-8" handle2="-20,-10" aimangle="0" holdangle="0" stackable="false" setvalue="true" disabledeltatime="true" delay="2" comparison="and">
+          <Conditional Timeframe="gt 0" />
+          <Conditional animsucc="gt 0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <!-- hands free short -->
+        <StatusEffect type="OnInserted" target="This" aimpos="55,2" holdpos="55,-4" aimangle="10" holdangle="10" stackable="false" setvalue="true" disabledeltatime="true" delay="0.2" comparison="and">
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="55,6" holdpos="55,0" aimangle="15" holdangle="15" stackable="false" setvalue="true" disabledeltatime="true" delay="0.75" comparison="and">
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="55,2" holdpos="55,-4" aimangle="10" holdangle="10" stackable="false" setvalue="true" disabledeltatime="true" delay="0.9" comparison="and">
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="64,12" holdpos="0,0" aimangle="0" holdangle="0" stackable="false" setvalue="true" disabledeltatime="true" delay="1.1" comparison="and">
+          <Conditional Timeframe="0" />
+          <Conditional animsucc="0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <!-- hands free long -->
+        <StatusEffect type="OnInserted" target="This" aimpos="45,8" holdpos="55,2" aimangle="10" holdangle="10" stackable="false" setvalue="true" disabledeltatime="true" delay="1" comparison="and">
+          <Conditional animsucc="0" targetcontainer="true" />
+          <Conditional Timeframe="gt 0" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="45,8" holdpos="50,-2" aimangle="30" holdangle="30" Condition="95" stackable="false" setvalue="true" disabledeltatime="true" delay="1.25" comparison="and">
+          <Conditional Timeframe="gt 0" />
+          <Sound file="%ModDir%/Sounds/pistol_unjam_modern.ogg" type="OnUse" target="this" range="300" />
+          <Conditional animsucc="0" targetcontainer="true" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimpos="50,7" holdpos="55,2" aimangle="10" holdangle="10" Condition="100" stackable="false" setvalue="true" disabledeltatime="true" delay="1.5" comparison="and">
+          <Conditional animsucc="0" targetcontainer="true" />
+          <Conditional Timeframe="gt 0" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" noninteractable="False" target="This" aimpos="64,12" holdpos="0,0" aimangle="0" holdangle="0" stackable="false" setvalue="true" Timeframe="0" disabledeltatime="true" delay="1.75" comparison="and">
+          <Conditional animsucc="0" targetcontainer="true" />
+          <Conditional Timeframe="gt 0" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnRemoved" forceplaysounds="true" target="Contained">
+          <Sound file="%ModDir%/Sounds/magout_57.ogg" range="300" loop="false" />
+        </StatusEffect>
+      </Containable>
+      <SlotIcon slotindex="0" texture="%ModDir%/magazineicons.png" sourcerect="20,27,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="1" texture="Content/UI/CampaignUIAtlas2.png" sourcerect="896,536,128,64" origin="0.45,0.5" />
+      <SlotIcon slotindex="2" texture="%ModDir%/magazineicons.png" sourcerect="872,55,240,240" origin="0.45,0.5" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="attachment_light" setactive="true" itempos="13,3" hide="false" ExcludeBroken="false">
+          <StatusEffect type="OnInserted" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/light_in.ogg" range="300" loop="false" />
+          </StatusEffect>
+          <StatusEffect type="OnRemoved" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/light_out.ogg" range="300" loop="false" />
+          </StatusEffect>
+        </Containable>
+      </SubContainer>
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="attachment_suppressor_57" itempos="29,8" spritedepth="0.54" ExcludeBroken="false">
+          <StatusEffect type="OnInserted" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/attachment_in.ogg" range="300" loop="false" />
+          </StatusEffect>
+          <StatusEffect type="OnRemoved" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/attachment_out.ogg" range="300" loop="false" />
+          </StatusEffect>
+        </Containable>
+      </SubContainer>
+    </ItemContainer>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="false">
+      <GuiFrame relativesize="0.12,0.08" anchor="BottomLeft" absoluteoffset="20,128" style="ItemUI" />
+      <TickBox text="text_taclight">
+        <StatusEffect type="OnUse" target="Contained" tags="on" duration="0.05" disabledeltatime="true" />
+        <StatusEffect type="OnSecondaryUse" target="Contained" tags="off" duration="0.05" disabledeltatime="true" />
+      </TickBox>
+    </CustomInterface>
+    <aitarget sightrange="3000" soundrange="4000" fadeouttime="2">
+      <StatusEffect type="Always" target="This" sightrange="30" soundrange="40" stackable="false" setvalue="true">
+        <Conditional HasStatusTag="suppressed" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="This" sightrange="3000" soundrange="4000" stackable="false" setvalue="true">
+        <Conditional HasStatusTag=" neq suppressed" />
+      </StatusEffect>
+    </aitarget>
+    <Upgrade gameversion="0.10.0.0" Scale="0.45" />
+  </Item>
+  <Item name="" description="" identifier="57_pistol_tallent" category="weapon" subcategory="57_firearms" cargocontaineridentifier="metalcrate" tags="smallitem,pistolitem,weapon,mountableweapon,gun,pistolitem,gunsmith,pdw,57_gun,57_weapon,flashlight_weapon,flashlight_weapon" Scale="0.45" impactsoundtag="smallwepimpact">
+    <Price baseprice="1150" soldeverywhere="false" minleveldifficulty="35">
+      <Price storeidentifier="merchantoutpost" multiplier="1.2" sold="false" />
+      <Price storeidentifier="merchantcity" multiplier="1.25" sold="false" />
+      <Price storeidentifier="merchantresearch" multiplier="1.25" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="0.9" sold="false" />
+      <Price storeidentifier="merchantmine" multiplier="1.25" sold="false" />
+    </Price>
+    <PreferredContainer primary="armcab" />
+    <PreferredContainer secondary="secarmcab" />
+    <Fabricate suitablefabricators="milfabricator" requiredtime="65" requiresrecipe="true">
+      <RequiredSkill identifier="weapons" level="55" />
+      <RequiredItem identifier="co_physalloy" />
+      <RequiredItem identifier="co_physalloy" />
+      <RequiredItem identifier="carbon" />
+      <RequiredItem identifier="pistolbarrel" />
+      <RequiredItem identifier="triggerassembly" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="titaniumaluminiumalloy" />
+      <Item identifier="carbon" />
+      <Item identifier="physicorium" />
+    </Deconstruct>
+    <GreaterComponent TimeFrame="0" MaxOutputLength="0" />
+    <Fabricate suitablefabricators="weaponry_arsenal" requiredtime="0" />
+    <InventoryIcon texture="%ModDir%/CO_spritelist_pistols.png" sourcerect="703,352,114,52" origin="0.5,0.5" scale="0.30" />
+    <Sprite texture="%ModDir%/CO_spritelist_pistols.png" sourcerect="703,352,114,52" depth="0.55" origin="0.5,0.5" scale="0.45" />
+    <BrokenSprite texture="%ModDir%/CO_spritelist_pistols.png" sourcerect="695,418,120,51" depth="0.55" scale="0.45" origin="0.5375,0.5058824" maxcondition="98" />
+    <Body width="72" height="40" density="50" />
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" aimpos="70,10" handle1="-35,-7" handle2="-35,-15" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnActive" targettype="This" targetitemcomponent="CustomInterface" drawhudwhenequipped="false" stackable="false" setvalue="true">
+        <RequiredItem tags="attachment_light" type="Contained" RequireEmpty="true" TargetSlot="1" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="This" targetitemcomponent="CustomInterface" drawhudwhenequipped="true" stackable="false" setvalue="true">
+        <RequiredItem items="attachment_light" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" targettype="This" target="this" tags="provocativetohumanai" duration="0.1" setvalue="true" stackable="false">
+        <RequiredItem items="57_suppressor" type="Contained" RequireEmpty="true" TargetSlot="2" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="This" barrelpos="82,8" stackable="false" setvalue="true">
+        <Conditional HasStatusTag="suppressed" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="This" barrelpos="32,8" stackable="false" setvalue="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Conditional HasStatusTag="neq extended" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" targettype="This" target="this" tags="suppressed" duration="0.05" setvalue="true">
+        <RequiredItem items="57_suppressor" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" targettype="This" target="this" tags="compensated" duration="0.05" setvalue="true">
+        <RequiredItem items="57_compensator" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="this" showtexts="false" disabledeltatime="true" setvalue="true" conditional="or">
+        <Conditional hasstatustag="neq medical" />
+        <Conditional hasstatustag="worn" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="this" showtexts="true" disabledeltatime="true" setvalue="true" comparison="AND">
+        <Conditional hasstatustag="medical" />
+        <RequiredItems items="medscanner_t" type="Contained" />
+        <Conditional hasstatustag="neq worn" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" targettype="Contained" target="Contained" tags="medattached" duration="0.05" stackable="false" />
+      <StatusEffect type="OnSecondaryUse" targettype="This" target="this" tags="extended" barrelpos="72,8" duration="0.05" setvalue="true">
+        <RequiredItem items="57_extender" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="Contained,This" tags="rad_mag" duration="0.05" setvalue="true">
+        <RequiredItems items="radiationattachment" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="Contained,This" tags="emp_mag" duration="0.05" setvalue="true">
+        <RequiredItems items="empattachment" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="Character,This" disabledeltatime="true" targetlimb="head" setvalue="true">
+        <Affliction identifier="crit" amount="1" />
+        <RequiredItems items="critattachment" type="Contained" />
+        <GiveTalentInfo talentidentifiers="critboosted" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="Character,This" SpeedMultiplier="0.75" setvalue="true" disabledeltatime="true" stackable="false">
+        <Conditional HasStatusTag="neq laser" TargetItemComponent="Holdable" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="This" timeframe="1" stackable="false" setvalue="true">
+        <RequiredItem tags="57_magazine" type="Contained" RequireEmpty="true" TargetSlot="0" />
+      </StatusEffect>
+    </Holdable>
+    <GreaterComponent TimeFrame="0" MaxOutputLength="0" />
+    <SkillRequirementHint identifier="weapons" level="85" />
+    <StatusHUD drawhudwhenequipped="true" range="2700" thermalgoggles="false" showdeadcharacters="false" showtexts="false" overlaycolor="0,0,0,0" />
+    <RangedWeapon reload="0.23" barrelpos="32,8" spread="2" weapondamagemodifier="1.25" unskilledspread="4" combatPriority="59" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <StatusEffect type="OnUse" target="This" stackable="false" disabledeltatime="true" forceplaysounds="true">
+        <Sound file="%ModDir%/Sounds/57_pistol_un.ogg" type="OnUse" range="3000" volume="1.0" frequencymultiplier="1" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/57_pistol_un.ogg" type="OnUse" range="3000" volume="1.0" frequencymultiplier="0.95" />
+        <Sound file="%ModDir%/Sounds/57_pistol_un.ogg" type="OnUse" range="3000" volume="1.0" frequencymultiplier="1.05" />
+        <Conditional HasStatusTag="neq suppressed" />
+        <ParticleEmitter particle="impactfirearm" particleamount="1" velocitymin="60" velocitymax="90" scalemultiplier="10.0,8.0" colormultiplier="255,255,100,100" distancemin="25" distancemax="25" copyentityangle="true" anglemin="2" anglemax="2" />
+        <ParticleEmitter particle="GlowDot_co" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="15,15" colormultiplier="215,215,215,115" distancemin="40" distancemax="40" copyentityangle="true" anglemin="2" anglemax="2" />
+        <ParticleEmitter particle="muzzleflash" particleamount="1" velocitymin="10" velocitymax="10" distancemin="25" distancemax="25" colormultiplier="215,180,180,100" copyentityangle="true" anglemin="2" anglemax="2" scalemultiplier="1.5,1.75" />
+        <ParticleEmitter particle="swirlysmoke_co" particleamount="1" velocitymin="10" velocitymax="10" distancemin="25" distancemax="25" colormultiplier="215,180,180,135" copyentityangle="true" anglemin="-4" anglemax="8" scalemultiplier="1,1" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" OnlyInside="True" disabledeltatime="true" forceplaysounds="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_distant1.ogg" type="OnUse" range="8200" volume="2.5" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_distant2.ogg" type="OnUse" range="8200" volume="2.5" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_distant3.ogg" type="OnUse" range="8200" volume="2.5" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" OnlyInside="True" disabledeltatime="true" forceplaysounds="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_close1.ogg" type="OnUse" range="2000" volume="1.65" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_close2.ogg" type="OnUse" range="2000" volume="1.65" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_close3.ogg" type="OnUse" range="2000" volume="1.65" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" OnlyOutside="True" disabledeltatime="true" forceplaysounds="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Sound file="%ModDir%/Sounds/uw_bass_rifle1.ogg" type="OnUse" range="2000" volume="1.5" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/uw_bass_rifle2.ogg" type="OnUse" range="2000" volume="1.5" />
+        <Sound file="%ModDir%/Sounds/uw_bass_rifle3.ogg" type="OnUse" range="2000" volume="1.5" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" disabledeltatime="true" forceplaysounds="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Conditional HasStatusTag="neq extended" />
+        <ParticleEmitter particle="muzzleflash_co" particleamount="1" velocitymin="10" velocitymax="90" distancemin="25" distancemax="25" colormultiplier="200,200,130,105" copyentityangle="true" anglemin="2" anglemax="2" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" disabledeltatime="true" forceplaysounds="true">
+        <Sound file="%ModDir%/Sounds/m50_sup.ogg" target="this" range="1100" volume="0.9" />
+        <Conditional HasStatusTag="suppressed" />
+        <ParticleEmitter particle="steam" particleamount="2" velocitymin="10" velocitymax="60" scalemultiplier="0.6,0.5" distancemin="45" distancemax="45" copyentityangle="true" anglemin="-5" anglemax="5" colormultiplier="200,200,200,250" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" aimangle="16" setvalue="true" disabledeltatime="true" comparison="and">
+        <Conditional skillrequirement="true" weapons="lte 85" targetcontainer="true" />
+        <Conditional des15_effect="lte 0" targetcontainer="true" />
+        <Explosion range="150.0" force="2" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="0.0" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" aimangle="11" setvalue="true" disabledeltatime="true" conditional="or">
+        <Conditional skillrequirement="true" weapons="gt 85" targetcontainer="true" />
+        <Conditional des15_effect="gt 0" targetcontainer="true" />
+        <Explosion range="150.0" force="1.2" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="0.0" />
+      </StatusEffect>
+      <StatusEffect type="Always" oneshot="true" target="This" noninteractable="False" TimeFrame="0" MaxOutputLength="0" holdpos="0,0" aimpos="70,10" handle1="-35,-7" handle2="-35,-15" aimangle="0" holdangle="0" setvalue="true" comparison="and" allowwhenbroken="true" />
+      <StatusEffect type="Always" oneshot="true" target="Contained" noninteractable="False" setvalue="true" comparison="and" allowwhenbroken="true" disableineditor="true" />
+      <StatusEffect type="OnUse" target="This,Contained" timeframe="0" setvalue="true" stackable="false" delay="0.15" comparison="and" checkconditionalalways="true">
+        <RequiredItems items="5.7mm_round" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" Condition="100" stackable="false" delay="0.21" SetValue="true" />
+      <StatusEffect type="OnUse" target="this" Condition="95" timeframe="1" stackable="false" SetValue="true" />
+      <StatusEffect type="OnUse" target="this" aimangle="0" setvalue="true" delay="0.15" disabledeltatime="true" />
+      <ParticleEmitter particle="bubbles" particleamount="6" velocitymin="20" velocitymax="110" anglemin="-15" anglemax="45" scalemultiplier="0.5,0.2" />
+      <RequiredItems items="57_ammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="85" />
+      <StatusEffect type="OnUse" target="contained">
+        <Use />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" tags="nrecoil" duration="0.23" stackable="false" setvalue="true" disabledeltatime="true" />
+      <StatusEffect type="Always" target="this" spread="-1" unskilledspread="-1" stackable="true" disabledeltatime="true" setvalue="false" comparison="AND" interval="0.05">
+        <Conditional Spread="gt 2" />
+        <Conditional HasStatusTag="neq extended" />
+        <Conditional HasStatusTag="neq nrecoil" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="this" spread="-1" unskilledspread="-1" stackable="true" disabledeltatime="true" setvalue="false" comparison="AND" interval="0.05">
+        <Conditional Spread="gt 1" />
+        <Conditional HasStatusTag="extended" />
+        <Conditional HasStatusTag="neq nrecoil" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" spread="5" unskilledspread="5" stackable="true" setvalue="false" disabledeltatime="true" comparison="and">
+        <Conditional Spread="lt 45" />
+        <Conditional HasStatusTag="neq compensated" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" spread="3" unskilledspread="3" stackable="true" setvalue="false" disabledeltatime="true" comparison="and">
+        <Conditional Spread="lt 45" />
+        <Conditional HasStatusTag="compensated" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="this" spread="0.25" unskilledspread="0.25" stackable="true" disabledeltatime="true" setvalue="false" comparison="AND" interval="0.1">
+        <Conditional Spread="lt 2" />
+        <Conditional HasStatusTag="neq extended" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This">
+        <Explosion range="620" structuredamage="0" itemdamage="0" smoke="false" flames="false" force="0" sparks="false" shockwave="false" underwaterbubble="false" camerashake="15" flash="false" playtinnitus="false">
+          <Affliction identifier="gunshotconcussion" strength="12" />
+        </Explosion>
+        <Conditional HasStatusTag="neq suppressed" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This">
+        <Explosion range="620" structuredamage="0" itemdamage="0" smoke="false" flames="false" force="0" sparks="false" shockwave="false" underwaterbubble="false" camerashake="15" flash="false" playtinnitus="false"></Explosion>
+        <Conditional HasStatusTag="suppressed" />
+      </StatusEffect>
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="false" showcontainedstateindicator="false">
+      <Containable items="57_magazine" hide="false" ExcludeBroken="false" itempos="-17,-5" rotation="-10">
+        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="2.5" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional Timeframe="gt 0" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="1.75" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional Timeframe="0" />
+        </StatusEffect>
+        <!-- hide and show magazines short -->
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,0" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,255" delay="1.25" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
+        </StatusEffect>
+        <!-- lock the magazine to awoid spamming -->
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true" delay="0.01"></StatusEffect>
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2.5" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+        <!-- short reload -->
+        <StatusEffect type="OnInserted" target="This" aimangle="25" holdangle="25" holdpos="55,-10" aimpos="55,0" handle1="-35,-7" delay="0.25" handle2="-40,-35" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimangle="20" holdangle="20" holdpos="55,-10" aimpos="55,0" delay="0.5" handle2="-100,-45" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimangle="15" holdangle="15" holdpos="55,-10" aimpos="55,0" delay="0.75" handle2="-100,-30" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimangle="25" holdangle="25" holdpos="55,-10" aimpos="55,0" delay="1" handle2="-40,-25" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimangle="5" holdangle="5" holdpos="55,-10" aimpos="55,0" delay="1.25" handle2="-35,-5" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Sound file="%ModDir%/Sounds/magin_57.ogg" range="300" loop="false" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" holdpos="0,0" aimpos="70,10" handle1="-35,-7" handle2="-35,-15" holdangle="0" aimangle="0" reloadtimer="0.0" TimeFrame="0" delay="1.5" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional Timeframe="0" />
+        </StatusEffect>
+        <!-- rack the bolt -->
+        <StatusEffect type="OnInserted" target="This" setvalue="true" holdpos="55,-10" aimpos="55,0" handle2="-35,20" holdangle="5" aimangle="5" delay="1.5" comparison="and" stackable="false">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional Timeframe="gt 0" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" delay="1.75" setvalue="true" holdpos="55,-15" handle2="-60,20" holdangle="30" aimangle="30" comparison="and" Condition="90" stackable="false">
+          <Sound file="%ModDir%/Sounds/pistol_unjam_metal.ogg" type="OnUse" target="this" range="300" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional Timeframe="gt 0" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" delay="2" setvalue="true" holdpos="55,-12" aimpos="55,0" handle2="-40,5" holdangle="15" aimangle="15" Condition="100" comparison="and" stackable="false">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional Timeframe="gt 0" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" holdpos="0,0" aimpos="70,10" handle1="-35,-7" handle2="-35,-15" holdangle="0" aimangle="0" reloadtimer="0.0" TimeFrame="0" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional Timeframe="gt 0" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" forceplaysounds="true" target="This">
+          <Sound file="%ModDir%/Sounds/magin_57.ogg" range="300" loop="false" />
+          <Conditional IsActive="False" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnRemoved" forceplaysounds="true" target="This">
+          <Sound file="%ModDir%/Sounds/magout_57.ogg" range="300" loop="false" />
+        </StatusEffect>
+      </Containable>
+      <SlotIcon slotindex="0" texture="%ModDir%/magazineicons.png" sourcerect="20,27,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="1" texture="Content/UI/CampaignUIAtlas2.png" sourcerect="896,536,128,64" origin="0.45,0.5" />
+      <SlotIcon slotindex="2" texture="%ModDir%/magazineicons.png" sourcerect="872,55,240,240" origin="0.45,0.5" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="attachment_light" setactive="true" itempos="20,4" hide="false" ExcludeBroken="false">
+          <StatusEffect type="OnInserted" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/light_in.ogg" range="300" loop="false" />
+          </StatusEffect>
+          <StatusEffect type="OnRemoved" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/light_out.ogg" range="300" loop="false" />
+          </StatusEffect>
+        </Containable>
+      </SubContainer>
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="attachment_suppressor_57" itempos="38,8" spritedepth="0.54" ExcludeBroken="false">
+          <StatusEffect type="OnInserted" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/attachment_in.ogg" range="300" loop="false" />
+          </StatusEffect>
+          <StatusEffect type="OnRemoved" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/attachment_out.ogg" range="300" loop="false" />
+          </StatusEffect>
+        </Containable>
+      </SubContainer>
+    </ItemContainer>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="false">
+      <GuiFrame relativesize="0.12,0.08" anchor="BottomLeft" absoluteoffset="20,128" style="ItemUI" />
+      <TickBox text="text_taclight">
+        <StatusEffect type="OnUse" target="Contained" tags="on" duration="0.05" disabledeltatime="true" />
+        <StatusEffect type="OnSecondaryUse" target="Contained" tags="off" duration="0.05" disabledeltatime="true" />
+      </TickBox>
+    </CustomInterface>
+    <aitarget sightrange="3000" soundrange="4000" fadeouttime="2">
+      <StatusEffect type="Always" target="This" sightrange="30" soundrange="40" stackable="false" setvalue="true">
+        <Conditional HasStatusTag="suppressed" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="This" sightrange="3000" soundrange="4000" stackable="false" setvalue="true">
+        <Conditional HasStatusTag=" neq suppressed" />
+      </StatusEffect>
+    </aitarget>
+    <Upgrade gameversion="0.10.0.0" Scale="0.45" />
+  </Item>
+  <Item name="" description="" identifier="57_smg" category="weapon" subcategory="57_firearms" cargocontaineridentifier="metalcrate" tags="smallitem,weapon,mountableweapon,gun,gunsmith,pistolitem,noshootunderwater,57_gun,57_weapon,pdw,flashlight_weapon" Scale="0.45" impactsoundtag="smallwepimpact">
+    <Price baseprice="650" soldeverywhere="false" buyingpricemultiplier="2" minleveldifficulty="35">
+      <Price storeidentifier="merchantoutpost" multiplier="1.1" minavailable="1" />
+      <Price storeidentifier="merchantcity" multiplier="1.1" minavailable="1" />
+      <Price storeidentifier="merchantresearch" multiplier="1.25" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="0.9" minavailable="2" />
+      <Price storeidentifier="merchantmine" multiplier="1.25" sold="false" />
+      <Price storeidentifier="merchantmilitary" multiplier="0.85" minavailable="4" />
+    </Price>
+    <PreferredContainer primary="armcab" />
+    <PreferredContainer secondary="secarmcab" />
+    <Deconstruct time="10">
+      <Item identifier="titaniumaluminiumalloy" />
+      <Item identifier="plastic" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="weaponry_arsenal" requiredtime="0" />
+    <InventoryIcon texture="%ModDir%/CO_spritelist_icons.png" sourcerect="512,396,176,106" origin="0.5,0.5" scale="0.35" />
+    <Sprite texture="%ModDir%/CO_spritelist.png" sourcerect="512,418,166,49" depth="0.55" origin="0.5,0.5" scale="0.45" />
+    <BrokenSprite texture="%ModDir%/CO_spritelist_anims.png" sourcerect="844,579,166,49" depth="0.55" scale="0.45" origin="0.5,0.5" maxcondition="98" />
+    <BrokenSprite texture="%ModDir%/CO_spritelist_anims.png" sourcerect="844,649,166,49" depth="0.55" scale="0.45" origin="0.5,0.5" maxcondition="92" name="boltrack" />
+    <Body width="72" height="40" density="50" />
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" holdpos="40,-10" aimpos="45,-10" handle1="0,-12" handle2="15,-5" holdangle="-35" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnActive" targettype="This" targetitemcomponent="CustomInterface" drawhudwhenequipped="false" stackable="false" setvalue="true">
+        <RequiredItem tags="attachment_light" type="Contained" RequireEmpty="true" TargetSlot="1" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="This" targetitemcomponent="CustomInterface" drawhudwhenequipped="true" stackable="false" setvalue="true">
+        <RequiredItem items="attachment_light" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" targettype="This" target="this" tags="provocativetohumanai" duration="0.1" setvalue="true" stackable="false">
+        <RequiredItem items="57_suppressor" type="Contained" RequireEmpty="true" TargetSlot="2" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="This" barrelpos="115,15" stackable="false" setvalue="true">
+        <Conditional HasStatusTag="suppressed" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="This" barrelpos="65,15" stackable="false" setvalue="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Conditional HasStatusTag="neq underwater" />
+        <Conditional HasStatusTag="neq extended" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" targettype="This" target="this" tags="suppressed" duration="0.05" setvalue="true">
+        <RequiredItem items="57_suppressor" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" targettype="This" target="this" tags="compensated" duration="0.05" setvalue="true">
+        <RequiredItem items="57_compensator" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="this" showtexts="false" disabledeltatime="true" setvalue="true" conditional="or">
+        <Conditional hasstatustag="neq medical" />
+        <Conditional hasstatustag="worn" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="this" showtexts="true" disabledeltatime="true" setvalue="true" comparison="AND">
+        <Conditional hasstatustag="medical" />
+        <RequiredItems items="medscanner_t" type="Contained" />
+        <Conditional hasstatustag="neq worn" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" targettype="Contained" target="Contained" tags="medattached" duration="0.05" stackable="false" />
+      <StatusEffect type="Always" targettype="This" target="this" tags="underwater" duration="0.05" setvalue="true">
+        <RequiredItem items="co_shootunderwater" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" targettype="This" target="this" tags="extended" barrelpos="105,15" duration="0.05" setvalue="true">
+        <RequiredItem items="57_extender" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="Contained,This" tags="rad_mag" duration="0.05" setvalue="true">
+        <RequiredItems items="radiationattachment" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="Contained,This" tags="emp_mag" duration="0.05" setvalue="true">
+        <RequiredItems items="empattachment" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="Character,This" disabledeltatime="true" targetlimb="head" setvalue="true">
+        <Affliction identifier="crit" amount="1" />
+        <RequiredItems items="critattachment" type="Contained" />
+        <GiveTalentInfo talentidentifiers="critboosted" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="Character,This" SpeedMultiplier="0.75" setvalue="true" disabledeltatime="true" stackable="false">
+        <Conditional HasStatusTag="neq laser" TargetItemComponent="Holdable" />
+      </StatusEffect>
+      <!-- jam -->
+      <StatusEffect type="OnActive" target="This" tags="cantfire_und" duration="0.1" setvalue="true" stackable="false" comparison="and">
+        <Conditional HasStatusTag="neq underwater" />
+        <Conditional InWater="true" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="This" reloadtimer="0.1" setvalue="true" stackable="false" conditional="or">
+        <Conditional TimeFrame="gte 2" />
+        <Conditional HasStatusTag="cantfire_und" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="This" reloadtimer="0.0" setvalue="true" stackable="false" comparison="and" delay="0.1">
+        <Conditional TimeFrame="lt 2" />
+        <Conditional HasStatusTag="cantfire_und" />
+        <Conditional InWater="false" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" TimeFrame="2" setvalue="true" comparison="and" interval="0.25" allowwhenbroken="true">
+        <Conditional HasStatusTag="cantfire_und" />
+        <Conditional TimeFrame="lt 2" />
+        <Sound file="%ModDir%/Sounds/smg_dryfire.ogg" type="OnUse" range="500" volume="1.5" />
+      </StatusEffect>
+      <!-- unjam -->
+      <StatusEffect type="OnUse" target="This" setvalue="true" holdpos="40,-10" aimpos="45,-10" handle2="-25,10" holdangle="-10" aimangle="-10" comparison="and" stackable="false">
+        <Conditional TimeFrame="gte 2" />
+        <Conditional HasStatusTag="neq cantfire_und" />
+        <Conditional HasStatusTag="neq a1" />
+        <Conditional HasStatusTag="neq a2" />
+        <Conditional HasStatusTag="neq a3" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" delay="0.25" setvalue="true" holdpos="40,-10" aimpos="45,-10" handle2="-45,10" holdangle="-15" aimangle="-15" comparison="and" Condition="90" tags="a1" duration="0.5" stackable="false">
+        <Conditional TimeFrame="gte 2" />
+        <Sound file="%ModDir%/Sounds/smg_bolt.ogg" type="OnUse" target="this" range="300" />
+        <Conditional HasStatusTag="neq a2" />
+        <Conditional HasStatusTag="neq a3" />
+        <Conditional HasStatusTag="neq cantfire_und" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" delay="0.5" setvalue="true" holdpos="40,-10" aimpos="45,-10" handle2="-15,5" holdangle="-10" aimangle="-10" Condition="100" comparison="and" tags="a2" duration="0.5" stackable="false">
+        <Conditional TimeFrame="gte 2" />
+        <Conditional HasStatusTag="neq a3" />
+        <Conditional HasStatusTag="neq cantfire_und" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" delay="0.75" setvalue="true" reloadtimer="0.0" TimeFrame="0" comparison="and" stackable="false" interval="0.1">
+        <Conditional TimeFrame="gte 2" />
+        <Conditional HasStatusTag="neq cantfire_und" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" delay="0.75" setvalue="true" holdpos="40,-10" aimpos="45,-10" handle2="15,-5" holdangle="-35" aimangle="0" tags="a3" duration="0.5" comparison="and" stackable="false">
+        <Conditional TimeFrame="gte 2" />
+        <Conditional HasStatusTag="neq cantfire_und" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="This" timeframe="1" stackable="false" setvalue="true">
+        <RequiredItem tags="57_magazine" type="Contained" RequireEmpty="true" TargetSlot="0" />
+      </StatusEffect>
+    </Holdable>
+    <GreaterComponent TimeFrame="0" MaxOutputLength="0" />
+    <SkillRequirementHint identifier="weapons" level="55" />
+    <StatusHUD drawhudwhenequipped="true" range="2700" thermalgoggles="false" showdeadcharacters="false" showtexts="false" overlaycolor="0,0,0,0" />
+    <RangedWeapon reload="0.11" barrelpos="65,15" spread="9" weapondamagemodifier="0.85" unskilledspread="18" combatPriority="29" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <StatusEffect type="OnUse" target="This" stackable="false" disabledeltatime="true" forceplaysounds="true">
+        <Sound file="%ModDir%/Sounds/57_smg.ogg" type="OnUse" range="3000" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/57_smg_1.ogg" type="OnUse" range="3000" />
+        <Conditional HasStatusTag="neq suppressed" />
+        <ParticleEmitter particle="impactfirearm" particleamount="1" velocitymin="60" velocitymax="90" scalemultiplier="10.0,8.0" colormultiplier="255,255,100,100" distancemin="35" distancemax="35" copyentityangle="true" anglemin="2" anglemax="2" />
+        <ParticleEmitter particle="GlowDot_co" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="15,15" colormultiplier="215,215,215,115" distancemin="50" distancemax="50" copyentityangle="true" anglemin="2" anglemax="2" />
+        <ParticleEmitter particle="muzzleflash" particleamount="1" velocitymin="10" velocitymax="10" distancemin="35" distancemax="35" colormultiplier="215,180,180,100" copyentityangle="true" anglemin="2" anglemax="2" scalemultiplier="1.5,1.75" />
+        <ParticleEmitter particle="swirlysmoke_co" particleamount="1" velocitymin="10" velocitymax="10" distancemin="35" distancemax="35" colormultiplier="215,180,180,135" copyentityangle="true" anglemin="-4" anglemax="8" scalemultiplier="1,1" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" OnlyInside="True" disabledeltatime="true" forceplaysounds="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_distant1.ogg" type="OnUse" range="8200" volume="2.5" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_distant2.ogg" type="OnUse" range="8200" volume="2.5" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_distant3.ogg" type="OnUse" range="8200" volume="2.5" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" OnlyInside="True" disabledeltatime="true" forceplaysounds="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_close1.ogg" type="OnUse" range="2000" volume="1.65" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_close2.ogg" type="OnUse" range="2000" volume="1.65" />
+        <Sound file="%ModDir%/Sounds/pistol_echo_close3.ogg" type="OnUse" range="2000" volume="1.65" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" OnlyOutside="True" disabledeltatime="true" forceplaysounds="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Sound file="%ModDir%/Sounds/uw_bass_rifle1.ogg" type="OnUse" range="2000" volume="1.5" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/uw_bass_rifle2.ogg" type="OnUse" range="2000" volume="1.5" />
+        <Sound file="%ModDir%/Sounds/uw_bass_rifle3.ogg" type="OnUse" range="2000" volume="1.5" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" stackable="false" disabledeltatime="true" forceplaysounds="true" comparison="AND">
+        <Conditional HasStatusTag="neq suppressed" />
+        <Conditional HasStatusTag="neq extended" />
+        <ParticleEmitter particle="muzzleflash_co" particleamount="1" velocitymin="10" velocitymax="90" distancemin="35" distancemax="35" colormultiplier="200,200,130,105" copyentityangle="true" anglemin="2" anglemax="2" />
+      </StatusEffect>
+      <StatusEffect type="Always" oneshot="true" target="This" noninteractable="False" TimeFrame="0" MaxOutputLength="0" holdpos="40,-10" aimpos="45,-10" handle1="0,-12" handle2="15,-5" holdangle="-35" aimangle="0" setvalue="true" comparison="and" allowwhenbroken="true" />
+      <StatusEffect type="Always" oneshot="true" target="Contained" noninteractable="False" setvalue="true" comparison="and" allowwhenbroken="true" disableineditor="true" />
+      <StatusEffect type="OnUse" target="This,Contained" timeframe="0" setvalue="true" stackable="false" delay="0.1" comparison="and" checkconditionalalways="true">
+        <RequiredItems items="5.7mm_round" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" Condition="100" stackable="false" delay="0.1" SetValue="true" />
+      <StatusEffect type="OnUse" target="this" Condition="95" timeframe="1" stackable="false" SetValue="true" />
+      <StatusEffect type="OnUse" target="This" stackable="false" disabledeltatime="true" forceplaysounds="true">
+        <Sound file="%ModDir%/Sounds/38_suppressed.ogg" range="1100" volume="1.45" />
+        <Conditional HasStatusTag="suppressed" />
+        <ParticleEmitter particle="steam" particleamount="2" velocitymin="10" velocitymax="60" scalemultiplier="0.6,0.5" distancemin="60" distancemax="60" copyentityangle="true" anglemin="-5" anglemax="5" colormultiplier="200,200,200,250" />
+      </StatusEffect>
+      <ParticleEmitter particle="bubbles" particleamount="6" velocitymin="20" velocitymax="110" anglemin="-15" anglemax="45" scalemultiplier="0.5,0.2" />
+      <StatusEffect type="OnUse" target="this">
+        <Explosion range="150.0" force="1" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="0.0" />
+      </StatusEffect>
+      <RequiredItems items="57_ammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="55" />
+      <StatusEffect type="OnUse" target="contained">
+        <Use />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" tags="nrecoil" duration="0.15" stackable="false" setvalue="true" disabledeltatime="true" />
+      <StatusEffect type="Always" target="this" spread="-1" unskilledspread="-1" stackable="true" disabledeltatime="true" setvalue="false" comparison="AND" interval="0.05">
+        <Conditional Spread="gt 9" />
+        <Conditional HasStatusTag="neq extended" />
+        <Conditional HasStatusTag="neq nrecoil" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="this" spread="-1" unskilledspread="-1" stackable="true" disabledeltatime="true" setvalue="false" comparison="AND" interval="0.05">
+        <Conditional Spread="gt 6" />
+        <Conditional HasStatusTag="extended" />
+        <Conditional HasStatusTag="neq nrecoil" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" spread="5" unskilledspread="5" stackable="true" setvalue="false" disabledeltatime="true" comparison="and">
+        <Conditional Spread="lt 60" />
+        <Conditional HasStatusTag="neq compensated" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" spread="3" unskilledspread="3" stackable="true" setvalue="false" disabledeltatime="true" comparison="and">
+        <Conditional Spread="lt 45" />
+        <Conditional HasStatusTag="compensated" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="this" spread="0.25" unskilledspread="0.25" stackable="true" disabledeltatime="true" setvalue="false" comparison="AND" interval="0.1">
+        <Conditional Spread="lt 9" />
+        <Conditional HasStatusTag="neq extended" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This">
+        <Explosion range="620" structuredamage="0" itemdamage="0" smoke="false" flames="false" force="0" sparks="false" shockwave="false" underwaterbubble="false" camerashake="15" flash="false" playtinnitus="false">
+          <Affliction identifier="gunshotconcussion" strength="12" />
+        </Explosion>
+        <Conditional HasStatusTag="neq suppressed" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This">
+        <Explosion range="620" structuredamage="0" itemdamage="0" smoke="false" flames="false" force="0" sparks="false" shockwave="false" underwaterbubble="false" camerashake="15" flash="false" playtinnitus="false"></Explosion>
+        <Conditional HasStatusTag="suppressed" />
+      </StatusEffect>
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="false" showcontainedstateindicator="false" itempos="15,0" containedspritedepths="0.551">
+      <Containable items="57_magazine" hide="false" ExcludeBroken="false" itempos="4,-5" rotation="-10">
+        <StatusEffect type="OnInserted" target="This" tags="doreload" duration="2" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional Timeframe="0" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" tags="doreload" duration="2.75" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional Timeframe="gt 0" />
+        </StatusEffect>
+        <!-- lock da gun -->
+        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="2.75" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional Timeframe="gt 0" />
+          <Conditional skillrequirement="true" weapons="lt 50" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="2" setvalue="true" conditional="or" allowwhenbroken="true">
+          <Conditional Timeframe="0" />
+          <Conditional skillrequirement="true" weapons="gte 50" targetcontainer="true" />
+        </StatusEffect>
+        <!-- hide and show magazines short -->
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,0" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,255" delay="1.25" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
+        </StatusEffect>
+        <!-- lock the magazine to awoid spamming -->
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true" delay="0.01"></StatusEffect>
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2.75" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+        <!-- short reload -->
+        <StatusEffect type="OnInserted" target="This" aimangle="0" holdangle="0" holdpos="40,-10" aimpos="40,-10" handle1="0,-12" delay="0.25" handle2="0,-15" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimangle="0" holdangle="0" holdpos="40,-10" aimpos="40,-10" handle1="0,-12" delay="0.5" handle2="-80,-40" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimangle="0" holdangle="0" holdpos="40,-10" aimpos="40,-10" handle1="0,-12" delay="0.75" handle2="-80,-30" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimangle="0" holdangle="0" holdpos="40,-10" aimpos="40,-10" handle1="0,-12" delay="1" handle2="0,-20" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimangle="0" holdangle="0" holdpos="40,-10" aimpos="40,-10" handle1="0,-12" delay="1.25" handle2="0,-15" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Sound file="%ModDir%/Sounds/magin_57.ogg" range="300" loop="false" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimangle="0" holdangle="0" holdpos="40,-10" aimpos="40,-10" handle1="0,-12" delay="1.5" handle2="0,0" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" holdpos="40,-10" aimpos="45,-10" handle1="0,-12" handle2="15,-5" holdangle="-35" aimangle="0" reloadtimer="0.0" TimeFrame="0" delay="1.75" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional Timeframe="0" />
+        </StatusEffect>
+        <!-- use bolt release like a normal person otherwise-->
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" holdpos="40,-10" aimpos="45,-10" handle1="0,-12" handle2="15,-5" holdangle="-35" aimangle="0" reloadtimer="0.0" TimeFrame="0" delay="1.75" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional Timeframe="gt 0" />
+          <Sound file="%ModDir%/Sounds/md-bolt-release.ogg" type="OnUse" target="this" range="300" />
+          <Conditional skillrequirement="true" weapons="gte 50" targetcontainer="true" />
+        </StatusEffect>
+        <!-- rack the bolt, if you a dumbass -->
+        <StatusEffect type="OnInserted" target="This" setvalue="true" holdpos="45,-15" aimpos="50,-15" handle1="0,-12" handle2="-25,15" holdangle="-15" aimangle="-15" delay="1.75" comparison="and" stackable="false">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional Timeframe="gt 0" />
+          <Conditional skillrequirement="true" weapons="lt 50" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" setvalue="true" holdpos="45,-10" handle1="0,-12" handle2="-45,15" holdangle="-15" aimangle="-15" comparison="and" delay="2" Condition="80" stackable="false">
+          <Sound file="%ModDir%/Sounds/smg_bolt.ogg" type="OnUse" target="this" range="300" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional Timeframe="gt 0" />
+          <Conditional skillrequirement="true" weapons="lt 50" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" setvalue="true" holdpos="45,-10" handle1="0,-12" handle2="-25,10" holdangle="-10" aimangle="-10" Condition="100" delay="2.25" comparison="and" stackable="false">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional Timeframe="gt 0" />
+          <Conditional skillrequirement="true" weapons="lt 50" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" holdpos="40,-10" aimpos="45,-10" handle1="0,-12" handle2="15,-5" holdangle="-35" aimangle="0" reloadtimer="0.0" TimeFrame="0" delay="2.5" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional Timeframe="gt 0" />
+          <Conditional skillrequirement="true" weapons="lt 50" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnRemoved" forceplaysounds="true" target="This">
+          <Sound file="%ModDir%/Sounds/magout_57.ogg" range="300" loop="false" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" forceplaysounds="true" target="This">
+          <Sound file="%ModDir%/Sounds/magin_57.ogg" range="300" loop="false" />
+          <Conditional IsActive="false" TargetItemComponent="Holdable" />
+        </StatusEffect>
+      </Containable>
+      <SlotIcon slotindex="0" texture="%ModDir%/magazineicons.png" sourcerect="20,27,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="1" texture="Content/UI/CampaignUIAtlas2.png" sourcerect="896,536,128,64" origin="0.45,0.5" />
+      <SlotIcon slotindex="2" texture="%ModDir%/magazineicons.png" sourcerect="872,55,240,240" origin="0.45,0.5" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="attachment_light" setactive="true" itempos="26,-2" hide="false" ExcludeBroken="false">
+          <StatusEffect type="OnInserted" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/light_in.ogg" range="300" loop="false" />
+          </StatusEffect>
+          <StatusEffect type="OnRemoved" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/light_out.ogg" range="300" loop="false" />
+          </StatusEffect>
+        </Containable>
+      </SubContainer>
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="attachment_suppressor_57,attachment_uw" itempos="50,6" spritedepth="0.54" ExcludeBroken="false">
+          <StatusEffect type="OnInserted" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/attachment_in.ogg" range="300" loop="false" />
+          </StatusEffect>
+          <StatusEffect type="OnRemoved" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/attachment_out.ogg" range="300" loop="false" />
+          </StatusEffect>
+        </Containable>
+      </SubContainer>
+    </ItemContainer>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="false">
+      <GuiFrame relativesize="0.12,0.08" anchor="BottomLeft" absoluteoffset="20,128" style="ItemUI" />
+      <TickBox text="text_taclight">
+        <StatusEffect type="OnUse" target="Contained" tags="on" duration="0.05" disabledeltatime="true" />
+        <StatusEffect type="OnSecondaryUse" target="Contained" tags="off" duration="0.05" disabledeltatime="true" />
+      </TickBox>
+    </CustomInterface>
+    <aitarget sightrange="3000" soundrange="4000" fadeouttime="2">
+      <StatusEffect type="Always" target="This" sightrange="30" soundrange="40" stackable="false" setvalue="true">
+        <Conditional HasStatusTag="suppressed" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="This" sightrange="3000" soundrange="4000" stackable="false" setvalue="true">
+        <Conditional HasStatusTag=" neq suppressed" />
+      </StatusEffect>
+    </aitarget>
+    <Upgrade gameversion="0.10.0.0" Scale="0.45" />
+  </Item>
+  <Item name="" description="" identifier="57_pistol_tact" category="weapon" subcategory="57_firearms" cargocontaineridentifier="metalcrate" tags="smallitem,pistolitem,weapon,gun,pistolitem,gunsmith,pdw,57_gun,57_weapon" Scale="0.45" impactsoundtag="smallwepimpact">
+    <Price baseprice="2100" soldeverywhere="false" buyingpricemultiplier="2" minleveldifficulty="45">
+      <Price locationtype="outpost" multiplier="1.2" sold="false" />
+      <Price locationtype="city" multiplier="1.25" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="0.9" minavailable="1" />
+      <Price locationtype="mine" multiplier="1.25" sold="false" />
+    </Price>
+    <PreferredContainer primary="armcab" />
+    <PreferredContainer secondary="secarmcab" />
+    <Deconstruct time="10">
+      <Item identifier="titanium" />
+      <Item identifier="aluminium" />
+      <Item identifier="carbon" />
+      <Item identifier="flashlight_t" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="weaponry_arsenal" requiredtime="0" />
+    <InventoryIcon texture="%ModDir%/CO_spritelist_mod.png" sourcerect="105,101,152,70" origin="0.5,0.5" scale="0.35" />
+    <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="108,103,142,64" depth="0.55" origin="0.5,0.5" scale="0.45" />
+    <BrokenSprite texture="%ModDir%/CO_spritelist_pistols.png" sourcerect="691,271,159,65" depth="0.55" scale="0.45" origin="0.55,0.5" maxcondition="98" />
+    <Body width="72" height="40" density="50" />
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" aimpos="80,15" handle1="-53,-13" handle2="-50,-10" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnActive" targettype="This" targetitemcomponent="CustomInterface" drawhudwhenequipped="false" stackable="false" setvalue="true">
+        <RequiredItem tags="attachment_light" type="Contained" RequireEmpty="true" TargetSlot="1" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="This" targetitemcomponent="CustomInterface" drawhudwhenequipped="true" stackable="false" setvalue="true">
+        <RequiredItem items="attachment_light" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="this" showtexts="false" disabledeltatime="true" setvalue="true" conditional="or">
+        <Conditional hasstatustag="neq medical" />
+        <Conditional hasstatustag="worn" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="this" showtexts="true" disabledeltatime="true" setvalue="true" comparison="AND">
+        <Conditional hasstatustag="medical" />
+        <RequiredItems items="medscanner_t" type="Contained" />
+        <Conditional hasstatustag="neq worn" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" targettype="Contained" target="Contained" tags="medattached" duration="0.05" stackable="false" />
+      <StatusEffect type="OnSecondaryUse" target="Character,This" SpeedMultiplier="0.75" setvalue="true" disabledeltatime="true" stackable="false">
+        <Conditional HasStatusTag="neq laser" TargetItemComponent="Holdable" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="This" timeframe="1" stackable="false" setvalue="true">
+        <RequiredItem tags="57_magazine" type="Contained" RequireEmpty="true" TargetSlot="0" />
+      </StatusEffect>
+    </Holdable>
+    <GreaterComponent TimeFrame="0" MaxOutputLength="0" />
+    <StatusHUD drawhudwhenequipped="true" range="2700" thermalgoggles="false" showdeadcharacters="false" showtexts="false" overlaycolor="0,0,0,0" />
+    <RangedWeapon reload="0.22" barrelpos="42,13" spread="2" unskilledspread="4" combatPriority="59" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <Sound file="%ModDir%/Sounds/38_suppressed.ogg" type="OnUse" range="900" />
+      <StatusEffect type="OnUse" target="this" aimangle="11" setvalue="true" disabledeltatime="true" comparison="and">
+        <Conditional skillrequirement="true" weapons="lte 70" targetcontainer="true" />
+        <Conditional des15_effect="lte 0" targetcontainer="true" />
+        <Explosion range="150.0" force="1.8" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="0.0" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" aimangle="5" setvalue="true" disabledeltatime="true" conditional="or">
+        <Conditional skillrequirement="true" weapons="gt 70" targetcontainer="true" />
+        <Conditional des15_effect="gt 0" targetcontainer="true" />
+        <Explosion range="150.0" force="0.95" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="0.0" />
+      </StatusEffect>
+      <StatusEffect type="Always" oneshot="true" target="This" noninteractable="False" TimeFrame="0" MaxOutputLength="0" holdpos="0,0" aimpos="80,15" handle1="-53,-13" handle2="-50,-10" holdangle="0" aimangle="0" setvalue="true" comparison="and" allowwhenbroken="true" />
+      <StatusEffect type="Always" oneshot="true" target="Contained" noninteractable="False" setvalue="true" comparison="and" allowwhenbroken="true" disableineditor="true" />
+      <StatusEffect type="OnUse" target="This,Contained" timeframe="0" setvalue="true" stackable="false" delay="0.15" comparison="and" checkconditionalalways="true">
+        <RequiredItems items="5.7mm_round" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" Condition="100" stackable="false" delay="0.205" SetValue="true" />
+      <StatusEffect type="OnUse" target="this" Condition="95" timeframe="1" stackable="false" SetValue="true" />
+      <StatusEffect type="OnUse" target="this" aimangle="0" setvalue="true" delay="0.13" disabledeltatime="true" />
+      <RequiredItems items="57_ammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="70" />
+      <StatusEffect type="OnUse" target="contained">
+        <Use />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" tags="nrecoil" duration="0.22" stackable="false" setvalue="true" disabledeltatime="true" />
+      <StatusEffect type="Always" target="this" spread="-1" unskilledspread="-1" stackable="true" disabledeltatime="true" setvalue="false" comparison="AND" interval="0.05">
+        <Conditional Spread="gt 2" />
+        <Conditional HasStatusTag="neq nrecoil" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="this" spread="4" unskilledspread="4" stackable="true" setvalue="false" disabledeltatime="true" comparison="and">
+        <Conditional Spread="lt 40" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This">
+        <Explosion range="620" structuredamage="0" itemdamage="0" smoke="false" flames="false" force="0" sparks="false" shockwave="false" underwaterbubble="false" camerashake="10" flash="false" playtinnitus="false"></Explosion>
+      </StatusEffect>
+    </RangedWeapon>
+    <SkillRequirementHint identifier="weapons" level="70" />
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="false" showcontainedstateindicator="false" itempos="-20,5">
+      <SlotIcon slotindex="0" texture="%ModDir%/magazineicons.png" sourcerect="20,27,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="1" texture="Content/UI/CampaignUIAtlas2.png" sourcerect="896,536,128,64" origin="0.45,0.5" />
+      <Containable items="57_magazine" ExcludeBroken="false" hide="false" itempos="-25,-7">
+        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="2.5" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional Timeframe="gt 0" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="1.75" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional Timeframe="0" />
+        </StatusEffect>
+        <!-- hide and show magazines short -->
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,0" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,255" delay="1.25" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
+        </StatusEffect>
+        <!-- lock the magazine to awoid spamming -->
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true" delay="0.01"></StatusEffect>
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2.5" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+        <!-- short reload -->
+        <StatusEffect type="OnInserted" target="This" aimangle="5" holdangle="5" aimpos="60,0" delay="0.25" handle2="-60,-35" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimangle="5" holdangle="5" aimpos="60,0" delay="0.5" handle2="-110,-45" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimangle="10" holdangle="10" aimpos="60,0" delay="0.75" handle2="-110,-30" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimangle="15" holdangle="15" aimpos="60,0" delay="1" handle2="-60,-25" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" aimangle="15" holdangle="15" aimpos="60,0" delay="1.25" handle2="-55,-5" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Sound file="%ModDir%/Sounds/magin_57.ogg" range="300" loop="false" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" holdpos="0,0" aimpos="80,15" handle1="-53,-13" handle2="-50,-10" holdangle="0" aimangle="0" reloadtimer="0.0" TimeFrame="0" delay="1.5" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional Timeframe="0" />
+        </StatusEffect>
+        <!-- rack the bolt -->
+        <StatusEffect type="OnInserted" target="This" setvalue="true" holdpos="55,0" aimpos="55,0" handle2="-35,20" holdangle="5" aimangle="5" delay="1.5" comparison="and" stackable="false">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional Timeframe="gt 0" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" delay="1.75" setvalue="true" holdpos="55,0" handle2="-60,20" holdangle="20" aimangle="20" comparison="and" Condition="90" stackable="false">
+          <Sound file="%ModDir%/Sounds/pistol_unjam_modern.ogg" type="OnUse" target="this" range="300" />
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional Timeframe="gt 0" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" delay="2" setvalue="true" holdpos="55,0" aimpos="55,0" handle2="-40,5" holdangle="15" aimangle="15" Condition="100" comparison="and" stackable="false">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional Timeframe="gt 0" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" holdpos="0,0" aimpos="80,15" handle1="-53,-13" handle2="-50,-10" holdangle="0" aimangle="0" reloadtimer="0.0" TimeFrame="0" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true">
+          <Conditional IsActive="true" TargetItemComponent="Holdable" />
+          <Conditional Timeframe="gt 0" />
+        </StatusEffect>
+        <StatusEffect type="OnInserted" forceplaysounds="true" target="This">
+          <Sound file="%ModDir%/Sounds/magin_57.ogg" range="300" loop="false" />
+          <Conditional IsActive="False" TargetItemComponent="Holdable" />
+        </StatusEffect>
+        <StatusEffect type="OnRemoved" forceplaysounds="true" target="This">
+          <Sound file="%ModDir%/Sounds/magout_57.ogg" range="300" loop="false" />
+        </StatusEffect>
+      </Containable>
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="attachment_light" setactive="true" itempos="-3,0" hide="false" ExcludeBroken="false">
+          <StatusEffect type="OnInserted" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/light_in.ogg" range="300" loop="false" />
+          </StatusEffect>
+          <StatusEffect type="OnRemoved" forceplaysounds="true" target="Contained">
+            <Sound file="%ModDir%/Sounds/light_out.ogg" range="300" loop="false" />
+          </StatusEffect>
+        </Containable>
+      </SubContainer>
+    </ItemContainer>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="false">
+      <GuiFrame relativesize="0.12,0.08" anchor="BottomLeft" absoluteoffset="20,128" style="ItemUI" />
+      <TickBox text="text_taclight">
+        <StatusEffect type="OnUse" target="Contained" tags="on" duration="0.05" disabledeltatime="true" />
+        <StatusEffect type="OnSecondaryUse" target="Contained" tags="off" duration="0.05" disabledeltatime="true" />
+      </TickBox>
+    </CustomInterface>
+    <aitarget sightrange="200" soundrange="700" fadeouttime="2" />
+    <Upgrade gameversion="0.10.0.0" Scale="0.45" />
+  </Item>
+  <Item name="" description="" identifier="57_pistol_noninteractable" variantof="57_pistol" allowasextracargo="false" NonPlayerTeamInteractable="True" hideinmenus="true">
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer secondary="none" />
+    <PreferredContainer secondary="none" />
+    <Price sold="false" canbespecial="false" />
+    <Deconstruct />
+    <Fabricate suitablefabricators="none" requiredtime="0" />
+    <ItemComponent>
+      <StatusEffect type="OnContained" target="This" stackable="false" disabledeltatime="true" setvalue="true" delay="1">
+        <Conditional TeamID="Neq FriendlyNPC" targetcontainer="true" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" target="This" stackable="false" disabledeltatime="true" delay="1">
+        <Remove />
+      </StatusEffect>
+    </ItemComponent>
+    <Upgrade>
+      <ItemComponent>
+        <StatusEffect type="OnContained" target="This" stackable="false" disabledeltatime="true" setvalue="true" delay="1">
+          <Conditional TeamID="Neq FriendlyNPC" targetcontainer="true" />
+          <Remove />
+        </StatusEffect>
+        <StatusEffect type="OnNotContained" target="This" stackable="false" disabledeltatime="true" delay="1">
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+    </Upgrade>
+  </Item>
+  <Item name="" description="" identifier="57_pistol_tallent_noninteractable" variantof="57_pistol_tallent" allowasextracargo="false" NonPlayerTeamInteractable="True" hideinmenus="true">
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer secondary="none" />
+    <PreferredContainer secondary="none" />
+    <Price sold="false" canbespecial="false" />
+    <Deconstruct />
+    <Fabricate suitablefabricators="none" requiredtime="0" />
+    <Fabricate suitablefabricators="none1" requiredtime="0" />
+    <ItemComponent>
+      <StatusEffect type="OnContained" target="This" stackable="false" disabledeltatime="true" setvalue="true" delay="1">
+        <Conditional TeamID="Neq FriendlyNPC" targetcontainer="true" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" target="This" stackable="false" disabledeltatime="true" delay="1">
+        <Remove />
+      </StatusEffect>
+    </ItemComponent>
+    <Upgrade>
+      <ItemComponent>
+        <StatusEffect type="OnContained" target="This" stackable="false" disabledeltatime="true" setvalue="true" delay="1">
+          <Conditional TeamID="Neq FriendlyNPC" targetcontainer="true" />
+          <Remove />
+        </StatusEffect>
+        <StatusEffect type="OnNotContained" target="This" stackable="false" disabledeltatime="true" delay="1">
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+    </Upgrade>
+  </Item>
+  <Item name="" description="" identifier="57_smg_noninteractable" variantof="57_smg" allowasextracargo="false" NonPlayerTeamInteractable="True" hideinmenus="true">
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer secondary="none" />
+    <PreferredContainer secondary="none" />
+    <Price sold="false" canbespecial="false" />
+    <Deconstruct />
+    <Fabricate suitablefabricators="none" requiredtime="0" />
+    <ItemComponent>
+      <StatusEffect type="OnContained" target="This" stackable="false" disabledeltatime="true" setvalue="true" delay="1">
+        <Conditional TeamID="Neq FriendlyNPC" targetcontainer="true" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" target="This" stackable="false" disabledeltatime="true" delay="1">
+        <Remove />
+      </StatusEffect>
+    </ItemComponent>
+    <Upgrade>
+      <ItemComponent>
+        <StatusEffect type="OnContained" target="This" stackable="false" disabledeltatime="true" setvalue="true" delay="1">
+          <Conditional TeamID="Neq FriendlyNPC" targetcontainer="true" />
+          <Remove />
+        </StatusEffect>
+        <StatusEffect type="OnNotContained" target="This" stackable="false" disabledeltatime="true" delay="1">
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+    </Upgrade>
+  </Item>
+  <Item name="" description="" identifier="57_pistol_tact_noninteractable" variantof="57_pistol_tact" allowasextracargo="false" NonPlayerTeamInteractable="True" hideinmenus="true">
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer primary="none" />
+    <PreferredContainer secondary="none" />
+    <PreferredContainer secondary="none" />
+    <Price sold="false" canbespecial="false" />
+    <Deconstruct />
+    <Fabricate suitablefabricators="none" requiredtime="0" />
+    <ItemComponent>
+      <StatusEffect type="OnContained" target="This" stackable="false" disabledeltatime="true" setvalue="true" delay="1">
+        <Conditional TeamID="Neq FriendlyNPC" targetcontainer="true" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" target="This" stackable="false" disabledeltatime="true" delay="1">
+        <Remove />
+      </StatusEffect>
+    </ItemComponent>
+    <Upgrade>
+      <ItemComponent>
+        <StatusEffect type="OnContained" target="This" stackable="false" disabledeltatime="true" setvalue="true" delay="1">
+          <Conditional TeamID="Neq FriendlyNPC" targetcontainer="true" />
+          <Remove />
+        </StatusEffect>
+        <StatusEffect type="OnNotContained" target="This" stackable="false" disabledeltatime="true" delay="1">
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+    </Upgrade>
+  </Item>
+</Items>

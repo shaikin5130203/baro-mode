@@ -1,0 +1,920 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Afflictions>
+  <Affliction name="" identifier="electrogun_buff" description="high af" type="resistance" isbuff="true" limbspecific="false" maxstrength="10" showiconthreshold="0" treatmentthreshold="1" iconcolors="90,130,160,200;10,200,255,225">
+    <Effect minstrength="0" maxstrength="10" strengthchange="-0.2" resistancefor="damage,burn,stun" minresistance="0.05" maxresistance="0.15">
+      <StatValue stattype="RepairSpeed" minvalue="0.1" maxvalue="0.33" />
+      <StatValue stattype="MovementSpeed" minvalue="0.05" maxvalue="0.15" />
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,896,128,128" color="10,193,114,10" origin="0,0" />
+  </Affliction>
+  <Affliction name="necroacid_weak" identifier="necroacid_weak" description="" type="poison" isbuff="false" limbspecific="false" maxstrength="5" showiconthreshold="1111" treatmentthreshold="1000" iconcolors="10,190,10,255;0,225,0,255">
+    <Effect minstrength="0" maxstrength="5" strengthchange="-1" minspeedmultiplier="0.65" maxspeedmultiplier="0.65">
+      <StatusEffect target="Character" type="OnDeath" disabledeltatime="true" forceplaysounds="true">
+        <Sound file="%ModDir%/Sounds/expltest.ogg" volume="1.5" range="1500" frequencymultiplier="1" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/expltest.ogg" volume="1.5" range="1500" frequencymultiplier="0.95" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/expltest.ogg" volume="1.5" range="1500" frequencymultiplier="1.05" selectionmode="Random" />
+        <ParticleEmitter particle="acidmistgrenade" particleamount="2" scalemin="0.9" scalemax="1.0" anglemin="0" anglemax="360" velocitymin="20" velocitymax="55" copyentityangle="false" />
+        <ParticleEmitter particle="weldspark" copyentityangle="true" anglemin="0" anglemax="360" particleamount="25" velocitymin="200" velocitymax="800" colormultiplier="10,255,10,175" scalemin="0.5" scalemax="0.75" />
+        <Explosion range="350" ballastfloradamage="50" itemdamage="0" force="0.75" sparks="false" shockwave="true" flames="false" smoke="false" flash="true" flashcolor="10,255,10,255">
+          <Affliction identifier="necroacidapplydamage_weak" strength="100" />
+        </Explosion>
+      </StatusEffect>
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="640,640,128,128" color="106,106,106,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="necroacidapplydamage" identifier="necroacidapplydamage_weak" description="high af" type="resistance" isbuff="false" limbspecific="false" maxstrength="1" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-2">
+      <StatusEffect target="Character" disabledeltatime="true" interval="0.05" targetlimb="Torso">
+        <Affliction identifier="acidburn" strength="7.5" />
+        <Conditional speciesname="neq human" />
+      </StatusEffect>
+      <StatusEffect target="Character" disabledeltatime="true" interval="1" targetlimb="Torso">
+        <Affliction identifier="stun" strength="2" />
+        <Conditional speciesname="neq human" />
+      </StatusEffect>
+      <StatusEffect target="Character" disabledeltatime="true" interval="0.125" targetlimb="Torso">
+        <Affliction identifier="acidburn" strength="3" />
+        <Conditional speciesname="human" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="194,530,128,128" origin="0,0" />
+  </Affliction>
+  <Affliction name="laserexplosion" identifier="laserexplosion" description="" type="poison" isbuff="false" limbspecific="false" maxstrength="5" showiconthreshold="1000" treatmentthreshold="1000" iconcolors="10,190,10,255;0,225,0,255">
+    <Effect minstrength="0" maxstrength="5" strengthchange="-2">
+      <StatusEffect target="Character" type="OnDeath" disabledeltatime="true" forceplaysounds="true">
+        <sound file="Content/Items/Weapons/ExplosionSmall1.ogg" selectionmode="Random" range="10000" />
+        <sound file="Content/Items/Weapons/ExplosionSmall2.ogg" selectionmode="Random" range="10000" />
+        <sound file="Content/Items/Weapons/ExplosionSmall3.ogg" selectionmode="Random" range="10000" />
+        <Explosion range="700.0" ballastfloradamage="50" structuredamage="20" levelwalldamage="10" itemdamage="70" force="20.0" flames="false" smoke="false" sparks="false" underwaterbubble="true" flashcolor="255,0,0,255">
+          <Affliction identifier="burn" strength="195" />
+          <Affliction identifier="stun" strength="5" />
+        </Explosion>
+      </StatusEffect>
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="640,640,128,128" color="106,106,106,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="necroacid" identifier="necroacid" description="" type="poison" isbuff="false" limbspecific="false" maxstrength="100" showiconthreshold="1" treatmentthreshold="1000" iconcolors="10,190,10,255;0,225,0,255">
+    <Effect minstrength="0" maxstrength="100" strengthchange="-2" minspeedmultiplier="1" maxspeedmultiplier="0.5">
+      <StatusEffect target="Character" type="OnDeath" disabledeltatime="true" forceplaysounds="true">
+        <Sound file="%ModDir%/Sounds/expltest.ogg" volume="2" range="1500" frequencymultiplier="1" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/expltest.ogg" volume="2" range="1500" frequencymultiplier="0.95" selectionmode="Random" />
+        <Sound file="%ModDir%/Sounds/expltest.ogg" volume="2" range="1500" frequencymultiplier="1.05" selectionmode="Random" />
+        <ParticleEmitter particle="acidmistgrenade" particleamount="2" scalemin="0.9" scalemax="1.0" anglemin="0" anglemax="360" velocitymin="20" velocitymax="55" copyentityangle="false" />
+        <Explosion range="450" ballastfloradamage="100" itemdamage="0" force="0.5" sparks="true" shockwave="false" flames="false" smoke="false" flash="false" flashcolor="10,10,255,255">
+          <Affliction identifier="necroacid" strength="50" />
+        </Explosion>
+      </StatusEffect>
+      <StatusEffect target="Character" type="OnDeath" disabledeltatime="true" delay="0.5">
+        <ParticleEmitter particle="weldspark" copyentityangle="true" anglemin="0" anglemax="360" particleamount="25" velocitymin="200" velocitymax="800" colormultiplier="10,255,10,175" scalemin="0.5" scalemax="0.75" />
+        <Explosion range="450" ballastfloradamage="100" itemdamage="0" force="0.5" sparks="false" shockwave="true" flames="false" smoke="false" flash="true" flashcolor="10,255,10,255">
+          <Affliction identifier="necroacidapplydamage" strength="100" />
+        </Explosion>
+      </StatusEffect>
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="640,640,128,128" color="106,106,106,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="necroacidapplydamage" identifier="necroacidapplydamage" description="high af" type="resistance" isbuff="false" limbspecific="false" maxstrength="1" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-2">
+      <StatusEffect target="Character" disabledeltatime="true" interval="0.05" targetlimb="Torso">
+        <Affliction identifier="acidburn" strength="7.5" />
+        <Conditional speciesname="neq human" />
+      </StatusEffect>
+      <StatusEffect target="Character" disabledeltatime="true" interval="1" targetlimb="Torso">
+        <Affliction identifier="stun" strength="2" />
+        <Conditional speciesname="neq human" />
+      </StatusEffect>
+      <StatusEffect target="Character" disabledeltatime="true" interval="0.125" targetlimb="Torso">
+        <Affliction identifier="acidburn" strength="5" />
+        <Conditional speciesname="human" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="194,530,128,128" origin="0,0" />
+  </Affliction>
+  <Affliction name="acidnadeapplydamage" identifier="acidnadeapplydamage_q3" description="high af" type="resistance" isbuff="false" limbspecific="false" maxstrength="2" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-5" minspeedmultiplier="0.5" maxspeedmultiplier="0.5">
+      <StatusEffect target="Character" disabledeltatime="true" interval="0.1">
+        <Affliction identifier="acidburn" strength="0.8" />
+        <Conditional speciesname="neq human" />
+      </StatusEffect>
+      <StatusEffect target="Character" disabledeltatime="true" interval="0.1">
+        <Affliction identifier="acidburn" strength="0.45" />
+        <Conditional speciesname="human" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="194,530,128,128" origin="0,0" />
+  </Affliction>
+  <Affliction name="acidnadeapplydamage" identifier="acidnadeapplydamage_q2" description="high af" type="resistance" isbuff="false" limbspecific="false" maxstrength="2" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-5" minspeedmultiplier="0.5" maxspeedmultiplier="0.5">
+      <StatusEffect target="Character" disabledeltatime="true" interval="0.1">
+        <Affliction identifier="acidburn" strength="0.75" />
+        <Conditional speciesname="neq human" />
+      </StatusEffect>
+      <StatusEffect target="Character" disabledeltatime="true" interval="0.1">
+        <Affliction identifier="acidburn" strength="0.4" />
+        <Conditional speciesname="human" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="194,530,128,128" origin="0,0" />
+  </Affliction>
+  <Affliction name="acidnadeapplydamage" identifier="acidnadeapplydamage_q1" description="high af" type="resistance" isbuff="false" limbspecific="false" maxstrength="2" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-5" minspeedmultiplier="0.5" maxspeedmultiplier="0.5">
+      <StatusEffect target="Character" disabledeltatime="true" interval="0.1">
+        <Affliction identifier="acidburn" strength="0.6" />
+        <Conditional speciesname="neq human" />
+      </StatusEffect>
+      <StatusEffect target="Character" disabledeltatime="true" interval="0.1">
+        <Affliction identifier="acidburn" strength="0.35" />
+        <Conditional speciesname="human" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="194,530,128,128" origin="0,0" />
+  </Affliction>
+  <Affliction name="acidnadeapplydamage" identifier="acidnadeapplydamage" description="high af" type="resistance" isbuff="false" limbspecific="false" maxstrength="2" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-5" minspeedmultiplier="0.5" maxspeedmultiplier="0.5">
+      <StatusEffect target="Character" disabledeltatime="true" interval="0.1">
+        <Affliction identifier="acidburn" strength="0.45" />
+        <Conditional speciesname="neq human" />
+      </StatusEffect>
+      <StatusEffect target="Character" disabledeltatime="true" interval="0.1">
+        <Affliction identifier="acidburn" strength="0.3" />
+        <Conditional speciesname="human" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="194,530,128,128" origin="0,0" />
+  </Affliction>
+  <Affliction name="co_lockhands" identifier="co_lockhands" type="stun" limbspecific="false" indicatorlimb="Torso" showiconthreshold="1000" showinhealthscannerthreshold="1000" karmachangeonapplied="-1" maxstrength="1" WeaponsSkillGain="1.0">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-0.5">
+      <StatusEffect target="Character" disabledeltatime="true" setvalue="true" lockhands="true" />
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="640,640,128,128" color="0,255,0,255" origin="0,0" />
+  </Affliction>
+  <!--  <Affliction
+    name="stunbuilduplockhands"
+    identifier="stunbuilduplockhands"
+    type="stun"
+    limbspecific="false"
+    indicatorlimb="Torso"
+    showiconthreshold="1000"
+    showinhealthscannerthreshold="1000"
+    karmachangeonapplied="-10"
+    maxstrength="100"
+    WeaponsSkillGain="1.0">
+    <Effect minstrength="0" maxstrength="90"
+      minscreenblur="0"
+      maxscreenblur="0.0"
+      minscreendistort="0.0"
+      maxscreendistort="0.0"
+      minradialdistort="0"
+      maxradialdistort="0.0"
+      strengthchange="-5"
+      minspeedmultiplier="1.0"
+      maxspeedmultiplier="0.85">
+
+    </Effect>
+    <Effect minstrength="90" maxstrength="100"
+      minscreendistort="0.0"
+      maxscreendistort="0.0"
+      minscreenblur="0.0"
+      maxscreenblur="0.0"
+      minradialdistort="0.0"
+      maxradialdistort="0.0"
+      strengthchange="-5"
+      minspeedmultiplier="1.0"
+      maxspeedmultiplier="0.85">
+
+      <StatusEffect target="Character" interval="1" disabledeltatime="true">
+        <Affliction identifier="co_lockhands" amount="100" />
+      </StatusEffect>
+
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="640,640,128,128" color="0,255,0,255" origin="0,0"/>
+  </Affliction> -->
+  <Affliction name="helmetdebuff" identifier="helmetdebuff" description="high af" type="resistance" isbuff="true" limbspecific="false" maxstrength="2" showiconthreshold="0" treatmentthreshold="0" iconcolors="160,120,160,225;160,120,160,225">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-0.5" resistancefor="damage,burn" minresistance="-0.33" maxresistance="-0.33" minspeedmultiplier="0.7" maxspeedmultiplier="0.7"></Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="194,380,128,128" color="195,136,60,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="helmet_vuln" identifier="helmet_vuln" description="high af" type="resistance" isbuff="true" limbspecific="false" maxstrength="2" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-0.5" resistancefor="drunk,psychosis,deliriuminepoisoning,hallucinating" minresistance="-0.75" maxresistance="-0.75" />
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="194,530,128,128" origin="0,0" />
+  </Affliction>
+  <Affliction name="helmetbuff" identifier="helmetbuff" description="high af" type="resistance" isbuff="true" limbspecific="false" maxstrength="2" showiconthreshold="0" treatmentthreshold="1000" iconcolors="160,120,160,225;160,120,160,225">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-0.5" resistancefor="damage,burn" minresistance="0.2" maxresistance="0.2">
+      <StatValue stattype="RepairSpeed" minvalue="0.2" maxvalue="0.4" />
+      <StatValue stattype="MovementSpeed" value="0.1" />
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="194,380,128,128" color="195,136,60,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="aasboost_medical" identifier="aasboost_medical" description="high af" type="resistance" isbuff="true" limbspecific="false" maxstrength="2" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-1">
+      <StatValue stattype="BuffItemApplyingMultiplier" value="0.5" />
+      <StatValue stattype="MedicalItemApplyingMultiplier" value="0.5" />
+      <StatValue stattype="MovementSpeed" value="-0.2" />
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="194,530,128,128" origin="0,0" />
+  </Affliction>
+  <Affliction name="aasboost" identifier="aasboost" description="high af" type="resistance" isbuff="true" limbspecific="false" maxstrength="2" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-1">
+      <StatValue stattype="RangedSpreadReduction" minvalue="0.75" maxvalue="0.75" />
+      <StatValue stattype="MovementSpeed" value="-0.5" />
+      <StatValue stattype="RangedAttackMultiplier" value="0.2" />
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="194,530,128,128" origin="0,0" />
+  </Affliction>
+  <Affliction name="aasboost" identifier="aasboost_strong" description="high af" type="resistance" isbuff="true" limbspecific="false" maxstrength="2" showiconthreshold="1000" treatmentthreshold="1000" iconcolors="160,10,10,225;160,10,10,225">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-1">
+      <StatValue stattype="RangedSpreadReduction" minvalue="0.95" maxvalue="0.95" />
+      <StatValue stattype="MovementSpeed" value="-0.5" />
+      <StatValue stattype="RangedAttackMultiplier" value="0.3" />
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="194,530,128,128" origin="0,0" />
+  </Affliction>
+  <Affliction name="stungunslow" identifier="stungunslow" description="" type="stun" causeofdeathdescription="" selfcauseofdeathdescription="" limbspecific="false" indicatorlimb="Head" activationthreshold="20" maxstrength="100" showiconthreshold="1000" treatmentthreshold="1000">
+    <!-- Low level of drunkenness decreases vitality and speed slightly -->
+    <Effect minstrength="0" maxstrength="100" minspeedmultiplier="0.9" maxspeedmultiplier="0.1" minscreendistort="0" maxscreendistort="0.6" minscreenblur="0.1" maxscreenblur="1" minradialdistort="0.1" maxradialdistort="1" strengthchange="-10">
+      <StatValue stattype="RangedSpreadReduction" minvalue="-0.1" maxvalue="-0.99" />
+      <StatValue stattype="MeleeAttackSpeed" minvalue="-0.1" maxvalue="-0.99" />
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,640,128,128" color="170,194,147,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="d1" identifier="d1" description="wearing an exoskeleton" type="resistance" isbuff="true" limbspecific="false" maxstrength="1" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-0">
+      <StatusEffect target="Character" weapons="10" setvalue="true" interval="1" disabledeltatime="true"></StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="194,530,128,128" origin="0,0" />
+  </Affliction>
+  <Affliction name="sep_tachelm_boost" identifier="sep_tachelm_boost" description="high af" type="resistance" isbuff="true" limbspecific="false" maxstrength="2" showiconthreshold="1000" treatmentthreshold="1000" iconcolors="160,130,110,255;160,130,110,255">
+    <Effect minstrength="0" maxstrength="2" strengthchange="-10" resistancefor="stun,incrementalstun,progressivestun" minresistance="0.5" maxresistance="0.5">
+      <StatValue stattype="RepairSpeed" minvalue="0.2" maxvalue="0.2" />
+      <StatValue stattype="MeleeAttackSpeed" minvalue="0.2" maxvalue="0.2" />
+      <StatValue stattype="MovementSpeed" value="0.2" />
+      <StatValue stattype="FlowResistance" minvalue="0.5" maxvalue="0.5" />
+      <StatusEffect target="Character" interval="1" disabledeltatime="true">
+        <ReduceAffliction identifier="chemwithdrawal" strength="1" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="194,530,128,128" origin="0,0" />
+  </Affliction>
+  <Affliction name="Stabilozine Effects" identifier="stabilozineeffect_short" type="resistance" isbuff="true" limbspecific="false" indicatorlimb="Torso" maxstrength="10" showiconthreshold="1000" affectmachines="false" MedicalSkillGain="0.0">
+    <Effect minstrength="0" maxstrength="10" strengthchange="-5">
+      <StatusEffect target="Character" interval="1" disabledeltatime="true">
+        <ReduceAffliction type="poison" amount="1" />
+      </StatusEffect>
+    </Effect>
+    <Icon texture="Content/UI/TalentsIcons4.png" sourcerect="896,256,128,128" color="10,193,114,255" origin="0,0" />
+  </Affliction>
+  <Affliction identifier="animsucc" type="" isbuff="true" limbspecific="false" hideiconafterdelay="false" showiconthreshold="1000" maxstrength="1" treatmentthreshold="1000" iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-1"></Effect>
+    <Icon texture="Content/UI/TalentsIcons4.png" sheetindex="2,1" sheetelementsize="128,128" color="10,193,114,255" origin="0,0" />
+  </Affliction>
+  <Affliction identifier="animsucc_r" type="" isbuff="true" limbspecific="false" hideiconafterdelay="false" showiconthreshold="1000" maxstrength="1" treatmentthreshold="1000" iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-0.5"></Effect>
+    <Icon texture="Content/UI/TalentsIcons4.png" sheetindex="2,1" sheetelementsize="128,128" color="10,193,114,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="killpill_afl" identifier="killpill_afl" description="" type="none" isbuff="true" limbspecific="false" maxstrength="100" showiconthreshold="0">
+    <Effect minstrength="0" maxstrength="100" strengthchange="0" resistancefor="stun,incrementalstun,progressivestun,tinnituseffect,sensoryoverload,blind_hard" minresistance="0.5" maxresistance="1" />
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="519,531,128,128" color="205,77,0,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="killpill_limit" identifier="killpill_limit" description="" type="none" isbuff="true" limbspecific="false" maxstrength="600" showiconthreshold="1" iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+    <Effect minstrength="0" maxstrength="600" strengthchange="-1" />
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="519,531,128,128" color="205,77,0,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="killpill_limit_hard" identifier="killpill_limit_hard" description="" type="none" isbuff="true" limbspecific="false" maxstrength="10" showiconthreshold="1000" iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+    <Effect minstrength="0" maxstrength="10" strengthchange="-1" />
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="519,531,128,128" color="205,77,0,255" origin="0,0" />
+  </Affliction>
+  <Affliction identifier="miner" type="talentbuff" isbuff="true" limbspecific="false" hideiconafterdelay="true" showiconthreshold="1000" maxstrength="1" treatmentthreshold="1000" iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+    <Effect minstrength="0" maxstrength="1" strengthchange="0"></Effect>
+    <Icon texture="Content/UI/TalentsIcons4.png" sheetindex="2,1" sheetelementsize="128,128" color="10,193,114,255" origin="0,0" />
+  </Affliction>
+  <InternalDamage name="b1" nameidentifier="gunshotwound" identifier="gunshotwound_noresist" descriptionidentifier="gunshotwound" type="damage" causeofdeathdescription="Shot to death" selfcauseofdeathdescription="You have died of gunshot wounds." limbspecific="true" maxstrength="200" karmachangeonapplied="-1" damageoverlayalpha="2" WeaponsSkillGain="1.0">
+    <Description textidentifier="afflictiondescription.gunshotwound.low" minstrength="0" maxstrength="40" />
+    <Description textidentifier="afflictiondescription.gunshotwound" minstrength="40" maxstrength="200" />
+    <Effect minstrength="0" maxstrength="200" multiplybymaxvitality="true" minvitalitydecrease="0" maxvitalitydecrease="2" dialogflag="GunshotWound" />
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,768,128,128" color="195,60,60,255" origin="0,0" />
+  </InternalDamage>
+  <InternalDamage name="b1" nameidentifier="gunshotwound" identifier="gunshotwound_noresist_hard" descriptionidentifier="gunshotwound" type="balls" causeofdeathdescription="Shot to death" selfcauseofdeathdescription="You have died of gunshot wounds." limbspecific="true" maxstrength="200" karmachangeonapplied="-1" damageoverlayalpha="2" WeaponsSkillGain="1.0">
+    <Description textidentifier="afflictiondescription.gunshotwound.low" minstrength="0" maxstrength="40" />
+    <Description textidentifier="afflictiondescription.gunshotwound" minstrength="40" maxstrength="200" />
+    <Effect minstrength="0" maxstrength="200" multiplybymaxvitality="true" minvitalitydecrease="0" maxvitalitydecrease="2" dialogflag="GunshotWound" />
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,768,128,128" color="195,60,60,255" origin="0,0" />
+  </InternalDamage>
+  <Affliction identifier="applydamage939" description="" type="depleteddamage" causeofdeathdescription="Shot" selfcauseofdeathdescription="Shot To Death" limbspecific="false" activationthreshold="0" showiconthreshold="1000" showicontoothersthreshold="1000" hideiconafterdelay="true" showinhealthscannerthreshold="1000" treatmentthreshold="1000" maxstrength="40" affectmachines="false" MedicalSkillGain="0.0" healableinmedicalclinic="false">
+    <Effect minstrength="0" maxstrength="40" strengthchange="0.0">
+      <StatusEffect target="Character" targetlimb="Torso" delay="0.05" stackable="false" disabledeltatime="true" checkconditionalalways="true" penetration="1">
+        <Conditional applydamage939="gt 0" />
+        <Affliction identifier="gunshotwound" strength="5" />
+        <Affliction identifier="bleeding" strength="5" />
+      </StatusEffect>
+      <StatusEffect target="Character" delay="0.05" stackable="false" disabledeltatime="true" checkconditionalalways="true">
+        <Conditional applydamage939="gt 0" />
+        <ReduceAffliction identifier="applydamage939" strength="5" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="384,640,128,128" color="170,194,147,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="du_limiter" identifier="du_limiter" description="" type="none" isbuff="false" limbspecific="true" maxstrength="1" showiconthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-100" />
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="768,640,128,128" color="195,104,60,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="steamcannonimmunity" identifier="steamcannonimmunity" description="" type="none" isbuff="false" limbspecific="true" maxstrength="1" showiconthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-2" />
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="768,640,128,128" color="195,104,60,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="m10_effect" identifier="m10_effect" description="you got a particularly good way to work with m10" type="resistance" isbuff="true" limbspecific="false" maxstrength="1" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-10" resistancefor="bleeding" minresistance="0.4" maxresistance="0.4">
+      <SkillModifier skillidentifier="miner" skillvalue="1" />
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,896,128,128" color="10,193,114,10" origin="0,0" />
+  </Affliction>
+  <Affliction name="ushanka_effect" identifier="ushanka_effect" description="high af" type="resistance" isbuff="true" limbspecific="false" maxstrength="2" showiconthreshold="0" treatmentthreshold="1000" iconcolors="160,130,110,255;160,130,110,255">
+    <Effect minstrength="0" maxstrength="2" strengthchange="-10">
+      <StatValue stattype="RangedSpreadReduction" minvalue="0.1" maxvalue="0.2" />
+      <StatValue stattype="RepairSpeed" minvalue="0.2" maxvalue="0.4" />
+      <StatValue stattype="MeleeAttackMultiplier" minvalue="0.15" maxvalue="0.3" />
+      <StatValue stattype="MovementSpeed" value="0.1" />
+      <CharacterAbilityModifyStat stattype="SkillGainSpeed" value="0.5" />
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="194,530,128,128" origin="0,0" />
+  </Affliction>
+  <Affliction name="exoeffect_resist" identifier="exores_effect" description="wearing an exoskeleton" type="resistance" isbuff="true" limbspecific="false" maxstrength="1" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-10" resistancefor="bleeding" minresistance="0.4" maxresistance="0.4"></Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,896,128,128" color="10,193,114,10" origin="0,0" />
+  </Affliction>
+  <Affliction name="exoeffect_des9" identifier="des9_effect" description="wearing an exoskeleton" type="resistance" isbuff="true" limbspecific="false" maxstrength="1" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-10" resistancefor="stun,incrementalstun,progressivestun" minresistance="1" maxresistance="1">
+      <AbilityFlag flagtype="MoveNormallyWhileDragging" />
+      <StatValue stattype="FlowResistance" minvalue="1" maxvalue="1" />
+      <StatValue stattype="RepairSpeed" minvalue="0.1" maxvalue="0.1" />
+      <StatValue stattype="RangedAttackSpeed" minvalue="-0.15" maxvalue="-0.15" />
+      <StatValue stattype="RangedSpreadReduction" minvalue="-0.4" maxvalue="-0.4" />
+      <StatValue stattype="WeaponsSkillBonus" value="-20" />
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,896,128,128" color="10,193,114,10" origin="0,0" />
+  </Affliction>
+  <Affliction name="exoeffect_des8" identifier="des8_effect" description="wearing an exoskeleton" type="resistance" isbuff="true" limbspecific="false" maxstrength="1" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-10" resistancefor="stun,incrementalstun,progressivestun" minresistance="1" maxresistance="1">
+      <AbilityFlag flagtype="MoveNormallyWhileDragging" />
+      <StatValue stattype="FlowResistance" minvalue="1" maxvalue="1" />
+      <StatValue stattype="MeleeAttackMultiplier" minvalue="0.5" maxvalue="0.5" />
+      <StatValue stattype="WeaponsSkillBonus" value="-20" />
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,896,128,128" color="10,193,114,10" origin="0,0" />
+  </Affliction>
+  <Affliction name="exoeffect_desb" identifier="desb_effect" description="wearing an exoskeleton" type="resistance" isbuff="true" limbspecific="false" maxstrength="1" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-10">
+      <AbilityFlag flagtype="MoveNormallyWhileDragging" />
+      <StatValue stattype="FlowResistance" minvalue="1" maxvalue="1" />
+      <StatValue stattype="MeleeAttackMultiplier" minvalue="0.15" maxvalue="0.15" />
+      <StatValue stattype="RangedSpreadReduction" minvalue="-0.15" maxvalue="-0.15" />
+      <StatValue stattype="WeaponsSkillBonus" value="-10" />
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,896,128,128" color="10,193,114,10" origin="0,0" />
+  </Affliction>
+  <Affliction name="exoeffect_des5" identifier="des5_effect" description="wearing an exoskeleton" type="resistance" isbuff="true" limbspecific="false" maxstrength="1" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-10">
+      <AbilityFlag flagtype="MoveNormallyWhileDragging" />
+      <StatValue stattype="FlowResistance" minvalue="1" maxvalue="1" />
+      <StatValue stattype="MeleeAttackMultiplier" minvalue="0.5" maxvalue="0.5" />
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,896,128,128" color="10,193,114,10" origin="0,0" />
+  </Affliction>
+  <Affliction name="exoeffect_des15" identifier="des15_effect" description="wearing an exoskeleton" type="resistance" isbuff="true" limbspecific="false" maxstrength="1" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-10" resistancefor="stun,incrementalstun,progressivestun" minresistance="1" maxresistance="1">
+      <AbilityFlag flagtype="MoveNormallyWhileDragging" />
+      <StatValue stattype="FlowResistance" minvalue="1" maxvalue="1" />
+      <StatValue stattype="RangedSpreadReduction" minvalue="0.5" maxvalue="0.5" />
+      <StatValue stattype="WeaponsSkillBonus" value="20" />
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,896,128,128" color="10,193,114,10" origin="0,0" />
+  </Affliction>
+  <Affliction name="exoeffect_des12_strong" identifier="des12_effect_strong" description="wearing an exoskeleton" type="resistance" isbuff="true" limbspecific="false" maxstrength="1" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-10" resistancefor="stun,incrementalstun,progressivestun" minresistance="1" maxresistance="1">
+      <AbilityFlag flagtype="MoveNormallyWhileDragging" />
+      <StatValue stattype="FlowResistance" minvalue="1" maxvalue="1" />
+      <StatValue stattype="MeleeAttackMultiplier" minvalue="0.35" maxvalue="0.35" />
+      <StatValue stattype="RangedAttackSpeed" minvalue="-0.25" maxvalue="-0.25" />
+      <StatValue stattype="RangedSpreadReduction" minvalue="-0.6" maxvalue="-0.6" />
+      <StatValue stattype="WeaponsSkillBonus" value="-30" />
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,896,128,128" color="10,193,114,10" origin="0,0" />
+  </Affliction>
+  <Affliction name="exoeffect_des12" identifier="des12_effect" description="wearing an exoskeleton" type="resistance" isbuff="true" limbspecific="false" maxstrength="1" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-10" resistancefor="stun,incrementalstun,progressivestun" minresistance="1" maxresistance="1">
+      <AbilityFlag flagtype="MoveNormallyWhileDragging" />
+      <StatValue stattype="FlowResistance" minvalue="1" maxvalue="1" />
+      <StatValue stattype="MeleeAttackMultiplier" minvalue="0.5" maxvalue="0.5" />
+      <StatValue stattype="RangedAttackSpeed" minvalue="-0.15" maxvalue="-0.15" />
+      <StatValue stattype="RangedSpreadReduction" minvalue="-0.3" maxvalue="-0.3" />
+      <StatValue stattype="WeaponsSkillBonus" value="-20" />
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,896,128,128" color="10,193,114,10" origin="0,0" />
+  </Affliction>
+  <Affliction name="exoeffect_des10" identifier="des10_effect" description="wearing an exoskeleton" type="resistance" isbuff="true" limbspecific="false" maxstrength="1" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-10" resistancefor="stun,incrementalstun,progressivestun" minresistance="1" maxresistance="1">
+      <AbilityFlag flagtype="MoveNormallyWhileDragging" />
+      <StatValue stattype="FlowResistance" minvalue="1" maxvalue="1" />
+      <StatValue stattype="RangedSpreadReduction" minvalue="0.1" maxvalue="0.1" />
+      <StatValue stattype="RepairSpeed" minvalue="0.2" maxvalue="0.2" />
+      <StatValue stattype="MeleeAttackMultiplier" minvalue="0.2" maxvalue="0.2" />
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,896,128,128" color="10,193,114,10" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="dontfall_afl" description="" type="resistance" isbuff="true" limbspecific="false" maxstrength="600">
+    <Effect minstrength="0" maxstrength="600" strengthchange="-1.0" resistancefor="stun" minresistance="0.6" maxresistance="0.6" />
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="194,530,128,128" color="165,165,235,255" origin="0,0" />
+  </Affliction>
+  <Affliction identifier="dontfall_buff" type="talentbuff" isbuff="true" hideiconafterdelay="true" limbspecific="false" maxstrength="10" showiconthreshold="100" treatmentthreshold="1000" afflictionoverlayalphaislinear="true">
+    <Effect minstrength="0" maxstrength="2" strengthchange="-1" minskillmultiplier="0.4" maxskillmultiplier="0.5" minscreendistort="0" maxscreendistort="0.4" minscreenblur="0.1" maxscreenblur="0.5" minradialdistort="0.0" maxradialdistort="0.6" ObstructVision="true">
+      <AbilityFlag flagtype="AlwaysStayConscious" />
+      <StatusEffect target="Character" setvalue="true" LowPassMultiplier="0.5">
+        <Conditional IsLocalPlayer="True" />
+        <Sound file="%ModDir%/Sounds/dontfall_loop.ogg" loop="true" volume="1" dontmuffle="true" />
+        <Affliction identifier="dontfall_aftermath" amount="10" />
+      </StatusEffect>
+    </Effect>
+    <AfflictionOverlay texture="Content/UI/damageOverlay.png" />
+    <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="0,0" sheetelementsize="128,128" color="10,193,114,255" origin="0,0" />
+  </Affliction>
+  <Affliction identifier="dontfall_aftermath" description="" type="resistance" causeofdeathdescription="" selfcauseofdeathdescription="" limbspecific="false" showiconthreshold="1000" treatmentthreshold="1000" maxstrength="80">
+    <Effect minstrength="0" maxstrength="80" strengthchange="-1" minscreendistort="0" maxscreendistort="0.2" minscreenblur="0.0" maxscreenblur="0.25" minradialdistort="0.0" maxradialdistort="0.3" minspeedmultiplier="0.95" maxspeedmultiplier="0.65">
+      <StatusEffect target="Character">
+        <Conditional IsLocalPlayer="True" />
+        <Sound file="%ModDir%/Sounds/dontfall_ambient.ogg" loop="true" volume="2.5" dontmuffle="true" />
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+  <Affliction name="" identifier="spawnused" description="" type="immunity" isbuff="true" limbspecific="true" showiconthreshold="100" maxstrength="2">
+    <Effect minstrength="0" maxstrength="2" strengthchange="0" />
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="795,380,128,128" color="205,77,0,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="Funnysound" identifier="funnysound" description="" type="damage" causeofdeathdescription="" selfcauseofdeathdescription="" limbspecific="false" showiconthreshold="1000" maxstrength="1">
+    <Effect minstrength="0" maxstrength="2" strengthchange="-2">
+      <StatusEffect target="Character" setvalue="true">
+        <Conditional IsLocalPlayer="True" />
+        <Sound file="%ModDir%/Sounds/StunGrenade.ogg" loop="true" volume="5.5" dontmuffle="true" />
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+  <Affliction name="" identifier="co_godmode" type="immunity" isbuff="true" limbspecific="false" showiconthreshold="1" maxstrength="100">
+    <Effect minstrength="0" maxstrength="100" strengthchange="-1" resistancefor="damage,bleeding,burn,stun,huskinfection,psychosis,pressure,paralysis,oxygenlow" minresistance="1" maxresistance="1" />
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,896,128,128" color="170,193,114,100" origin="0,0" />
+  </Affliction>
+  <Affliction name="Propelled" identifier="co_propeller" description="boost to swimming speed" type="resistance" isbuff="true" limbspecific="false" maxstrength="1" showiconthreshold="100" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-10">
+      <StatValue stattype="SwimmingSpeed" minvalue="0" maxvalue="1.35" />
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,896,128,128" color="10,193,114,10" origin="0,0" />
+  </Affliction>
+  <Affliction name="Shield" identifier="co_shield" description="Damage be gone." type="resistance" isbuff="true" limbspecific="false" maxstrength="10" showiconthreshold="1000" treatmentthreshold="1000">
+    <Effect minstrength="0" maxstrength="10" strengthchange="-20" resistancefor="damage" minresistance="0.0" maxresistance="0.2" />
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,896,128,128" color="10,193,114,10" origin="0,0" />
+  </Affliction>
+  <Affliction identifier="co_dashing_afl" type="talentbuff" isbuff="true" limbspecific="false" maxstrength="4" showiconthreshold="4" treatmentthreshold="1000" iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+    <Effect minstrength="0" maxstrength="8" strengthchange="0" />
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="7,6" sheetelementsize="128,128" color="10,193,114,255" origin="0,0" />;
+	</Affliction>
+  <Affliction name="dashing" identifier="co_dashing_afl_start" type="talentbuff" isbuff="true" limbspecific="false" showiconthreshold="100" maxstrength="1" treatmentthreshold="1000" iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+    <Effect minstrength="0" maxstrength="2" strengthchange="-4" />
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="7,6" sheetelementsize="128,128" color="10,193,114,255" origin="0,0" />;
+	</Affliction>
+  <Affliction name="" identifier="co_stealth" description="" type="immunity" isbuff="true" limbspecific="false" indicatorlimb="Head" showiconthreshold="5" maxstrength="5">
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="16,530,128,128" color="205,77,0,255" origin="0,0" />
+    <Effect minstrength="0" maxstrength="5" strengthchange="0">
+      <StatusEffect target="Character">
+        <Conditional HasStatusTag="neq stealth" />
+        <ReduceAffliction identifier="co_stealth" strength="10" />
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+  <Affliction name="" identifier="gunshotconcussion" description="" type="damage" limbspecific="false" indicatorlimb="Head" causeofdeathdescription="" selfcauseofdeathdescription="" showiconthreshold="1" maxstrength="100">
+    <Effect minstrength="0" maxstrength="40" strengthchange="-5">
+      <StatusEffect target="Character" LowPassMultiplier="0.8" setvalue="true" comparison="AND">
+        <Conditional HasStatusTag="neq hasheadset" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Conditional HasStatusTag="hasheadset" />
+        <ReduceAffliction identifier="gunshotconcussion" strength="1000" />
+      </StatusEffect>
+    </Effect>
+    <Effect minstrength="40" maxstrength="80" strengthchange="-5" minscreendistort="0.01" maxscreendistort="0.04" minscreenblur="0.05" maxscreenblur="0.1">
+      <StatusEffect target="Character" setvalue="true" comparison="AND">
+        <Conditional IsLocalPlayer="True" />
+        <Conditional HasStatusTag="neq hasheadset" />
+        <Sound file="%ModDir%/Sounds/tinnitusloop.ogg" loop="true" volume="0.15" dontmuffle="true" />
+      </StatusEffect>
+      <StatusEffect target="Character" LowPassMultiplier="0.4" setvalue="true">
+        <Conditional HasStatusTag="neq hasheadset" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Conditional HasStatusTag="hasheadset" />
+        <ReduceAffliction identifier="gunshotconcussion" strength="1000" />
+      </StatusEffect>
+    </Effect>
+    <Effect minstrength="80" maxstrength="100" strengthchange="-5" minscreendistort="0.04" maxscreendistort="0.08" minscreenblur="0.1" maxscreenblur="0.4">
+      <StatusEffect target="Character" setvalue="true" ObstructVision="true" LowPassMultiplier="0.1" comparison="AND">
+        <Conditional HasStatusTag="neq hasheadset" />
+        <Conditional IsLocalPlayer="True" />
+        <Sound file="%ModDir%/Sounds/tinnitusloop.ogg" loop="true" volume="0.25" dontmuffle="true" />
+      </StatusEffect>
+      <StatusEffect target="Character" setvalue="true" comparison="AND">
+        <Conditional IsLocalPlayer="True" />
+        <Conditional HasStatusTag="neq hasheadset" />
+        <Sound file="%ModDir%/Sounds/tinnitusloop.ogg" loop="true" volume="0.25" dontmuffle="true" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="128,640,128,128" color="195,177,60,255" origin="0,0" />
+  </Affliction>
+  <Affliction identifier="vampheal" type="talentbuff" isbuff="true" hideiconafterdelay="true" limbspecific="false" maxstrength="100" treatmentthreshold="1000" iconcolors="33,75,78;126,211,224;126,211,224;227,247,249" MedicalSkillGain="0.005">
+    <Effect minstrength="0" maxstrength="10" strengthchange="-2" resistancefor="stun" minresistance="0" maxresistance="0.0">
+      <StatusEffect target="Character" interval="0.1" disabledeltatime="true">
+        <ReduceAffliction type="damage" strength="0.2" />
+        <ReduceAffliction type="burn" strength="0.2" />
+        <ReduceAffliction identifier="bloodloss" strength="0.2" />
+        <ReduceAffliction identifier="bleeding" strength="0.2" />
+        <ReduceAffliction identifier="chemwithdrawal" strength="0.2" />
+      </StatusEffect>
+      <StatusEffect target="Character" interval="0.05" disabledeltatime="true">
+        <ReduceAffliction identifier="vampdmg" strength="5" />
+      </StatusEffect>
+    </Effect>
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="2,6" sheetelementsize="128,128" color="10,193,114,255" origin="0,0" />
+  </Affliction>
+  <Affliction identifier="vampdmg" type="talentbuff" isbuff="true" hideiconafterdelay="true" limbspecific="false" maxstrength="100" treatmentthreshold="1000" iconcolors="33,75,78;126,211,224;126,211,224;227,247,249" MedicalSkillGain="0.005">
+    <Effect minstrength="0" maxstrength="10" strengthchange="-2" resistancefor="stun" minresistance="0" maxresistance="0.0">
+      <StatusEffect target="Character" targetlimbs="RightHand" interval="0.1" disabledeltatime="true">
+        <Affliction identifier="explosiondamage" strength="0.2" />
+      </StatusEffect>
+    </Effect>
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="2,6" sheetelementsize="128,128" color="234,100,100,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="govno" description="" type="immunity" isbuff="true" limbspecific="true" showiconthreshold="100" maxstrength="2">
+    <!-- replaces human character with shit -->
+    <Effect minstrength="0" maxstrength="100" strengthchange="1.6">
+      <StatusEffect type="Always" target="Character" comparison="and">
+        <Conditional speciesname="human" />
+        <SpawnItem identifier="poop" spawnposition="This" count="10" />
+        <RemoveCharacter />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="795,380,128,128" color="205,77,0,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="aimresist" description="" type="immunity" isbuff="true" limbspecific="false" showiconthreshold="100" maxstrength="2">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-1000" resistancefor="damage" minresistance="0.2" maxresistance="0.2" />
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="795,380,128,128" color="205,77,0,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="stab" description="" type="immunity" isbuff="true" limbspecific="true" showiconthreshold="100" maxstrength="2">
+    <Effect minstrength="0" maxstrength="1" strengthchange="-1000">
+      <StatValue stattype="RangedSpreadReduction" minvalue="0.4" maxvalue="0.4" />
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="795,380,128,128" color="205,77,0,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="crit" description="" type="immunity" isbuff="true" limbspecific="true" showiconthreshold="100" maxstrength="2">
+    <Effect minstrength="0" maxstrength="2" strengthchange="-1" />
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="795,380,128,128" color="205,77,0,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="radslow" type="geneticmaterialdebuff" limbspecific="false" indicatorlimb="RightLeg" hideiconafterdelay="true" showiconthreshold="1000" showicontoothersthreshold="1000" treatmentthreshold="100" maxstrength="20" iconcolors="94,54,95;163,73,164;200,191,231">
+    <Effect minstrength="0" maxstrength="20" strengthchange="-1" minspeedmultiplier="0.95" maxspeedmultiplier="0.35" />
+    <icon texture="Content/UI/TalentsIcons3.png" sheetindex="5,0" sheetelementsize="128,128" color="163,73,764,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="burning_hhfc" description="" type="burn" causeofdeathdescription="" selfcauseofdeathdescription="" limbspecific="true" activationthreshold="1.0" showiconthreshold="1000" maxstrength="10">
+    <Effect minstrength="1" maxstrength="10" minvitalitydecrease="0" maxvitalitydecrease="0" strengthchange="-5">
+      <Conditional HasStatusTag="neq hasflamer" />
+      <StatusEffect target="Limb">
+        <Affliction identifier="burn" amount="17.5" />
+      </StatusEffect>
+      <StatusEffect target="Limb">
+        <Conditional HasStatusTag="neq hasflamer" />
+        <ParticleEmitter particle="flamethrower_co" particlespersecond="6" scalemin="0.2" scalemax="0.3" distancemin="0" distancemax="30" />
+        <ParticleEmitter particle="smoke" particlespersecond="6" scalemin="2" scalemax="2.5" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="768,640,128,128" color="195,104,60,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="marksmansuit" description="" type="none" limbspecific="false" indicatorlimb="Head" maxstrength="200" damageoverlayalpha="0" showiconthreshold="1000" showicontoothersthreshold="1000" afflictionoverlayalphaislinear="true">
+    <Effect minstrength="0" maxstrength="200" multiplybymaxvitality="true" strengthchange="-200" minvitalitydecrease="0" maxvitalitydecrease="0" />
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="128,768,128,128" color="195,136,60,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="aasoverlay" description="" type="none" limbspecific="false" indicatorlimb="Head" maxstrength="200" showiconthreshold="1000" showicontoothersthreshold="1000" afflictionoverlayalphaislinear="true">
+    <Effect minstrength="0" maxstrength="100" multiplybymaxvitality="true" strengthchange="-200" minvitalitydecrease="0" maxvitalitydecrease="0" />
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="128,768,128,128" color="195,136,60,255" origin="0,0" />
+    <AfflictionOverlay texture="%ModDir%/aasoverlay.png" />
+  </Affliction>
+  <Affliction name="" identifier="nvgoverlay" description="totally not stolen" type="none" limbspecific="false" indicatorlimb="Head" maxstrength="200" showiconthreshold="1000" showicontoothersthreshold="1000" afflictionoverlayalphaislinear="true">
+    <Effect minstrength="0" maxstrength="200" multiplybymaxvitality="true" strengthchange="-200" minvitalitydecrease="0" maxvitalitydecrease="0" />
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="128,768,128,128" color="195,136,60,255" origin="0,0" />
+    <AfflictionOverlay texture="%ModDir%/nvgoverlay.png" />
+  </Affliction>
+  <Affliction name="" identifier="nvgoverlayred" description="totally not stolen" type="none" limbspecific="false" indicatorlimb="Head" maxstrength="200" showiconthreshold="1000" showicontoothersthreshold="1000" afflictionoverlayalphaislinear="true">
+    <Effect minstrength="0" maxstrength="200" multiplybymaxvitality="true" strengthchange="-200" minvitalitydecrease="0" maxvitalitydecrease="0" />
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="128,768,128,128" color="255,0,0,255" origin="0,0" />
+    <AfflictionOverlay texture="%ModDir%/nvgoverlay.png" />
+  </Affliction>
+  <Affliction name="" identifier="co_dangerdead" indicatorlimb="Head" description="" type="resistance" isbuff="false" limbspecific="false" maxstrength="400">
+    <Effect minstrength="0" maxstrength="400" strengthchange="-100" minscreendistort="0.1" maxscreendistort="0.1">
+      <StatusEffect target="Character" targetlimbs="Head">
+        <Affliction identifier="burn" strength="0.070" />
+        <Affliction identifier="psychosis" strength="1" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="516,380,129,127" color="205,77,0,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="co_danger" indicatorlimb="Head" description="" type="resistance" isbuff="false" limbspecific="false" maxstrength="400">
+    <Effect minstrength="0" maxstrength="400" strengthchange="-100" minskillmultiplier="0.9" maxskillmultiplier="0.9" />
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="649,380,128,128" color="205,77,0,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="co_nearbydanger" indicatorlimb="Head" description="" type="resistance" isbuff="false" limbspecific="false" maxstrength="400">
+    <Effect minstrength="0" maxstrength="400" strengthchange="-100" resistancefor="damage" minresistance="0.0" maxresistance="0.1" minspeedmultiplier="1" maxspeedmultiplier="1.1">
+      <StatValue stattype="MeleeAttackSpeed" minvalue="0.05" maxvalue="0.05" />
+      <StatValue stattype="MeleeAttackMultiplier" value="0.05" />
+      <StatusEffect target="Character" targetlimbs="Torso">
+        <Affliction identifier="burn" strength="0.01" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="795,380,128,128" color="205,77,0,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="dmind" description="" type="poison" causeofdeathdescription="" selfcauseofdeathdescription="" limbspecific="false" indicatorlimb="Head" activationthreshold="20" maxstrength="100">
+    <!-- Low level of drunkenness decreases vitality and speed slightly -->
+    <Effect minstrength="5" maxstrength="40" minvitalitydecrease="0" maxvitalitydecrease="10" minscreendistort="0" maxscreendistort="0.1" strengthchange="-0.2">
+      <StatusEffect target="Character" SpeedMultiplier="0.6" setvalue="true" />
+    </Effect>
+    <!-- Heavier drunkenness decreases vitality and speed more -->
+    <Effect minstrength="40" maxstrength="100" minvitalitydecrease="10" maxvitalitydecrease="30" minscreendistort="0.1" maxscreendistort="1.0" minscreenblur="0.1" maxscreenblur="1.0" strengthchange="-0.4" minradialdistort="0.0" maxradialdistort="5.0" dialogflag="Dminds">
+      <StatusEffect target="Character" SpeedMultiplier="0.5" setvalue="true" />
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,640,128,128" color="170,194,147,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="co_accuraccybuff" description="" type="resistance" isbuff="true" limbspecific="false" maxstrength="400">
+    <Effect minstrength="0" maxstrength="400" strengthchange="-1" resistancefor="damage" minresistance="0.0" maxresistance="-0.05">
+      <StatValue stattype="RangedSpreadReduction" minvalue="0.15" maxvalue="0.35" />
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="355,380,128,128" color="165,165,235,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="co_adrenalinerush" description="" type="resistance" isbuff="true" limbspecific="false" maxstrength="600">
+    <Effect minstrength="0" maxstrength="600" strengthchange="-1" resistancefor="stun" minresistance="0.1" maxresistance="0.2" minspeedmultiplier="1.02" maxspeedmultiplier="1.07">
+      <StatValue stattype="MeleeAttackSpeed" minvalue="0.00" maxvalue="0.05" />
+      <StatValue stattype="RangedSpreadReduction" minvalue="0.00" maxvalue="0.1" />
+    </Effect>
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="16,380,128,128" color="165,165,235,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="co_weakness" description="" type="resistance" limbspecific="false" maxstrength="25" affectmachines="false">
+    <Effect minstrength="0" maxstrength="25" strengthchange="-0.8" resistancefor="damage" minresistance="-0.15" maxresistance="-0.25" minspeedmultiplier="1" maxspeedmultiplier="0.75" />
+    <icon texture="%ModDir%/magazineicons.png" sourcerect="194,380,128,128" color="195,136,60,255" origin="0,0" />
+  </Affliction>
+  <!-- This one plays constant tinnitus effect -->
+  <Affliction name="Grenade Concussion" identifier="tinnituseffect" description="" type="damage" limbspecific="false" indicatorlimb="Head" causeofdeathdescription="" selfcauseofdeathdescription="" showiconthreshold="1" maxstrength="100">
+    <Effect minstrength="0" maxstrength="40" strengthchange="-5">
+      <StatusEffect target="Character" setvalue="true" comparison="AND">
+        <Conditional HasStatusTag="neq hasheadset" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Conditional HasStatusTag="hasheadset" />
+        <ReduceAffliction identifier="tinnituseffect" strength="1000" />
+      </StatusEffect>
+    </Effect>
+    <Effect minstrength="40" maxstrength="80" strengthchange="-5" minscreendistort="0.01" maxscreendistort="0.04" minscreenblur="0.05" maxscreenblur="0.1">
+      <StatusEffect target="Character" setvalue="true" comparison="AND">
+        <Conditional IsLocalPlayer="True" />
+        <Conditional HasStatusTag="neq hasheadset" />
+        <Sound file="%ModDir%/Sounds/tinnitusloop.ogg" loop="true" volume="0.15" dontmuffle="true" />
+      </StatusEffect>
+      <StatusEffect target="Character" setvalue="true">
+        <Conditional HasStatusTag="neq hasheadset" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Conditional HasStatusTag="hasheadset" />
+        <ReduceAffliction identifier="tinnituseffect" strength="1000" />
+      </StatusEffect>
+    </Effect>
+    <Effect minstrength="80" maxstrength="100" strengthchange="-5" minscreendistort="0.04" maxscreendistort="0.08" minscreenblur="0.1" maxscreenblur="0.4">
+      <StatusEffect target="Character" setvalue="true" ObstructVision="true" LowPassMultiplier="0.1" comparison="AND">
+        <Conditional HasStatusTag="neq hasheadset" />
+        <Conditional IsLocalPlayer="True" />
+        <Sound file="%ModDir%/Sounds/tinnitusloop.ogg" loop="true" volume="0.25" dontmuffle="true" />
+      </StatusEffect>
+      <StatusEffect target="Character" setvalue="true" comparison="AND">
+        <Conditional IsLocalPlayer="True" />
+        <Conditional HasStatusTag="neq hasheadset" />
+        <Sound file="%ModDir%/Sounds/tinnitusloop.ogg" loop="true" volume="0.25" dontmuffle="true" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="128,640,128,128" color="195,177,60,255" origin="0,0" />
+  </Affliction>
+  <Override>
+    <Affliction name="Hallucinating (short)" identifier="hallucinatingshortduration" limbspecific="false" type="invertcontrols" indicatorlimb="Head" activationthreshold="0" showiconthreshold="1000" showicontoothersthreshold="1000" showinhealthscannerthreshold="1000" maxstrength="100">
+      <Effect minstrength="0" maxstrength="100" minscreendistort="0.0" maxscreendistort="5.0" minscreenblur="0.0" maxscreenblur="0.0" minradialdistort="0" maxradialdistort="2" minchromaticaberration="0" maxchromaticaberration="15" strengthchange="-10.0">
+        <StatusEffect target="Character">
+          <Conditional HasStatusTag="hasheadset" />
+          <ReduceAffliction identifier="hallucinatingshortduration" strength="1000" />
+        </StatusEffect>
+      </Effect>
+      <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,640,128,128" color="150,26,26,255" origin="0,0" />
+    </Affliction>
+    <Affliction identifier="revengesquad" type="talentbuff" isbuff="true" limbspecific="false" maxstrength="60" duration="60" treatmentthreshold="1000" iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+      <Effect minstrength="0" maxstrength="60" strengthchange="-1" resistancefor="damage" minresistance="0.1" maxresistance="0.1" />
+      <Icon texture="Content/UI/TalentsIcons4.png" sheetindex="0,0" sheetelementsize="128,128" color="10,193,114,255" origin="0,0" />
+    </Affliction>
+    <Affliction identifier="berserker" type="talentbuff" isbuff="true" limbspecific="false" hideiconafterdelay="true" maxstrength="1" duration="1" treatmentthreshold="1000" iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+      <Effect minstrength="0" maxstrength="1">
+        <StatValue stattype="MeleeAttackMultiplier" value="0.1" />
+      </Effect>
+      <Icon texture="Content/UI/TalentsIcons4.png" sheetindex="7,1" sheetelementsize="128,128" color="10,193,114,255" origin="0,0" />
+    </Affliction>
+    <Affliction identifier="foolhardy" type="talentbuff" isbuff="true" limbspecific="false" hideiconafterdelay="true" maxstrength="1" duration="1" treatmentthreshold="1000" iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+      <Effect minstrength="0" maxstrength="1" resistancefor="damage" minresistance="0.1" maxresistance="0.1" />
+      <Icon texture="Content/UI/TalentsIcons4.png" sheetindex="0,1" sheetelementsize="128,128" color="10,193,114,255" origin="0,0" />
+    </Affliction>
+    <Affliction identifier="lonewolf" type="talentbuff" isbuff="true" limbspecific="false" hideiconafterdelay="true" showiconthreshold="1" maxstrength="1" duration="1" treatmentthreshold="1000" iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+      <Effect minstrength="0" maxstrength="1" resistancefor="damage,stun" minresistance="0.1" maxresistance="0.1">
+        <StatValue stattype="MeleeAttackMultiplier" value="0.2" />
+      </Effect>
+      <Icon texture="Content/UI/TalentsIcons4.png" sheetindex="2,1" sheetelementsize="128,128" color="10,193,114,255" origin="0,0" />
+    </Affliction>
+    <Affliction identifier="powerattack" type="talentbuff" isbuff="true" hideiconafterdelay="true" limbspecific="false" maxstrength="1.5" treatmentthreshold="1000" iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+      <Effect minstrength="0" maxstrength="1.5" strengthchange="-1">
+        <StatValue stattype="MeleeAttackMultiplier" minvalue="0" maxvalue="0.7" />
+      </Effect>
+      <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="3,0" sheetelementsize="128,128" color="10,193,114,255" origin="0,0" />
+    </Affliction>
+    <Affliction identifier="stonewall" type="talentbuff" isbuff="true" hideiconafterdelay="true" limbspecific="false" maxstrength="4" treatmentthreshold="1000" iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+      <Effect minstrength="0" maxstrength="4" strengthchange="-1" resistancefor="damage,stun" minresistance="0.20" maxresistance="0.20" />
+      <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,0" sheetelementsize="128,128" color="10,193,114,255" origin="0,0" />
+    </Affliction>
+    <Affliction name="Vigor" identifier="strengthen" description="Damage be gone." type="resistance" isbuff="true" limbspecific="false" maxstrength="600">
+      <Effect minstrength="0" maxstrength="600" strengthchange="-1" resistancefor="damage" minresistance="0.2" maxresistance="0.2">
+        <StatValue stattype="MeleeAttackMultiplier" minvalue="0" maxvalue="0.25" />
+      </Effect>
+      <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,896,128,128" color="10,193,114,10" origin="0,0" />
+    </Affliction>
+    <!-- Catch on fire when engulved in flames for long enough -->
+    <Affliction name="Burning" identifier="burning" aliases="co_burning" description="The target is burning." type="burn" causeofdeathdescription="" selfcauseofdeathdescription="" limbspecific="true" activationthreshold="1.0" showiconthreshold="1000" maxstrength="15">
+      <!-- A buildup for burning, you don't burn yet until reaching 5 -->
+      <Effect minstrength="0" maxstrength="5" minvitalitydecrease="0" maxvitalitydecrease="0" strengthchange="-1.0">
+        <StatusEffect target="Limb" disabledeltatime="true">
+          <Conditional InWater="true" />
+          <ReduceAffliction identifier="burning" amount="10.5" />
+        </StatusEffect>
+      </Effect>
+      <!-- You actively start burning here -->
+      <Effect minstrength="5" maxstrength="10" minvitalitydecrease="0" maxvitalitydecrease="0" strengthchange="-1.0">
+        <StatusEffect target="Limb">
+          <Conditional InWater="false" />
+          <ParticleEmitter particle="flameburningcharacter" DistanceMin="0" DistanceMax="30" ParticlesPerSecond="200" AngleMin="60" AngleMax="120" VelocityMax="20" />
+          <ParticleEmitter particle="smoke" particlespersecond="6" scalemin="4" scalemax="3" distancemin="10" distancemax="50" />
+          <Affliction identifier="burn" amount="1.5" />
+        </StatusEffect>
+        <StatusEffect target="Limb" disabledeltatime="true">
+          <Conditional InWater="true" />
+          <ReduceAffliction identifier="burning" amount="12.5" />
+        </StatusEffect>
+        <StatusEffect target="Character">
+          <Conditional InWater="false" />
+          <sound file="Content/Sounds/FireSmall.ogg" range="200.0" volume="0.5" />
+        </StatusEffect>
+      </Effect>
+      <!-- Past 10, you've fully caught on fire and burning reduces at a much slower rate -->
+      <Effect minstrength="10" maxstrength="15" minvitalitydecrease="0" maxvitalitydecrease="0" strengthchange="-0.2">
+        <StatusEffect target="Limb">
+          <Conditional InWater="false" />
+          <ParticleEmitter particle="flameburningcharacter" DistanceMin="0" DistanceMax="30" ParticlesPerSecond="200" AngleMin="60" AngleMax="120" VelocityMax="20" />
+          <ParticleEmitter particle="smoke" particlespersecond="6" scalemin="4" scalemax="3" distancemin="10" distancemax="50" />
+          <Affliction identifier="burn" amount="2.0" />
+        </StatusEffect>
+        <StatusEffect target="Limb" disabledeltatime="true">
+          <Conditional InWater="true" />
+          <ReduceAffliction identifier="burning" amount="10.5" />
+        </StatusEffect>
+        <StatusEffect target="Character">
+          <Conditional InWater="false" />
+          <sound file="Content/Sounds/FireSmall.ogg" range="200.0" />
+        </StatusEffect>
+      </Effect>
+      <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="768,640,128,128" color="195,0,0,255" origin="0,0" />
+    </Affliction>
+    <!-- This thing makes you "deaf" once a Stun Grenade explodes nearby.-->
+    <Affliction name="Sensory Overload" identifier="sensoryoverload" aliases="stungrenadeeffect" description="The target's senses have been overloaded, deafening them and distorting their view." type="damage" causeofdeathdescription="" selfcauseofdeathdescription="" limbspecific="false" showiconthreshold="1000" maxstrength="30">
+      <Effect minstrength="0" maxstrength="10" strengthchange="-0.4" minspeedmultiplier="0.9" maxspeedmultiplier="0.7" minscreendistort="0" maxscreendistort="0.6" minscreenblur="0.0" maxscreenblur="0.5" minradialdistort="0.0" maxradialdistort="0.45">
+        <StatusEffect target="Character" LowPassMultiplier="0.2" setvalue="true" />
+      </Effect>
+      <Effect minstrength="10" maxstrength="20" strengthchange="-0.8" minspeedmultiplier="0.7" maxspeedmultiplier="0.5" minscreendistort="0.6" maxscreendistort="0.9" minscreenblur="0.5" maxscreenblur="0.7" minradialdistort="0.45" maxradialdistort="1">
+        <StatusEffect target="Character" ObstructVision="true" LowPassMultiplier="0.1" setvalue="true" />
+      </Effect>
+      <Effect minstrength="20" maxstrength="30" strengthchange="-0.8" minspeedmultiplier="0.5" maxspeedmultiplier="0.2" minscreendistort="0.9" maxscreendistort="1.2" minscreenblur="0.7" maxscreenblur="1" minradialdistort="1" maxradialdistort="2">
+        <StatusEffect target="Character" ObstructVision="true" LowPassMultiplier="0.0" setvalue="true" />
+      </Effect>
+    </Affliction>
+    <Affliction name="Blinded" identifier="blind_hard" aliases="co_blind_hard" description="" type="none" limbspecific="false" indicatorlimb="Head" maxstrength="10" showiconthreshold="1000" showicontoothersthreshold="1000" afflictionoverlayalphaislinear="false">
+      <Effect minstrength="0" maxstrength="10" multiplybymaxvitality="true" strengthchange="-2" minvitalitydecrease="0" maxvitalitydecrease="0">
+        <StatusEffect target="Character" interval="1" disabledeltatime="true" setvalue="true">
+          <Affliction identifier="blind" strength="30" />
+        </StatusEffect>
+      </Effect>
+      <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="128,768,128,128" color="195,136,60,255" origin="0,0" />
+      <AfflictionOverlay texture="%ModDir%/blindoverlay_hard.png" />
+    </Affliction>
+    <Affliction name="Blinded" identifier="blind" aliases="co_blind" description="" type="none" limbspecific="false" indicatorlimb="Head" maxstrength="30" showiconthreshold="1000" showicontoothersthreshold="1000">
+      <Effect minstrength="0" maxstrength="20" multiplybymaxvitality="true" strengthchange="-4" minvitalitydecrease="0" maxvitalitydecrease="0" MinAfflictionOverlayAlphaMultiplier="0.0" MaxAfflictionOverlayAlphaMultiplier="0.8" />
+      <Effect minstrength="20" maxstrength="30" multiplybymaxvitality="true" strengthchange="-0.8" minvitalitydecrease="0" maxvitalitydecrease="0" MinAfflictionOverlayAlphaMultiplier="0.8" MaxAfflictionOverlayAlphaMultiplier="1" />
+      <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="128,768,128,128" color="195,136,60,255" origin="0,0" />
+      <AfflictionOverlay texture="%ModDir%/blindoverlay_hard.png" />
+    </Affliction>
+    <AfflictionPsychosis name="Psychosis" identifier="psychosis" description="The patient rants and mutters in an agitated fashion, a steady commentary of unseen events." type="psychosis" limbspecific="false" indicatorlimb="Head" activationthreshold="0" showiconthreshold="1000" showicontoothersthreshold="20" showinhealthscannerthreshold="10" treatmentthreshold="20" karmachangeonapplied="-1" maxstrength="100" affectmachines="false" achievementonremoved="healpsychosis" healcostmultiplier="3.5">
+      <Description textidentifier="afflictiondescription.psychosis.low" minstrength="0" maxstrength="50" />
+      <Description textidentifier="afflictiondescription.psychosis" minstrength="50" maxstrength="100" />
+      <Effect minstrength="0" maxstrength="100" maxvitalitydecrease="0" strengthchange="-0.1" />
+      <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,640,128,128" color="150,26,26,255" origin="0,0" />
+      <PeriodicEffect mininterval="30" maxinterval="120">
+        <StatusEffect target="Character" onlyoutside="true">
+          <Conditional IsLocalPlayer="True" />
+          <Sound file="Content/Characters/Spineling/SPINELING_idle2.ogg" selectionmode="Random" />
+          <Sound file="Content/Characters/Spineling/SPINELING_idle4.ogg" />
+          <Sound file="Content/Characters/Tigerthresher/TIGERTRESHER_idle1.ogg" />
+          <Sound file="Content/Characters/Tigerthresher/TIGERTRESHER_idle2.ogg" />
+          <Sound file="Content/Characters/Tigerthresher/TIGERTRESHER_attack1.ogg" />
+          <Sound file="Content/Characters/Moloch/MOLOCH_attack1.ogg" />
+          <Sound file="Content/Characters/Moloch/MOLOCH_attack2.ogg" />
+          <Sound file="Content/Characters/Husk/HUSK_idle1.ogg" />
+          <Sound file="Content/Characters/Husk/HUSK_idle4.ogg" />
+          <Sound file="Content/Characters/Hammerheadmatriarch/MHAMMERHEAD_idle3.ogg" />
+          <Sound file="Content/Characters/Hammerhead/HAMMERHEAD_idle4.ogg" />
+          <Sound file="Content/Characters/Hammerhead/HAMMERHEAD_attack2.ogg" />
+          <Sound file="Content/Characters/Hammerhead/HAMMERHEAD_attack3.ogg" />
+          <Sound file="Content/Characters/Crawlerhusk/HUSKEDCRAWLER_idle1.ogg" />
+          <Sound file="Content/Characters/Crawlerhusk/HUSKEDCRAWLER_idle3.ogg" />
+          <Sound file="Content/Characters/Crawlerhusk/HUSKEDCRAWLER_attack2.ogg" />
+        </StatusEffect>
+        <StatusEffect target="Character" onlyinside="true">
+          <Conditional IsLocalPlayer="True" />
+          <Sound file="Content/Items/Weapons/honk.ogg" selectionmode="Random" />
+          <Sound file="Content/Items/Weapons/ShotgunShot1.ogg" />
+          <Sound file="%ModDir%/Sounds/9mm_Pistol.ogg" />
+          <Sound file="%ModDir%/Sounds/doublebarrel.ogg" />
+          <Sound file="%ModDir%/Sounds/revolver_unjam.ogg" />
+          <Sound file="%ModDir%/Sounds/smg_unjam.ogg" />
+          <Sound file="%ModDir%/Sounds/pistol_unjam.ogg" />
+          <Sound file="%ModDir%/Sounds/weapon_unjam.ogg" />
+          <Sound file="%ModDir%/Sounds/mg_unjam.ogg" />
+          <Sound file="%ModDir%/Sounds/pipe12.ogg" />
+          <Sound file="%ModDir%/Sounds/shotgun1.ogg" />
+          <Sound file="%ModDir%/Sounds/shotgun_2.ogg" />
+          <Sound file="%ModDir%/Sounds/shotgun_alt.ogg" />
+          <Sound file="%ModDir%/Sounds/shotgun_db_shot.ogg" />
+          <Sound file="%ModDir%/Sounds/shotgun_unload.ogg" />
+          <Sound file="%ModDir%/Sounds/shotgun_unload2.ogg" />
+          <Sound file="%ModDir%/Sounds/shotgun_unload3.ogg" />
+          <Sound file="%ModDir%/Sounds/shotgun_unload4.ogg" />
+          <Sound file="%ModDir%/Sounds/shotgun_cock.ogg" />
+          <Sound file="%ModDir%/Sounds/shotgun_cock2.ogg" />
+          <Sound file="%ModDir%/Sounds/pipegun45.ogg" />
+          <Sound file="%ModDir%/Sounds/pipe762.ogg" />
+          <Sound file="%ModDir%/Sounds/38_pipegun.ogg" />
+          <Sound file="%ModDir%/Sounds/improvised_554ar.ogg" />
+          <Sound file="%ModDir%/Sounds/grenadepin.ogg" />
+          <Sound file="%ModDir%/Sounds/45_Pistol.ogg" />
+          <Sound file="%ModDir%/Sounds/revolver_38_1.ogg" />
+          <Sound file="%ModDir%/Sounds/revolver_38_2.ogg" />
+          <Sound file="%ModDir%/Sounds/revolver_38_3.ogg" />
+          <Sound file="%ModDir%/Sounds/asg_shot.ogg" />
+          <Sound file="%ModDir%/Sounds/revolver_44.ogg" />
+          <Sound file="%ModDir%/Sounds/chem_ping.ogg" />
+          <Sound file="%ModDir%/Sounds/fixfoam_ping.ogg" />
+          <Sound file="%ModDir%/Sounds/stun_ping.ogg" />
+          <Sound file="%ModDir%/Sounds/inc_ping.ogg" />
+          <Sound file="%ModDir%/Sounds/emp_ping.ogg" />
+          <Sound file="%ModDir%/Sounds/attachment_out.ogg" />
+          <Sound file="%ModDir%/Sounds/SpinUp.ogg" />
+          <Sound file="Content/Items/Weapons/ShotgunShot2.ogg" />
+          <Sound file="Content/Characters/Carrier/CARRIER_idle1.ogg" />
+          <Sound file="Content/Characters/Carrier/CARRIER_idle2.ogg" />
+          <Sound file="Content/Characters/Carrier/CARRIER_attack1.ogg" />
+          <Sound file="Content/Characters/Carrier/CARRIER_attack2.ogg" />
+          <Sound file="Content/Characters/Carrier/CARRIER_attack3.ogg" />
+          <Sound file="Content/Map/Thalamus/Sounds/CARRIER_harpoonHit1.ogg" />
+          <Sound file="Content/Map/Thalamus/Sounds/CARRIER_harpoonHit2.ogg" />
+          <Sound file="Content/Map/Thalamus/Sounds/CARRIER_idle3.ogg" />
+          <Sound file="Content/Map/Thalamus/Sounds/CARRIER_idle4.ogg" />
+          <Sound file="Content/Map/Thalamus/Sounds/CARRIER_alarmLoop.ogg" />
+          <Sound file="Content/Characters/Moloch/MOLOCH_attack1.ogg" />
+          <Sound file="Content/Characters/Moloch/MOLOCH_attack2.ogg" />
+          <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_attack1.ogg" />
+          <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_attack2.ogg" />
+          <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_idle4.ogg" />
+          <Sound file="Content/Characters/Husk/HUSK_idle1.ogg" />
+          <Sound file="Content/Characters/Husk/HUSK_idle4.ogg" />
+          <Sound file="Content/Characters/Husk/HUSK_attack4.ogg" />
+          <Sound file="Content/Characters/Husk_chimera/HUSKCHIMERA_idle1.ogg" />
+          <Sound file="Content/Characters/Husk_chimera/HUSKCHIMERA_idle2.ogg" />
+          <Sound file="Content/Characters/Husk_chimera/HUSKCHIMERA_idle3.ogg" />
+          <Sound file="Content/Characters/Husk_chimera/HUSKCHIMERA_idle4.ogg" />
+          <Sound file="Content/Characters/Husk_chimera/HUSKCHIMERA_attack1.ogg" />
+          <Sound file="Content/Characters/Crawler/CRAWLER_idle3.ogg" />
+        </StatusEffect>
+      </PeriodicEffect>
+      <PeriodicEffect mininterval="100" maxinterval="200">
+        <StatusEffect target="Character" duration="30" onlyinside="true">
+          <Conditional IsLocalPlayer="True" />
+          <Sound file="Content/Items/WarningSiren.ogg" />
+        </StatusEffect>
+      </PeriodicEffect>
+    </AfflictionPsychosis>
+  </Override>
+</Afflictions>

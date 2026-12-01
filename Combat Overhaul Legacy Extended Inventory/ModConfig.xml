@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ModConfig>
+  <Assembly Folder="%ModDir%/CSharp/Client" IsScript="true" Target="Client" FriendlyName="InternalsAwareAssembly" />
+  <Assembly Folder="%ModDir%/CSharp/Server" IsScript="true" Target="Server" FriendlyName="InternalsAwareServerAssembly" />
+  <Config File="%ModDir%/Config/Settings.xml" Target="Client" />
+</ModConfig>

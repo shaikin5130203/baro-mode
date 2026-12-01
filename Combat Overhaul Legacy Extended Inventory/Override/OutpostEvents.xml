@@ -1,0 +1,307 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Randomevents>
+  <Override>
+    <EventPrefabs>
+      <ScriptedEvent identifier="beaconclown">
+        <SpawnAction npcsetidentifier="abandonedoutpostnpcs" npcidentifier="psychoclown" targettag="psychoclown" spawnpointtag="saferoom" spawnlocation="beaconstation" requirespawnpointtag="true" team="None" />
+        <AfflictionAction targettag="psychoclown" affliction="psychoclown" strength="100" />
+      </ScriptedEvent>
+      <ScriptedEvent identifier="beaconbandits1">
+        <TriggerEventAction identifier="beaconbandit_enablelayers" />
+        <TriggerEventAction identifier="beaconbandit_spawndivingsuit" />
+        <TriggerEventAction identifier="beaconbandit_spawndivingsuit" />
+        <SpawnAction npcsetidentifier="abandonedoutpostnpcs" npcidentifier="bandit" targettag="beacon_bandit" spawnpointtag="beacon_bandit" spawnlocation="beaconstation" requirespawnpointtag="true" team="None" />
+        <SpawnAction npcsetidentifier="abandonedoutpostnpcs" npcidentifier="bandit2" targettag="beacon_bandit" spawnpointtag="beacon_bandit" spawnlocation="beaconstation" requirespawnpointtag="true" team="None" />
+        <TriggerEventAction identifier="beaconbandit_defense" />
+      </ScriptedEvent>
+      <ScriptedEvent identifier="beaconbandits2">
+        <TriggerEventAction identifier="beaconbandit_enablelayers" />
+        <TriggerEventAction identifier="beaconbandit_spawndivingsuit" />
+        <TriggerEventAction identifier="beaconbandit_spawndivingsuit" />
+        <SpawnAction npcsetidentifier="abandonedoutpostnpcs" npcidentifier="bandit_breacher" targettag="beacon_bandit" spawnpointtag="beacon_bandit" spawnlocation="beaconstation" requirespawnpointtag="true" team="None" />
+        <SpawnAction npcsetidentifier="abandonedoutpostnpcs" npcidentifier="bandit" targettag="beacon_bandit" spawnpointtag="beacon_bandit" spawnlocation="beaconstation" requirespawnpointtag="true" team="None" />
+        <TriggerEventAction identifier="beaconbandit_defense" />
+      </ScriptedEvent>
+      <ScriptedEvent identifier="beaconbandits3">
+        <TriggerEventAction identifier="beaconbandit_enablelayers" />
+        <TriggerEventAction identifier="beaconbandit_spawncombatdivingsuit" />
+        <TriggerEventAction identifier="beaconbandit_spawncombatdivingsuit" />
+        <TriggerEventAction identifier="beaconbandit_spawncombatdivingsuit" />
+        <SpawnAction npcsetidentifier="abandonedoutpostnpcs" npcidentifier="banditleader" targettag="beacon_bandit" spawnpointtag="beacon_bandit" spawnlocation="beaconstation" requirespawnpointtag="true" team="None" />
+        <SpawnAction npcsetidentifier="abandonedoutpostnpcs" npcidentifier="bandit_breacher" targettag="beacon_bandit" spawnpointtag="beacon_bandit" spawnlocation="beaconstation" requirespawnpointtag="true" team="None" />
+        <SpawnAction npcsetidentifier="abandonedoutpostnpcs" npcidentifier="bandit" targettag="beacon_bandit" spawnpointtag="beacon_bandit" spawnlocation="beaconstation" requirespawnpointtag="true" team="None" />
+        <TriggerEventAction identifier="beaconbandit_defense" />
+      </ScriptedEvent>
+      <ScriptedEvent identifier="beaconbandits4">
+        <TriggerEventAction identifier="beaconbandit_enablelayers" />
+        <TriggerEventAction identifier="beaconbandit_spawncombatdivingsuit" />
+        <TriggerEventAction identifier="beaconbandit_spawncombatdivingsuit" />
+        <TriggerEventAction identifier="beaconbandit_spawncombatdivingsuit" />
+        <SpawnAction npcsetidentifier="abandonedoutpostnpcs" npcidentifier="banditleader_heavy" targettag="beacon_bandit" spawnpointtag="beacon_bandit" spawnlocation="beaconstation" requirespawnpointtag="true" team="None" />
+        <SpawnAction npcsetidentifier="abandonedoutpostnpcs" npcidentifier="bandit_heavy" targettag="beacon_bandit" spawnpointtag="beacon_bandit" spawnlocation="beaconstation" requirespawnpointtag="true" team="None" />
+        <SpawnAction npcsetidentifier="abandonedoutpostnpcs" npcidentifier="bandit2" targettag="beacon_bandit" spawnpointtag="beacon_bandit" spawnlocation="beaconstation" requirespawnpointtag="true" team="None" />
+        <TriggerEventAction identifier="beaconbandit_defense" />
+      </ScriptedEvent>
+      <ScriptedEvent identifier="beaconbandits5">
+        <TriggerEventAction identifier="beaconbandit_enablelayers" />
+        <TriggerEventAction identifier="beaconbandit_spawnabyssdivingsuit" />
+        <TriggerEventAction identifier="beaconbandit_spawnabyssdivingsuit" />
+        <TriggerEventAction identifier="beaconbandit_spawnabyssdivingsuit" />
+        <SpawnAction npcsetidentifier="abandonedoutpostnpcs" npcidentifier="banditleader_heavy" targettag="beacon_bandit" spawnpointtag="beacon_bandit" spawnlocation="beaconstation" requirespawnpointtag="true" team="None" />
+        <SpawnAction npcsetidentifier="abandonedoutpostnpcs" npcidentifier="bandit_elite" targettag="beacon_bandit" spawnpointtag="beacon_bandit" spawnlocation="beaconstation" requirespawnpointtag="true" team="None" />
+        <SpawnAction npcsetidentifier="abandonedoutpostnpcs" npcidentifier="bandit_elite" targettag="beacon_bandit" spawnpointtag="beacon_bandit" spawnlocation="beaconstation" requirespawnpointtag="true" team="None" />
+        <SpawnAction npcsetidentifier="abandonedoutpostnpcs" npcidentifier="bandit" targettag="beacon_bandit" spawnpointtag="beacon_bandit" spawnlocation="beaconstation" requirespawnpointtag="true" team="None" />
+        <TriggerEventAction identifier="beaconbandit_defense" />
+      </ScriptedEvent>
+      <ScriptedEvent identifier="beaconbandit_enablelayers">
+        <LayerAction layer="bandit" enabled="true" />
+        <CheckDifficultyAction mindifficulty="50">
+          <Success>
+            <LayerAction layer="bandit_hard" enabled="true" />
+          </Success>
+        </CheckDifficultyAction>
+        <TagAction criteria="itemtag:reactor" submarinetype="BeaconStation" tag="beaconreactor" />
+        <SpawnAction itemidentifier="fuelrod" targetinventory="beaconreactor" />
+      </ScriptedEvent>
+      <ScriptedEvent identifier="beaconbandit_spawndivingsuit">
+        <TagAction criteria="itemtag:divingsuitcontainer" submarinetype="BeaconStation" tag="banditsuitcontainer" />
+        <SpawnAction itemidentifier="divingsuit" targettag="banditdivingsuit" targetinventory="banditsuitcontainer" />
+        <SpawnAction itemidentifier="oxygentank" targetinventory="banditdivingsuit" />
+        <TagAction criteria="itemtag:oxygentankcontainer" submarinetype="BeaconStation" tag="bandittankcontainer" />
+        <SpawnAction itemidentifier="oxygentank" targetinventory="bandittankcontainer" />
+      </ScriptedEvent>
+      <ScriptedEvent identifier="beaconbandit_spawncombatdivingsuit">
+        <TagAction criteria="itemtag:divingsuitcontainer" submarinetype="BeaconStation" tag="banditsuitcontainer" />
+        <SpawnAction itemidentifier="combatdivingsuit" targettag="banditdivingsuit" targetinventory="banditsuitcontainer" />
+        <SpawnAction itemidentifier="oxygentank" targetinventory="banditdivingsuit" />
+        <TagAction criteria="itemtag:oxygentankcontainer" submarinetype="BeaconStation" tag="bandittankcontainer" />
+        <SpawnAction itemidentifier="oxygentank" targetinventory="bandittankcontainer" />
+      </ScriptedEvent>
+      <ScriptedEvent identifier="beaconbandit_spawnabyssdivingsuit">
+        <TagAction criteria="itemtag:divingsuitcontainer" submarinetype="BeaconStation" tag="banditsuitcontainer" />
+        <SpawnAction itemidentifier="abyssdivingsuit" targettag="banditdivingsuit" targetinventory="banditsuitcontainer" />
+        <SpawnAction itemidentifier="oxygentank" targetinventory="banditdivingsuit" />
+        <TagAction criteria="itemtag:oxygentankcontainer" submarinetype="BeaconStation" tag="bandittankcontainer" />
+        <SpawnAction itemidentifier="oxygentank" targetinventory="bandittankcontainer" />
+      </ScriptedEvent>
+      <ScriptedEvent identifier="beaconbandit_defense">
+        <!-- Pick one bandit at random to defend, and one target at random to defend. -->
+        <TagAction criteria="humanprefabtag:bandit" tag="defender" chooserandom="true" />
+        <TagAction criteria="itemtag:defendable" tag="defendable" chooserandom="true" AllowHiddenItems="true" />
+        <WaitAction time="20" />
+        <!-- Give some time to start the reactor -->
+        <!-- Make the NPC "operate" the defendable position (dummy item that marks the position the bandit should defend -->
+        <!-- Priority of 70 makes defending take priority over autonomous objectives, but emergency objectives like finding safety are still higher prio (90) -->
+        <NPCOperateItemAction npctag="defender" targettag="defendable" itemcomponentname="controller" operate="true" Priority="70" />
+      </ScriptedEvent>
+    </EventPrefabs>
+  </Override>
+  <EventPrefabs>
+    <!--Explosive Mishap-->
+    <ScriptedEvent identifier="explosivemishap2" commonness="30">
+      <CheckDataAction identifier="explosivemishap2_complete" condition="eq true">
+        <Success>
+          <!--Don't repeat event-->
+        </Success>
+        <Failure>
+          <TagAction criteria="player" tag="player" />
+          <SpawnAction itemidentifier="co_pocket_railgun" targettag="mishapweapon" spawnlocation="Outpost" targetmoduletags="researchmodule" SpawnPointTag="research" ignorebyai="true" />
+          <SpawnAction itemidentifier="fuelrod" SpawnPointTag="mishapweapon" amount="1" offset="120" />
+          <StatusEffectAction targettag="mishapweapon">
+            <StatusEffect target="This" noninteractable="true" setvalue="true" />
+          </StatusEffectAction>
+          <SpawnAction npcsetidentifier="outpostnpcs1" npcidentifier="researcher" targettag="exploder1" spawnlocation="Outpost" targetmoduletags="researchmodule" SpawnPointTag="mishapweapon" AllowInPlayerView="false" ignorebyai="true" />
+          <SpawnAction npcsetidentifier="outpostnpcs1" npcidentifier="researcher" targettag="exploder2" spawnlocation="Outpost" targetmoduletags="researchmodule" SpawnPointTag="exploder1" AllowInPlayerView="false" offset="50" />
+          <SpawnAction npcsetidentifier="outpostnpcs1" npcidentifier="securitynpc[faction]" targettag="securitymishap" spawnlocation="Outpost" targetmoduletags="airlock,cityairlock" />
+          <NPCWaitAction npctag="securitymishap" wait="true" />
+          <NPCWaitAction npctag="exploder1" wait="true" />
+          <NPCFollowAction npctag="exploder2" targettag="exploder1" follow="true" />
+          <!-- proximity trigger -->
+          <TriggerAction target1tag="player" target2tag="mishapweapon" applytotarget1="triggerer_player" radius="350" />
+          <ConversationAction text="EventText.explosivemishap2.c1" targettag="triggerer_player" eventsprite="Stowaway2">
+            <Option text="EventText.explosivemishap2.o1">
+              <ConversationAction text="EventText.explosivemishap2.o1.c1" targettag="triggerer_player">
+                <Option text="EventText.generic.continue">
+                  <ConversationAction text="EventText.explosivemishap2.o1.o1.c1" targettag="triggerer_player" ContinueAutomatically="true" />
+                  <!-- explosions ahoy -->
+                  <StatusEffectAction targettag="mishapweapon">
+                    <StatusEffect target="This" duration="2" spritecolor="255,255,255,255" noninteractable="false" spawnedincurrentoutpost="true" allowstealing="false" setvalue="true">
+                      <sound file="%ModDir%/Sounds/rail_charge.ogg" range="1000" frequencymultiplier="0.5" />
+                      <ParticleEmitter particle="FlareBubbles" particleamount="3" anglemin="0" anglemax="360" velocitymin="0" velocitymax="50" />
+                      <ParticleEmitter particle="muzzleflashnucleargun" anglemin="0" anglemax="360" particleamount="10" velocitymin="0" scalemin="0.5" scalemax="0.8" scalemultiplier="2,2" colormultiplier="73,151,181,255" />
+                      <ParticleEmitter particle="impactfirearm" particleamount="1" velocitymin="0" velocitymax="0" />
+                      <ParticleEmitter particle="weldspark" particleamount="1" anglemin="0" anglemax="360" velocitymin="300" velocitymax="350" scalemin="0.5" scalemax="0.9" drawontop="true" colormultiplier="73,151,181,255" />
+                      <ParticleEmitter particle="muzzleflashpulselaser" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="0.1,0.05" colormultiplier="255,100,100,130" />
+                    </StatusEffect>
+                    <StatusEffect target="This" delay="2">
+                      <Explosion range="800.0" structuredamage="0" itemdamage="200" force="5" severlimbsprobability="0" debris="true" decal="explosion" decalsize="0.5">
+                        <Affliction identifier="stun" strength="4" />
+                      </Explosion>
+                      <Sound file="Content/Sounds/Damage/StructureCrunch2.ogg" range="800" volume="2" />
+                      <sound file="%ModDir%/Sounds/SpinDownFromShot.ogg" range="800" volume="2" />
+                    </StatusEffect>
+                  </StatusEffectAction>
+                  <StatusEffectAction targettag="exploder1">
+                    <StatusEffect target="This" delay="2">
+                      <Explosion range="200.0" structuredamage="0" targetforce="60" itemdamage="300" penetration="1" force="5" severlimbsprobability="1" debris="true" decal="explosion" decalsize="0.5">
+                        <Affliction identifier="burn" strength="95" />
+                        <Affliction identifier="explosiondamage" strength="65" />
+                        <Affliction identifier="burning" strength="60" />
+                        <Affliction identifier="electricshock" strength="60" />
+                        <Affliction identifier="stun" strength="3" />
+                        <Affliction identifier="emp" strength="80" />
+                      </Explosion>
+                      <sound file="Content/Items/Weapons/ExplosionMedium1.ogg" range="1000" volume="1" />
+                    </StatusEffect>
+                  </StatusEffectAction>
+                  <!-- make sure the characters die -->
+                  <AfflictionAction targettag="exploder1" affliction="explosiondamage" strength="10000" />
+                  <AfflictionAction targettag="exploder2" affliction="explosiondamage" strength="10000" />
+                  <!-- security hurries to the module -->
+                  <NPCFollowAction npctag="securitymishap" targettag="exploder1" follow="True" />
+                  <ConversationAction text="EventText.explosivemishap2.o1.o1.o1.c1" targettag="triggerer_player" endconversation="true" />
+                  <TriggerAction target1tag="player" target2tag="mishapweapon" applytotarget1="lootermishap" radius="50" waitforinteraction="true" />
+                  <ConversationAction text="EventText.explosivemishap2.o1.o1.o1.o1.c1" targettag="lootermishap">
+                    <Option text="EventText.explosivemishap2.o1.o1.o1.o1.o1">
+                      <ConversationAction text="EventText.explosivemishap2.o1.o1.o1.o1.o1.c1" targettag="lootermishap" ContinueConversation="true">
+                        <Option text="EventText.explosivemishap2.o1.o1.o1.o1.o1.o1">
+                          <ConversationAction text="EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.c1" targettag="lootermishap">
+                            <Option text="EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1">
+                              <!-- remove the weapon from the floor and spawn it in inventory -->
+                              <StatusEffectAction targettag="mishapweapon">
+                                <StatusEffect target="This">
+                                  <Remove />
+                                </StatusEffect>
+                              </StatusEffectAction>
+                              <SpawnAction itemidentifier="co_pocket_railgun" targettag="mishapweaponlooted" targetinventory="lootermishap" />
+                              <StatusEffectAction targettag="mishapweaponlooted">
+                                <StatusEffect target="This" spawnedincurrentoutpost="true" allowstealing="false" setvalue="true" />
+                              </StatusEffectAction>
+                              <RNGAction chance="0.25">
+                                <Success>
+                                  <SpawnAction itemidentifier="fuelrod" targetinventory="mishapweaponlooted" />
+                                  <ConversationAction targettag="lootermishap" text="EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.c1" endconversation="true" />
+                                </Success>
+                                <Failure>
+                                  <ConversationAction targettag="lootermishap" text="EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.c2" endconversation="true" />
+                                </Failure>
+                              </RNGAction>
+                              <!-- trigger the guard if you get near it -->
+                              <TriggerAction target1tag="lootermishap" target2tag="securitymishap" radius="100" waitforinteraction="false" />
+                              <NPCFollowAction npctag="securitymishap" targettag="lootermishap" follow="true" />
+                              <ConversationAction text="EventText.explosivemishap2.securitycheck" targettag="lootermishap" eventsprite="security">
+                                <Option text="EventText.explosivemishap2.didntseeanything">
+                                  <!-- if you have the weapon on you, guard arrests you -->
+                                  <CheckItemAction targettag="lootermishap" itemtags="mishapweaponlooted">
+                                    <Success>
+                                      <ConversationAction text="EventText.explosivemishap2.noticedweapon" targettag="lootermishap" eventsprite="security" endconversation="true" />
+                                      <CombatAction combatmode="Arrest" npctag="securitymishap" enemytag="lootermishap" isinstigator="true" guardreaction="none" witnessreaction="retreat" />
+                                    </Success>
+                                    <Failure>
+                                      <ConversationAction text="EventText.explosivemishap2.noweapon" targettag="lootermishap" eventsprite="security" endconversation="true" />
+                                      <NPCFollowAction npctag="securitymishap" targettag="lootermishap" follow="false" />
+                                    </Failure>
+                                  </CheckItemAction>
+                                </Option>
+                                <Option text="EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.o2">
+                                  <StatusEffectAction targettag="mishapweaponlooted">
+                                    <StatusEffect target="This">
+                                      <Remove />
+                                    </StatusEffect>
+                                  </StatusEffectAction>
+                                  <ConversationAction targettag="lootermishap" text="EventText.explosivemishap2.o1.o1.o1.o1.o1.o1.o1.o2.c1" endconversation="true" />
+                                  <ReputationAction targettype="Location" increase="3" />
+                                  <NPCWaitAction npctag="securitymishap" wait="true" />
+                                </Option>
+                              </ConversationAction>
+                            </Option>
+                          </ConversationAction>
+                        </Option>
+                      </ConversationAction>
+                    </Option>
+                    <Option text="EventText.explosivemishap2.o1.o1.o1.o1.o2">
+                      <!--END-->
+                    </Option>
+                  </ConversationAction>
+                </Option>
+              </ConversationAction>
+            </Option>
+            <Option text="EventText.generic.ignore" endconversation="true">
+              <!--END-->
+            </Option>
+          </ConversationAction>
+          <SetDataAction identifier="explosivemishap2_complete" value="true" />
+        </Failure>
+      </CheckDataAction>
+    </ScriptedEvent>
+    <ScriptedEvent identifier="malfunctioningdefensebot2" commonness="100">
+      <TagAction criteria="player" tag="player" />
+      <!-- Requires doors or containers having a 'id_reactor' PickedRequired on it in order to be locked -->
+      <SpawnAction speciesname="Defensebot_event" targettag="scrapbot" spawnlocation="Outpost" spawnpointtag="scrapbot" requirespawnpointtag="true" ContinueIfFailedToSpawn="false" />
+      <SpawnAction itemidentifier="l" amount="1" targetinventory="laser_magazine_co" SpawnIfInventoryFull="false" ContinueIfFailedToSpawn="true" />
+      <StatusEffectAction targettag="scrapbot">
+        <StatusEffect target="This" IsDead="true" setvalue="true" />
+      </StatusEffectAction>
+      <Label name="restart" />
+      <ClearTagAction tag="triggerer_player" />
+      <TriggerAction target1tag="scrapbot" target2tag="player" applytotarget2="triggerer_player" radius="100" waitforinteraction="true" DisableIfTargetIncapacitated="false" />
+      <ConversationAction text="EventText.malfunctioningdefensebot.c1" targettag="triggerer_player" eventsprite="ventinside">
+        <Option text="EventText.malfunctioningdefensebot.o1">
+          <SkillCheckAction requiredskill="Mechanical" requiredlevel="60" targettag="triggerer_player">
+            <Success>
+              <ConversationAction text="EventText.malfunctioningdefensebot.o1.c1" targettag="triggerer_player" eventsprite="ventinside">
+                <Option text="EventText.malfunctioningdefensebot.o1.c1.o1">
+                  <SkillCheckAction requiredskill="Electrical" requiredlevel="40" targettag="triggerer_player">
+                    <Success>
+                      <ConversationAction text="EventText.malfunctioningdefensebot.o1.c1.o1.c1" targettag="triggerer_player" eventsprite="ventinside" endconversation="true" />
+                      <!-- Revive it -->
+                      <StatusEffectAction targettag="scrapbot">
+                        <StatusEffect target="This" IsDead="false" setvalue="true">
+                          <Sound file="Content/Characters/Defensebot/DEFENCEBOT_interact1.ogg" range="100" />
+                        </StatusEffect>
+                      </StatusEffectAction>
+                      <!-- 'Petting' (playing with) them makes them join the crew automatically -->
+                    </Success>
+                    <Failure>
+                      <ConversationAction text="EventText.malfunctioningdefensebot.o1.c1.o1.c2" targettag="triggerer_player" eventsprite="ventinside" endconversation="true" />
+                      <!-- Revive it-->
+                      <StatusEffectAction targettag="scrapbot">
+                        <StatusEffect target="This" IsDead="false" setvalue="true">
+                          <Sound file="Content/Characters/Defensebot/DEFENCEBOT_interact3.ogg" range="100" />
+                        </StatusEffect>
+                      </StatusEffectAction>
+                      <!-- Turn hostile -->
+                      <NPCChangeTeamAction npctag="scrapbot" teamid="Team2" />
+                    </Failure>
+                  </SkillCheckAction>
+                </Option>
+                <Option text="EventText.malfunctioningdefensebot.o1.c1.o2" endconversation="true">
+                  <!-- Revive it -->
+                  <StatusEffectAction targettag="scrapbot">
+                    <StatusEffect target="This" IsDead="false" setvalue="true">
+                      <Sound file="Content/Characters/Defensebot/DEFENCEBOT_interact3.ogg" range="100" />
+                    </StatusEffect>
+                  </StatusEffectAction>
+                  <!-- Turn hostile -->
+                  <NPCChangeTeamAction npctag="scrapbot" teamid="Team2" />
+                </Option>
+              </ConversationAction>
+            </Success>
+            <Failure>
+              <ConversationAction text="EventText.malfunctioningdefensebot.o1.c2" targettag="triggerer_player" eventsprite="ventinside">
+                <Option text="EventText.malfunctioningdefensebot.o1.c2.o1" endconversation="true">
+                  <!-- Player broke it, but learns some mechanical skill in the process -->
+                  <GiveSkillEXPAction skill="mechanical" amount="2" targettag="triggerer_player" />
+                </Option>
+              </ConversationAction>
+            </Failure>
+          </SkillCheckAction>
+        </Option>
+        <Option text="EventText.malfunctioningdefensebot.o2" endconversation="true">
+          <!-- Leave -->
+          <Goto name="restart" />
+        </Option>
+      </ConversationAction>
+    </ScriptedEvent>
+  </EventPrefabs>
+</Randomevents>

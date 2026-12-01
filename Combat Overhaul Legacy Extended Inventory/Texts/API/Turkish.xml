@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<infotexts language="Turkish" nowhitespace="false" translatedname="Türkçe">
+  <Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.ReloadKey.DisplayName>Yeniden Doldur</Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.ReloadKey.DisplayName>
+  <Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.ReloadKey.DisplayCategory>API</Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.ReloadKey.DisplayCategory>
+  <Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.ReloadKey.Tooltip>Elde tutulan eşyayı mevcut en iyi mühimmat/dayanıklılıkla yeniden doldurur.</Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.ReloadKey.Tooltip>
+  <Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.FlashlightToggleKey.DisplayName>El Fenerini Aç/Kapat</Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.FlashlightToggleKey.DisplayName>
+  <Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.FlashlightToggleKey.DisplayCategory>API</Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.FlashlightToggleKey.DisplayCategory>
+  <Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.FlashlightToggleKey.Tooltip>El feneri yuvasına takılı eşyayı açar veya kapatır.</Combat_x0020_Overhaul_x0020_Legacy_x0020_Extended_x0020_Inventory.FlashlightToggleKey.Tooltip>
+</infotexts>

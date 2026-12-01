@@ -1,0 +1,991 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <!-- See Frag Grenade for documentation on whats happening -->
+  <Override>
+    <Item name="" identifier="fixfoamgrenade" category="Equipment,Weapon" subcategory="grenades" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="explosivecrate" allowasextracargo="true" tags="smallitem,weapon,explosive,demolitionsexpert,handgrenade" Scale="0.5" impactsoundtag="impact_metal_light">
+      <PreferredContainer primary="engcab" secondary="locker" />
+      <Price baseprice="95" sold="false">
+        <Price storeidentifier="merchantoutpost" multiplier="1.1" />
+        <Price storeidentifier="merchantcity" multiplier="1.3" />
+        <Price storeidentifier="merchantresearch" multiplier="1.2" />
+        <Price storeidentifier="merchantmilitary" />
+        <Price storeidentifier="merchantmine" multiplier="0.9" />
+      </Price>
+      <Deconstruct time="10">
+        <Item identifier="steel" />
+        <Item identifier="sodium" mincondition="1.0" />
+      </Deconstruct>
+      <Fabricate suitablefabricators="weaponry_arsenal" requiredtime="0" />
+      <Fabricate suitablefabricators="fabricator" requiredtime="20" amount="2" requiresrecipe="true">
+        <RequiredSkill identifier="mechanical" level="35" />
+        <RequiredItem identifier="steel" />
+        <RequiredItem identifier="sodium" />
+        <RequiredItem identifier="flashpowder" />
+      </Fabricate>
+      <InventoryIcon texture="Content/Items/JobGear/TalentGear.png" sourcerect="62,114,64,62" origin="0.5,0.5" />
+      <Sprite texture="Content/Items/JobGear/TalentGear.png" sourcerect="130,0,29,62" depth="0.55" origin="0.5,0.5" />
+      <Body width="30" height="62" density="30" />
+      <Throwable characterusable="false" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
+        <StatusEffect type="OnBroken" target="This">
+          <sound file="Content/Items/Weapons/StunGrenade.ogg" range="2000" />
+          <Explosion range="200" force="0.5" smoke="false" flames="false" underwaterbubble="false" sparks="false" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="This">
+          <Explosion range="1000" force="0.0" camerashake="0" smoke="false" flames="false" flash="false" sparks="false" underwaterbubble="false" structuredamage="-200" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="This" duration="3.0" soundselectionmode="All">
+          <sound file="Content/Items/Tools/Sprayer.ogg" range="1000" volume="0.5" />
+          <sound file="Content/Items/Tools/FlareLoop.ogg" range="1000" />
+          <ParticleEmitter particle="fixfoam" anglemax="360" velocitymin="4000" velocitymax="4000" particlespersecond="64" />
+          <ParticleEmitter particle="fixfoamgoosplash" anglemax="360" distancemax="10" particlespersecond="60" />
+          <ParticleEmitter particle="fixfoamgoosplash" anglemax="360" distancemax="10" scalemultiplier="2.0,2.0" particlespersecond="20" />
+        </StatusEffect>
+        <StatusEffect type="OnUse" targettype="This" Condition="0" setvalue="true" comparison="OR">
+          <Conditional HasTag="detonator" targetcontainer="true" />
+          <Conditional HasTag="railgunammo" targetcontainer="true" />
+          <Conditional HasTag="depthchargeammo" targetcontainer="true" />
+        </StatusEffect>
+      </Throwable>
+      <ItemComponent IsActive="false" CharacterUsable="true">
+        <!--reduce condition by 1 to mark the user as the one responsible for the item breaking and exploding -->
+        <StatusEffect type="OnUse" targettype="This" IsActive="true" IsDangerous="true" tags="provocativetohumanai" comparison="AND" condition="-1">
+          <Conditional HasTag="neq detonator" targetcontainer="true" />
+          <Conditional HasTag="neq railgunammo" targetcontainer="true" />
+          <Conditional HasTag="neq depthchargeammo" targetcontainer="true" />
+          <Conditional IsActive="false" targetitemcomponent="ItemComponent" />
+          <!-- No lever cause it has no lever-->
+          <ParticleEmitter particle="grenpin" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <Sound file="%ModDir%/Sounds/fixfoam_ping.ogg" type="OnUse" range="720" />
+        </StatusEffect>
+        <!-- shorter fuze time -->
+        <StatusEffect type="OnActive" targettype="This" Condition="-0.5" disabledeltatime="true" stackable="true">
+          <ParticleEmitter particle="flamethrowersmoke" particlespersecond="25" anglemin="0" anglemax="0" velocitymin="75" velocitymax="125" copyentityangle="true" scalemin="0.1" scalemax="0.15" colormultiplier="255,255,255,150" />
+        </StatusEffect>
+      </ItemComponent>
+      <Quality>
+        <QualityStat stattype="ExplosionRadius" value="0.2" />
+      </Quality>
+    </Item>
+    <Item name="" identifier="chemgrenade" category="Weapon" subcategory="grenades" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="explosivecrate" tags="smallitem,weapon,explosive,demolitionsexpert,handgrenade,deflectable" Scale="0.5" impactsoundtag="impact_metal_heavy">
+      <PreferredContainer primary="secarmcab" minamount="1" maxamount="3" spawnprobability="0.75" notcampaign="true" notpvp="true" />
+      <PreferredContainer primary="wreckarmcab,abandonedarmcab,piratearmcab,wrecksecarmcab,wreckreactorcab" minamount="0" maxamount="3" spawnprobability="0.1" />
+      <PreferredContainer secondary="armcab" />
+      <Price baseprice="80" sold="false">
+        <Price storeidentifier="merchantoutpost" multiplier="1.5" />
+        <Price storeidentifier="merchantcity" multiplier="1.25" />
+        <Price storeidentifier="merchantresearch" multiplier="1.25" mindifficulty="20" sold="true" />
+        <Price storeidentifier="merchantmilitary" multiplier="0.9" mindifficulty="20" sold="true" />
+        <Price storeidentifier="merchantmine" multiplier="1.25" />
+        <Price storeidentifier="merchantarmory" multiplier="0.9" />
+      </Price>
+      <Deconstruct time="5" />
+      <Fabricate suitablefabricators="weaponry_arsenal" requiredtime="0" />
+      <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="20" amount="2" requiresrecipe="true">
+        <RequiredSkill identifier="weapons" level="40" />
+        <RequiredItem identifier="iron" />
+        <RequiredItem identifier="flashpowder" />
+        <RequiredItem identifier="sulphuricacid" />
+        <RequiredItem identifier="sulphuricacid" />
+      </Fabricate>
+      <InventoryIcon texture="%ModDir%/grenades.png" name="chem icon" sourcerect="7,72,58,64" depth="0.55" origin="0.5017048,0.49662942" />
+      <Sprite texture="Content/Items/Weapons/weapons_new.png" sourcerect="79,414,26,54" depth="0.55" origin="0.5,0.5" />
+      <BrokenSprite texture="%ModDir%/grenades.png" name="chemgrenade" sourcerect="136,10,27,54" depth="0.55" origin="0.5,0.5185185" maxcondition="99.9" />
+      <Body width="26" height="54" density="30" />
+      <Throwable characterusable="false" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
+        <StatusEffect type="OnBroken" target="This">
+          <sound file="Content/Items/Weapons/StunGrenade.ogg" />
+          <Explosion range="500" ballastfloradamage="360" itemdamage="0" force="0.5" sparks="true" shockwave="false" flames="false" smoke="false" flash="true">
+            <Affliction identifier="acidburn" strength="15" />
+            <Affliction identifier="acidburn" strength="25" probability="0.2" dividebylimbcount="false" />
+            <Affliction identifier="stun" strength="1" />
+          </Explosion>
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="This" delay="0.2" comparison="AND">
+          <SpawnItem identifier="acidmistemitter" count="15" aimspread="360" impulse="25" rotationtype="Collider" rotation="0" spawnposition="This" />
+          <Remove />
+          <Conditional HasStatusTag="neq deflect" />
+          <Conditional QualityLevel="lt 1" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="This" delay="0.2" comparison="AND">
+          <SpawnItem identifier="acidmistemitter_q1" count="15" aimspread="360" impulse="25" rotationtype="Collider" rotation="0" spawnposition="This" />
+          <Remove />
+          <Conditional HasStatusTag="neq deflect" />
+          <Conditional QualityLevel="1" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="This" delay="0.2" comparison="AND">
+          <SpawnItem identifier="acidmistemitter_q2" count="15" aimspread="360" impulse="25" rotationtype="Collider" rotation="0" spawnposition="This" />
+          <Remove />
+          <Conditional HasStatusTag="neq deflect" />
+          <Conditional QualityLevel="2" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="This" delay="0.2" comparison="AND">
+          <SpawnItem identifier="acidmistemitter_q3" count="15" aimspread="360" impulse="25" rotationtype="Collider" rotation="0" spawnposition="This" />
+          <Remove />
+          <Conditional HasStatusTag="neq deflect" />
+          <Conditional QualityLevel="3" />
+        </StatusEffect>
+        <StatusEffect type="OnUse" targettype="This" Condition="0" setvalue="true" comparison="OR">
+          <Conditional HasTag="detonator" targetcontainer="true" />
+          <Conditional HasTag="railgunammo" targetcontainer="true" />
+          <Conditional HasTag="depthchargeammo" targetcontainer="true" />
+        </StatusEffect>
+        <!-- breaks if active and on fire -->
+        <StatusEffect type="OnFire" target="This" condition="-100" disabledeltatime="true">
+          <Conditional IsActive="eq true" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="This" checkconditionalalways="true" comparison="And" Interval="0.1" forceplay="true">
+          <ParticleEmitter particle="co_brokenspear" emitinterval="5" particleamount="1" particlespersecond="1" anglemin="-90" anglemax="90" velocitymin="100" velocitymax="700" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <ParticleEmitter particle="muzzleflashpulselaser" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="0.1,0.1" colormultiplier="255,30,30,220" />
+          <ParticleEmitter particle="explosionsmoke" particleamount="3" velocitymin="0" velocitymax="0" scalemin="0.2" scalemax="0.2" />
+          <ParticleEmitter particle="shrapnel" particleamount="7" velocitymin="100" velocitymax="200" anglemin="0" anglemax="360" scalemin="0.5" scalemax="1.0" copyentityangle="true" />
+          <Sound file="%ModDir%/Sounds/lasergun1.ogg" range="760" loop="false" selectionmode="Random" />
+          <Sound file="%ModDir%/Sounds/lasergun2.ogg" range="760" loop="false" />
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="Nearbyitems,This" tags="deflect_success" duration="0.05" targettags="kaz" range="220" checkconditionalalways="true" comparison="And" Interval="0.1">
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnNotContained" target="This" tags="active" duration="5" stackable="false" />
+        <StatusEffect type="OnImpact" target="This" tags="impact" duration="3" stackable="false" />
+      </Throwable>
+      <ItemComponent IsActive="false" CharacterUsable="true">
+        <!--reduce condition by 1 to mark the user as the one responsible for the item breaking and exploding -->
+        <StatusEffect type="OnUse" targettype="This" IsActive="true" IsDangerous="true" tags="provocativetohumanai" comparison="AND" condition="-1">
+          <Conditional HasTag="neq detonator" targetcontainer="true" />
+          <Conditional HasTag="neq railgunammo" targetcontainer="true" />
+          <Conditional HasTag="neq depthchargeammo" targetcontainer="true" />
+          <Conditional IsActive="false" targetitemcomponent="ItemComponent" />
+          <ParticleEmitter particle="grenpin" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <ParticleEmitter particle="grenlever" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="120" anglemax="210" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <Sound file="%ModDir%/Sounds/chem_ping.ogg" type="OnUse" range="720" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" targettype="This" Condition="-0.32" disabledeltatime="true" stackable="true">
+          <ParticleEmitter particle="flamethrowersmoke" particlespersecond="25" anglemin="0" anglemax="0" velocitymin="75" velocitymax="125" copyentityangle="true" scalemin="0.1" scalemax="0.15" colormultiplier="255,255,255,150" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" condition="0" setvalue="true">
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" delay="0.1">
+          <Conditional HasStatusTag="deflect" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+      <Quality>
+        <QualityStat stattype="ExplosionRadius" value="0.1" />
+        <QualityStat stattype="ExplosionDamage" value="0.1" />
+      </Quality>
+    </Item>
+    <Item name="" identifier="empgrenade" category="Weapon" subcategory="grenades" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="explosivecrate" tags="smallitem,weapon,explosive,demolitionsexpert,handgrenade,deflectable" scale="0.5" impactsoundtag="impact_metal_light">
+      <PreferredContainer primary="secarmcab" minamount="1" maxamount="3" spawnprobability="0.75" notcampaign="true" notpvp="true" />
+      <PreferredContainer secondary="wreckarmcab,abandonedarmcab,piratearmcab" minamount="1" maxamount="2" spawnprobability="0.2" />
+      <PreferredContainer secondary="armcab" />
+      <Price baseprice="175">
+        <Price storeidentifier="merchantoutpost" sold="false" multiplier="1.5" />
+        <Price storeidentifier="merchantcity" multiplier="1.25" minavailable="1" sold="false" />
+        <Price storeidentifier="merchantresearch" multiplier="1.25" minavailable="2" />
+        <Price storeidentifier="merchantmilitary" multiplier="0.9" minavailable="4" />
+        <Price storeidentifier="merchantmine" sold="false" multiplier="1.25" />
+        <Price storeidentifier="merchantarmory" multiplier="0.9" minavailable="4" />
+        <Price storeidentifier="merchantengineering" multiplier="1.2" minavailable="2" />
+      </Price>
+      <Upgrade gameversion="0.9.3.0" scale="0.5" />
+      <Deconstruct time="10">
+        <Item identifier="iron" />
+        <Item identifier="copper" mincondition="0.9" />
+      </Deconstruct>
+      <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="20">
+        <RequiredSkill identifier="weapons" level="30" />
+        <RequiredSkill identifier="electrical" level="20" />
+        <RequiredItem identifier="iron" />
+        <RequiredItem identifier="copper" />
+        <RequiredItem identifier="flashpowder" />
+      </Fabricate>
+      <Fabricate suitablefabricators="weaponry_arsenal" requiredtime="0" />
+      <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="450,450,64,64" origin="0.5,0.5" />
+      <Sprite texture="Content/Items/Weapons/weapons_new.png" sourcerect="159,311,27,54" depth="0.55" origin="0.5,0.5185185" />
+      <BrokenSprite texture="%ModDir%/grenades.png" name="empgrenade" sourcerect="81,10,27,54" depth="0.55" origin="0.5,0.5185185" maxcondition="99.9" />
+      <Body width="26" height="50" density="30" />
+      <Throwable characterusable="false" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
+        <StatusEffect type="OnBroken" target="This">
+          <sound file="Content/Items/Weapons/ExplosionSmall1.ogg" range="1000" selectionmode="All" />
+          <sound file="Content/Items/Weapons/Emp.ogg" range="1000" />
+          <Explosion range="500" force="5" empstrength="10" applyfireeffects="false" flames="false">
+            <Affliction identifier="explosiondamage" strength="10" />
+            <Affliction identifier="stun" strength="5" />
+            <Affliction identifier="emp" strength="100" multiplybymaxvitality="true" />
+          </Explosion>
+          <Conditional HasStatusTag="neq deflect" />
+          <Remove />
+        </StatusEffect>
+        <StatusEffect type="OnUse" targettype="This" Condition="0" setvalue="true" comparison="OR">
+          <Conditional HasTag="detonator" targetcontainer="true" />
+          <Conditional HasTag="railgunammo" targetcontainer="true" />
+          <Conditional HasTag="depthchargeammo" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="This" duration="0.65">
+          <ParticleEmitter particle="ElectricShock" copyentityangle="false" anglemin="0" anglemax="360" particleamount="5" velocitymin="0" velocitymax="2000" scalemin="0.3" scalemax="0.33" />
+          <Conditional HasStatusTag="neq deflect" />
+        </StatusEffect>
+        <!-- Drain condition of nearby batteries.-->
+        <StatusEffect type="OnBroken" target="nearbyItems" range="450" targettags="loadable" condition="-100">
+          <Conditional HasStatusTag="neq deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="This" checkconditionalalways="true" comparison="And" Interval="0.1" forceplay="true">
+          <ParticleEmitter particle="co_brokenspear" emitinterval="5" particleamount="1" particlespersecond="1" anglemin="-90" anglemax="90" velocitymin="100" velocitymax="700" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <ParticleEmitter particle="muzzleflashpulselaser" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="0.1,0.1" colormultiplier="255,30,30,220" />
+          <ParticleEmitter particle="explosionsmoke" particleamount="3" velocitymin="0" velocitymax="0" scalemin="0.2" scalemax="0.2" />
+          <ParticleEmitter particle="shrapnel" particleamount="7" velocitymin="100" velocitymax="200" anglemin="0" anglemax="360" scalemin="0.5" scalemax="1.0" copyentityangle="true" />
+          <Sound file="%ModDir%/Sounds/lasergun1.ogg" range="760" loop="false" selectionmode="Random" />
+          <Sound file="%ModDir%/Sounds/lasergun2.ogg" range="760" loop="false" />
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="Nearbyitems" tags="deflect_success" duration="0.05" targettags="kaz" range="200" checkconditionalalways="true" comparison="And" Interval="0.1">
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnNotContained" target="This" tags="active" duration="5" stackable="false" />
+        <StatusEffect type="OnImpact" target="This" tags="impact" duration="3" stackable="false" />
+      </Throwable>
+      <ItemComponent IsActive="false" CharacterUsable="true">
+        <!--reduce condition by 1 to mark the user as the one responsible for the item breaking and exploding -->
+        <StatusEffect type="OnUse" targettype="This" IsActive="true" IsDangerous="true" tags="provocativetohumanai" comparison="AND" condition="-1">
+          <Conditional HasTag="neq detonator" targetcontainer="true" />
+          <Conditional HasTag="neq railgunammo" targetcontainer="true" />
+          <Conditional HasTag="neq depthchargeammo" targetcontainer="true" />
+          <Conditional IsActive="false" targetitemcomponent="ItemComponent" />
+          <ParticleEmitter particle="grenpin" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <ParticleEmitter particle="grenlever" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="120" anglemax="210" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <Sound file="%ModDir%/Sounds/emp_ping.ogg" type="OnUse" range="720" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" targettype="This" Condition="-0.4" disabledeltatime="true" stackable="true">
+          <ParticleEmitter particle="flamethrowersmoke" particlespersecond="25" anglemin="0" anglemax="0" velocitymin="75" velocitymax="125" copyentityangle="true" scalemin="0.1" scalemax="0.15" colormultiplier="255,255,255,150" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" condition="0" setvalue="true">
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" delay="0.02">
+          <Conditional HasStatusTag="deflect" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+      <Quality>
+        <QualityStat stattype="ExplosionRadius" value="0.1" />
+        <QualityStat stattype="ExplosionDamage" value="0.1" />
+      </Quality>
+    </Item>
+    <!-- Emitters shoot themselves into the air and then land, creating an effect of "spreading" incendiary compound, covering given surfaces -->
+    <Item name="Incendium Emitter" identifier="incendiumemitter" category="Weapon" subcategory="grenades" Scale="0.5" hideinmenus="true" IsDangerous="true" noninteractable="true" tags="gas,provocativetohumanai" sonarsize="0" depth="0.1">
+      <Sprite texture="Content/Items/Weapons/weapons_new.png" sourcerect="1,1,1,1" depth="0.55" origin="0.5,0.5" />
+      <Body width="15" height="15" density="30" />
+      <!-- Sticks to characters for additional damage over time.-->
+      <Projectile characterusable="false" launchimpulse="5.5" sticktocharacters="true" sticktostructures="false" sticktoitems="true" sticktodeflective="true">
+        <StatusEffect type="OnImpact" target="This" delay="0.1" IsOn="true" />
+        <LightComponent LightColor="220,100,45,150" Flicker="0.8" range="110" IsOn="false">
+          <StatusEffect type="OnActive" target="This" condition="-7.5" interval="1" disabledeltatime="true" />
+          <!-- Drain oxygen -->
+          <StatusEffect type="OnActive" target="Hull" oxygen="-400.0" />
+          <StatusEffect type="OnActive" targettype="This">
+            <ParticleEmitter particle="flamethrower" particlespersecond="6" scalemin="0.5" scalemax="0.8" anglemin="0" anglemax="360" distancemin="0" distancemax="30" />
+            <ParticleEmitter particle="smoke" particlespersecond="2" scalemin="2" scalemax="2.5" />
+          </StatusEffect>
+          <StatusEffect type="OnActive" target="NearbyCharacters" range="120" interval="0.1" delay="0.1" stackable="false" disabledeltatime="true">
+            <Affliction identifier="burn" strength="0.09" />
+            <Affliction identifier="slow" strength="20" />
+            <Affliction identifier="burning" strength="2" dividebylimbcount="true" />
+          </StatusEffect>
+          <StatusEffect type="OnBroken" target="This">
+            <Remove />
+          </StatusEffect>
+          <sound file="Content/Sounds/FireSmall.ogg" type="OnActive" range="500.0" loop="true" />
+        </LightComponent>
+        <!-- Extinguished by water-->
+        <StatusEffect type="Always" target="This">
+          <Remove />
+          <Conditional InWater="true" />
+        </StatusEffect>
+      </Projectile>
+    </Item>
+    <Item name="" identifier="incendiumgrenade" category="Weapon" subcategory="grenades" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="explosivecrate" tags="smallitem,weapon,explosive,demolitionsexpert,handgrenade,deflectable" Scale="0.5" impactsoundtag="impact_metal_heavy">
+      <PreferredContainer primary="secarmcab" minamount="1" maxamount="3" spawnprobability="0.75" notcampaign="true" notpvp="true" />
+      <PreferredContainer primary="wreckarmcab,abandonedarmcab,piratearmcab" minamount="1" maxamount="2" spawnprobability="0.05" />
+      <PreferredContainer secondary="armcab" />
+      <Upgrade gameversion="0.9.3.0" scale="0.5" />
+      <Price baseprice="175" sold="false">
+        <Price storeidentifier="merchantoutpost" multiplier="1.5" />
+        <Price storeidentifier="merchantcity" multiplier="1.25" />
+        <Price storeidentifier="merchantresearch" multiplier="1.25" />
+        <Price storeidentifier="merchantmilitary" sold="true" multiplier="0.9" minavailable="2" />
+        <Price storeidentifier="merchantmine" multiplier="1.25" />
+        <Price storeidentifier="merchantarmory" sold="true" multiplier="0.9" minavailable="2" />
+      </Price>
+      <Deconstruct time="5" />
+      <Fabricate suitablefabricators="milfabricator" requiredtime="20" amount="2" requiresrecipe="true">
+        <RequiredSkill identifier="weapons" level="40" />
+        <RequiredItem identifier="iron" amount="2" />
+        <RequiredItem identifier="flashpowder" />
+        <RequiredItem identifier="incendium" />
+      </Fabricate>
+      <Fabricate suitablefabricators="weaponry_arsenal" requiredtime="0" />
+      <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="68,320,56,64" origin="0.5,0.5" />
+      <Sprite texture="Content/Items/Weapons/weapons_new.png" sourcerect="188,312,26,54" depth="0.55" origin="0.5,0.5" />
+      <BrokenSprite texture="%ModDir%/grenades.png" name="incendiary" sourcerect="109,10,27,54" depth="0.55" origin="0.5,0.5" maxcondition="99.9" />
+      <Body width="24" height="52" density="30" />
+      <Throwable characterusable="false" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
+        <StatusEffect type="OnBroken" target="This">
+          <sound file="Content/Items/Weapons/IncendiumGrenade.ogg" />
+          <!-- Incendiary grenade tweaked: now instead of causing fires it spawn a bunch of emitters that act as lasting area-denial effect, similar to acid grenade, but with afterburn. This is done to encourage usage of this grenade indoors, Also buffed damage against ballast flora -->
+          <Explosion range="320" ballastfloradamage="360" itemdamage="200" force="5" smoke="false">
+            <Affliction identifier="burn" strength="120" />
+            <Affliction identifier="burning" strength="40" dividebylimbcount="false" />
+            <Affliction identifier="burn" strength="15" probability="0.2" dividebylimbcount="false" />
+            <Affliction identifier="stun" strength="7" />
+          </Explosion>
+          <Conditional HasStatusTag="neq deflect" />
+          <Remove />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="this" offset="0,40">
+          <SpawnItem identifier="incendiumemitter" count="15" aimspread="360" rotationtype="None" />
+          <Conditional HasStatusTag="neq deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="this" offset="0,100" delay="0.1">
+          <Remove />
+          <Conditional HasStatusTag="neq deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnUse" targettype="This" Condition="0" setvalue="true" comparison="OR">
+          <Conditional HasTag="detonator" targetcontainer="true" />
+          <Conditional HasTag="railgunammo" targetcontainer="true" />
+          <Conditional HasTag="depthchargeammo" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="This" checkconditionalalways="true" comparison="And" Interval="0.1" forceplay="true">
+          <ParticleEmitter particle="co_brokenspear" emitinterval="5" particleamount="1" particlespersecond="1" anglemin="-90" anglemax="90" velocitymin="100" velocitymax="700" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <ParticleEmitter particle="muzzleflashpulselaser" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="0.1,0.1" colormultiplier="255,30,30,220" />
+          <ParticleEmitter particle="explosionsmoke" particleamount="3" velocitymin="0" velocitymax="0" scalemin="0.2" scalemax="0.2" />
+          <ParticleEmitter particle="shrapnel" particleamount="7" velocitymin="100" velocitymax="200" anglemin="0" anglemax="360" scalemin="0.5" scalemax="1.0" copyentityangle="true" />
+          <Sound file="%ModDir%/Sounds/lasergun1.ogg" range="760" loop="false" selectionmode="Random" />
+          <Sound file="%ModDir%/Sounds/lasergun2.ogg" range="760" loop="false" />
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="Nearbyitems,This" tags="deflect_success" duration="0.05" targettags="kaz" range="220" checkconditionalalways="true" comparison="And" Interval="0.1">
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnNotContained" target="This" tags="active" duration="5" stackable="false" />
+        <StatusEffect type="OnImpact" target="This" tags="impact" duration="3" stackable="false" />
+      </Throwable>
+      <ItemComponent IsActive="false" CharacterUsable="true">
+        <!--reduce condition by 1 to mark the user as the one responsible for the item breaking and exploding -->
+        <StatusEffect type="OnUse" targettype="This" IsActive="true" IsDangerous="true" tags="provocativetohumanai" comparison="AND" condition="-1">
+          <Conditional HasTag="neq detonator" targetcontainer="true" />
+          <Conditional HasTag="neq railgunammo" targetcontainer="true" />
+          <Conditional HasTag="neq depthchargeammo" targetcontainer="true" />
+          <Conditional IsActive="false" targetitemcomponent="ItemComponent" />
+          <ParticleEmitter particle="grenpin" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <ParticleEmitter particle="grenlever" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="120" anglemax="210" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <Sound file="%ModDir%/Sounds/inc_ping.ogg" type="OnUse" range="720" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" targettype="This" Condition="-0.4" disabledeltatime="true" stackable="true">
+          <ParticleEmitter particle="flamethrowersmoke" particlespersecond="25" anglemin="0" anglemax="0" velocitymin="75" velocitymax="125" copyentityangle="true" scalemin="0.1" scalemax="0.15" colormultiplier="255,255,255,150" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" condition="0" setvalue="true">
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" delay="0.02">
+          <Conditional HasStatusTag="deflect" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+      <Quality>
+        <QualityStat stattype="ExplosionRadius" value="0.15" />
+        <QualityStat stattype="ExplosionDamage" value="0.15" />
+      </Quality>
+    </Item>
+    <Item name="" identifier="stungrenade" category="Weapon" subcategory="grenades" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="explosivecrate" tags="smallitem,weapon,explosive,demolitionsexpert,handgrenade,deflectable,stunner" Scale="0.5" impactsoundtag="impact_metal_light">
+      <PreferredContainer primary="secarmcab" minamount="0" maxamount="5" spawnprobability="1" />
+      <PreferredContainer secondary="wreckarmcab" minamount="0" maxamount="3" spawnprobability="0.2" />
+      <PreferredContainer secondary="abandonedarmcab" minamount="1" maxamount="3" spawnprobability="0.33" />
+      <PreferredContainer primary="armcab" secondary="locker" />
+      <Upgrade gameversion="0.9.2.0" scale="0.5" />
+      <Price baseprice="125" soldeverywhere="false">
+        <Price locationtype="outpost" multiplier="1.5" minavailable="3" />
+        <Price locationtype="city" multiplier="1.25" minavailable="3" />
+        <Price locationtype="research" multiplier="1.25" sold="false" />
+        <Price locationtype="military" multiplier="0.9" minavailable="6" />
+        <Price locationtype="mine" multiplier="1.25" sold="false" />
+      </Price>
+      <Deconstruct time="10">
+        <Item identifier="iron" />
+        <Item identifier="phosphorus" mincondition="0.9" />
+      </Deconstruct>
+      <Fabricate suitablefabricators="fabricator" requiredtime="20">
+        <RequiredSkill identifier="weapons" level="30" />
+        <RequiredItem identifier="iron" />
+        <RequiredItem identifier="phosphorus" />
+        <RequiredItem identifier="flashpowder" />
+      </Fabricate>
+      <Fabricate suitablefabricators="weaponry_arsenal" requiredtime="0" />
+      <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="384,0,64,64" origin="0.5,0.5" />
+      <Sprite texture="Content/Items/Weapons/weapons_new.png" sourcerect="130,312,27,54" depth="0.55" origin="0.5,0.5" />
+      <BrokenSprite texture="%ModDir%/grenades.png" name="stun" sourcerect="53,10,27,54" depth="0.55" origin="0.5,0.5" maxcondition="99.9" />
+      <Body width="26" height="50" density="30" />
+      <Throwable characterusable="false" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
+        <StatusEffect type="OnBroken" target="This">
+          <sound file="%ModDir%/Sounds/StunGrenade.ogg" range="3000" />
+          <!-- Effect without distance fall off to ensure some stun and flash effect -->
+          <Explosion range="750" force="0" smoke="false" playtinnitus="false" DistanceFalloff="false" flash="true" screenColor="255,255,255,255" screenColorDuration="10">
+            <Affliction identifier="stun" strength="4" />
+            <Affliction identifier="blind" strength="15" />
+            <Affliction identifier="sensoryoverload" strength="15" />
+            <Affliction identifier="tinnituseffect" strength="15" />
+          </Explosion>
+          <Explosion range="500" force="0.1" smoke="false">
+            <Affliction identifier="stun" strength="10" />
+            <Affliction identifier="blind" strength="25" />
+            <Affliction identifier="sensoryoverload" strength="30" />
+            <Affliction identifier="tinnituseffect" strength="30" />
+          </Explosion>
+          <!-- Secondary stronger blinding effect in the epicenter of the explosion -->
+          <Explosion range="200" force="0.1" smoke="false" penetration="1">
+            <Affliction identifier="explosiondamage" strength="10" />
+            <Affliction identifier="blind_hard" strength="10" />
+            <Affliction identifier="tinnituseffect" strength="45" />
+          </Explosion>
+          <Remove />
+          <Conditional HasStatusTag="neq deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnUse" targettype="This" Condition="0" setvalue="true" comparison="OR">
+          <Conditional HasTag="detonator" targetcontainer="true" />
+          <Conditional HasTag="railgunammo" targetcontainer="true" />
+          <Conditional HasTag="depthchargeammo" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="This" checkconditionalalways="true" comparison="And" Interval="0.1" forceplay="true">
+          <ParticleEmitter particle="co_brokenspear" emitinterval="5" particleamount="1" particlespersecond="1" anglemin="-90" anglemax="90" velocitymin="100" velocitymax="700" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <ParticleEmitter particle="muzzleflashpulselaser" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="0.1,0.1" colormultiplier="255,30,30,220" />
+          <ParticleEmitter particle="explosionsmoke" particleamount="3" velocitymin="0" velocitymax="0" scalemin="0.2" scalemax="0.2" />
+          <ParticleEmitter particle="shrapnel" particleamount="7" velocitymin="100" velocitymax="200" anglemin="0" anglemax="360" scalemin="0.5" scalemax="1.0" copyentityangle="true" />
+          <Sound file="%ModDir%/Sounds/lasergun1.ogg" range="760" loop="false" selectionmode="Random" />
+          <Sound file="%ModDir%/Sounds/lasergun2.ogg" range="760" loop="false" />
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="Nearbyitems,This" tags="deflect_success" duration="0.05" targettags="kaz" range="220" checkconditionalalways="true" comparison="And" Interval="0.1">
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnNotContained" target="This" tags="active" duration="5" stackable="false" />
+        <StatusEffect type="OnImpact" target="This" tags="impact" duration="3" stackable="false" />
+      </Throwable>
+      <!-- Activating the ItemComponent starts the timer -->
+      <ItemComponent IsActive="false" CharacterUsable="true">
+        <!--reduce condition by 1 to mark the user as the one responsible for the item breaking and exploding -->
+        <StatusEffect type="OnUse" targettype="This" IsActive="true" IsDangerous="true" tags="provocativetohumanai" comparison="AND" condition="-1">
+          <Conditional HasTag="neq detonator" targetcontainer="true" />
+          <Conditional HasTag="neq railgunammo" targetcontainer="true" />
+          <Conditional HasTag="neq depthchargeammo" targetcontainer="true" />
+          <Conditional IsActive="false" targetitemcomponent="ItemComponent" />
+          <ParticleEmitter particle="grenpin" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <ParticleEmitter particle="grenlever" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="120" anglemax="210" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <Sound file="%ModDir%/Sounds/stun_ping.ogg" type="OnUse" range="720" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" targettype="This" Condition="-0.4" disabledeltatime="true" stackable="true">
+          <ParticleEmitter particle="flamethrowersmoke" particlespersecond="25" anglemin="0" anglemax="0" velocitymin="75" velocitymax="125" copyentityangle="true" scalemin="0.1" scalemax="0.15" colormultiplier="255,255,255,150" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" condition="0" setvalue="true">
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" delay="0.02">
+          <Conditional HasStatusTag="deflect" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+      <Quality>
+        <QualityStat stattype="ExplosionRadius" value="0.2" />
+      </Quality>
+    </Item>
+    <Item name="" identifier="fraggrenade" category="Weapon" subcategory="grenades" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="explosivecrate" tags="smallitem,weapon,explosive,demolitionsexpert,handgrenade,deflectable" scale="0.5" impactsoundtag="impact_metal_heavy">
+      <PreferredContainer primary="secarmcab" minamount="1" maxamount="3" spawnprobability="0.75" notcampaign="true" notpvp="true" />
+      <PreferredContainer secondary="wreckarmcab,abandonedarmcab,piratearmcab,wrecksecarmcab" minamount="1" maxamount="2" spawnprobability="0.2" />
+      <PreferredContainer secondary="armcab" />
+      <Upgrade gameversion="0.9.3.0" scale="0.5" />
+      <Price baseprice="150">
+        <Price storeidentifier="merchantoutpost" sold="false" multiplier="1.35" />
+        <Price storeidentifier="merchantcity" multiplier="1.25" minavailable="2" sold="false" />
+        <Price storeidentifier="merchantresearch" sold="false" multiplier="1.25" />
+        <Price storeidentifier="merchantmilitary" multiplier="0.9" minavailable="3" />
+        <Price storeidentifier="merchantmine" sold="false" multiplier="1.25" />
+        <Price storeidentifier="merchantarmory" multiplier="0.9" minavailable="3" />
+      </Price>
+      <Deconstruct time="10">
+        <Item identifier="iron" />
+        <Item identifier="sodium" />
+      </Deconstruct>
+      <Fabricate suitablefabricators="weaponry_arsenal" requiredtime="0" />
+      <Fabricate suitablefabricators="milfabricator" requiredtime="20">
+        <RequiredSkill identifier="weapons" level="60" />
+        <RequiredItem identifier="iron" />
+        <RequiredItem identifier="uex" />
+      </Fabricate>
+      <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="580,770,54,63" origin="0.5,0.5" />
+      <Sprite texture="Content/Items/Weapons/weapons_new.png" sourcerect="217,305,40,61" depth="0.55" origin="0.5,0.5" />
+      <!-- Broken sprite is the same but without the pin and lever-->
+      <BrokenSprite texture="%ModDir%/grenades.png" name="fraggrenade" sourcerect="3,6,40,61" depth="0.55" origin="0.5,0.5" maxcondition="99.9" />
+      <Body radius="20" height="10" density="30" />
+      <Throwable characterusable="false" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
+        <StatusEffect type="OnBroken" target="This">
+          <sound file="Content/Items/Weapons/ExplosionMedium1.ogg" range="10000" selectionmode="All" />
+          <sound file="Content/Items/Weapons/ExplosionDebris1.ogg" range="10000" />
+          <Explosion range="750.0" ballastfloradamage="100" structuredamage="20" levelwalldamage="140" itemdamage="500" force="5" severlimbsprobability="0.5" decal="explosion" decalsize="0.5">
+            <Affliction identifier="explosiondamage" strength="175" />
+            <Affliction identifier="bleeding" strength="100" />
+            <Affliction identifier="bleeding" strength="50" probability="0.1" dividebylimbcount="false" />
+            <Affliction identifier="stun" strength="7" />
+          </Explosion>
+          <Conditional HasStatusTag="neq deflect" />
+          <Remove />
+        </StatusEffect>
+        <!-- Skip the removal of safeties and explode immediatly if inside of a detonator, railgun shell or a depth charge-->
+        <StatusEffect type="OnUse" targettype="This" Condition="0" setvalue="true" comparison="OR">
+          <Conditional HasTag="detonator" targetcontainer="true" />
+          <Conditional HasTag="railgunammo" targetcontainer="true" />
+          <Conditional HasTag="depthchargeammo" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="This" checkconditionalalways="true" comparison="And" Interval="0.1" forceplay="true">
+          <ParticleEmitter particle="co_brokenspear" emitinterval="5" particleamount="1" particlespersecond="1" anglemin="-90" anglemax="90" velocitymin="100" velocitymax="700" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <ParticleEmitter particle="muzzleflashpulselaser" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="0.1,0.1" colormultiplier="255,30,30,220" />
+          <ParticleEmitter particle="explosionsmoke" particleamount="3" velocitymin="0" velocitymax="0" scalemin="0.2" scalemax="0.2" />
+          <ParticleEmitter particle="shrapnel" particleamount="7" velocitymin="100" velocitymax="200" anglemin="0" anglemax="360" scalemin="0.5" scalemax="1.0" copyentityangle="true" />
+          <Sound file="%ModDir%/Sounds/lasergun1.ogg" range="760" loop="false" selectionmode="Random" />
+          <Sound file="%ModDir%/Sounds/lasergun2.ogg" range="760" loop="false" />
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="Nearbyitems,This" tags="deflect_success" duration="0.05" targettags="kaz" range="220" comparison="And" Interval="0.1">
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnNotContained" target="This" tags="active" duration="5" stackable="false" />
+        <StatusEffect type="OnImpact" target="This" tags="impact" duration="3" stackable="false" />
+      </Throwable>
+      <!-- Activating the ItemComponent starts the timer -->
+      <ItemComponent IsActive="false" CharacterUsable="true">
+        <!--reduce condition by 1 to mark the user as the one responsible for the item breaking and exploding -->
+        <StatusEffect type="OnUse" targettype="This" IsActive="true" IsDangerous="true" tags="provocativetohumanai" comparison="AND" condition="-1">
+          <Conditional HasTag="neq detonator" targetcontainer="true" />
+          <Conditional HasTag="neq railgunammo" targetcontainer="true" />
+          <Conditional HasTag="neq depthchargeammo" targetcontainer="true" />
+          <Conditional IsActive="false" targetitemcomponent="ItemComponent" />
+          <!-- particles that immitate a lever and a pin of grenade -->
+          <ParticleEmitter particle="grenpin" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <ParticleEmitter particle="grenlever" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="120" anglemax="210" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <!-- each grenade has its own activation sound usefull for pvp i guess-->
+          <Sound file="%ModDir%/Sounds/grenadepin.ogg" type="OnUse" range="720" />
+        </StatusEffect>
+        <!-- emmit smoke when live like normal grenades irl do. Also helps to distinguish a live grenade from one that still has safeties on -->
+        <StatusEffect type="OnActive" targettype="This" Condition="-0.4" disabledeltatime="true" stackable="true">
+          <ParticleEmitter particle="flamethrowersmoke" particlespersecond="25" anglemin="0" anglemax="0" velocitymin="75" velocitymax="125" copyentityangle="true" scalemin="0.1" scalemax="0.15" colormultiplier="255,255,255,150" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" condition="0" setvalue="true">
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" delay="0.02">
+          <Conditional HasStatusTag="deflect" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+      <Quality>
+        <QualityStat stattype="ExplosionRadius" value="0.1" />
+        <QualityStat stattype="ExplosionDamage" value="0.1" />
+      </Quality>
+    </Item>
+    <Item name="" identifier="molotovcoctail" category="Weapon" subcategory="grenades" maxstacksize="12" cargocontaineridentifier="metalcrate" impacttolerance="5" Scale="0.5" tags="smallitem,light,provocative,separatists" impactsoundtag="impact_metal_light" isshootable="true">
+      <PreferredContainer primary="secarmcab" secondary="armcab" />
+      <PreferredContainer secondary="wreckarmcab,abandonedarmcab,piratearmcab" spawnprobability="0.1" />
+      <Price baseprice="90" minavailable="6" sold="false">
+        <Price storeidentifier="merchantoutpost" minavailable="2" maxavailable="4" sold="true">
+          <Reputation faction="separatists" min="50" />
+        </Price>
+        <Price storeidentifier="merchantcity" minavailable="3" maxavailable="6" sold="true">
+          <Reputation faction="separatists" min="50" />
+        </Price>
+        <Price storeidentifier="merchantmilitary" minavailable="5" maxavailable="10" sold="true">
+          <Reputation faction="separatists" min="50" />
+        </Price>
+      </Price>
+      <Fabricate suitablefabricators="weaponry_arsenal" requiredtime="0" />
+      <Deconstruct time="5" />
+      <Fabricate suitablefabricators="fabricator" requiredtime="5" amount="1" requiresrecipe="true">
+        <RequiredSkill identifier="weapons" level="25" />
+        <RequiredItem identifier="silicon" amount="1" />
+        <RequiredItem identifier="organicfiber" amount="1" />
+        <RequiredItem identifier="ethanol" amount="1" />
+      </Fabricate>
+      <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="271,2,65,68" origin="0.5,0.5" />
+      <sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="308,165,40,64" depth="0.55" origin="0.5,0.5" />
+      <Body width="40" height="60" density="12" />
+      <RangedWeapon slots="Any,LeftHand+RightHand" range="2400" combatPriority="13" />
+      <Throwable slots="Any,RightHand,LeftHand" holdpos="0,0" handle1="0,0" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect" />
+      <LightComponent LightColor="255,100,50,255" Flicker="0.5" range="600" IsOn="false">
+        <StatusEffect type="OnUse" targettype="This" IsDangerous="true" tags="provocativetohumanai" IsOn="true">
+          <Conditional IsOn="eq False" targetitemcomponent="LightComponent" />
+          <sound file="Content/Items/Tools/FlareIgnite.ogg" range="800.0" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" targettype="This" Condition="-0.25">
+          <Conditional Condition="gt 1" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" targettype="This" conditionalcomparison="And">
+          <Conditional PhysicsBodyActive="eq true" />
+          <Conditional Condition="gt 1" />
+          <ParticleEmitter particle="flame" particlespersecond="15" velocitymin="0" scalemin="0.2" scalemax="0.3" anglemin="0" anglemax="360" lifetimemultiplier="0.5" />
+        </StatusEffect>
+        <StatusEffect type="InWater" targettype="This" IsDangerous="false" IsOn="false" />
+        <StatusEffect type="OnBroken" targettype="This" IsDangerous="false" IsOn="false" />
+        <StatusEffect type="OnImpact" target="This">
+          <sound file="Content/Sounds/Damage/GlassImpact2.ogg" selectionmode="All" range="2000" />
+          <ParticleEmitter particle="iceshards" anglemin="0" anglemax="360" particleamount="30" velocitymin="0" velocitymax="500" scalemin="0.5" scalemax="1" />
+          <Remove />
+        </StatusEffect>
+        <StatusEffect type="OnImpact" target="This" Condition="-100.0" conditionalcomparison="And">
+          <Conditional IsOn="eq True" />
+          <Conditional Condition="gt 1" />
+          <sound file="Content/Sounds/Damage/GlassImpact2.ogg" selectionmode="All" range="2000" />
+          <sound file="Content/Items/Weapons/ExplosionDebris3.ogg" selectionmode="All" range="2000" />
+          <ParticleEmitter particle="iceshards" anglemin="0" anglemax="360" particleamount="20" velocitymin="500" velocitymax="800" scalemin="0.5" scalemax="0.5" />
+          <Explosion range="500.0" ballastfloradamage="200" structuredamage="0" itemdamage="100" force="2.0" severlimbsprobability="0" debris="true" underwaterbubble="false">
+            <Affliction identifier="burn" strength="50" />
+            <Affliction identifier="stun" strength="0.5" />
+          </Explosion>
+          <Fire size="400" />
+          <Remove />
+        </StatusEffect>
+      </LightComponent>
+      <Quality>
+        <QualityStat stattype="ExplosionRadius" value="0.15" />
+        <QualityStat stattype="ExplosionDamage" value="0.15" />
+      </Quality>
+    </Item>
+    <Item nameidentifier="fixfoamgrenade" descriptionidentifier="fixfoamgrenade" identifier="fixfoamgrenade_bot" variantof="fixfoamgrenade" allowasextracargo="false" hideinmenus="true" inventoryiconcolor="110,120,110,255" spritecolor="110,120,110">
+      <PreferredContainer primary="engcab" secondary="locker" />
+      <Price />
+      <Fabricate suitablefabricators="none" requiredtime="0" />
+      <Fabricate suitablefabricators="none1" requiredtime="0" />
+      <RangedWeapon slots="Any,LeftHand+RightHand" combatPriority="99" reload="0.75" />
+      <!-- Activating the ItemComponent starts the timer -->
+      <ItemComponent IsActive="false" CharacterUsable="true">
+        <!--reduce condition by 1 to mark the user as the one responsible for the item breaking and exploding -->
+        <StatusEffect type="OnUse" targettype="This" IsActive="true" IsDangerous="true" tags="provocativetohumanai" comparison="AND" condition="-1">
+          <Conditional HasTag="neq detonator" targetcontainer="true" />
+          <Conditional HasTag="neq railgunammo" targetcontainer="true" />
+          <Conditional HasTag="neq depthchargeammo" targetcontainer="true" />
+          <Conditional IsActive="false" targetitemcomponent="ItemComponent" />
+          <!-- particles that immitate a lever and a pin of grenade -->
+          <ParticleEmitter particle="grenpin" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <ParticleEmitter particle="grenlever" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="120" anglemax="210" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <!-- each grenade has its own activation sound usefull for pvp i guess-->
+          <Sound file="%ModDir%/Sounds/grenadepin.ogg" type="OnUse" range="720" />
+        </StatusEffect>
+        <!-- emmit smoke when live like normal grenades irl do. Also helps to distinguish a live grenade from one that still has safeties on -->
+        <StatusEffect type="OnActive" targettype="This" Condition="-0.4" disabledeltatime="true" stackable="true">
+          <ParticleEmitter particle="flamethrowersmoke" particlespersecond="25" anglemin="0" anglemax="0" velocitymin="75" velocitymax="125" copyentityangle="true" scalemin="0.1" scalemax="0.15" colormultiplier="255,255,255,150" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" condition="0" setvalue="true">
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" delay="0.02">
+          <Conditional HasStatusTag="deflect" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+      <ItemComponent>
+        <StatusEffect type="OnContained" target="This" stackable="false" disabledeltatime="true" setvalue="true" delay="1">
+          <Conditional IsPlayer="true" targetcontainer="true" />
+          <SpawnItem identifiers="fixfoamgrenade" spawnposition="SameInventory" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+    </Item>
+    <Item nameidentifier="chemgrenade" descriptionidentifier="chemgrenade" identifier="chemgrenade_bot" variantof="chemgrenade" allowasextracargo="false" hideinmenus="true" inventoryiconcolor="110,120,110,255" spritecolor="110,120,110">
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer secondary="armcab" />
+      <Price />
+      <Fabricate suitablefabricators="none" requiredtime="0" />
+      <Fabricate suitablefabricators="none1" requiredtime="0" />
+      <RangedWeapon slots="Any,LeftHand+RightHand" combatPriority="99" reload="0.75" />
+      <!-- Activating the ItemComponent starts the timer -->
+      <ItemComponent IsActive="false" CharacterUsable="true">
+        <!--reduce condition by 1 to mark the user as the one responsible for the item breaking and exploding -->
+        <StatusEffect type="OnUse" targettype="This" IsActive="true" IsDangerous="true" tags="provocativetohumanai" comparison="AND" condition="-1">
+          <Conditional HasTag="neq detonator" targetcontainer="true" />
+          <Conditional HasTag="neq railgunammo" targetcontainer="true" />
+          <Conditional HasTag="neq depthchargeammo" targetcontainer="true" />
+          <Conditional IsActive="false" targetitemcomponent="ItemComponent" />
+          <!-- particles that immitate a lever and a pin of grenade -->
+          <ParticleEmitter particle="grenpin" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <ParticleEmitter particle="grenlever" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="120" anglemax="210" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <!-- each grenade has its own activation sound usefull for pvp i guess-->
+          <Sound file="%ModDir%/Sounds/grenadepin.ogg" type="OnUse" range="720" />
+        </StatusEffect>
+        <!-- emmit smoke when live like normal grenades irl do. Also helps to distinguish a live grenade from one that still has safeties on -->
+        <StatusEffect type="OnActive" targettype="This" Condition="-0.4" disabledeltatime="true" stackable="true">
+          <ParticleEmitter particle="flamethrowersmoke" particlespersecond="25" anglemin="0" anglemax="0" velocitymin="75" velocitymax="125" copyentityangle="true" scalemin="0.1" scalemax="0.15" colormultiplier="255,255,255,150" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" condition="0" setvalue="true">
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" delay="0.02">
+          <Conditional HasStatusTag="deflect" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+      <ItemComponent>
+        <StatusEffect type="OnContained" target="This" stackable="false" disabledeltatime="true" setvalue="true" delay="1">
+          <Conditional IsPlayer="true" targetcontainer="true" />
+          <SpawnItem identifiers="chemgrenade" spawnposition="SameInventory" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+    </Item>
+    <Item nameidentifier="empgrenade" descriptionidentifier="empgrenade" identifier="empgrenade_bot" variantof="empgrenade" allowasextracargo="false" hideinmenus="true" inventoryiconcolor="110,120,110,255" spritecolor="110,120,110">
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer secondary="armcab" />
+      <Price />
+      <Fabricate suitablefabricators="none" requiredtime="0" />
+      <Fabricate suitablefabricators="none1" requiredtime="0" />
+      <RangedWeapon slots="Any,LeftHand+RightHand" combatPriority="99" reload="0.75" />
+      <!-- Activating the ItemComponent starts the timer -->
+      <ItemComponent IsActive="false" CharacterUsable="true">
+        <!--reduce condition by 1 to mark the user as the one responsible for the item breaking and exploding -->
+        <StatusEffect type="OnUse" targettype="This" IsActive="true" IsDangerous="true" tags="provocativetohumanai" comparison="AND" condition="-1">
+          <Conditional HasTag="neq detonator" targetcontainer="true" />
+          <Conditional HasTag="neq railgunammo" targetcontainer="true" />
+          <Conditional HasTag="neq depthchargeammo" targetcontainer="true" />
+          <Conditional IsActive="false" targetitemcomponent="ItemComponent" />
+          <!-- particles that immitate a lever and a pin of grenade -->
+          <ParticleEmitter particle="grenpin" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <ParticleEmitter particle="grenlever" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="120" anglemax="210" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <!-- each grenade has its own activation sound usefull for pvp i guess-->
+          <Sound file="%ModDir%/Sounds/grenadepin.ogg" type="OnUse" range="720" />
+        </StatusEffect>
+        <!-- emmit smoke when live like normal grenades irl do. Also helps to distinguish a live grenade from one that still has safeties on -->
+        <StatusEffect type="OnActive" targettype="This" Condition="-0.4" disabledeltatime="true" stackable="true">
+          <ParticleEmitter particle="flamethrowersmoke" particlespersecond="25" anglemin="0" anglemax="0" velocitymin="75" velocitymax="125" copyentityangle="true" scalemin="0.1" scalemax="0.15" colormultiplier="255,255,255,150" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" condition="0" setvalue="true">
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" delay="0.02">
+          <Conditional HasStatusTag="deflect" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+      <ItemComponent>
+        <StatusEffect type="OnContained" target="This" stackable="false" disabledeltatime="true" setvalue="true" delay="1">
+          <Conditional IsPlayer="true" targetcontainer="true" />
+          <SpawnItem identifiers="empgrenade" spawnposition="SameInventory" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+    </Item>
+    <Item nameidentifier="incendiumgrenade" descriptionidentifier="incendiumgrenade" identifier="incendiumgrenade_bot" variantof="incendiumgrenade" allowasextracargo="false" hideinmenus="true" inventoryiconcolor="110,120,110,255" spritecolor="110,120,110">
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer secondary="armcab" />
+      <Price />
+      <Fabricate suitablefabricators="none" requiredtime="0" />
+      <Fabricate suitablefabricators="none1" requiredtime="0" />
+      <RangedWeapon slots="Any,LeftHand+RightHand" combatPriority="99" reload="0.75" />
+      <!-- Activating the ItemComponent starts the timer -->
+      <ItemComponent IsActive="false" CharacterUsable="true">
+        <!--reduce condition by 1 to mark the user as the one responsible for the item breaking and exploding -->
+        <StatusEffect type="OnUse" targettype="This" IsActive="true" IsDangerous="true" tags="provocativetohumanai" comparison="AND" condition="-1">
+          <Conditional HasTag="neq detonator" targetcontainer="true" />
+          <Conditional HasTag="neq railgunammo" targetcontainer="true" />
+          <Conditional HasTag="neq depthchargeammo" targetcontainer="true" />
+          <Conditional IsActive="false" targetitemcomponent="ItemComponent" />
+          <!-- particles that immitate a lever and a pin of grenade -->
+          <ParticleEmitter particle="grenpin" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <ParticleEmitter particle="grenlever" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="120" anglemax="210" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <!-- each grenade has its own activation sound usefull for pvp i guess-->
+          <Sound file="%ModDir%/Sounds/grenadepin.ogg" type="OnUse" range="720" />
+        </StatusEffect>
+        <!-- emmit smoke when live like normal grenades irl do. Also helps to distinguish a live grenade from one that still has safeties on -->
+        <StatusEffect type="OnActive" targettype="This" Condition="-0.4" disabledeltatime="true" stackable="true">
+          <ParticleEmitter particle="flamethrowersmoke" particlespersecond="25" anglemin="0" anglemax="0" velocitymin="75" velocitymax="125" copyentityangle="true" scalemin="0.1" scalemax="0.15" colormultiplier="255,255,255,150" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" condition="0" setvalue="true">
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" delay="0.02">
+          <Conditional HasStatusTag="deflect" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+      <ItemComponent>
+        <StatusEffect type="OnContained" target="This" stackable="false" disabledeltatime="true" setvalue="true" delay="1">
+          <Conditional IsPlayer="true" targetcontainer="true" />
+          <SpawnItem identifiers="incendiumgrenade" spawnposition="SameInventory" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+    </Item>
+    <Item nameidentifier="stungrenade" descriptionidentifier="stungrenade" identifier="stungrenade_bot" variantof="stungrenade" allowasextracargo="false" hideinmenus="true" inventoryiconcolor="110,120,110,255" spritecolor="110,120,110">
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer primary="armcab" secondary="locker" />
+      <Price />
+      <Fabricate suitablefabricators="none" requiredtime="0" />
+      <Fabricate suitablefabricators="none1" requiredtime="0" />
+      <RangedWeapon slots="Any,LeftHand+RightHand" combatPriority="99" reload="0.75" />
+      <!-- Activating the ItemComponent starts the timer -->
+      <ItemComponent IsActive="false" CharacterUsable="true">
+        <!--reduce condition by 1 to mark the user as the one responsible for the item breaking and exploding -->
+        <StatusEffect type="OnUse" targettype="This" IsActive="true" IsDangerous="true" tags="provocativetohumanai" comparison="AND" condition="-1">
+          <Conditional HasTag="neq detonator" targetcontainer="true" />
+          <Conditional HasTag="neq railgunammo" targetcontainer="true" />
+          <Conditional HasTag="neq depthchargeammo" targetcontainer="true" />
+          <Conditional IsActive="false" targetitemcomponent="ItemComponent" />
+          <!-- particles that immitate a lever and a pin of grenade -->
+          <ParticleEmitter particle="grenpin" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <ParticleEmitter particle="grenlever" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="120" anglemax="210" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <!-- each grenade has its own activation sound usefull for pvp i guess-->
+          <Sound file="%ModDir%/Sounds/grenadepin.ogg" type="OnUse" range="720" />
+        </StatusEffect>
+        <!-- emmit smoke when live like normal grenades irl do. Also helps to distinguish a live grenade from one that still has safeties on -->
+        <StatusEffect type="OnActive" targettype="This" Condition="-0.4" disabledeltatime="true" stackable="true">
+          <ParticleEmitter particle="flamethrowersmoke" particlespersecond="25" anglemin="0" anglemax="0" velocitymin="75" velocitymax="125" copyentityangle="true" scalemin="0.1" scalemax="0.15" colormultiplier="255,255,255,150" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" condition="0" setvalue="true">
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" delay="0.02">
+          <Conditional HasStatusTag="deflect" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+      <ItemComponent>
+        <StatusEffect type="OnContained" target="This" stackable="false" disabledeltatime="true" setvalue="true" delay="1">
+          <Conditional IsPlayer="true" targetcontainer="true" />
+          <SpawnItem identifiers="stungrenade" spawnposition="SameInventory" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+    </Item>
+    <Item nameidentifier="fraggrenade" descriptionidentifier="fraggrenade" identifier="fraggrenade_bot" variantof="fraggrenade" allowasextracargo="false" hideinmenus="true" inventoryiconcolor="110,120,110,255" spritecolor="110,120,110">
+      <PreferredContainer />
+      <PreferredContainer />
+      <PreferredContainer secondary="armcab" />
+      <Price />
+      <Fabricate suitablefabricators="none" requiredtime="0" />
+      <Fabricate suitablefabricators="none1" requiredtime="0" />
+      <RangedWeapon slots="Any,LeftHand+RightHand" combatPriority="99" reload="0.75" />
+      <!-- Activating the ItemComponent starts the timer -->
+      <ItemComponent IsActive="false" CharacterUsable="true">
+        <!--reduce condition by 1 to mark the user as the one responsible for the item breaking and exploding -->
+        <StatusEffect type="OnUse" targettype="This" IsActive="true" IsDangerous="true" tags="provocativetohumanai" comparison="AND" condition="-1">
+          <Conditional HasTag="neq detonator" targetcontainer="true" />
+          <Conditional HasTag="neq railgunammo" targetcontainer="true" />
+          <Conditional HasTag="neq depthchargeammo" targetcontainer="true" />
+          <Conditional IsActive="false" targetitemcomponent="ItemComponent" />
+          <!-- particles that immitate a lever and a pin of grenade -->
+          <ParticleEmitter particle="grenpin" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <ParticleEmitter particle="grenlever" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="120" anglemax="210" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <!-- each grenade has its own activation sound usefull for pvp i guess-->
+          <Sound file="%ModDir%/Sounds/grenadepin.ogg" type="OnUse" range="720" />
+        </StatusEffect>
+        <!-- emmit smoke when live like normal grenades irl do. Also helps to distinguish a live grenade from one that still has safeties on -->
+        <StatusEffect type="OnActive" targettype="This" Condition="-0.4" disabledeltatime="true" stackable="true">
+          <ParticleEmitter particle="flamethrowersmoke" particlespersecond="25" anglemin="0" anglemax="0" velocitymin="75" velocitymax="125" copyentityangle="true" scalemin="0.1" scalemax="0.15" colormultiplier="255,255,255,150" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" condition="0" setvalue="true">
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" delay="0.02">
+          <Conditional HasStatusTag="deflect" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+      <ItemComponent>
+        <StatusEffect type="OnContained" target="This" stackable="false" disabledeltatime="true" setvalue="true" delay="1">
+          <Conditional IsPlayer="true" targetcontainer="true" />
+          <SpawnItem identifiers="fraggrenade" spawnposition="SameInventory" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+    </Item>
+    <Item nameidentifier="co_fraggrenade" descriptionidentifier="co_fraggrenade" identifier="co_fraggrenade_bot" variantof="co_fraggrenade" allowasextracargo="false" hideinmenus="true" inventoryiconcolor="110,120,110,255" spritecolor="110,120,110">
+      <PreferredContainer secondary="wreckarmcab,abandonedarmcab" minamount="0" maxamount="0" spawnprobability="0.0" />
+      <PreferredContainer secondary="armcab" />
+      <Price />
+      <Fabricate suitablefabricators="none" requiredtime="0" />
+      <Fabricate suitablefabricators="none1" requiredtime="0" />
+      <RangedWeapon slots="Any,LeftHand+RightHand" combatPriority="99" reload="0.75" />
+      <!-- Activating the ItemComponent starts the timer -->
+      <ItemComponent IsActive="false" CharacterUsable="true">
+        <!--reduce condition by 1 to mark the user as the one responsible for the item breaking and exploding -->
+        <StatusEffect type="OnUse" targettype="This" IsActive="true" IsDangerous="true" tags="provocativetohumanai" comparison="AND" condition="-1">
+          <Conditional HasTag="neq detonator" targetcontainer="true" />
+          <Conditional HasTag="neq railgunammo" targetcontainer="true" />
+          <Conditional HasTag="neq depthchargeammo" targetcontainer="true" />
+          <Conditional IsActive="false" targetitemcomponent="ItemComponent" />
+          <!-- particles that immitate a lever and a pin of grenade -->
+          <ParticleEmitter particle="grenpin" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <ParticleEmitter particle="grenlever" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="120" anglemax="210" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <!-- each grenade has its own activation sound usefull for pvp i guess-->
+          <Sound file="%ModDir%/Sounds/grenadepin.ogg" type="OnUse" range="720" />
+        </StatusEffect>
+        <!-- emmit smoke when live like normal grenades irl do. Also helps to distinguish a live grenade from one that still has safeties on -->
+        <StatusEffect type="OnActive" targettype="This" Condition="-0.4" disabledeltatime="true" stackable="true">
+          <ParticleEmitter particle="flamethrowersmoke" particlespersecond="25" anglemin="0" anglemax="0" velocitymin="75" velocitymax="125" copyentityangle="true" scalemin="0.1" scalemax="0.15" colormultiplier="255,255,255,150" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" condition="0" setvalue="true">
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" delay="0.02">
+          <Conditional HasStatusTag="deflect" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+      <ItemComponent>
+        <StatusEffect type="OnContained" target="This" stackable="false" disabledeltatime="true" setvalue="true" delay="1">
+          <Conditional IsPlayer="true" targetcontainer="true" />
+          <SpawnItem identifiers="co_fraggrenade" spawnposition="SameInventory" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+    </Item>
+    <Item nameidentifier="guidedgrenade" descriptionidentifier="guidedgrenade" identifier="guidedgrenade_bot" variantof="guidedgrenade" allowasextracargo="false" hideinmenus="true" inventoryiconcolor="110,120,110,255" spritecolor="110,120,110">
+      <PreferredContainer secondary="armcab" />
+      <Price />
+      <Fabricate suitablefabricators="none" requiredtime="0" />
+      <RangedWeapon slots="Any,LeftHand+RightHand" combatPriority="99" reload="0.75" />
+      <!-- Activating the ItemComponent starts the timer -->
+      <ItemComponent IsActive="false" CharacterUsable="true">
+        <!--reduce condition by 1 to mark the user as the one responsible for the item breaking and exploding -->
+        <StatusEffect type="OnUse" targettype="This" IsActive="true" IsDangerous="true" tags="provocativetohumanai" comparison="AND" condition="-1">
+          <Conditional HasTag="neq detonator" targetcontainer="true" />
+          <Conditional HasTag="neq railgunammo" targetcontainer="true" />
+          <Conditional HasTag="neq depthchargeammo" targetcontainer="true" />
+          <Conditional IsActive="false" targetitemcomponent="ItemComponent" />
+          <!-- particles that immitate a lever and a pin of grenade -->
+          <ParticleEmitter particle="grenpin" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <ParticleEmitter particle="grenlever" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="120" anglemax="210" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
+          <!-- each grenade has its own activation sound usefull for pvp i guess-->
+          <Sound file="%ModDir%/Sounds/grenadepin.ogg" type="OnUse" range="720" />
+        </StatusEffect>
+        <!-- emmit smoke when live like normal grenades irl do. Also helps to distinguish a live grenade from one that still has safeties on -->
+        <StatusEffect type="OnActive" targettype="This" Condition="-0.4" disabledeltatime="true" stackable="true">
+          <ParticleEmitter particle="flamethrowersmoke" particlespersecond="25" anglemin="0" anglemax="0" velocitymin="75" velocitymax="125" copyentityangle="true" scalemin="0.1" scalemax="0.15" colormultiplier="255,255,255,150" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" condition="0" setvalue="true">
+          <Conditional HasStatusTag="deflect" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" checkconditionalalways="true" comparison="And" delay="0.02">
+          <Conditional HasStatusTag="deflect" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+      <ItemComponent>
+        <StatusEffect type="OnContained" target="This" stackable="false" disabledeltatime="true" setvalue="true" delay="1">
+          <Conditional IsPlayer="true" targetcontainer="true" />
+          <SpawnItem identifiers="guidedgrenade" spawnposition="SameInventory" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+    </Item>
+  </Override>
+</Items>
