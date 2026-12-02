@@ -1,0 +1,29 @@
+[package]
+name = "kestrel-core"
+version = "0.4.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[lib]
+name = "kestrel_core"
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+tokio = { version = "1.43", features = ["rt-multi-thread", "net", "io-util", "time", "sync", "macros"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "tls12", "logging"] }
+webpki-roots = "0.26"
+url = "2.5"
+base64 = "0.22"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+zeroize = { version = "1.8", features = ["derive"] }
+jni = "0.21"
+thiserror = "2.0"
+bytes = "1.9"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
