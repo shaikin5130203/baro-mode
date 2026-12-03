@@ -1,0 +1,2539 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Missions>
+  <!--OVERRIDES-->
+  <!--OVERRIDES-->
+  <!--OVERRIDES-->
+  <!-- These missions are overriden mostly to match custom location identifiers -->
+  <Override>
+    <OutpostDestroyMission identifier="huskcultspecialassassinate" type="OutpostDestroy" achievementidentifier="huskcultspecialassassinate" reward="2000" difficulty="4" commonness="0" allowretry="true" sonarlabel="target" requireCorrectLocationType="true" BlockLocationTypeChanges="true">
+      <Reputation identifier="huskcult" amount="10" />
+      <Reputation identifier="coalition" amount="-5" />
+      <Icon texture="Content/UI/MissionIcons.png" sourcerect="0,512,256,256" color="214,50,48" />
+      <LocationType identifier="AnyOutpost" />
+      <Characters>
+        <Character identifier="coalitionspy" from="customnpcs1" teamid="FriendlyNpc" asfaraspossible="true" requirekill="true" />
+      </Characters>
+      <message text="missionsuccess.huskcultspecialassassinate" />
+      <TriggerEvent state="0" delay="5" eventidentifier="waytoascension_assassination1" campaignonly="true" />
+      <Metadata identifier="waytoascension" value="6" />
+    </OutpostDestroyMission>
+    <OutpostDestroyMission identifier="huskcultrescuesubra" tags="abandonedoutpost" type="AbandonedOutpost" achievementidentifier="huskcultrescuesubra" reward="0" difficulty="4" commonness="0" allowretry="true" hostageskilledmessage="subrakilled" allowothermissionsinlevel="false" unhideentitysubcategories="abandonedmonster" requireCorrectLocationType="true" BlockLocationTypeChanges="true">
+      <Reputation identifier="huskcult" amount="10" />
+      <Icon texture="Content/UI/MissionIcons.png" sourcerect="512,256,256,256" color="214,50,48" />
+      <LocationType identifier="Abandoned" />
+      <Characters>
+        <Character identifier="husk" min="5" max="10" />
+        <Character identifier="jacovsubra" from="customnpcs1" asfaraspossible="true" requirerescue="true" />
+      </Characters>
+      <TriggerEvent state="0" delay="5" eventidentifier="waytoascensionfoundsubra" campaignonly="true" />
+      <Metadata identifier="waytoascension" value="8" />
+      <message header="" text="missionsuccess.huskcultrescuesubra" />
+    </OutpostDestroyMission>
+    <SalvageMission identifier="tormsdalereport" tags="salvage" achievementidentifier="tormsdalereport" type="Salvage" difficulty="4" commonness="0" reward="0" sonarlabel="target" spawntype="Outpost" itemidentifier="tormsdalereport" removeitem="false" containertag="admincabinet" requirewreck="false" allowretry="true" BlockLocationTypeChanges="true">
+      <Reputation identifier="separatists" amount="10" />
+      <Reputation identifier="coalition" amount="-10" />
+      <Icon texture="Content/UI/MissionIcons2.png" sourcerect="0,512,256,256" color="49,93,233" />
+      <LocationType identifier="AnyOutpost" />
+      <message header="missionsuccess.tormsdalereport" text="missionmessage0.tormsdalereport" />
+      <TriggerEvent state="0" delay="5" eventidentifier="tormsdalereport_outpost" campaignonly="true" />
+      <Metadata identifier="tormsdalereport" value="2" />
+    </SalvageMission>
+    <!-- Added custom outposts to Locationtype  -->
+    <OutpostMission identifier="jailbreak_coalition" name="missionname.jailbreak" successmessage="missionsuccess.jailbreak" failuremessage="missionfailure.jailbreak" tags="jailbreak_coalition" requiredlocationfaction="separatists" achievementidentifier="jailbreak_coalition" type="AbandonedOutpost" reward="3000" difficulty="3" commonness="100" allowretry="true" hostageskilledmessage="prisonerkilled">
+      <Icon texture="Content/UI/MissionIcons.png" sourcerect="512,256,256,256" color="214,50,48" />
+      <LocationType identifier="Colony" />
+      <LocationType identifier="City" />
+      <LocationType identifier="Military" />
+      <LocationType identifier="Base" />
+      <Characters>
+        <Character identifier="prisonercoalition" from="outpostnpcs1" spawnpointtags="jail" spawnpointtype="corpse" requirerescue="true" />
+        <Character identifier="prisonercoalition" from="outpostnpcs1" spawnpointtags="jail" spawnpointtype="corpse" requirerescue="true" />
+        <Character identifier="prisonercoalition" from="outpostnpcs1" spawnpointtags="jail" spawnpointtype="corpse" requirerescue="true" multiplayeronly="true" />
+      </Characters>
+      <TriggerEvent state="0" eventidentifier="jailbreak" />
+      <Reputation identifier="coalition" amount="5" amountforopposingfaction="-5" />
+      <message header="missionheader0.prisonerrescue" text="missionmessage0.prisonerrescue" />
+    </OutpostMission>
+    <!-- Added custom outposts to Locationtype  -->
+    <OutpostMission identifier="jailbreak_separatists" name="missionname.jailbreak" successmessage="missionsuccess.jailbreak" failuremessage="missionfailure.jailbreak" tags="jailbreak_separatists" requiredlocationfaction="coalition" achievementidentifier="jailbreak_separatists" type="AbandonedOutpost" reward="3000" difficulty="3" commonness="100" allowretry="true" hostageskilledmessage="prisonerkilled">
+      <Icon texture="Content/UI/MissionIcons.png" sourcerect="512,256,256,256" color="214,50,48" />
+      <LocationType identifier="Colony" />
+      <LocationType identifier="City" />
+      <LocationType identifier="Military" />
+      <LocationType identifier="Base" />
+      <Characters>
+        <Character identifier="prisonerseparatists" from="outpostnpcs1" spawnpointtags="jail" spawnpointtype="corpse" requirerescue="true" />
+        <Character identifier="prisonerseparatists" from="outpostnpcs1" spawnpointtags="jail" spawnpointtype="corpse" requirerescue="true" />
+        <Character identifier="prisonerseparatists" from="outpostnpcs1" spawnpointtags="jail" spawnpointtype="corpse" requirerescue="true" multiplayeronly="true" />
+      </Characters>
+      <TriggerEvent state="0" eventidentifier="jailbreak" />
+      <Reputation identifier="separatists" amount="5" amountforopposingfaction="-5" />
+      <message header="missionheader0.prisonerrescue" text="missionmessage0.prisonerrescue" />
+    </OutpostMission>
+    <!-- Added custom outposts to Locationtype  -->
+    <OutpostMission identifier="jailbreak_sootman" name="missionname.jailbreak" successmessage="missionsuccess.jailbreak_singletarget" failuremessage="missionfailure.jailbreak_singletarget" tags="jailbreak_separatists" achievementidentifier="jailbreak_sootman" type="AbandonedOutpost" alloworderingrescuees="false" reward="3000" difficulty="3" commonness="0" allowretry="true" hostageskilledmessage="prisonerkilled" BlockLocationTypeChanges="true">
+      <Icon texture="Content/UI/MissionIcons.png" sourcerect="512,256,256,256" color="214,50,48" />
+      <LocationType identifier="Colony" />
+      <LocationType identifier="City" />
+      <LocationType identifier="Military" />
+      <LocationType identifier="Base" />
+      <Characters>
+        <Character identifier="sootman" from="customnpcs1" spawnpointtags="jail" spawnpointtype="corpse" requirerescue="true" />
+      </Characters>
+      <TriggerEvent state="0" eventidentifier="jailbreak_sootman" />
+      <Reputation identifier="separatists" amount="5" amountforopposingfaction="-5" />
+      <message header="missionheader0.prisonerrescue_singletarget" text="missionmessage0.prisonerrescue_singletarget" />
+      <Metadata identifier="sootman_freed" value="true" />
+    </OutpostMission>
+    <!-- -2 bandit rep for doing abandoned outposts -->
+    <AbandonedOutpostMission identifier="abandonedoutposthumans" tags="abandonedoutpost" achievementidentifier="abandonedoutpostdestroyhumans" type="OutpostDestroy" reward="3000" difficulty="2" commonness="100" allowretry="true" targetitem="reactor" unhideentitysubcategories="abandonedhuman" maxleveldifficulty="65">
+      <Reputation identifier="bandits" amount="-2" />
+      <Icon texture="Content/UI/MissionIcons.png" sourcerect="512,256,256,256" color="214,50,48" />
+      <LocationType identifier="Abandoned" />
+      <LocationTypeChange from="Abandoned" to="Outpost" requireddurationrange="2,3" cooldownafterchange="1" />
+      <Characters>
+        <Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="crewmodule" />
+        <Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="researchmodule" multiplayeronly="true" />
+        <Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="engineeringmodule" />
+        <Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="securitymodule" />
+        <Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="securitymodule" multiplayeronly="true" />
+        <Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="seccrewmodule" />
+        <Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="seccrewmodule" multiplayeronly="true" />
+        <Character identifier="banditleader" from="abandonedoutpostnpcs" spawnpointtags="banditleader" />
+      </Characters>
+      <TriggerEvent state="0" delay="5" eventidentifier="heartofgold" campaignonly="true" />
+      <message header="missionheader0.abandonedoutposthumans" text="missionmessage0.abandonedoutposthumans" />
+    </AbandonedOutpostMission>
+    <AbandonedOutpostMission identifier="abandonedoutposthumans2" textidentifier="abandonedoutposthumans" tags="abandonedoutpost" achievementidentifier="abandonedoutpostdestroyhumans" type="OutpostDestroy" reward="4000" difficulty="3" commonness="100" allowretry="true" targetitem="reactor" unhideentitysubcategories="abandonedhuman" minleveldifficulty="50">
+      <Reputation identifier="bandits" amount="-2" />
+      <Icon texture="Content/UI/MissionIcons.png" sourcerect="512,256,256,256" color="214,50,48" />
+      <LocationType identifier="Abandoned" />
+      <LocationTypeChange from="Abandoned" to="Outpost" requireddurationrange="2,3" cooldownafterchange="1" />
+      <Characters>
+        <Character identifier="bandit_heavy" from="abandonedoutpostnpcs" moduleflags="crewmodule" />
+        <Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="researchmodule" multiplayeronly="true" />
+        <Character identifier="bandit_heavy" from="abandonedoutpostnpcs" moduleflags="engineeringmodule" />
+        <Character identifier="bandit_elite" from="abandonedoutpostnpcs" moduleflags="engineeringmodule" multiplayeronly="true" />
+        <Character identifier="bandit_heavy" from="abandonedoutpostnpcs" moduleflags="securitymodule" />
+        <Character identifier="bandit_heavy" from="abandonedoutpostnpcs" moduleflags="securitymodule" multiplayeronly="true" />
+        <Character identifier="bandit_heavy" from="abandonedoutpostnpcs" moduleflags="seccrewmodule" />
+        <Character identifier="bandit_heavy" from="abandonedoutpostnpcs" moduleflags="seccrewmodule" multiplayeronly="true" />
+        <Character identifier="banditleader" from="abandonedoutpostnpcs" spawnpointtags="banditleader" />
+      </Characters>
+      <TriggerEvent state="0" delay="5" eventidentifier="heartofgold" campaignonly="true" />
+      <message header="missionheader0.abandonedoutposthumans" text="missionmessage0.abandonedoutposthumans" />
+    </AbandonedOutpostMission>
+    <AbandonedOutpostMission identifier="abandonedoutposthumans3" textidentifier="abandonedoutposthumans" tags="abandonedoutpost" achievementidentifier="abandonedoutpostdestroyhumans" type="OutpostDestroy" reward="6000" difficulty="4" commonness="100" allowretry="true" targetitem="reactor" unhideentitysubcategories="abandonedhuman" minleveldifficulty="65">
+      <Reputation identifier="bandits" amount="-2" />
+      <Icon texture="Content/UI/MissionIcons.png" sourcerect="512,256,256,256" color="214,50,48" />
+      <LocationType identifier="Abandoned" />
+      <LocationTypeChange from="Abandoned" to="Outpost" requireddurationrange="2,3" cooldownafterchange="1" />
+      <Characters>
+        <Character identifier="bandit_elite" from="abandonedoutpostnpcs" moduleflags="crewmodule" />
+        <Character identifier="bandit_heavy" from="abandonedoutpostnpcs" moduleflags="researchmodule" multiplayeronly="true" />
+        <Character identifier="bandit_elite" from="abandonedoutpostnpcs" moduleflags="engineeringmodule" />
+        <Character identifier="bandit_elite" from="abandonedoutpostnpcs" moduleflags="engineeringmodule" multiplayeronly="true" />
+        <Character identifier="bandit_elite" from="abandonedoutpostnpcs" moduleflags="engineeringmodule" multiplayeronly="true" />
+        <Character identifier="bandit_heavy" from="abandonedoutpostnpcs" moduleflags="securitymodule" />
+        <Character identifier="bandit_elite" from="abandonedoutpostnpcs" moduleflags="securitymodule" multiplayeronly="true" />
+        <Character identifier="bandit_elite" from="abandonedoutpostnpcs" moduleflags="seccrewmodule" />
+        <Character identifier="bandit_elite" from="abandonedoutpostnpcs" moduleflags="seccrewmodule" multiplayeronly="true" />
+        <Character identifier="banditleader_heavy" from="abandonedoutpostnpcs" spawnpointtags="banditleader" />
+      </Characters>
+      <TriggerEvent state="0" delay="5" eventidentifier="heartofgold" campaignonly="true" />
+      <message header="missionheader0.abandonedoutposthumans" text="missionmessage0.abandonedoutposthumans" />
+    </AbandonedOutpostMission>
+    <!-- Eliminating a hostile non-faction-specific pirate submarine. -->
+    <!-- set commonness to 0 so we use our own version of this mission. TODO: use the vanilla one instead?  -->
+    <SubmarineEncounterMission type="Pirate" identifier="pirate2" SubmarineSpecificIdCards="true" faction="" EnableLayers="pirates" tags="combatpiratevessel,piratesub" difficulty="4" commonness="0" reward="4000" addedmissiondifficultyperplayer="3">
+      <Reputation identifier="location" amount="5" />
+      <Reputation identifier="bandits" amount="-2" />
+      <SubmarineWallModifier HealthMultiplier="1.0">
+        <Override MaxDifficulty="15" HealthMultiplier="1.0" />
+        <Override MinDifficulty="15" MaxDifficulty="30" HealthMultiplier="1.2" />
+        <Override MinDifficulty="30" MaxDifficulty="45" HealthMultiplier="1.4" />
+        <Override MinDifficulty="45" MaxDifficulty="60" HealthMultiplier="1.6" />
+        <Override MinDifficulty="60" MaxDifficulty="75" HealthMultiplier="1.8" />
+        <Override MinDifficulty="75" HealthMultiplier="2.0" />
+      </SubmarineWallModifier>
+      <Characters>
+        <Character typeidentifier="piratecaptain" minamount="1" maxamount="1" />
+        <Character typeidentifier="piratesecurity" minamount="2" maxamount="5" />
+        <Character typeidentifier="piratemechanic" minamount="1" maxamount="1" />
+        <Character typeidentifier="pirateengineer" minamount="1" maxamount="1" />
+        <Character typeidentifier="piratemedic" minamount="1" maxamount="1" />
+      </Characters>
+      <CharacterTypes>
+        <CharacterType typeidentifier="piratecaptain">
+          <Character identifier="piratecaptain" from="pirate_npcs" preferreddifficulty="50" iscommander="true" />
+          <Character identifier="piratecaptainlord" from="pirate_npcs" preferreddifficulty="90" iscommander="true" />
+        </CharacterType>
+        <CharacterType typeidentifier="piratesecurity">
+          <Character identifier="piratesecurityrecruit" from="pirate_npcs" preferreddifficulty="40" />
+          <Character identifier="piratesecuritygunner" from="pirate_npcs" preferreddifficulty="60" />
+          <Character identifier="piratesecuritybrute" from="pirate_npcs" preferreddifficulty="70" />
+          <Character identifier="piratesecurityelite" from="pirate_npcs" preferreddifficulty="100" />
+        </CharacterType>
+        <CharacterType typeidentifier="pirateannihilator">
+          <Character identifier="pirateannihilator" from="pirate_npcs" preferreddifficulty="60" />
+        </CharacterType>
+        <CharacterType typeidentifier="piratemechanic">
+          <Character identifier="piratemechanicrecruit" from="pirate_npcs" preferreddifficulty="40" />
+          <Character identifier="piratemechanicveteran" from="pirate_npcs" preferreddifficulty="70" />
+        </CharacterType>
+        <CharacterType typeidentifier="pirateengineer">
+          <Character identifier="pirateengineerrecruit" from="pirate_npcs" preferreddifficulty="40" />
+          <Character identifier="pirateengineerveteran" from="pirate_npcs" preferreddifficulty="70" />
+        </CharacterType>
+      </CharacterTypes>
+      <Items>
+        <Item identifier="coilgunammobox" infinite="true" requireitemonsub="coilgun" />
+        <Item identifier="coilgunammoboxpiercing" infinite="true" requireitemonsub="coilgun" />
+        <Item identifier="coilgunammoboxpiercing" infinite="true" requireitemonsub="coilgun" />
+        <Item identifier="railgunshell" infinite="true" requireitemonsub="railgun" />
+        <Item identifier="pulselaserammobox" infinite="true" requireitemonsub="pulselaser" />
+        <Item identifier="flakcannonammobox" infinite="true" requireitemonsub="flakcannon" />
+        <Item identifier="chaingunammobox" infinite="true" requireitemonsub="chaingun" />
+        <Item identifier="fuelrod" infinite="true" />
+      </Items>
+      <TriggerEvent state="0" delay="0" eventidentifier="piratemissionbroadcast" campaignonly="true" />
+      <Icon texture="Content/UI/MissionIcons.png" sourcerect="0,768,256,256" color="243,146,55" />
+      <message header="missionheader0.pirate1" text="missionmessage0.pirate1" />
+      <message header="missionheader1.pirate1" text="missionmessage1.pirate1" />
+      <LocationType from="AnyOutpost" to="Any" />
+    </SubmarineEncounterMission>
+  </Override>
+  <!--END OF OVERRIDES-->
+  <!--END OF OVERRIDES-->
+  <!--END OF OVERRIDES-->
+  <!-- Lairs -->
+  <CrawlerLairMission identifier="crawlerlair1" textidentifier="destroylair" tags="destroylair,crawlerlair" type="OutpostDestroy" reward="2000" difficulty="3" commonness="100" allowretry="true" sonarlabel="Nest" unhideentitysubcategories="abandonedmonster" requireCorrectLocationType="true" minleveldifficulty="0" maxleveldifficulty="30">
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="256,256,256,256" color="210,70,30" />
+    <LocationType identifier="Lair" />
+    <LocationTypeChange from="Lair" to="None" requiredduration="0" cooldownafterchange="1" />
+    <Characters>
+      <Character identifier="DE-Laircrawler_hatchling" min="4" max="6" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-Laircrawler" min="4" max="5" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-Laircrawler_large" min="2" max="2" spawnpointtags="boss" requirekill="false" />
+    </Characters>
+    <Items>
+      <Item identifier="Laircore" spawnpointtags="laircore" />
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="5" />
+      </Item>
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="7" />
+      </Item>
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false" />
+    </Items>
+    <message header="missionheader0.destroylair" text="missionmessage0.destroylair" />
+    <TriggerEvent state="0" eventidentifier="lairbombspawn" campaignonly="true" />
+  </CrawlerLairMission>
+  <CrawlerLairMission identifier="crawlerlair2" textidentifier="destroylair" tags="destroylair,crawlerlair" type="OutpostDestroy" reward="2500" difficulty="3" commonness="100" allowretry="true" sonarlabel="Nest" unhideentitysubcategories="abandonedmonster" requireCorrectLocationType="true" minleveldifficulty="30" maxleveldifficulty="50">
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="256,256,256,256" color="210,70,30" />
+    <LocationType identifier="Lair" />
+    <LocationTypeChange from="Lair" to="None" requiredduration="0" cooldownafterchange="1" />
+    <Characters>
+      <Character identifier="DE-Laircrawler_hatchling" min="4" max="6" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-Laircrawler" min="5" max="7" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-Laircrawler_large" min="3" max="3" spawnpointtags="boss" requirekill="false" />
+    </Characters>
+    <Items>
+      <Item identifier="Laircore" spawnpointtags="laircore" />
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="5" />
+      </Item>
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="7" />
+      </Item>
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="9" />
+      </Item>
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false" />
+    </Items>
+    <message header="missionheader0.destroylair" text="missionmessage0.destroylair" />
+    <TriggerEvent state="0" eventidentifier="lairbombspawn" campaignonly="true" />
+  </CrawlerLairMission>
+  <CrawlerLairMission identifier="crawlerlair3" textidentifier="destroylair" tags="destroylair,crawlerlair" type="OutpostDestroy" reward="3000" difficulty="4" commonness="100" allowretry="true" sonarlabel="Nest" unhideentitysubcategories="abandonedmonster" requireCorrectLocationType="true" minleveldifficulty="50">
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="256,256,256,256" color="210,70,30" />
+    <LocationType identifier="Lair" />
+    <LocationTypeChange from="Lair" to="None" requiredduration="0" cooldownafterchange="1" />
+    <Characters>
+      <Character identifier="DE-Laircrawler_hatchling" min="3" max="5" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-Laircrawler" min="4" max="6" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-Laircrawler_large" min="3" max="4" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-Laircrawler_hatchling" min="5" max="6" spawnpointtags="boss" requirekill="false" />
+      <Character identifier="DE-Lairbroodmother" min="1" max="1" spawnpointtags="boss" />
+    </Characters>
+    <Items>
+      <Item identifier="Laircore" spawnpointtags="laircore" />
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" />
+      </Item>
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="5" />
+      </Item>
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="7" />
+      </Item>
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="9" />
+      </Item>
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="11" />
+      </Item>
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="13" />
+      </Item>
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="crawleregg" spawnpointtags="nest" requirekill="false" />
+    </Items>
+    <message header="missionheader0.destroylair" text="missionmessage0.destroylair" />
+    <TriggerEvent state="0" eventidentifier="lairbombspawn" campaignonly="true" />
+  </CrawlerLairMission>
+  <MudraptorLairMission identifier="mudraptorlair1" textidentifier="destroylair" tags="destroylair,mudraptorlair" type="OutpostDestroy" reward="3000" difficulty="3" commonness="100" allowretry="true" sonarlabel="Nest" unhideentitysubcategories="abandonedmonster" requireCorrectLocationType="true" minleveldifficulty="15" maxleveldifficulty="40">
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="256,256,256,256" color="210,70,30" />
+    <LocationType identifier="Lair" />
+    <LocationTypeChange from="Lair" to="None" requiredduration="0" cooldownafterchange="1" />
+    <Characters>
+      <Character identifier="DE-lairmudraptor_hatchling" min="3" max="4" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-lairmudraptor_unarmored" min="3" max="5" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-lairmudraptor_hatchling" min="2" max="2" spawnpointtags="boss" requirekill="false" />
+      <Character identifier="DE-lairmudraptor" min="1" max="2" spawnpointtags="boss" requirekill="false" />
+    </Characters>
+    <Items>
+      <Item identifier="Laircore" spawnpointtags="laircore" />
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="5" />
+      </Item>
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="7" />
+      </Item>
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false" />
+    </Items>
+    <message header="missionheader0.destroylair" text="missionmessage0.destroylair" />
+    <TriggerEvent state="0" eventidentifier="lairbombspawn" campaignonly="true" />
+  </MudraptorLairMission>
+  <MudraptorLairMission identifier="mudraptorlair2" textidentifier="destroylair" tags="destroylair,mudraptorlair" type="OutpostDestroy" reward="3500" difficulty="4" commonness="100" allowretry="true" sonarlabel="Nest" unhideentitysubcategories="abandonedmonster" requireCorrectLocationType="true" minleveldifficulty="40" maxleveldifficulty="60">
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="256,256,256,256" color="210,70,30" />
+    <LocationType identifier="Lair" />
+    <LocationTypeChange from="Lair" to="None" requiredduration="0" cooldownafterchange="1" />
+    <Characters>
+      <Character identifier="DE-lairmudraptor_hatchling" min="4" max="6" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-lairmudraptor_unarmored" min="3" max="5" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-lairmudraptor" min="2" max="3" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-lairmudraptor_hatchling" min="2" max="2" spawnpointtags="boss" requirekill="false" />
+      <Character identifier="DE-lairmudraptor_veteran" min="1" max="1" spawnpointtags="boss" />
+    </Characters>
+    <Items>
+      <Item identifier="Laircore" spawnpointtags="laircore" />
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="5" />
+      </Item>
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="7" />
+      </Item>
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="9" />
+      </Item>
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false" />
+    </Items>
+    <message header="missionheader0.destroylair" text="missionmessage0.destroylair" />
+    <TriggerEvent state="0" eventidentifier="lairbombspawn" campaignonly="true" />
+  </MudraptorLairMission>
+  <MudraptorLairMission identifier="mudraptorlair3" textidentifier="destroylair" tags="destroylair,mudraptorlair" type="OutpostDestroy" reward="4000" difficulty="4" commonness="100" allowretry="true" sonarlabel="Nest" unhideentitysubcategories="abandonedmonster" requireCorrectLocationType="true" minleveldifficulty="60">
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="256,256,256,256" color="210,70,30" />
+    <LocationType identifier="Lair" />
+    <LocationTypeChange from="Lair" to="None" requiredduration="0" cooldownafterchange="1" />
+    <Characters>
+      <Character identifier="DE-lairmudraptor_hatchling" min="4" max="6" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-lairmudraptor_unarmored" min="3" max="5" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-lairmudraptor" min="3" max="4" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-lairmudraptor_hatchling" min="3" max="3" spawnpointtags="boss" requirekill="false" />
+      <Character identifier="DE-lairmudraptor_veteran" min="2" max="2" spawnpointtags="boss" />
+    </Characters>
+    <Items>
+      <Item identifier="Laircore" spawnpointtags="laircore" />
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="5" />
+      </Item>
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="7" />
+      </Item>
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="9" />
+      </Item>
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="11" />
+      </Item>
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="13" />
+      </Item>
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="largemudraptoregg" spawnpointtags="nest" requirekill="false" />
+    </Items>
+    <message header="missionheader0.destroylair" text="missionmessage0.destroylair" />
+    <TriggerEvent state="0" eventidentifier="lairbombspawn" campaignonly="true" />
+  </MudraptorLairMission>
+  <ThresherLairMission identifier="thresherlair1" textidentifier="destroylair" tags="destroylair,thresherlair" type="OutpostDestroy" reward="3000" difficulty="3" commonness="100" allowretry="true" sonarlabel="Nest" unhideentitysubcategories="abandonedmonster" requireCorrectLocationType="true" minleveldifficulty="45" maxleveldifficulty="60">
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="256,256,256,256" color="210,70,30" />
+    <LocationType identifier="Lair" />
+    <LocationTypeChange from="Lair" to="None" requiredduration="0" cooldownafterchange="1" />
+    <Characters>
+      <Character identifier="DE-Lairtigerthresher_hatchling" min="4" max="6" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-Lairtigerthresher" min="4" max="5" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-Lairtigerthresher_hatchling" min="2" max="2" spawnpointtags="boss" requirekill="false" />
+      <Character identifier="DE-Lairtigerthresher" min="1" max="2" spawnpointtags="boss" requirekill="false" />
+    </Characters>
+    <Items>
+      <Item identifier="Laircore" spawnpointtags="laircore" />
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="5" />
+      </Item>
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="7" />
+      </Item>
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="9" />
+      </Item>
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false" />
+    </Items>
+    <message header="missionheader0.destroylair" text="missionmessage0.destroylair" />
+    <TriggerEvent state="0" eventidentifier="lairbombspawn" campaignonly="true" />
+  </ThresherLairMission>
+  <ThresherLairMission identifier="thresherlair2" textidentifier="destroylair" tags="destroylair,thresherlair" type="OutpostDestroy" reward="3500" difficulty="4" commonness="100" allowretry="true" sonarlabel="Nest" unhideentitysubcategories="abandonedmonster" requireCorrectLocationType="true" minleveldifficulty="60" maxleveldifficulty="75">
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="256,256,256,256" color="210,70,30" />
+    <LocationType identifier="Lair" />
+    <LocationTypeChange from="Lair" to="None" requiredduration="0" cooldownafterchange="1" />
+    <Characters>
+      <Character identifier="DE-Lairtigerthresher_hatchling" min="4" max="6" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-Lairtigerthresher" min="5" max="7" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-Lairtigerthresher_hatchling" min="2" max="2" spawnpointtags="boss" requirekill="false" />
+      <Character identifier="DE-Lairbonethresher" min="1" max="1" spawnpointtags="boss" />
+    </Characters>
+    <Items>
+      <Item identifier="Laircore" spawnpointtags="laircore" />
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="5" />
+      </Item>
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="7" />
+      </Item>
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="9" />
+      </Item>
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="11" />
+      </Item>
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="13" />
+      </Item>
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false" />
+    </Items>
+    <message header="missionheader0.destroylair" text="missionmessage0.destroylair" />
+    <TriggerEvent state="0" eventidentifier="lairbombspawn" campaignonly="true" />
+  </ThresherLairMission>
+  <ThresherLairMission identifier="thresherlair3" textidentifier="destroylair" tags="destroylair,thresherlair" type="OutpostDestroy" reward="4000" difficulty="4" commonness="100" allowretry="true" sonarlabel="Nest" unhideentitysubcategories="abandonedmonster" requireCorrectLocationType="true" minleveldifficulty="75">
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="256,256,256,256" color="210,70,30" />
+    <LocationType identifier="Lair" />
+    <LocationTypeChange from="Lair" to="None" requiredduration="0" cooldownafterchange="1" />
+    <Characters>
+      <Character identifier="DE-Lairtigerthresher_hatchling" min="4" max="6" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-Lairtigerthresher" min="4" max="5" spawnpointtags="nest" requirekill="false" />
+      <Character identifier="DE-Lairtigerthresher_hatchling" min="3" max="4" spawnpointtags="boss" requirekill="false" />
+      <Character identifier="DE-Lairbonethresher" min="1" max="1" spawnpointtags="boss" />
+    </Characters>
+    <Items>
+      <Item identifier="Laircore" spawnpointtags="laircore" />
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="5" />
+      </Item>
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="7" />
+      </Item>
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="9" />
+      </Item>
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="11" />
+      </Item>
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false">
+        <StatusEffectOnApproach target="This" Scale="1.0" setvalue="true" delay="13" />
+      </Item>
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false" />
+      <Item identifier="tigerthresheregg" spawnpointtags="nest" requirekill="false" />
+    </Items>
+    <message header="missionheader0.destroylair" text="missionmessage0.destroylair" />
+    <TriggerEvent state="0" eventidentifier="lairbombspawn" campaignonly="true" />
+  </ThresherLairMission>
+  <HuskCrawlerLairMission identifier="huskcrawlerlair1" textidentifier="huskcrawlerlair" tags="husklair" type="OutpostDestroy" reward="4000" difficulty="4" commonness="100" allowretry="true" sonarlabel="Target" unhideentitysubcategories="abandonedmonster" requireCorrectLocationType="true" minleveldifficulty="0" maxleveldifficulty="50">
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="256,256,256,256" color="210,70,30" />
+    <LocationType identifier="HuskgroundsDE" />
+    <LocationTypeChange from="HuskgroundsDE" to="None" requiredduration="0" cooldownafterchange="1" />
+    <Items>
+      <Item identifier="Laircore" spawnpointtags="laircore" />
+      <Item identifier="selfdestructcrawleregg" spawnpointtags="nest" />
+    </Items>
+    <Characters>
+      <Character identifier="DE-Crawlerhusk" min="8" max="10" spawnpointtags="nest" requirekill="true" />
+      <Character identifier="DE-Crawlerhusk" min="6" max="8" spawnpointtags="nest" requirekill="true" multiplayeronly="true" />
+      <Character identifier="Husk_Prowler" min="2" max="2" spawnpointtags="boss" requirekill="true" />
+      <Character identifier="DE-Crawlerhusk" min="1" max="1" spawnpointtags="boss" requirekill="true" />
+    </Characters>
+    <message header="missionheader0.destroylair" text="missionmessage0.destroylair" />
+    <TriggerEvent state="0" eventidentifier="lairbombspawn" campaignonly="true" />
+  </HuskCrawlerLairMission>
+  <HuskCrawlerLairMission identifier="huskcrawlerlair2" textidentifier="huskcrawlerlair" tags="husklair" type="OutpostDestroy" reward="4500" difficulty="4" commonness="100" allowretry="true" sonarlabel="Target" unhideentitysubcategories="abandonedmonster" requireCorrectLocationType="true" minleveldifficulty="50" maxleveldifficulty="100">
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="256,256,256,256" color="210,70,30" />
+    <LocationType identifier="HuskgroundsDE" />
+    <LocationTypeChange from="HuskgroundsDE" to="None" requiredduration="0" cooldownafterchange="1" />
+    <Items>
+      <Item identifier="Laircore" spawnpointtags="laircore" />
+      <Item identifier="selfdestructcrawleregg" spawnpointtags="nest" />
+    </Items>
+    <Characters>
+      <Character identifier="DE-Crawlerhusk" min="8" max="10" spawnpointtags="nest" requirekill="true" />
+      <Character identifier="DE-Crawlerhusk" min="6" max="8" spawnpointtags="nest" requirekill="true" multiplayeronly="true" />
+      <Character identifier="Husk_Prowler" min="2" max="2" spawnpointtags="nest" requirekill="true" />
+      <Character identifier="Husk_Chimera" min="1" max="1" spawnpointtags="boss" requirekill="true" />
+    </Characters>
+    <message header="missionheader0.destroylair" text="missionmessage0.destroylair" />
+    <TriggerEvent state="0" eventidentifier="lairbombspawn" campaignonly="true" />
+  </HuskCrawlerLairMission>
+  <!-- Electric Spineling -->
+  <MonsterMission identifier="killelectricspineling1" tags="killmonster_thegreatsea" type="Monster" difficulty="3" commonness="33" reward="3500" maxsonarmarkerdistance="10000" sonarlabel="character.spineling" monsterfile="spineling_electric">
+    <monster character="spineling" min="4" max="8" />
+    <monster character="spineling_electric" min="1" max="1" />
+    <Reputation identifier="location" amount="2" />
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="768,768,256,256" color="10,100,150" />
+    <message header="missionheader0.spineling_electric1" text="missionmessage0.spineling_electric1" />
+  </MonsterMission>
+  <MonsterMission identifier="killelectricspineling2" tags="killmonster_thegreatsea" type="Monster" difficulty="4" commonness="33" reward="4500" maxsonarmarkerdistance="10000" sonarlabel="character.spineling" monsterfile="spineling_electric">
+    <monster character="spineling" min="4" max="5" />
+    <monster character="spineling_electric" min="2" max="2" />
+    <Reputation identifier="location" amount="2" />
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="768,768,256,256" color="10,100,150" />
+    <message header="missionheader0.spineling_electric2" text="missionmessage0.spineling_electric2" />
+  </MonsterMission>
+  <!-- PIRATE MISSIONS -->
+  <!-- pirate ambush (low rep) -->
+  <SubmarineEncounterMission type="Pirate" identifier="pirateattack1" tags="pirateattack,piratesub" showinmenus="false" showstartmessage="false" sideobjective="true" difficulty="4" commonness="0" reward="0" addedmissiondifficultyperplayer="3">
+    <Reputation identifier="bandits" amount="-2" />
+    <SubmarineWallModifier HealthMultiplier="1.0">
+      <Override MaxDifficulty="15" HealthMultiplier="1.0" />
+      <Override MinDifficulty="15" MaxDifficulty="30" HealthMultiplier="1.2" />
+      <Override MinDifficulty="30" MaxDifficulty="45" HealthMultiplier="1.4" />
+      <Override MinDifficulty="45" MaxDifficulty="60" HealthMultiplier="1.6" />
+      <Override MinDifficulty="60" MaxDifficulty="75" HealthMultiplier="1.8" />
+      <Override MinDifficulty="75" HealthMultiplier="2.0" />
+    </SubmarineWallModifier>
+    <!-- <SubmarineTypes>
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/U-41SPirate.sub" />
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/LuotiPirate.sub" />
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/GunGatorPirate.sub" />
+    </SubmarineTypes> -->
+    <Characters>
+      <Character typeidentifier="piratecaptain" minamount="1" maxamount="1" />
+      <Character typeidentifier="piratesecurity" minamount="2" maxamount="3" />
+      <Character typeidentifier="pirateannihilator" minamount="0" maxamount="1" />
+      <Character typeidentifier="piratemechanic" minamount="2" maxamount="3" />
+      <Character typeidentifier="pirateengineer" minamount="1" maxamount="2" />
+    </Characters>
+    <CharacterTypes>
+      <CharacterType typeidentifier="piratecaptain">
+        <Character identifier="piratecaptain" from="pirate_npcs" preferreddifficulty="50" iscommander="true" />
+        <Character identifier="piratecaptainlord" from="pirate_npcs" preferreddifficulty="90" iscommander="true" />
+      </CharacterType>
+      <CharacterType typeidentifier="piratesecurity">
+        <Character identifier="piratesecurityrecruit" from="pirate_npcs" preferreddifficulty="40" />
+        <Character identifier="piratesecuritygunner" from="pirate_npcs" preferreddifficulty="60" />
+        <Character identifier="piratesecuritybrute" from="pirate_npcs" preferreddifficulty="70" />
+        <Character identifier="piratesecurityelite" from="pirate_npcs" preferreddifficulty="100" />
+      </CharacterType>
+      <CharacterType typeidentifier="pirateannihilator">
+        <Character identifier="pirateannihilator" from="pirate_npcs" preferreddifficulty="60" />
+      </CharacterType>
+      <CharacterType typeidentifier="piratemechanic">
+        <Character identifier="piratemechanicrecruit" from="pirate_npcs" preferreddifficulty="40" />
+        <Character identifier="piratemechanicveteran" from="pirate_npcs" preferreddifficulty="70" />
+      </CharacterType>
+      <CharacterType typeidentifier="pirateengineer">
+        <Character identifier="pirateengineerrecruit" from="pirate_npcs" preferreddifficulty="40" />
+        <Character identifier="pirateengineerveteran" from="pirate_npcs" preferreddifficulty="70" />
+      </CharacterType>
+    </CharacterTypes>
+    <Icon texture="%ModDir:2532991202%/UI/MissionIcons.png" sourcerect="0,768,256,256" color="109,108,206" />
+    <message header="missionheader0.pirate_heavy" text="missionmessage0.pirate_heavy" />
+    <message header="missionheader1.pirate_heavy" text="missionmessage1.pirate_heavy" />
+  </SubmarineEncounterMission>
+  <!-- pirate eradication -->
+  <!-- I overrode the vanilla pirate mission commonness to use this one using the same mission tag instead, see overrides at the top -->
+  <!-- TODO: Do not use big pirate subs. Pirates should be manning barsuk sized subs at most, with sturdier hulls. It's better to have a crew of 5 in a small sub instead of a crew of 10 in a large sub. The larger sub is just more performance heavy, has more loot and is easier to hit, while not necessarily having better firepower.  -->
+  <SubmarineEncounterMission type="Pirate" identifier="pirate_heavy" SubmarineSpecificIdCards="true" faction="" EnableLayers="pirates" tags="piratemission,combatpiratevessel,piratesub" difficulty="4" commonness="100" reward="3500" achievementidentifier="piratemission" addedmissiondifficultyperplayer="3">
+    <Reputation identifier="location" amount="5" />
+    <Reputation identifier="bandits" amount="-2" />
+    <SubmarineWallModifier HealthMultiplier="1.0">
+      <Override MaxDifficulty="15" HealthMultiplier="1.0" />
+      <Override MinDifficulty="15" MaxDifficulty="30" HealthMultiplier="1.2" />
+      <Override MinDifficulty="30" MaxDifficulty="45" HealthMultiplier="1.4" />
+      <Override MinDifficulty="45" MaxDifficulty="60" HealthMultiplier="1.6" />
+      <Override MinDifficulty="60" MaxDifficulty="75" HealthMultiplier="1.8" />
+      <Override MinDifficulty="75" HealthMultiplier="2.0" />
+    </SubmarineWallModifier>
+    <!-- Do not define pirates, the sub is picked from any sub that has the "piratesub" tag, same as mission tag. This includes vanilla subs -->
+    <!-- <SubmarineTypes>
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/U-41SPirate.sub" preferreddifficulty="20" alternatereward="2000" />
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/LuotiPirate.sub" preferreddifficulty="30" alternatereward="2250" />
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/GunGatorPirate.sub" preferreddifficulty="35" alternatereward="2500" />
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/U-42CPirate.sub" preferreddifficulty="50" alternatereward="3000" />
+    </SubmarineTypes> -->
+    <!-- I'm disabling medic because pirates just can't heal properly, it's just free loot -->
+    <Characters>
+      <Character typeidentifier="piratecaptain" minamount="1" maxamount="1" />
+      <Character typeidentifier="piratesecurity" minamount="2" maxamount="3" />
+      <Character typeidentifier="pirateannihilator" minamount="1" maxamount="1" multiplayeronly="true" />
+      <Character typeidentifier="piratemechanic" minamount="2" maxamount="2" />
+      <Character typeidentifier="pirateengineer" minamount="1" maxamount="2" />
+      <!-- <Character typeidentifier="piratemedic" minamount="1" maxamount="1" /> -->
+    </Characters>
+    <CharacterTypes>
+      <CharacterType typeidentifier="piratecaptain">
+        <Character identifier="piratecaptain" from="pirate_npcs" preferreddifficulty="50" iscommander="true" />
+        <Character identifier="piratecaptainlord" from="pirate_npcs" preferreddifficulty="90" iscommander="true" />
+      </CharacterType>
+      <CharacterType typeidentifier="piratesecurity">
+        <Character identifier="piratesecurityrecruit" from="pirate_npcs" preferreddifficulty="40" />
+        <Character identifier="piratesecuritygunner" from="pirate_npcs" preferreddifficulty="60" />
+        <Character identifier="piratesecuritybrute" from="pirate_npcs" preferreddifficulty="70" />
+        <Character identifier="piratesecurityelite" from="pirate_npcs" preferreddifficulty="100" />
+      </CharacterType>
+      <CharacterType typeidentifier="pirateannihilator">
+        <Character identifier="piratesecuritygunner" from="pirate_npcs" preferreddifficulty="30" />
+        <Character identifier="pirateannihilator" from="pirate_npcs" preferreddifficulty="60" />
+      </CharacterType>
+      <CharacterType typeidentifier="piratemechanic">
+        <Character identifier="piratemechanicrecruit" from="pirate_npcs" preferreddifficulty="40" />
+        <Character identifier="piratemechanicveteran" from="pirate_npcs" preferreddifficulty="70" />
+      </CharacterType>
+      <CharacterType typeidentifier="pirateengineer">
+        <Character identifier="pirateengineerrecruit" from="pirate_npcs" preferreddifficulty="40" />
+        <Character identifier="pirateengineerveteran" from="pirate_npcs" preferreddifficulty="70" />
+      </CharacterType>
+      <!-- <CharacterType typeidentifier="piratemedic">
+        <Character identifier="piratemedic" from="combatmissionpiratenpcs" preferreddifficulty="40"/>
+      </CharacterType> -->
+    </CharacterTypes>
+    <!-- do we actually want infinite ammo? -->
+    <!-- <Items>
+      <Item identifier="coilgunammobox" infinite="true" requireitemonsub="coilgun" />
+      <Item identifier="coilgunammoboxpiercing" infinite="true" requireitemonsub="coilgun" />
+      <Item identifier="coilgunammoboxpiercing" infinite="true" requireitemonsub="coilgun" />
+      <Item identifier="railgunshell" infinite="true" requireitemonsub="railgun" />
+      <Item identifier="pulselaserammobox" infinite="true" requireitemonsub="pulselaser" />
+      <Item identifier="flakcannonammobox" infinite="true" requireitemonsub="flakcannon" />
+      <Item identifier="chaingunammobox" infinite="true" requireitemonsub="chaingun" />
+      <Item identifier="fuelrod" infinite="true" />
+    </Items> -->
+    <TriggerEvent state="0" delay="0" eventidentifier="piratemissionbroadcast" campaignonly="true" />
+    <Icon texture="%ModDir:2532991202%/UI/MissionIcons.png" sourcerect="0,768,256,256" color="109,108,206" />
+    <message header="missionheader0.pirate_heavy" text="missionmessage0.pirate_heavy" />
+    <message header="missionheader1.pirate_heavy" text="missionmessage1.pirate_heavy" />
+  </SubmarineEncounterMission>
+  <SubmarineEncounterMission type="Pirate" identifier="pirate_party" tags="piratemission,partypirate" difficulty="4" commonness="20" reward="3500" achievementidentifier="piratemission" addedmissiondifficultyperplayer="3">
+    <Reputation identifier="Location" amount="3" />
+    <Reputation identifier="bandits" amount="-2" />
+    <Reputation identifier="clowns" amount="-2" />
+    <SubmarineWallModifier HealthMultiplier="1.0">
+      <Override MaxDifficulty="15" HealthMultiplier="1.0" />
+      <Override MinDifficulty="15" MaxDifficulty="30" HealthMultiplier="1.2" />
+      <Override MinDifficulty="30" MaxDifficulty="45" HealthMultiplier="1.4" />
+      <Override MinDifficulty="45" MaxDifficulty="60" HealthMultiplier="1.6" />
+      <Override MinDifficulty="60" MaxDifficulty="75" HealthMultiplier="1.8" />
+      <Override MinDifficulty="75" HealthMultiplier="2.0" />
+    </SubmarineWallModifier>
+    <SubmarineTypes>
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/U-41SPartyPirate.sub" preferreddifficulty="20" alternatereward="3500" />
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/Warden Raving Vessel 1.sub" preferreddifficulty="40" alternatereward="3500" />
+    </SubmarineTypes>
+    <Characters>
+      <Character typeidentifier="partypiratecaptain" minamount="1" maxamount="1" />
+      <Character typeidentifier="partypiratesecurity" minamount="3" maxamount="3" />
+      <Character typeidentifier="partypiratemechanic" minamount="1" maxamount="1" />
+      <Character typeidentifier="partypirateengineer" minamount="1" maxamount="1" />
+      <Character typeidentifier="partypirateclown" minamount="1" maxamount="1" />
+    </Characters>
+    <CharacterTypes>
+      <CharacterType typeidentifier="partypiratecaptain">
+        <Character identifier="partypiratecaptain" from="partypirates" preferreddifficulty="50" iscommander="true" />
+        <Character identifier="partypiratecaptainlord" from="partypirates" preferreddifficulty="90" iscommander="true" />
+      </CharacterType>
+      <CharacterType typeidentifier="partypiratesecurity">
+        <Character identifier="partypiratesecurityrecruit" from="partypirates" preferreddifficulty="40" />
+        <Character identifier="partypiratesecuritygunner" from="partypirates" preferreddifficulty="60" />
+        <Character identifier="partypiratesecuritybrute" from="partypirates" preferreddifficulty="70" />
+        <Character identifier="partypiratesecurityelite" from="partypirates" preferreddifficulty="100" />
+      </CharacterType>
+      <CharacterType typeidentifier="partypiratemechanic">
+        <Character identifier="partypiratemechanicrecruit" from="partypirates" preferreddifficulty="40" />
+        <Character identifier="partypiratemechanicveteran" from="partypirates" preferreddifficulty="70" />
+      </CharacterType>
+      <CharacterType typeidentifier="partypirateengineer">
+        <Character identifier="partypirateengineerrecruit" from="partypirates" preferreddifficulty="40" />
+        <Character identifier="partypirateengineerveteran" from="partypirates" preferreddifficulty="70" />
+      </CharacterType>
+      <CharacterType typeidentifier="partypirateclown">
+        <Character identifier="partypirateclown" from="partypirates" />
+      </CharacterType>
+    </CharacterTypes>
+    <TriggerEvent state="0" delay="0" eventidentifier="randomizepiratemusic" campaignonly="true" />
+    <Icon texture="%ModDir:2532991202%/UI/MissionIcons.png" sourcerect="256,768,256,256" color="255,255,255" />
+    <message header="missionheader0.pirate_party" text="missionmessage0.pirate_party" />
+    <message header="missionheader1.pirate_party" text="missionmessage1.pirate_party" />
+  </SubmarineEncounterMission>
+  <!--STRANGE VESSEL MISSIONS-->
+  <SubmarineEncounterMission type="Pirate" identifier="pirate_piezo" tags="piratemission,strangepirate" difficulty="4" commonness="20" reward="5000" achievementidentifier="piratemission" addedmissiondifficultyperplayer="3">
+    <Reputation identifier="coalition" amount="10" />
+    <Reputation identifier="separatists" amount="10" />
+    <Reputation identifier="bandits" amount="-2" />
+    <SubmarineWallModifier HealthMultiplier="1.0">
+      <Override MaxDifficulty="15" HealthMultiplier="1.0" />
+      <Override MinDifficulty="15" MaxDifficulty="30" HealthMultiplier="1.2" />
+      <Override MinDifficulty="30" MaxDifficulty="45" HealthMultiplier="1.4" />
+      <Override MinDifficulty="45" MaxDifficulty="60" HealthMultiplier="1.6" />
+      <Override MinDifficulty="60" MaxDifficulty="75" HealthMultiplier="1.8" />
+      <Override MinDifficulty="75" HealthMultiplier="2.0" />
+    </SubmarineWallModifier>
+    <SubmarineTypes>
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/U-42PiezoPirate.sub" preferreddifficulty="50" alternatereward="5000" />
+    </SubmarineTypes>
+    <Characters>
+      <Character typeidentifier="piratecaptain" minamount="1" maxamount="1" />
+      <Character typeidentifier="piratesecurity" minamount="2" maxamount="3" />
+      <Character typeidentifier="pirateannihilator" minamount="0" maxamount="1" />
+      <Character typeidentifier="piratemechanic" minamount="2" maxamount="3" />
+      <Character typeidentifier="pirateengineer" minamount="1" maxamount="2" />
+    </Characters>
+    <CharacterTypes>
+      <CharacterType typeidentifier="piratecaptain">
+        <Character identifier="piratecaptain" from="pirate_npcs" preferreddifficulty="50" iscommander="true" />
+        <Character identifier="piratecaptainlord" from="pirate_npcs" preferreddifficulty="90" iscommander="true" />
+      </CharacterType>
+      <CharacterType typeidentifier="piratesecurity">
+        <Character identifier="piratesecurityrecruit" from="pirate_npcs" preferreddifficulty="40" />
+        <Character identifier="piratesecuritygunner" from="pirate_npcs" preferreddifficulty="60" />
+        <Character identifier="piratesecuritybrute" from="pirate_npcs" preferreddifficulty="70" />
+        <Character identifier="piratesecurityelite" from="pirate_npcs" preferreddifficulty="100" />
+      </CharacterType>
+      <CharacterType typeidentifier="pirateannihilator">
+        <Character identifier="pirateannihilator" from="pirate_npcs" preferreddifficulty="50" />
+      </CharacterType>
+      <CharacterType typeidentifier="piratemechanic">
+        <Character identifier="piratemechanicrecruit" from="pirate_npcs" preferreddifficulty="40" />
+        <Character identifier="piratemechanicveteran" from="pirate_npcs" preferreddifficulty="70" />
+      </CharacterType>
+      <CharacterType typeidentifier="pirateengineer">
+        <Character identifier="pirateengineerrecruit" from="pirate_npcs" preferreddifficulty="40" />
+        <Character identifier="pirateengineerveteran" from="pirate_npcs" preferreddifficulty="70" />
+      </CharacterType>
+    </CharacterTypes>
+    <TriggerEvent state="0" delay="0" eventidentifier="piratemissionbroadcast" campaignonly="true" />
+    <Icon texture="%ModDir:2532991202%/UI/MissionIcons.png" sourcerect="512,768,256,256" color="255,255,255" />
+    <message header="missionheader0.pirate_piezo" text="missionmessage0.pirate_piezo" />
+    <message header="missionheader1.pirate_piezo" text="missionmessage1.pirate_piezo" />
+  </SubmarineEncounterMission>
+  <!-- COALITION CIVILIANS MISSIONS WIP -->
+  <!-- Event not working as intended
+  
+  <SubmarineEncounterMission type="Pirate" identifier="coalitionciv_civiliantransit1" tags="coalitionciv,coalitiontransit,lootingtransit" difficulty="4" commonness="20" reward="0" addedmissiondifficultyperplayer="3">
+    <Reputation identifier="coalition" amount="-5" />
+		<Reputation identifier="bandits" amount="5" />
+    <SubmarineWallModifier HealthMultiplier="1.0">
+      <Override MaxDifficulty="15" HealthMultiplier="1.0"/>
+      <Override MinDifficulty="15" MaxDifficulty="30" HealthMultiplier="1.2"/>
+      <Override MinDifficulty="30" MaxDifficulty="45" HealthMultiplier="1.4"/>
+      <Override MinDifficulty="45" MaxDifficulty="60" HealthMultiplier="1.6"/>
+      <Override MinDifficulty="60" MaxDifficulty="75" HealthMultiplier="1.8"/>
+      <Override MinDifficulty="75" HealthMultiplier="2.0"/>
+    </SubmarineWallModifier>
+    <SubmarineTypes>
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/U-41SPirate.sub" preferreddifficulty="20" alternatereward="0" />
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/LuotiPirate.sub" preferreddifficulty="30" alternatereward="0" />
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/BerthaPirate.sub" preferreddifficulty="40" alternatereward="0" />
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/Winterhalter [PIRATE].sub" preferreddifficulty="40" alternatereward="0" />
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/U-42CPirate.sub" preferreddifficulty="50" alternatereward="0" />
+    </SubmarineTypes>
+    <Characters>
+      <Character typeidentifier="coalitioncaptain" minamount="1" maxamount="1" />
+      <Character typeidentifier="coalition_security" minamount="2" maxamount="3" />
+      <Character typeidentifier="coalition_mechanic" minamount="1" maxamount="1" />
+      <Character typeidentifier="coalition_engineer" minamount="1" maxamount="1" />
+	  <Character typeidentifier="coalition_passenger" minamount="2" maxamount="5" />
+    </Characters>
+    <CharacterTypes>
+      <CharacterType typeidentifier="coalitioncaptain">
+        <Character identifier="coalitioncaptain" from="combatmissioncoalitionnpcs" preferreddifficulty="50" iscommander="true" />
+        <Character identifier="coalitioncaptainlord" from="combatmissioncoalitionnpcs" preferreddifficulty="90" iscommander="true" />
+      </CharacterType>
+      <CharacterType typeidentifier="coalition_security">
+        <Character identifier="coalitionsecurityrecruit" from="combatmissioncoalitionnpcs" preferreddifficulty="40" />
+        <Character identifier="coalitionsecuritygunner" from="combatmissioncoalitionnpcs" preferreddifficulty="60" />
+        <Character identifier="coalitionsecuritybrute" from="combatmissioncoalitionnpcs" preferreddifficulty="70" />
+        <Character identifier="coalitionsecurityelite" from="combatmissioncoalitionnpcs" preferreddifficulty="100" />
+      </CharacterType>
+      <CharacterType typeidentifier="coalition_mechanic">
+        <Character identifier="coalitionmechanicrecruit" from="combatmissioncoalitionnpcs" preferreddifficulty="40" />
+        <Character identifier="coalitionmechanicveteran" from="combatmissioncoalitionnpcs" preferreddifficulty="70" />
+      </CharacterType>
+      <CharacterType typeidentifier="coalition_engineer">
+        <Character identifier="coalitionengineerrecruit" from="combatmissioncoalitionnpcs" preferreddifficulty="40" />
+        <Character identifier="coalitionengineerveteran" from="combatmissioncoalitionnpcs" preferreddifficulty="70" />
+      </CharacterType>
+	  <CharacterType typeidentifier="coalition_passenger">
+		<Character identifier="coalition_civilian_medic" from="combatmissioncoalitionnpcs" preferreddifficulty="60" />
+		<Character identifier="coalition_civilian_assist" from="combatmissioncoalitionnpcs" preferreddifficulty="60" />
+		<Character identifier="coalition_civilian_eng" from="combatmissioncoalitionnpcs" preferreddifficulty="60" />
+		<Character identifier="coalition_civilian_mech" from="combatmissioncoalitionnpcs" preferreddifficulty="60" />
+       </CharacterType>
+	</CharacterTypes>
+	<Icon texture="%ModDir:2532991202%/UI/MissionIcons.png" sourcerect="0,768,256,256" color="109,108,206" />
+	<message header="missionheader0.coalitionciv_civiliantransport1" text="missionmessage0.coalitionciv_civiliantransport1" />
+	<message header="missionheader1.coalitionciv_civiliantransport1" text="missionmessage1.coalitionciv_civiliantransport1" />
+	<TriggerEvent state="0" delay="5" eventidentifier="cocivtransport" campaignonly="true"/>
+  </SubmarineEncounterMission>
+  
+  <SubmarineEncounterMission type="Pirate" identifier="coalitionciv_civiliantransit2" tags="coalitionciv,coalitiontransit,lootingtransit" difficulty="4" commonness="20" reward="0" addedmissiondifficultyperplayer="3">
+    <Reputation identifier="coalition" amount="-10" />
+		<Reputation identifier="bandits" amount="5" />
+    <SubmarineWallModifier HealthMultiplier="1.0">
+      <Override MaxDifficulty="15" HealthMultiplier="1.0"/>
+      <Override MinDifficulty="15" MaxDifficulty="30" HealthMultiplier="1.2"/>
+      <Override MinDifficulty="30" MaxDifficulty="45" HealthMultiplier="1.4"/>
+      <Override MinDifficulty="45" MaxDifficulty="60" HealthMultiplier="1.6"/>
+      <Override MinDifficulty="60" MaxDifficulty="75" HealthMultiplier="1.8"/>
+      <Override MinDifficulty="75" HealthMultiplier="2.0"/>
+    </SubmarineWallModifier>
+    <SubmarineTypes>
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/U-41SPirate.sub" preferreddifficulty="20" alternatereward="0" />
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/LuotiPirate.sub" preferreddifficulty="30" alternatereward="0" />
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/BerthaPirate.sub" preferreddifficulty="40" alternatereward="0" />
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/Winterhalter [PIRATE].sub" preferreddifficulty="40" alternatereward="0" />
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Pirates/U-42CPirate.sub" preferreddifficulty="50" alternatereward="0" />
+    </SubmarineTypes>
+    <Characters>
+      <Character typeidentifier="coalitioncaptain" minamount="1" maxamount="1" />
+      <Character typeidentifier="coalition_security" minamount="4" maxamount="6" />
+      <Character typeidentifier="coalition_mechanic" minamount="1" maxamount="2" />
+      <Character typeidentifier="coalition_engineer" minamount="1" maxamount="1" />
+	  <Character typeidentifier="coalition_passenger" minamount="5" maxamount="10" />
+    </Characters>
+    <CharacterTypes>
+      <CharacterType typeidentifier="coalitioncaptain">
+        <Character identifier="coalitioncaptain" from="combatmissioncoalitionnpcs" preferreddifficulty="50" iscommander="true" />
+        <Character identifier="coalitioncaptainlord" from="combatmissioncoalitionnpcs" preferreddifficulty="90" iscommander="true" />
+      </CharacterType>
+      <CharacterType typeidentifier="coalition_security">
+        <Character identifier="coalitionsecurityrecruit" from="combatmissioncoalitionnpcs" preferreddifficulty="40" />
+        <Character identifier="coalitionsecuritygunner" from="combatmissioncoalitionnpcs" preferreddifficulty="60" />
+        <Character identifier="coalitionsecuritybrute" from="combatmissioncoalitionnpcs" preferreddifficulty="70" />
+        <Character identifier="coalitionsecurityelite" from="combatmissioncoalitionnpcs" preferreddifficulty="100" />
+      </CharacterType>
+      <CharacterType typeidentifier="coalition_mechanic">
+        <Character identifier="coalitionmechanicrecruit" from="combatmissioncoalitionnpcs" preferreddifficulty="40" />
+        <Character identifier="coalitionmechanicveteran" from="combatmissioncoalitionnpcs" preferreddifficulty="70" />
+      </CharacterType>
+      <CharacterType typeidentifier="coalition_engineer">
+        <Character identifier="coalitionengineerrecruit" from="combatmissioncoalitionnpcs" preferreddifficulty="40" />
+        <Character identifier="coalitionengineerveteran" from="combatmissioncoalitionnpcs" preferreddifficulty="70" />
+      </CharacterType>
+	  <CharacterType typeidentifier="coalition_passenger">
+        <Character identifier="coalition_civilian_medic" from="combatmissioncoalitionnpcs" preferreddifficulty="60" />
+		<Character identifier="coalition_civilian_assist" from="combatmissioncoalitionnpcs" preferreddifficulty="60" />
+		<Character identifier="coalition_civilian_eng" from="combatmissioncoalitionnpcs" preferreddifficulty="60" />
+		<Character identifier="coalition_civilian_mech" from="combatmissioncoalitionnpcs" preferreddifficulty="60" />
+      </CharacterType>
+    </CharacterTypes>
+    <Icon texture="%ModDir:2532991202%/UI/MissionIcons.png" sourcerect="0,768,256,256" color="109,108,206" />
+    <message header="missionheader0.pirate_heavy" text="missionmessage0.pirate_heavy" />
+    <message header="missionheader1.pirate_heavy" text="missionmessage1.pirate_heavy" />
+	<TriggerEvent state="0" delay="5" eventidentifier="cocivtransport" campaignonly="true"/>
+  </SubmarineEncounterMission>
+  -->
+  <!-- TODO: adapt these missions to the new neutral submarine format. No longer use the event. Add items in the mission itself instead of filling crates in sub editor. Make the subs neutral since they can appear between 2 enemy faction outposts? -->
+  <SubmarineEncounterMission type="Encounter" identifier="coalition_cargo2" tags="coalitionciv,coalitioncargo,lootingcargo" difficulty="4" commonness="50" reward="0" addedmissiondifficultyperplayer="3" sideobjective="true" team="FriendlyNPC" faction="coalition" EnableLayers="Coalition" EncounterType="Transport" WinCondition="CrewEliminated" FailureCondition="AnyoneFromCrewSurvived" ShowOnMap="true" TimeLimitWorldSteps="4" ShowArrivalTime="True" DisallowMissionsOfSameType="true" CompleteWhenTimeLimitReached="false" addedMissionDifficultyPerPlayer="3" Denyboarding="true" ShouldSubmarineStartHidden="false">
+    <Reputation identifier="bandits" amount="3" />
+    <Reputation identifier="coalition" amount="-5" />
+    <SubmarineWallModifier HealthMultiplier="1.0">
+      <Override MaxDifficulty="15" HealthMultiplier="1.0" />
+      <Override MinDifficulty="15" MaxDifficulty="30" HealthMultiplier="1.2" />
+      <Override MinDifficulty="30" MaxDifficulty="45" HealthMultiplier="1.4" />
+      <Override MinDifficulty="45" MaxDifficulty="60" HealthMultiplier="1.6" />
+      <Override MinDifficulty="60" MaxDifficulty="75" HealthMultiplier="1.8" />
+      <Override MinDifficulty="75" HealthMultiplier="2.0" />
+    </SubmarineWallModifier>
+    <SubmarineTypes>
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Coalition/U-42Coalition.sub" preferreddifficulty="20" alternatereward="0" />
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Coalition/Starwalker [COALITION].sub" preferreddifficulty="20" alternatereward="0" />
+    </SubmarineTypes>
+    <Characters>
+      <Character typeidentifier="coalitioncaptain" minamount="1" maxamount="1" />
+      <Character typeidentifier="coalition_security" minamount="4" maxamount="6" />
+      <Character typeidentifier="coalition_mechanic" minamount="2" maxamount="3" />
+      <Character typeidentifier="coalition_engineer" minamount="1" maxamount="1" />
+    </Characters>
+    <CharacterTypes>
+      <CharacterType typeidentifier="coalitioncaptain">
+        <Character identifier="coalitioncaptain" from="combatmissioncoalitionnpcs" preferreddifficulty="50" iscommander="true" />
+        <Character identifier="coalitioncaptainlord" from="combatmissioncoalitionnpcs" preferreddifficulty="90" iscommander="true" />
+      </CharacterType>
+      <CharacterType typeidentifier="coalition_security">
+        <Character identifier="coalitionsecurityrecruit" from="combatmissioncoalitionnpcs" preferreddifficulty="40" />
+        <Character identifier="coalitionsecuritygunner" from="combatmissioncoalitionnpcs" preferreddifficulty="60" />
+        <Character identifier="coalitionsecuritybrute" from="combatmissioncoalitionnpcs" preferreddifficulty="70" />
+        <Character identifier="coalitionsecurityelite" from="combatmissioncoalitionnpcs" preferreddifficulty="100" />
+      </CharacterType>
+      <CharacterType typeidentifier="coalition_mechanic">
+        <Character identifier="coalitionmechanicrecruit" from="combatmissioncoalitionnpcs" preferreddifficulty="40" />
+        <Character identifier="coalitionmechanicveteran" from="combatmissioncoalitionnpcs" preferreddifficulty="70" />
+      </CharacterType>
+      <CharacterType typeidentifier="coalition_engineer">
+        <Character identifier="coalitionengineerrecruit" from="combatmissioncoalitionnpcs" preferreddifficulty="40" />
+        <Character identifier="coalitionengineerveteran" from="combatmissioncoalitionnpcs" preferreddifficulty="70" />
+      </CharacterType>
+    </CharacterTypes>
+    <!-- <TriggerEvent state="0" delay="0" eventidentifier="cocargobroadcast" campaignonly="true" /> -->
+    <Icon texture="%ModDir:2532991202%/UI/MissionIcons.png" sourcerect="256,0,256,256" color="255,255,255" />
+    <MapIcon texture="Content/Map/MapAtlas.png" sourcerect="57,900,49,95" scale="0.3" rotate="true" />
+  </SubmarineEncounterMission>
+  <SubmarineEncounterMission type="Pirate" identifier="coalition_cargotrap" tags="coalitionciv,coalitioncargo,lootingcargo" difficulty="4" commonness="10" reward="0" addedmissiondifficultyperplayer="3">
+    <Reputation identifier="bandits" amount="3" />
+    <Reputation identifier="coalition" amount="-15" />
+    <SubmarineWallModifier HealthMultiplier="1.0">
+      <Override MaxDifficulty="15" HealthMultiplier="1.0" />
+      <Override MinDifficulty="15" MaxDifficulty="30" HealthMultiplier="1.2" />
+      <Override MinDifficulty="30" MaxDifficulty="45" HealthMultiplier="1.4" />
+      <Override MinDifficulty="45" MaxDifficulty="60" HealthMultiplier="1.6" />
+      <Override MinDifficulty="60" MaxDifficulty="75" HealthMultiplier="1.8" />
+      <Override MinDifficulty="75" HealthMultiplier="2.0" />
+    </SubmarineWallModifier>
+    <SubmarineTypes>
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Coalition/Warden Coalition.sub" preferreddifficulty="20" alternatereward="0" />
+    </SubmarineTypes>
+    <Characters>
+      <Character typeidentifier="coalitioncaptain" minamount="1" maxamount="1" />
+      <Character typeidentifier="coalition_security" minamount="4" maxamount="6" />
+      <Character typeidentifier="coalition_mechanic" minamount="2" maxamount="3" />
+      <Character typeidentifier="coalition_engineer" minamount="1" maxamount="1" />
+    </Characters>
+    <CharacterTypes>
+      <CharacterType typeidentifier="coalitioncaptain">
+        <Character identifier="coalitioncaptain" from="combatmissioncoalitionnpcs" preferreddifficulty="50" iscommander="true" />
+        <Character identifier="coalitioncaptainlord" from="combatmissioncoalitionnpcs" preferreddifficulty="90" iscommander="true" />
+      </CharacterType>
+      <CharacterType typeidentifier="coalition_security">
+        <Character identifier="coalitionsecurityrecruit" from="combatmissioncoalitionnpcs" preferreddifficulty="40" />
+        <Character identifier="coalitionsecuritygunner" from="combatmissioncoalitionnpcs" preferreddifficulty="60" />
+        <Character identifier="coalitionsecuritybrute" from="combatmissioncoalitionnpcs" preferreddifficulty="70" />
+        <Character identifier="coalitionsecurityelite" from="combatmissioncoalitionnpcs" preferreddifficulty="100" />
+      </CharacterType>
+      <CharacterType typeidentifier="coalition_mechanic">
+        <Character identifier="coalitionmechanicrecruit" from="combatmissioncoalitionnpcs" preferreddifficulty="40" />
+        <Character identifier="coalitionmechanicveteran" from="combatmissioncoalitionnpcs" preferreddifficulty="70" />
+      </CharacterType>
+      <CharacterType typeidentifier="coalition_engineer">
+        <Character identifier="coalitionengineerrecruit" from="combatmissioncoalitionnpcs" preferreddifficulty="40" />
+        <Character identifier="coalitionengineerveteran" from="combatmissioncoalitionnpcs" preferreddifficulty="70" />
+      </CharacterType>
+    </CharacterTypes>
+    <Icon texture="%ModDir:2532991202%/UI/MissionIcons.png" sourcerect="256,0,256,256" color="255,255,255" />
+  </SubmarineEncounterMission>
+  <OutpostDestroyMission name="Pirate Haven" identifier="destroypirateoutpost" tags="pirateoutpostmission" type="OutpostDestroy" requireCorrectLocationType="true" reward="0" difficulty="4" commonness="100" allowretry="true" minleveldifficulty="0" maxleveldifficulty="100">
+    <Reputation identifier="coalition" amount="5" />
+    <Reputation identifier="separatists" amount="5" />
+    <Reputation identifier="bandits" amount="-15" />
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="0,512,256,256" color="100,75,75,255" />
+    <Characters>
+      <Character identifier="outpostmanagerpirate" from="outpostnpcspirate" moduleflags="adminmodule" teamid="FriendlyNpc" requirekill="true" />
+      <Character identifier="commonerpirate" from="outpostnpcspirate" moduleflags="crewmodule" teamid="FriendlyNpc" requirekill="true" />
+      <Character identifier="commonerpirate" from="outpostnpcspirate" moduleflags="crewmodule" teamid="FriendlyNpc" requirekill="true" />
+      <Character identifier="commonerpirate" from="outpostnpcspirate" moduleflags="crewmodule" teamid="FriendlyNpc" requirekill="true" />
+      <Character identifier="commonerpirate" from="outpostnpcspirate" moduleflags="crewmodule" teamid="FriendlyNpc" requirekill="true" />
+      <Character identifier="commonerpirate" from="outpostnpcspirate" moduleflags="crewmodule" teamid="FriendlyNpc" requirekill="true" />
+      <Character identifier="commonerpirate" from="outpostnpcspirate" moduleflags="crewmodule" teamid="FriendlyNpc" requirekill="true" />
+      <Character identifier="commonerpirate" from="outpostnpcspirate" moduleflags="engineeringmodule" teamid="FriendlyNpc" requirekill="true" />
+      <Character identifier="commonerpirate" from="outpostnpcspirate" moduleflags="medicalmodule" teamid="FriendlyNpc" requirekill="true" />
+      <Character identifier="commonerpirate" from="outpostnpcspirate" moduleflags="dockingmodule" teamid="FriendlyNpc" requirekill="true" />
+      <Character identifier="commonerpirate" from="outpostnpcspirate" moduleflags="adminmodule" teamid="FriendlyNpc" requirekill="true" />
+    </Characters>
+    <TriggerEvent state="0" delay="0" eventidentifier="pirateoutpostevent" campaignonly="true" />
+    <LocationType identifier="PirateOutpost" />
+    <LocationTypeChange from="PirateOutpost" to="DestroyedStation" requiredduration="0" cooldownafterchange="2" />
+    <message header="missionheader0.destroypirateoutpost" text="missionmessage0.destroypirateoutpost" />
+  </OutpostDestroyMission>
+  <!-- UNFINISHED FUTURE CONTENT -->
+  <!-- ABANDONED OUTPOST MISSIONS -->
+  <!--
+	<OutpostDestroyMission
+	identifier="abandonedpirateoutpostkillcoalition"
+	tags="abandonedpirateoutpost"
+	type="OutpostDestroy"
+	reward="0"
+	difficulty="4"
+	commonness="20"
+	allowretry="true"
+	sonarlabel="target"
+	unhideentitysubcategories="abandonedhuman">
+		<Reputation identifier="coalition" amount="-15" />
+		<Icon texture="Content/UI/MissionIcons.png" sourcerect="0,512,256,256" color="214,50,48"/>
+		<LocationType identifier="AbandonedPirate" />
+		<LocationTypeChange from="AbandonedPirate" to="NonePA" requireddurationrange="1,2" cooldownafterchange="2" />
+		<Characters>
+			<Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="crewmodule" requirekill="true"/>
+			<Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="researchmodule" requirekill="true"/>
+			<Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="engineeringmodule" requirekill="true"/>
+			<Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="securitymodule" requirekill="true"/>
+			<Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="securitymodule" multiplayeronly="true" requirekill="true"/>
+			<Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="seccrewmodule" requirekill="true"/>
+			<Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="seccrewmodule" multiplayeronly="true" requirekill="true"/>
+			<Character identifier="banditleader_heavy" from="abandonedoutpostnpcs" asfaraspossible="true" requirekill="true"/>
+		</Characters>
+		<TriggerEvent state="0" delay="5" eventidentifier="heartofgold" campaignonly="true"/>
+		<message header="missionheader0.abandonedoutpostassassinate" text="missionmessage0.abandonedoutpostassassinate"/>
+	</OutpostDestroyMission>
+	
+	<OutpostDestroyMission
+    identifier="abandonedpirateoutpostrescue"
+    tags="abandonedpirateoutpost"
+    type="OutpostRescue"
+    reward="0"
+    difficulty="4"
+    commonness="20"
+    allowretry="true"
+    hostageskilledmessage="hostageskilled"
+    unhideentitysubcategories="abandonedhuman">
+		<Reputation identifier="location" amount="10" />
+		<Reputation identifier="coalition" amount="5" />
+		<Icon texture="Content/UI/MissionIcons.png" sourcerect="512,256,256,256" color="214,50,48"/>
+		<LocationType identifier="Abandoned" />
+		<LocationTypeChange from="Abandoned" to="Outpost" requireddurationrange="2,3" cooldownafterchange="1" />
+		<Characters>
+			<Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="crewmodule"/>
+			<Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="researchmodule"/>
+			<Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="engineeringmodule"/>
+			<Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="securitymodule"/>
+			<Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="securitymodule" multiplayeronly="true"/>
+			<Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="seccrewmodule"/>
+			<Character identifier="bandit" from="abandonedoutpostnpcs" moduleflags="seccrewmodule" multiplayeronly="true"/>
+			<Character identifier="banditleader" from="abandonedoutpostnpcs" spawnpointtags="banditleader"/>
+			<Character identifier="hostage" from="abandonedoutpostnpcs" asfaraspossible="true" requirerescue="true"/>
+			<Character identifier="hostage" from="abandonedoutpostnpcs" asfaraspossible="true" requirerescue="true"/>
+			<Character identifier="hostage" from="abandonedoutpostnpcs" asfaraspossible="true" requirerescue="true" multiplayeronly="true"/>
+		</Characters>
+		<message header="missionheader0.abandonedoutpostrescue" text="missionmessage0.abandonedoutpostrescue"/>
+	</OutpostDestroyMission>
+	-->
+  <!--OUTPOST TAKEOVER-->
+  <OutpostDestroyMission name="Coalition Station-Takeover" identifier="cotakeover_separatistoutpost" tags="outposttakeovermission" type="OutpostDestroy" requireCorrectLocationType="true" locations="city,research,military,colony,base,blockade,hospital,factory,shipyard" reward="3500" difficulty="4" commonness="0" allowretry="true" BlockLocationTypeChanges="true">
+    <Reputation identifier="separatists" amount="-200" />
+    <Reputation identifier="coalition" amount="10" />
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="0,512,256,256" color="195,136,65" />
+    <Characters>
+      <Character identifier="soldierseparatists" from="de_separatistscombat" teamid="Team2" requirekill="true" color="155,140,60" asfaraspossible="true" />
+      <Character identifier="soldierseparatists" from="de_separatistscombat" teamid="Team2" requirekill="true" color="155,140,60" asfaraspossible="true" />
+      <Character identifier="soldierseparatists" from="de_separatistscombat" teamid="Team2" requirekill="true" color="155,140,60" asfaraspossible="true" />
+      <Character identifier="soldierseparatists" from="de_separatistscombat" teamid="Team2" requirekill="true" color="155,140,60" asfaraspossible="true" />
+      <Character identifier="soldierseparatists" from="de_separatistscombat" teamid="Team2" requirekill="true" color="155,140,60" asfaraspossible="true" />
+      <Character identifier="soldierseparatists" from="de_separatistscombat" teamid="Team2" requirekill="true" color="155,140,60" asfaraspossible="false" />
+      <Character identifier="soldierseparatists" from="de_separatistscombat" teamid="Team2" requirekill="true" color="155,140,60" asfaraspossible="false" />
+      <Character identifier="soldierseparatists" from="de_separatistscombat" teamid="Team2" requirekill="true" color="155,140,60" asfaraspossible="false" />
+      <Character identifier="Defensebot_outpost" teamid="Team2" />
+      <Character identifier="Defensebot_outpost" teamid="Team2" />
+      <Character identifier="soldierseparatists" from="de_separatistscombat" teamid="Team2" requirekill="true" color="155,140,60" asfaraspossible="false" multiplayeronly="true" />
+      <Character identifier="soldierseparatists" from="de_separatistscombat" teamid="Team2" requirekill="true" color="155,140,60" asfaraspossible="false" multiplayeronly="true" />
+    </Characters>
+    <TriggerEvent state="0" delay="1" eventidentifier="cooutposttakeoverevent" campaignonly="true" />
+    <TriggerEvent state="0" delay="1" eventidentifier="opendoortoblockade" campaignonly="true" />
+    <LocationType identifier="colony" />
+    <LocationType identifier="city" />
+    <LocationType identifier="research" />
+    <LocationType identifier="blockade" />
+    <LocationType identifier="base" />
+    <LocationType identifier="military" />
+    <LocationType identifier="hospital" />
+    <LocationType identifier="factory" />
+    <LocationType identifier="shipyard" />
+    <message header="missionheader0.coalitiontakeover" text="missionmessage0.coalitiontakeover" />
+    <!-- <Metadata identifier="completedcoalitiontakeover" operation="Add" value="1"/> -->
+  </OutpostDestroyMission>
+  <OutpostDestroyMission name="Separatist Station-Takeover" identifier="septakeover_coalitionoutpost" tags="outposttakeovermission" type="OutpostDestroy" requireCorrectLocationType="true" locations="city,research,military,colony,base,blockade,hospital,factory,shipyard" reward="3500" difficulty="4" commonness="0" allowretry="true" BlockLocationTypeChanges="true">
+    <Reputation identifier="coalition" amount="-200" />
+    <Reputation identifier="separatists" amount="10" />
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="0,512,256,256" color="42,146,141" />
+    <Characters>
+      <Character identifier="soldiercoalition" from="de_coalitioncombat" teamid="Team2" requirekill="true" color="50,180,130" asfaraspossible="true" />
+      <Character identifier="soldiercoalition" from="de_coalitioncombat" teamid="Team2" requirekill="true" color="50,180,130" asfaraspossible="true" />
+      <Character identifier="soldiercoalition" from="de_coalitioncombat" teamid="Team2" requirekill="true" color="50,180,130" asfaraspossible="true" />
+      <Character identifier="soldiercoalition" from="de_coalitioncombat" teamid="Team2" requirekill="true" color="50,180,130" asfaraspossible="true" />
+      <Character identifier="soldiercoalition" from="de_coalitioncombat" teamid="Team2" requirekill="true" color="50,180,130" asfaraspossible="true" />
+      <Character identifier="soldiercoalition" from="de_coalitioncombat" teamid="Team2" requirekill="true" color="50,180,130" asfaraspossible="false" />
+      <Character identifier="soldiercoalition" from="de_coalitioncombat" teamid="Team2" requirekill="true" color="50,180,130" asfaraspossible="false" />
+      <Character identifier="soldiercoalition" from="de_coalitioncombat" teamid="Team2" requirekill="true" color="50,180,130" asfaraspossible="false" />
+      <Character identifier="Defensebot_outpost" teamid="Team2" />
+      <Character identifier="Defensebot_outpost" teamid="Team2" />
+      <Character identifier="soldiercoalition" from="de_coalitioncombat" teamid="Team2" requirekill="true" color="50,180,130" asfaraspossible="false" multiplayeronly="true" />
+      <Character identifier="soldiercoalition" from="de_coalitioncombat" teamid="Team2" requirekill="true" color="50,180,130" asfaraspossible="false" multiplayeronly="true" />
+    </Characters>
+    <TriggerEvent state="0" delay="1" eventidentifier="sepoutposttakeoverevent" campaignonly="true" />
+    <TriggerEvent state="0" delay="1" eventidentifier="opendoortoblockade" campaignonly="true" />
+    <LocationType identifier="colony" />
+    <LocationType identifier="city" />
+    <LocationType identifier="research" />
+    <LocationType identifier="blockade" />
+    <LocationType identifier="base" />
+    <LocationType identifier="military" />
+    <LocationType identifier="hospital" />
+    <LocationType identifier="factory" />
+    <LocationType identifier="shipyard" />
+    <message header="missionheader0.separatisttakeover" text="missionmessage0.separatisttakeover" />
+    <!-- <Metadata identifier="completedseparatiststakeover" operation="Add" value="1"/> -->
+  </OutpostDestroyMission>
+  <!-- SURVEY MISSIONS -->
+  <!-- SURVEY MISSIONS -->
+  <!-- SURVEY MISSIONS -->
+  <MineralMission identifier="surveymission1" textIdentifier="surveyedminerals" tags="surveycollectminerals" achievementidentifier="miningmission" type="Mineral" difficulty="1" commonness="100" resourceHandoverAmount="0" reward="0" sideobjective="true" allowretry="true">
+    <Items>
+      <Item identifier="Amblygonite" />
+      <Item identifier="Amblygonite" />
+      <Item identifier="Langbeinite" />
+      <Item identifier="Langbeinite" />
+      <Item identifier="Langbeinite" />
+      <Item identifier="Langbeinite" />
+    </Items>
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,0,256,256" color="160,150,130" />
+    <LocationType from="Survey" to="Any" />
+    <message header="missionheader0.surveyedminerals" text="missionmessage0.surveyedminerals" />
+  </MineralMission>
+  <MineralMission identifier="surveymission2" textIdentifier="surveyedminerals" tags="surveycollectminerals" achievementidentifier="miningmission" type="Mineral" difficulty="1" commonness="100" resourceHandoverAmount="0" reward="0" sideobjective="true" allowretry="true">
+    <Items>
+      <Item identifier="Stannite" />
+      <Item identifier="Stannite" />
+      <Item identifier="Stannite" />
+      <Item identifier="Esperite" />
+      <Item identifier="Esperite" />
+      <Item identifier="Esperite" />
+      <Item identifier="Esperite" />
+    </Items>
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,0,256,256" color="90,190,130" />
+    <LocationType from="Survey" to="Any" />
+    <message header="missionheader0.surveyedminerals" text="missionmessage0.surveyedminerals" />
+  </MineralMission>
+  <MineralMission identifier="surveymission3" textIdentifier="surveyedminerals" tags="surveycollectminerals" achievementidentifier="miningmission" type="Mineral" difficulty="1" commonness="100" resourceHandoverAmount="0" reward="0" sideobjective="true" allowretry="true">
+    <Items>
+      <Item identifier="Cryolite" />
+      <Item identifier="Cryolite" />
+      <Item identifier="Cryolite" />
+      <Item identifier="Brockite" />
+      <Item identifier="Brockite" />
+      <Item identifier="Brockite" />
+      <Item identifier="Brockite" />
+    </Items>
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,0,256,256" color="90,90,130" />
+    <LocationType from="Survey" to="Any" />
+    <message header="missionheader0.surveyedminerals" text="missionmessage0.surveyedminerals" />
+  </MineralMission>
+  <MineralMission identifier="surveymission4" textIdentifier="surveyedminerals" tags="surveycollectminerals" achievementidentifier="miningmission" type="Mineral" difficulty="1" commonness="100" resourceHandoverAmount="0" reward="0" sideobjective="true" allowretry="true">
+    <Items>
+      <Item identifier="Pyromorphite" />
+      <Item identifier="Pyromorphite" />
+      <Item identifier="Pyromorphite" />
+      <Item identifier="Polyhalite" />
+      <Item identifier="Polyhalite" />
+      <Item identifier="Polyhalite" />
+      <Item identifier="Polyhalite" />
+    </Items>
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,0,256,256" color="230,100,100" />
+    <LocationType from="Survey" to="Any" />
+    <message header="missionheader0.surveyedminerals" text="missionmessage0.surveyedminerals" />
+  </MineralMission>
+  <MineralMission identifier="surveymission5" textIdentifier="surveyedminerals" tags="surveycollectminerals" achievementidentifier="miningmission" type="Mineral" difficulty="1" commonness="100" resourceHandoverAmount="0" reward="0" sideobjective="true" allowretry="true">
+    <Items>
+      <Item identifier="Graphite" />
+      <Item identifier="Graphite" />
+      <Item identifier="Graphite" />
+      <Item identifier="Lazulite" />
+      <Item identifier="Lazulite" />
+      <Item identifier="Lazulite" />
+      <Item identifier="Lazulite" />
+    </Items>
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,0,256,256" color="165,165,75" />
+    <LocationType from="Survey" to="Any" />
+    <message header="missionheader0.surveyedminerals" text="missionmessage0.surveyedminerals" />
+  </MineralMission>
+  <MineralMission identifier="surveymission6" textIdentifier="surveyedminerals" tags="surveycollectminerals" achievementidentifier="miningmission" type="Mineral" difficulty="1" commonness="100" resourceHandoverAmount="0" reward="0" sideobjective="true" allowretry="true">
+    <Items>
+      <Item identifier="Sphalerite" />
+      <Item identifier="Sphalerite" />
+      <Item identifier="Sphalerite" />
+      <Item identifier="Ilmenite" />
+      <Item identifier="Ilmenite" />
+      <Item identifier="Ilmenite" />
+      <Item identifier="Ilmenite" />
+    </Items>
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,0,256,256" color="135,125,165" />
+    <LocationType from="Survey" to="Any" />
+    <message header="missionheader0.surveyedminerals" text="missionmessage0.surveyedminerals" />
+  </MineralMission>
+  <MineralMission identifier="surveymission7" textIdentifier="surveyedminerals" tags="surveycollectminerals" achievementidentifier="miningmission" type="Mineral" difficulty="1" commonness="100" resourceHandoverAmount="0" reward="0" sideobjective="true" allowretry="true">
+    <Items>
+      <Item identifier="Chrysoprase" />
+      <Item identifier="Chrysoprase" />
+      <Item identifier="Chrysoprase" />
+      <Item identifier="Titanite" />
+      <Item identifier="Titanite" />
+    </Items>
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,0,256,256" color="135,190,70" />
+    <LocationType from="Survey" to="Any" />
+    <message header="missionheader0.surveyedminerals" text="missionmessage0.surveyedminerals" />
+  </MineralMission>
+  <!-- survey mission with large mineral deposit, made for drilling pod -->
+  <SalvageMission identifier="mineraldrillsurvey" tags="drillmission,surveydrillmission" type="SalvageWreck" difficulty="1" commonness="100" reward="0" requireddeliveryamount="0" requirewreck="false" sideobjective="true" allowretry="true">
+    <Portrait texture="Content/Map/LocationPortraits/Wreck1.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+    <Portrait texture="Content/Map/LocationPortraits/Wreck2.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+    <!-- one big drill target -->
+    <target spawntype="mainpath" itemidentifier="mineraldrilltarget2" sonarlabel="missionsonarlabel.drilltarget" requireretrieval="Interact" minamount="1" maxamount="1" hidelabelafterretrieved="false"></target>
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,0,256,256" color="220,200,220" />
+    <LocationType from="Survey" to="Any" />
+  </SalvageMission>
+  <!-- END OF SURVEY MISSIONS -->
+  <!-- END OF SURVEY MISSIONS -->
+  <!-- END OF SURVEY MISSIONS -->
+  <!-- kidnap a vip from an outpost, bring it to your sub by force -->
+  <OutpostMission identifier="vipnapping" name="missionname.vipnapping" successmessage="missionsuccess.vipnapping" failuremessage="missionfailure.vipnapping" tags="vipnapping" type="AbandonedOutpost" alloworderingrescuees="false" reward="3000" difficulty="3" commonness="0" allowretry="true" hostageskilledmessage="vipkilled" BlockLocationTypeChanges="true">
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="512,512,256,256" color="130,90,90" />
+    <LocationType identifier="colony" />
+    <LocationType identifier="city" />
+    <LocationType identifier="research" />
+    <LocationType identifier="hospital" />
+    <LocationType identifier="factory" />
+    <LocationType identifier="shipyard" />
+    <Characters>
+      <Character identifier="ransomtarget" from="customnpcs" spawnlocation="Outpost" requirerescue="true" escortidentifier="vip" color="238,130,238" teamid="FriendlyNpc" />
+    </Characters>
+    <TriggerEvent state="0" eventidentifier="vipnappingevent" />
+    <Reputation identifier="bandits" amount="5" />
+    <message header="missionheader0.vipnapping" text="missionmessage0.vipnapping" />
+    <Metadata identifier="vipnappingnorepeat" value="1" />
+  </OutpostMission>
+  <!-- identify a bandit turncoat in a cell and kill it -->
+  <AbandonedOutpostMission identifier="silencewitness" tags="assasination" achievementidentifier="abandonedoutpostassassinate" type="OutpostDestroy" reward="3000" difficulty="3" commonness="100" allowretry="true" description="missiondescription.silencewitness" successmessage="missionsuccess.silencewitness" failuremessage="missionfailure.silencewitness">
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="0,512,256,256" color="125,90,90,255" />
+    <LocationType identifier="Colony" />
+    <LocationType identifier="City" />
+    <LocationType identifier="Military" />
+    <LocationType identifier="Base" />
+    <Characters>
+      <Character identifier="prisonerbanditsnitch" from="customnpcs" spawnpointtags="jail" spawnpointtype="corpse" teamid="FriendlyNpc" requirekill="true" />
+      <Character identifier="prisonerbanditfake" from="customnpcs" spawnpointtags="jail" spawnpointtype="corpse" teamid="FriendlyNpc" requirekill="false" />
+      <Character identifier="prisonerbanditfake" from="customnpcs" spawnpointtags="jail" spawnpointtype="corpse" teamid="FriendlyNpc" requirekill="false" />
+    </Characters>
+    <TriggerEvent state="0" delay="5" eventidentifier="silencewitnessevent" campaignonly="true" />
+    <Reputation identifier="bandits" amount="3" />
+    <Metadata identifier="silencewitnessnorepeat" value="1" />
+  </AbandonedOutpostMission>
+  <!-- outpost is taken hostage by bandits, you can either kill the bandits, pay a ransom or intimidate them. Fighting bandits will ma-->
+  <OutpostDestroyMission name="Hostage Situation" identifier="hostagesituation" tags="outposttakeovermission" type="OutpostDestroy" requireCorrectLocationType="true" reward="3500" difficulty="3" commonness="0" allowretry="true" BlockLocationTypeChanges="true" hostageskilledmessage="hostagesexecuted">
+    <Reputation identifier="location" amount="5" />
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="512,512,256,256" color="60,125,125" />
+    <Characters>
+      <Character identifier="banditleader" from="abandonedoutpostnpcs" teamid="Team2" spawnpointtags="admin" moduleflags="adminmodule" requirekill="true" />
+      <Character identifier="bandit" from="abandonedoutpostnpcs" teamid="Team2" moduleflags="crewmodule" requirekill="true" />
+      <Character identifier="bandit" from="abandonedoutpostnpcs" teamid="Team2" moduleflags="engineeringmodule" requirekill="true" />
+      <Character identifier="bandit" from="abandonedoutpostnpcs" teamid="Team2" moduleflags="securitymodule" requirekill="true" />
+      <Character identifier="bandit" from="abandonedoutpostnpcs" teamid="Team2" moduleflags="dockingmodule" requirekill="true" />
+      <Character identifier="bandit_heavy" from="abandonedoutpostnpcs" teamid="Team2" requirekill="true" />
+      <Character identifier="bandit_heavy" from="abandonedoutpostnpcs" teamid="Team2" requirekill="true" />
+      <Character identifier="bandit_elite" from="abandonedoutpostnpcs" teamid="Team2" requirekill="true" />
+      <Character identifier="bandit" from="abandonedoutpostnpcs" teamid="Team2" multiplayeronly="true" requirekill="true" />
+      <Character identifier="bandit" from="abandonedoutpostnpcs" teamid="Team2" multiplayeronly="true" requirekill="true" />
+    </Characters>
+    <TriggerEvent state="0" delay="1" eventidentifier="hostagesituationevent" campaignonly="true" />
+    <TriggerEvent state="0" delay="1" eventidentifier="hostagesituationalarm" campaignonly="true" />
+    <LocationType identifier="settlement" />
+    <LocationType identifier="colony" />
+    <LocationType identifier="research" />
+    <LocationType identifier="hospital" />
+    <LocationType identifier="hydroponics" />
+    <LocationType identifier="factory" />
+    <LocationType identifier="shipyard" />
+    <message header="missionheader0.hostagesituation" text="missionmessage0.hostagesituation" />
+    <!-- <Metadata identifier="completedhostagesituation" operation="Add" value="1"/> -->
+    <CompleteCheckDataAction identifier="hostagesituationresolved" condition="eq 1" />
+    <CompleteCheckDataAction identifier="hostagesalive" condition="eq 1" />
+  </OutpostDestroyMission>
+  <!-- escort one sick patient, spreads disease to nearby crew -->
+  <EscortMission identifier="escortmedivac" tags="escortmedivac,escort" type="Escort" difficulty="2" commonness="100" reward="2000" achievementidentifier="escortmission" baseescortedcharacters="1">
+    <Characters>
+      <Character from="customnpcs" identifier="sickpatient">
+        <StatusEffect target="Character" delay="1" disabledeltatime="true">
+          <Affliction identifier="mysteriousdisease" strength="70" />
+        </StatusEffect>
+      </Character>
+    </Characters>
+    <Reputation identifier="location" amount="3" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="0,0,256,256" color="180,100,120" />
+    <LocationType from="AnyOutpost" to="Clinic" />
+    <LocationType from="AnyOutpost" to="Hospital" />
+    <LocationType from="AnyOutpost" to="City" />
+    <LocationType from="AnyOutpost" to="HuskChurch" />
+    <message header="missionheader0.escortmedivac" text="missionmessage0.escortmedivac" />
+  </EscortMission>
+  <!-- retrieve radioactive barrels -->
+  <SalvageMission identifier="retrieveindustrialwaste" name="missionname.retrieveindustrialwaste" description="missiondescription.retrieveindustrialwaste" successmessage="missionsuccess.retrieveindustrialwaste" failuremessage="missionfailure.retrieveindustrialwaste" tags="salvageindustrial" type="Salvage" difficulty="3" commonness="100" reward="2000" requireddeliveryamount="0.80" PartiallyRetrievedMessage="missionmessage.retrieveindustrialwaste.partiallyretrieved" AllRetrievedMessage="missionmessage.retrieveindustrialwaste.allretrieved">
+    <Reputation identifier="location" amount="3" />
+    <Portrait texture="Content/Map/LocationPortraits/Wreck1.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+    <target spawntype="mainpath" itemidentifier="radioactivewaste" sonarlabel="missionsonarlabel.retrieveindustrialwaste" allowcontinuebeforeretrieved="true" requireretrieval="RetrievedToSub" hidelabelafterretrieved="false" minamount="5" maxamount="7"></target>
+    <LocationType from="AnyOutpost" to="AnyOutpost" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="512,256,256,256" color="120,214,48" />
+  </SalvageMission>
+  <!-- retrieve one hammerhead mucus, hammerhead spawns swim around it -->
+  <SalvageMission identifier="retrievehammerheadmucus" name="missionname.retrievehammerheadmucus" description="missiondescription.retrievehammerheadmucus" successmessage="missionsuccess.retrievehammerheadmucus" failuremessage="missionfailure.retrievehammerheadmucus" tags="salvagemedical" type="Salvage" difficulty="2" commonness="80" reward="2000" requireddeliveryamount="0.01" PartiallyRetrievedMessage="missionmessage.retrievehammerheadmucus.partiallyretrieved" AllRetrievedMessage="missionmessage.retrievehammerheadmucus.allretrieved">
+    <Reputation identifier="location" amount="3" />
+    <Portrait texture="Content/Map/LocationPortraits/Wreck1.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+    <target spawntype="mainpath" itemidentifier="hammerheadmucus" sonarlabel="missionsonarlabel.retrievehammerheadmucus" allowcontinuebeforeretrieved="true" requireretrieval="RetrievedToSub" hidelabelafterretrieved="false" minamount="4" maxamount="5"></target>
+    <LocationType from="AnyOutpost" to="AnyOutpost" />
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="256,256,256,256" color="140,160,90" />
+  </SalvageMission>
+  <!-- kill black moloch mission disguised as artifact retrieval -->
+  <MonsterMission identifier="salvagekillmoloch" textidentifier="salvagekillmoloch" tags="salvageartifact" type="Monster" difficulty="3" commonness="20" reward="3500" sonarlabel="missionsonarlabel.salvagekillmoloch" maxsonarmarkerdistance="10000" monsterfile="Molochblack">
+    <Reputation identifier="location" amount="2" amountforopposingfaction="-2" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="768,0,256,256" color="49,93,233" />
+    <message header="missionheader0.salvagekillmoloch" text="missionmessage0.salvagekillmoloch" />
+  </MonsterMission>
+  <!-- for GoTo missions in outposts, you need to use a maxprogressstate that is >1, otherwise it will show up as completed in the menu! -->
+  <GotoMission name="" identifier="industrialincident" type="GoTo" difficulty="2" commonness="0" maxprogressstate="2" reward="3000" BlockLocationTypeChanges="true">
+    <TriggerEvent state="1" delay="5" eventidentifier="industrialincidentevent" campaignonly="true" />
+    <LocationType identifier="Factory" />
+    <LocationType identifier="Shipyard" />
+    <CompleteCheckDataAction identifier="outpostfixed" condition="eq 1" />
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="512,256,256,256" color="230,230,50" />
+  </GotoMission>
+  <!-- escort orange boys, keep them fed -->
+  <GotoMission identifier="escortorangeboys" name="missionname.escortorangeboys" description="missiondescription.escortorangeboys" tags="escortfood" type="GoTo" difficulty="2" commonness="0" maxprogressstate="2" reward="2500" successmessage="missionsuccess.escortorangeboys" failuremessage="missionfailure.escortorangeboys">
+    <Reputation identifier="location" amount="3" />
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="768,512,256,256" color="240,180,70" />
+    <LocationType from="Hydroponics" to="Outpost" />
+    <LocationType from="Hydroponics" to="Settlement" />
+    <LocationType from="Hydroponics" to="Colony" />
+    <LocationType from="Hydroponics" to="City" />
+    <message header="missionheader0.escortorangeboys" text="missionmessage0.escortorangeboys" />
+    <TriggerEvent state="0" delay="0" eventidentifier="escortorangeboysevent" />
+    <CompleteCheckDataAction identifier="escortedorangeboys" condition="eq 1" />
+  </GotoMission>
+  <!-- transport inactive defense bots, keep them repaired and away from water-->
+  <CargoMission identifier="cargodefensebots" tags="cargodefensebots" type="Cargo" name="missionname.cargodefensebots" description="missiondescription.cargodefensebots" difficulty="2" commonness="100" reward="500" achievementidentifier="cargomission" requireddeliveryamount="0.95">
+    <Items>
+      <Item identifier="cargodefensebot" reward="400" maxcount="5" />
+    </Items>
+    <Reputation identifier="location" amount="3" amountforopposingfaction="-3" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="0,256,256,256" color="80,110,90" />
+    <LocationType from="AnyOutpost" to="Outpost" />
+    <LocationType from="AnyOutpost" to="Settlement" />
+    <LocationType from="AnyOutpost" to="Colony" />
+    <LocationType from="AnyOutpost" to="Clinic" />
+    <LocationType from="AnyOutpost" to="Hospital" />
+    <LocationType from="AnyOutpost" to="Study" />
+    <LocationType from="AnyOutpost" to="Research" />
+    <LocationType from="AnyOutpost" to="Hydroponics" />
+    <LocationType from="AnyOutpost" to="Factory" />
+    <LocationType from="AnyOutpost" to="Shipyard" />
+  </CargoMission>
+  <!-- transport defense bots but some turn hostile when they break -->
+  <CargoMission identifier="cargodefensebots_defective" tags="cargodefensebots" type="Cargo" name="missionname.cargodefensebots" description="missiondescription.cargodefensebots" difficulty="2" commonness="20" reward="500" achievementidentifier="cargomission" requireddeliveryamount="0.75">
+    <Items>
+      <Item identifier="cargodefensebot" reward="400" maxcount="4" />
+      <Item identifier="cargodefensebot_defective" reward="400" maxcount="1" />
+    </Items>
+    <Reputation identifier="location" amount="3" amountforopposingfaction="-3" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="0,256,256,256" color="80,110,90" />
+    <LocationType from="AnyOutpost" to="Outpost" />
+    <LocationType from="AnyOutpost" to="Settlement" />
+    <LocationType from="AnyOutpost" to="Colony" />
+    <LocationType from="AnyOutpost" to="Clinic" />
+    <LocationType from="AnyOutpost" to="Hospital" />
+    <LocationType from="AnyOutpost" to="Study" />
+    <LocationType from="AnyOutpost" to="Research" />
+    <LocationType from="AnyOutpost" to="Hydroponics" />
+    <LocationType from="AnyOutpost" to="Factory" />
+    <LocationType from="AnyOutpost" to="Shipyard" />
+  </CargoMission>
+  <!-- for GoTo missions in outposts, you need to use a maxprogressstate that is >1, otherwise it will show up as completed in the menu! -->
+  <GotoMission name="" identifier="alcoholcontraband" type="GoTo" difficulty="1" commonness="0" maxprogressstate="2" reward="1500" BlockLocationTypeChanges="true">
+    <Reputation identifier="bandits" amount="3" />
+    <TriggerEvent state="1" delay="5" eventidentifier="alcoholcontrabandevent" campaignonly="true" />
+    <LocationType identifier="Settlement" />
+    <LocationType identifier="Colony" />
+    <LocationType identifier="Hospital" />
+    <LocationType identifier="factory" />
+    <LocationType identifier="shipyard" />
+    <LocationType identifier="hydroponics" />
+    <CompleteCheckDataAction identifier="alcoholdelivered" condition="eq 1" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="0,512,256,256" color="150,80,50" />
+  </GotoMission>
+  <!-- destroy a large alien turret -->
+  <NestMission identifier="destroybigalienturret" tags="killalienthing" name="missionname.bigalienturret" description="missiondescription.bigalienturret" successmessage="missionsuccess.bigalienturret" failuremessage="missionfailure.bigalienturret" type="Nest" difficulty="3" commonness="50" reward="2000" spawntype="mainpath" itemspawnradius="10" nestobjectamount="1" allowretry="true">
+    <Reputation identifier="location" amount="3" />
+    <Portrait texture="Content/Map/LocationPortraits/EndPortrait4.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+    <LocationType from="Any" to="Any" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,512,256,256" color="120,20,130" />
+    <Items>
+      <Item identifier="bigalienturret" />
+    </Items>
+  </NestMission>
+  <!-- Recover cargo pod
+  It's super jank: spawns a wreck with a pod attached to it, the pod is pre-tagged and uses a conditional check to verify if the pod is within 5000 units of the "submarine switching terminal" which should be present in every docking module. The mission itself requires the event to work -->
+  <SalvageMission identifier="Cargopodsalvage" tags="salvagepod" type="SalvageWreck" difficulty="2" commonness="100" reward="2500" achievementidentifier="salvagewreckmission" spawntype="wreck" requirewreck="true" minleveldifficulty="35" PickedUpMessage="missionmessage.wrecksalvage.pickedup" wrecktags="CargopodsalvageWreck" sideobjective="true" allowretry="false">
+    <Reputation identifier="location" amount="3" />
+    <target spawntype="None" existingitemtag="salvageobjective" sonarlabel="missionsonarlabel.lostcargo" allowcontinuebeforeretrieved="false" requireretrieval="None" hidelabelafterretrieved="false"></target>
+    <Portrait texture="Content/Map/LocationPortraits/Wreck1.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+    <Portrait texture="Content/Map/LocationPortraits/Wreck2.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="0,512,256,256" color="120,200,90" />
+    <message header="missionheader0.salvagewreck1" text="missionmessage0.salvagewreck1" />
+    <TriggerEvent state="0" delay="5" eventidentifier="Cargopodsalvageevent" campaignonly="true" />
+    <CompleteCheckDataAction identifier="Cargopodsalvaged" condition="eq 1" />
+  </SalvageMission>
+  <!-- Drill an alien structure to recover an item, using brute force or a special drill pod. The structure reacts to taking damage - drillable-->
+  <SalvageMission identifier="aliendrillsalvage" tags="drillmission" type="SalvageWreck" difficulty="3" commonness="100" reward="2500" requireddeliveryamount="1" requirewreck="false" PartiallyRetrievedMessage="missionmessage.aliendrillsalvage.partiallyretrieved" AllRetrievedMessage="missionmessage.aliendrillsalvage.allretrieved">
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,512,256,256" color="80,65,100" />
+    <Portrait texture="Content/Map/LocationPortraits/Wreck1.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+    <Portrait texture="Content/Map/LocationPortraits/Wreck2.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+    <Reputation identifier="location" amount="2" amountforopposingfaction="-2" />
+    <LocationType from="AnyOutpost" to="Outpost" />
+    <chooserandom>
+      <target spawntype="mainpath" itemidentifier="aliendrilltarget" sonarlabel="missionsonarlabel.drilltarget" allowcontinuebeforeretrieved="true" requireretrieval="None" minamount="1" maxamount="1" hidelabelafterretrieved="false">
+        <target itemidentifier="aliencore" requireretrieval="RetrievedToSub" minamount="1" maxamount="1" RequireInsideOriginalContainer="false" sonarlabel="missionsonarlabel.aliencore" removeitem="true" />
+      </target>
+    </chooserandom>
+  </SalvageMission>
+  <!-- Break rocks to find a Geode. There are multiple rocks in the level, only one containing a geode -->
+  <SalvageMission identifier="mineraldrillsalvage" tags="drillmission" type="SalvageWreck" difficulty="1" commonness="100" reward="2100" requireddeliveryamount="1" requirewreck="false" PartiallyRetrievedMessage="missionmessage.mineraldrillsalvage.partiallyretrieved" AllRetrievedMessage="missionmessage.mineraldrillsalvage.allretrieved">
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,0,256,256" color="110,90,200" />
+    <Portrait texture="Content/Map/LocationPortraits/Wreck1.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+    <Portrait texture="Content/Map/LocationPortraits/Wreck2.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+    <Reputation identifier="location" amount="2" amountforopposingfaction="-2" />
+    <LocationType from="AnyOutpost" to="Outpost" />
+    <!-- multiple targets, only 1 has the geode -->
+    <target spawntype="mainpath" itemidentifier="mineraldrilltarget" sonarlabel="missionsonarlabel.drilltarget" allowcontinuebeforeretrieved="true" requireretrieval="None" minamount="1" maxamount="1" hidelabelafterretrieved="false">
+      <target itemidentifier="mineralcore" requireretrieval="RetrievedToSub" minamount="1" maxamount="1" RequireInsideOriginalContainer="false" sonarlabel="missionsonarlabel.mineralcore" removeitem="true" />
+    </target>
+    <target spawntype="mainpath" itemidentifier="mineraldrilltarget" sonarlabel="missionsonarlabel.drilltarget" allowcontinuebeforeretrieved="true" requireretrieval="None" minamount="1" maxamount="1" hidelabelafterretrieved="false">
+      <!-- <target itemidentifier="mineralcore" requireretrieval="RetrievedToSub" minamount="1" maxamount="1" RequireInsideOriginalContainer="false" sonarlabel="missionsonarlabel.mineralcore" removeitem="true" /> -->
+    </target>
+    <target spawntype="mainpath" itemidentifier="mineraldrilltarget" sonarlabel="missionsonarlabel.drilltarget" allowcontinuebeforeretrieved="true" requireretrieval="None" minamount="1" maxamount="1" hidelabelafterretrieved="false">
+      <!-- <target itemidentifier="mineralcore" requireretrieval="RetrievedToSub" minamount="1" maxamount="1" RequireInsideOriginalContainer="false" sonarlabel="missionsonarlabel.mineralcore" removeitem="true" /> -->
+    </target>
+    <target spawntype="mainpath" itemidentifier="mineraldrilltarget" sonarlabel="missionsonarlabel.drilltarget" allowcontinuebeforeretrieved="true" requireretrieval="None" minamount="1" maxamount="1" hidelabelafterretrieved="false">
+      <!-- <target itemidentifier="mineralcore" requireretrieval="RetrievedToSub" minamount="1" maxamount="1" RequireInsideOriginalContainer="false" sonarlabel="missionsonarlabel.mineralcore" removeitem="true" /> -->
+    </target>
+    <target spawntype="mainpath" itemidentifier="mineraldrilltarget" sonarlabel="missionsonarlabel.drilltarget" allowcontinuebeforeretrieved="true" requireretrieval="None" minamount="1" maxamount="1" hidelabelafterretrieved="false">
+      <!-- <target itemidentifier="mineralcore" requireretrieval="RetrievedToSub" minamount="1" maxamount="1" RequireInsideOriginalContainer="false" sonarlabel="missionsonarlabel.mineralcore" removeitem="true" /> -->
+    </target>
+    <target spawntype="mainpath" itemidentifier="mineraldrilltarget" sonarlabel="missionsonarlabel.drilltarget" allowcontinuebeforeretrieved="true" requireretrieval="None" minamount="1" maxamount="1" hidelabelafterretrieved="false">
+      <!-- <target itemidentifier="mineralcore" requireretrieval="RetrievedToSub" minamount="1" maxamount="1" RequireInsideOriginalContainer="false" sonarlabel="missionsonarlabel.mineralcore" removeitem="true" /> -->
+    </target>
+    <target spawntype="mainpath" itemidentifier="mineraldrilltarget" sonarlabel="missionsonarlabel.drilltarget" allowcontinuebeforeretrieved="true" requireretrieval="None" minamount="1" maxamount="1" hidelabelafterretrieved="false">
+      <!-- <target itemidentifier="mineralcore" requireretrieval="RetrievedToSub" minamount="1" maxamount="1" RequireInsideOriginalContainer="false" sonarlabel="missionsonarlabel.mineralcore" removeitem="true" /> -->
+    </target>
+  </SalvageMission>
+  <!-- destroy a vulcanomorph burrow, then a big lithomorph emerges - drillable -->
+  <NestMission identifier="killvolcaniclithomorph" tags="killalienthing" type="Nest" difficulty="3" commonness="100" spawntype="mainpath" itemspawnradius="10" nestobjectamount="2" reward="2500" allowretry="true">
+    <Reputation identifier="location" amount="3" />
+    <Portrait texture="Content/Map/LocationPortraits/EndPortrait4.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+    <LocationType from="Any" to="Any" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,0,256,256" color="230,60,30" />
+    <Items>
+      <!-- spawn this super jank invisible item to not make the mission succeed if you only blow up the volcano, an event checks if lithomorph dies and removes the invisible item, thus succeeding the mission-->
+      <Item identifier="vulcanomorphdrilltarget" />
+      <Item identifier="invisibleitemformissionchecks" />
+    </Items>
+    <TriggerEvent state="0" delay="5" eventidentifier="killvolcaniclithomorphevent" campaignonly="true" />
+    <CompleteCheckDataAction identifier="killedvolcaniclithomorph" condition="eq 1" />
+  </NestMission>
+  <!-- destroy an endworm egg - drillable -->
+  <NestMission identifier="destroyendwormegg" tags="killalienthing" name="missionname.bigalienturret" description="missiondescription.bigalienturret" successmessage="missionsuccess.bigalienturret" failuremessage="missionfailure.bigalienturret" type="Nest" difficulty="3" commonness="50" reward="2000" spawntype="MainPath" itemspawnradius="10" nestobjectamount="1" sonarlabel="missionsonarlabel.destroyendwormegg" allowretry="true">
+    <Reputation identifier="location" amount="3" />
+    <Portrait texture="Content/Map/LocationPortraits/EndPortrait4.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+    <LocationType from="Any" to="Any" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="512,0,256,256" color="110,150,80" />
+    <Items>
+      <Item identifier="endwormeggdrilltarget" />
+    </Items>
+  </NestMission>
+  <!-- leaving this for testing purposes, spawntype="Abyss" seems to be mostly broken -->
+  <!--   <SalvageMission
+    identifier="destroyendwormegg2"
+    tags="killalienthing"
+    name="missionname.bigalienturret"
+    description="missiondescription.bigalienturret"
+    successmessage="missionsuccess.bigalienturret"
+    failuremessage="missionfailure.bigalienturret"
+    type="Nest"
+    difficulty="3"
+    commonness="50"
+    reward="2000"
+    allowretry="true">
+    <Reputation identifier="location" amount="3" />
+    <Portrait texture="Content/Map/LocationPortraits/EndPortrait4.png" sourcerect="0,0,2160,1080" premultiplyalpha="false"/>
+    <LocationType from="Any" to="Any" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,512,256,256" color="120,20,130"/>
+    <target
+      spawntype="Abyss"
+      itemidentifier="endwormeggdrilltarget"
+      sonarlabel="missionsonarlabel.retrieveindustrialwaste"
+      allowcontinuebeforeretrieved="true"
+      requireretrieval="RetrievedToSub"
+      hidelabelafterretrieved="false"
+      minamount="1" maxamount="1">
+    </target>
+    <target
+      spawntype="Abyss"
+      itemidentifier="endwormeggdrilltarget"
+      sonarlabel="missionsonarlabel.retrieveindustrialwaste"
+      allowcontinuebeforeretrieved="true"
+      requireretrieval="RetrievedToSub"
+      hidelabelafterretrieved="false"
+      minamount="1" maxamount="1">
+    </target>
+    <target
+      spawntype="Abyss"
+      itemidentifier="endwormeggdrilltarget"
+      sonarlabel="missionsonarlabel.retrieveindustrialwaste"
+      allowcontinuebeforeretrieved="true"
+      requireretrieval="RetrievedToSub"
+      hidelabelafterretrieved="false"
+      minamount="1" maxamount="1">
+    </target>
+    <target
+      spawntype="Abyss"
+      itemidentifier="endwormeggdrilltarget"
+      sonarlabel="missionsonarlabel.retrieveindustrialwaste"
+      allowcontinuebeforeretrieved="true"
+      requireretrieval="RetrievedToSub"
+      hidelabelafterretrieved="false"
+      minamount="1" maxamount="1">
+    </target>
+    <target
+      spawntype="Abyss"
+      itemidentifier="endwormeggdrilltarget"
+      sonarlabel="missionsonarlabel.retrieveindustrialwaste"
+      allowcontinuebeforeretrieved="true"
+      requireretrieval="RetrievedToSub"
+      hidelabelafterretrieved="false"
+      minamount="1" maxamount="1">
+    </target>
+    <target
+      spawntype="Abyss"
+      itemidentifier="endwormeggdrilltarget"
+      sonarlabel="missionsonarlabel.retrieveindustrialwaste"
+      allowcontinuebeforeretrieved="true"
+      requireretrieval="RetrievedToSub"
+      hidelabelafterretrieved="false"
+      minamount="1" maxamount="1">
+    </target>
+  </SalvageMission>
+ -->
+  <!-- scan a thing -->
+  <!-- <NestMission
+    identifier="scanningsidemissionmainpath"
+    tags="scanningsidemission"
+    type="Nest"
+    name="missionname.scanningsidemission"
+    description="missiondescription.scanningsidemission"
+    successmessage="missionsuccess.scanningsidemission"
+    failuremessage="missionfailure.scanningsidemission"
+    sonarlabel="missionsonarlabel.scanningsidemission"
+    difficulty="1"
+    commonness="50"
+    reward="500"
+    sideobjective="true"
+    spawntype="mainpath"
+    itemspawnradius="10"
+    nestobjectamount="1"
+    allowretry="false">
+    <Reputation identifier="location" amount="1" />
+    <Portrait texture="Content/Map/LocationPortraits/EndPortrait4.png" sourcerect="0,0,2160,1080" premultiplyalpha="false"/>
+    <LocationType from="Any" to="Any" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,256,256,256" color="140,180,200"/>
+    <Items>
+      <Item identifier="de-scanningtarget" />
+    </Items>
+    <message header="missionheader0.scanningsidemission" text="missionmessage0.scanningsidemission"/>
+    <Metadata identifier="completedscanningmission" operation="Add" value="1"/>
+  </NestMission> -->
+  <!-- unused, the scanner sucks -->
+  <CustomMission identifier="scanrandomfishmission" textIdentifier="scanningsidemission" tags="scanningcreaturemission" type="Scanning" difficulty="1" commonness="100" reward="500" sideobjective="true" successstate="1" failurestate="2">
+    <Reputation identifier="location" amount="3" name="missionname.scanningsidemission" description="missiondescription.scanningsidemission" successmessage="missionsuccess.scanningsidemission" failuremessage="missionfailure.scanningsidemission" sonarlabel="missionsonarlabel.scanningsidemission" />
+    <message header="missionheader0.scanningsidemission" text="missionmessage0.scanningsidemission" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,256,256,256" color="140,180,200" />
+    <LocationType from="Anyoutpost" to="Anyoutpost" />
+    <TriggerEvent state="0" delay="0" eventidentifier="scanrandomfishevent" />
+    <Metadata identifier="completedscanningmission" operation="Add" value="1" />
+  </CustomMission>
+  <!-- unused, the scanner sucks -->
+  <SalvageMission identifier="scanthalamusbrain" tags="scanthalamusmission" type="SalvageWreck" difficulty="3" commonness="100" reward="2800" spawntype="wreck" requirewreck="true" requirethalamuswreck="true" minleveldifficulty="30" allowretry="false">
+    <Reputation identifier="location" amount="3" />
+    <target spawntype="None" existingitemtag="thalamusbrain" sonarlabel="missionsonarlabel.clearthalamus1" allowcontinuebeforeretrieved="false" requireretrieval="RetrievedToSub" hidelabelafterretrieved="false"></target>
+    <Portrait texture="Content/Map/LocationPortraits/Wreck1.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+    <Portrait texture="Content/Map/LocationPortraits/Wreck2.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="0,512,256,256" color="120,200,90" />
+    <TriggerEvent state="0" delay="5" eventidentifier="scanthalamusbrainevent" campaignonly="true" />
+    <!-- <CompleteCheckDataAction identifier="thalamusbrainscanned" condition="eq 1"/> -->
+    <Metadata identifier="completedscanningmission" operation="Add" value="1" />
+  </SalvageMission>
+  <SalvageMission identifier="synchronizeemitters" tags="synchronizeemitters" type="SalvageWreck" difficulty="2" commonness="100" reward="2800" requireddeliveryamount="1">
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="0,256,256,256" color="220,220,50" />
+    <Portrait texture="Content/Map/LocationPortraits/Wreck1.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+    <Portrait texture="Content/Map/LocationPortraits/Wreck2.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+    <Reputation identifier="location" amount="2" />
+    <LocationType from="AnyOutpost" to="Outpost" />
+    <!-- multiple targets, only 1 has the geode -->
+    <target spawntype="mainpath" itemidentifier="triangulathing" sonarlabel="missionsonarlabel.synchronizeemitters" allowcontinuebeforeretrieved="true" requireretrieval="None" minamount="1" maxamount="1" hidelabelafterretrieved="false"></target>
+    <target spawntype="mainpath" itemidentifier="triangulathing" sonarlabel="missionsonarlabel.synchronizeemitters" allowcontinuebeforeretrieved="true" requireretrieval="None" minamount="1" maxamount="1" hidelabelafterretrieved="false"></target>
+    <TriggerEvent state="0" delay="5" eventidentifier="synchronizeemittersevent" campaignonly="true" />
+    <CompleteCheckDataAction identifier="transmittersactivated" condition="eq 1" />
+  </SalvageMission>
+  <!-- CULT OF HUSK RELATED missions -->
+  <!-- CULT OF HUSK RELATED missions -->
+  <!-- CULT OF HUSK RELATED missions -->
+  <!-- CULT OF HUSK RELATED missions -->
+  <!-- CULT OF HUSK RELATED missions -->
+  <!-- CULT OF HUSK RELATED missions -->
+  <!-- Simple cargo mission -->
+  <CargoMission identifier="huskmedicalcargo" tags="cargohusk" type="Cargo" difficulty="1" commonness="100" achievementidentifier="cargomission">
+    <Items>
+      <Item identifier="mediccrate" reward="250" maxcount="10">
+        <Item identifier="antibiotics" amount="5" />
+        <Item identifier="stabilozine" amount="3" />
+      </Item>
+    </Items>
+    <Reputation identifier="huskcult" amount="3" />
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="768,512,256,256" color="40,140,80" />
+    <LocationType from="huskchurch" to="Anyoutpost" />
+  </CargoMission>
+  <!-- Simple cargo mission but with husk eggs inside, there is no twist... -->
+  <CargoMission identifier="huskeggsmuggling" tags="cargohusk,cargosmugglinghusk" type="Cargo" difficulty="1" commonness="100" achievementidentifier="cargomission">
+    <Items>
+      <Item identifier="mediccrate" reward="500" maxcount="5">
+        <Item identifier="antidama1" amount="2" />
+        <Item identifier="antidama2" amount="2" />
+        <Item identifier="antibloodloss1" amount="1" />
+        <Item identifier="antibleeding1" amount="2" />
+        <Item identifier="antibleeding3" amount="2" />
+        <Item identifier="syringegun" amount="2">
+          <Item identifier="huskeggs" amount="4" />
+        </Item>
+      </Item>
+    </Items>
+    <Reputation identifier="huskcult" amount="5" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="512,256,256,256" color="40,140,80" />
+    <LocationType from="huskchurch" to="AnyOutpost" />
+  </CargoMission>
+  <!-- the crate needs to be kept powered and wet -->
+  <CargoMission identifier="keepwetcargo" tags="cargohusk" type="Cargo" textidentifier="keepwetcargo" description="missiondescription.keepwetcargo" difficulty="1" commonness="100" achievementidentifier="cargomission">
+    <Items>
+      <Item identifier="biocrate" reward="2000" maxcount="1" />
+    </Items>
+    <Reputation identifier="location" amount="3" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="512,256,256,256" color="50,70,150" />
+    <LocationType from="AnyOutpost" to="huskchurch" />
+    <LocationType from="AnyOutpost" to="Study" />
+    <LocationType from="AnyOutpost" to="Research" />
+    <LocationType from="AnyOutpost" to="Clinic" />
+    <LocationType from="AnyOutpost" to="Hospital" />
+    <LocationType from="AnyOutpost" to="City" />
+    <message header="missionheader0.keepwetcargo" text="missionmessage0.keepwetcargo" />
+  </CargoMission>
+  <!-- simple VIP escort -->
+  <EscortMission identifier="escorthuskvip" tags="escortVIP,escort" type="Escort" difficulty="2" commonness="100" reward="3000" achievementidentifier="escortmission">
+    <Characters>
+      <Character from="husknpcsmission" identifier="huskvip" escortidentifier="vip" color="40,140,80">
+        <StatusEffect target="Character" delay="1" disabledeltatime="true">
+          <Affliction identifier="husksymbiosis" probability="1" strength="100" />
+        </StatusEffect>
+      </Character>
+      <Character from="husknpcsmission" identifier="huskbodyguard" />
+      <Character from="husknpcsmission" identifier="huskbodyguard" />
+    </Characters>
+    <Reputation identifier="huskcult" amount="5" amountforopposingfaction="-5" />
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="256,512,256,256" color="40,140,80" />
+    <LocationType from="AnyOutpost" to="huskchurch" />
+    <LocationType from="AnyOutpost" to="Research" />
+    <LocationType from="AnyOutpost" to="Study" />
+    <LocationType from="AnyOutpost" to="City" />
+    <message header="missionheader0.escort2" text="missionmessage0.escort2" />
+  </EscortMission>
+  <!-- Gather slime samples -->
+  <MineralMission identifier="slimecollection" textIdentifier="slimecollection" tags="collectplants,collectplants_set1,collectplants_cave" type="Mineral" difficulty="1" commonness="100" resourceHandoverAmount="0.4" positionType="cave" reward="2000">
+    <Items>
+      <Item identifier="slimebacteria" />
+      <Item identifier="slimebacteria" />
+      <Item identifier="slimebacteria" />
+      <Item identifier="slimebacteria" />
+      <Item identifier="slimebacteria" />
+    </Items>
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,0,256,256" color="40,140,80" />
+    <LocationType from="AnyOutpost" to="huskchurch" />
+    <Reputation identifier="huskcult" amount="3" />
+    <message header="missionheader0.slimecollection" text="missionmessage0.slimecollection" />
+  </MineralMission>
+  <!-- TODO: create a random mission event with low husk rep instead trigger instead -->
+  <!-- escort mission but with a husk fanatic armed with unique knife, can only be obtained if you have low husk reputation -->
+  <!-- <EscortMission
+      identifier="escorthuskterrorist"
+      tags="escortterrorists,escortterroristshusk,escortcommonerscoalition,escortcommonersseparatists,escort"
+      type="Escort"
+      difficulty="2"
+      commonness="5"
+      reward="2000"
+      achievementidentifier="escortmission"
+      baseescortedcharacters="3"
+      scalingescortedcharacters="0.25"
+      terroristchance="0.25"
+      terroristannouncedialogtag="huskterroristannounce"
+      minleveldifficulty="20">
+      <Characters>
+        <Character from="escortnpcs1" identifier="commoner" >
+          <StatusEffect target="Character" delay="240" disabledeltatime="true">
+            <Affliction identifier="huskinfection" probability="0.25" strength="20" />
+          </StatusEffect>
+        </Character>
+      </Characters>
+      <TerroristItems>
+        <Item identifier="cultistrobes" equip="true" />
+        <Item identifier="huskeggsterrorist" equip="true" />
+        <Item identifier="huskfigurine" />
+        <Item identifier="syringegun" mindifficulty="20">
+          <Item identifier="sulphuricacidsyringe" amount="4" />
+        </Item>
+        <Item identifier="divingknifeunique" equip="true" mindifficulty="30"/>
+      </TerroristItems>
+      <Reputation identifier="location" amount="3" />
+      <Icon texture="Content/UI/MissionIcons.png" sourcerect="768,512,256,256" color="243,146,55" />
+      <LocationType from="AnyOutpost" to="AnyOutpost" />
+      <message header="missionheader0.escorthuskterrorist" text="missionmessage0.escorthuskterrorist"/>
+      <message header="missionheader1.escorthuskterrorist" text="missionmessage1.escorthuskterrorist"/>
+    </EscortMission>   -->
+  <OutpostMission identifier="jailbreak_husk" name="missionname.jailbreak_husk" successmessage="missionsuccess.jailbreak" failuremessage="missionfailure.jailbreak" tags="jailbreak_husk" type="AbandonedOutpost" reward="3000" difficulty="3" commonness="100" allowretry="true" hostageskilledmessage="prisonerkilled">
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="512,256,256,256" color="40,140,80" />
+    <LocationType identifier="Colony" />
+    <LocationType identifier="City" />
+    <LocationType identifier="Military" />
+    <LocationType identifier="Base" />
+    <Characters>
+      <Character identifier="prisonerhusk" from="husknpcsmission" spawnpointtags="jail" spawnpointtype="corpse" requirerescue="true" />
+    </Characters>
+    <TriggerEvent state="0" eventidentifier="jailbreak" />
+    <Reputation identifier="huskcult" amount="5" />
+    <message header="missionheader0.prisonerrescue" text="missionmessage0.prisonerrescue" />
+  </OutpostMission>
+  <!-- add event? -->
+  <AbandonedOutpostMission identifier="assassinatehuskresearcher" tags="assasination" achievementidentifier="abandonedoutpostassassinate" type="OutpostDestroy" reward="3000" difficulty="3" commonness="100" allowretry="true" sonarlabel="target">
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="0,512,256,256" color="214,50,48" />
+    <LocationType identifier="huskchurch" />
+    <Characters>
+      <Character identifier="huskassassinationtarget" from="husknpcsmission" moduleflags="researchchurch" teamid="FriendlyNpc" requirekill="true" color="180,50,120" />
+    </Characters>
+    <!-- <TriggerEvent state="0" delay="5" eventidentifier="" campaignonly="true"/> -->
+    <message header="missionheader0.assassinatehuskresearcher" text="missionmessage0.assassinatehuskresearcher" />
+    <Reputation identifier="coalition" amount="15" />
+    <Reputation identifier="huskcult" amount="-25" amountforopposingfaction="10" />
+    <Metadata identifier="assassinatehuskresearchernorepeat" value="1" />
+  </AbandonedOutpostMission>
+  <!-- husk cult ambush -->
+  <SubmarineEncounterMission type="Pirate" identifier="huskcultattack1" tags="huskcultattack" showinmenus="false" showstartmessage="false" sideobjective="true" achievementidentifier="combatmissionseparatistsvscoalition" difficulty="4" commonness="0" reward="0" addedmissiondifficultyperplayer="3">
+    <Reputation identifier="huskcult" amount="-5" />
+    <SubmarineWallModifier HealthMultiplier="1.0">
+      <Override MaxDifficulty="15" HealthMultiplier="1.0" />
+      <Override MinDifficulty="15" MaxDifficulty="30" HealthMultiplier="1.2" />
+      <Override MinDifficulty="30" MaxDifficulty="45" HealthMultiplier="1.4" />
+      <Override MinDifficulty="45" MaxDifficulty="60" HealthMultiplier="1.6" />
+      <Override MinDifficulty="60" MaxDifficulty="75" HealthMultiplier="1.8" />
+      <Override MinDifficulty="75" HealthMultiplier="2.0" />
+    </SubmarineWallModifier>
+    <SubmarineTypes>
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Husk/Huskedsub.sub" faction="huskcult" preferreddifficulty="40" alternatereward="3200" />
+    </SubmarineTypes>
+    <Characters>
+      <Character typeidentifier="huskcultcaptain" minamount="1" maxamount="1">
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Affliction identifier="husksymbiosis" probability="1" strength="100" />
+          <Affliction identifier="concussion" probability="1" strength="100" />
+        </StatusEffect>
+      </Character>
+      <Character typeidentifier="huskcultsecurity" minamount="1" maxamount="3">
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Affliction identifier="husksymbiosis" probability="1" strength="100" />
+        </StatusEffect>
+      </Character>
+      <Character typeidentifier="huskcultmechanic" minamount="1" maxamount="1">
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Affliction identifier="husksymbiosis" probability="1" strength="100" />
+        </StatusEffect>
+      </Character>
+      <Character typeidentifier="huskcultengineer" minamount="1" maxamount="1">
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Affliction identifier="husksymbiosis" probability="1" strength="100" />
+        </StatusEffect>
+      </Character>
+      <Character typeidentifier="huskcultvip" minamount="1" maxamount="1">
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Affliction identifier="husksymbiosis" probability="1" strength="100" />
+        </StatusEffect>
+      </Character>
+    </Characters>
+    <CharacterTypes>
+      <CharacterType typeidentifier="huskcultcaptain">
+        <Character identifier="huskcultcaptain" from="combatmissionhuskcultnpcs" preferreddifficulty="50" iscommander="true" />
+        <Character identifier="huskcultcaptainlord" from="combatmissionhuskcultnpcs" preferreddifficulty="90" iscommander="true" />
+      </CharacterType>
+      <CharacterType typeidentifier="huskcultsecurity">
+        <Character identifier="huskcultsecurityrecruit" from="combatmissionhuskcultnpcs" preferreddifficulty="40" />
+        <Character identifier="huskcultsecurityelite" from="combatmissionhuskcultnpcs" preferreddifficulty="70" />
+      </CharacterType>
+      <CharacterType typeidentifier="huskcultmechanic">
+        <Character identifier="huskcultmechanicrecruit" from="combatmissionhuskcultnpcs" preferreddifficulty="40" />
+        <Character identifier="huskcultmechanicveteran" from="combatmissionhuskcultnpcs" preferreddifficulty="70" />
+      </CharacterType>
+      <CharacterType typeidentifier="huskcultengineer">
+        <Character identifier="huskcultengineerrecruit" from="combatmissionhuskcultnpcs" preferreddifficulty="40" />
+        <Character identifier="huskcultengineerveteran" from="combatmissionhuskcultnpcs" preferreddifficulty="70" />
+      </CharacterType>
+      <CharacterType typeidentifier="huskcultvip">
+        <Character identifier="huskvip" from="husknpcsmission" color="40,140,80" />
+      </CharacterType>
+    </CharacterTypes>
+    <!-- <TriggerEvent eventidentifier="huskcrewsymbiosis" state="0" delay="5" campaignonly="true"/> -->
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="0,768,256,256" color="243,146,55" />
+    <message header="missionheader0.huskcultattack1" text="missionmessage0.huskcultattack1" />
+    <LocationType from="AnyOutpost" to="AnyOutpost" />
+  </SubmarineEncounterMission>
+  <!-- husk cult interception (mission) -->
+  <SubmarineEncounterMission type="Pirate" identifier="huskcultinterception" achievementidentifier="combatmissionseparatistsvscoalition" difficulty="4" commonness="0" reward="0" addedmissiondifficultyperplayer="3">
+    <Reputation identifier="separatists" amount="10" />
+    <Reputation identifier="coalition" amount="-5" />
+    <Reputation identifier="huskcult" amount="-15" />
+    <SubmarineWallModifier HealthMultiplier="1.0">
+      <Override MaxDifficulty="15" HealthMultiplier="1.0" />
+      <Override MinDifficulty="15" MaxDifficulty="30" HealthMultiplier="1.2" />
+      <Override MinDifficulty="30" MaxDifficulty="45" HealthMultiplier="1.4" />
+      <Override MinDifficulty="45" MaxDifficulty="60" HealthMultiplier="1.6" />
+      <Override MinDifficulty="60" MaxDifficulty="75" HealthMultiplier="1.8" />
+      <Override MinDifficulty="75" HealthMultiplier="2.0" />
+    </SubmarineWallModifier>
+    <SubmarineTypes>
+      <Submarine path="%ModDir:2532991202%/EnemySubmarines/Husk/Huskedsub.sub" faction="huskcult" preferreddifficulty="10" alternatereward="3200" />
+    </SubmarineTypes>
+    <Characters>
+      <Character typeidentifier="huskcultcaptain" minamount="1" maxamount="1">
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Affliction identifier="husksymbiosis" probability="1" strength="100" />
+        </StatusEffect>
+      </Character>
+      <Character typeidentifier="huskcultsecurity" minamount="1" maxamount="3">
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Affliction identifier="husksymbiosis" probability="1" strength="100" />
+        </StatusEffect>
+      </Character>
+      <Character typeidentifier="huskcultmechanic" minamount="1" maxamount="1">
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Affliction identifier="husksymbiosis" probability="1" strength="100" />
+        </StatusEffect>
+      </Character>
+      <Character typeidentifier="huskcultengineer" minamount="1" maxamount="1">
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Affliction identifier="husksymbiosis" probability="1" strength="100" />
+        </StatusEffect>
+      </Character>
+      <Character typeidentifier="huskcultvip" minamount="1" maxamount="1">
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Affliction identifier="husksymbiosis" probability="1" strength="100" />
+        </StatusEffect>
+      </Character>
+    </Characters>
+    <CharacterTypes>
+      <CharacterType typeidentifier="huskcultcaptain">
+        <Character identifier="huskcultcaptain" from="combatmissionhuskcultnpcs" preferreddifficulty="50" iscommander="true" />
+        <Character identifier="huskcultcaptainlord" from="combatmissionhuskcultnpcs" preferreddifficulty="90" iscommander="true" />
+      </CharacterType>
+      <CharacterType typeidentifier="huskcultsecurity">
+        <Character identifier="huskcultsecurityrecruit" from="combatmissionhuskcultnpcs" preferreddifficulty="40" />
+        <Character identifier="huskcultsecurityelite" from="combatmissionhuskcultnpcs" preferreddifficulty="70" />
+      </CharacterType>
+      <CharacterType typeidentifier="huskcultmechanic">
+        <Character identifier="huskcultmechanicrecruit" from="combatmissionhuskcultnpcs" preferreddifficulty="40" />
+        <Character identifier="huskcultmechanicveteran" from="combatmissionhuskcultnpcs" preferreddifficulty="70" />
+      </CharacterType>
+      <CharacterType typeidentifier="huskcultengineer">
+        <Character identifier="huskcultengineerrecruit" from="combatmissionhuskcultnpcs" preferreddifficulty="40" />
+        <Character identifier="huskcultengineerveteran" from="combatmissionhuskcultnpcs" preferreddifficulty="70" />
+      </CharacterType>
+      <CharacterType typeidentifier="huskcultvip">
+        <Character identifier="huskvip" from="husknpcsmission" color="40,140,80" />
+      </CharacterType>
+    </CharacterTypes>
+    <!-- <TriggerEvent eventidentifier="huskcrewsymbiosis" state="0" delay="5" campaignonly="true"/> -->
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="0,768,256,256" color="243,146,55" />
+    <message header="missionheader0.huskcultinterception" text="missionmessage0.huskcultinterception" />
+    <LocationType from="AnyOutpost" to="AnyOutpost" />
+    <Metadata identifier="huskinterceptionmissionnorepeat" value="1" />
+  </SubmarineEncounterMission>
+  <!-- capture a mutated crawler -->
+  <GotoMission identifier="capturelivecrawler" name="missionname.livecapture" description="missiondescription.livecapture" tags="capturemission" type="GoTo" difficulty="3" commonness="0" reward="3500" successmessage="missionsuccess.livecapture" failuremessage="missionfailure.livecapture">
+    <Reputation identifier="huskcult" amount="5" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="768,768,256,256" color="60,120,90" />
+    <LocationType from="Anyoutpost" to="Huskchurch" />
+    <message header="missionheader0.livecapture" text="missionmessage0.livecapture" />
+    <TriggerEvent state="0" delay="0" eventidentifier="capturelivecrawlerevent" />
+    <CompleteCheckDataAction identifier="capturedlivetarget" condition="eq 1" />
+    <Metadata identifier="capturelivecrawlernorepeat" value="1" />
+  </GotoMission>
+  <!-- gather a chimera blood sample -->
+  <GotoMission identifier="chimerasamples" name="missionname.chimerasamples" description="missiondescription.chimerasamples" tags="capturemission" type="GoTo" difficulty="3" commonness="0" reward="3500" successmessage="missionsuccess.chimerasamples" failuremessage="missionfailure.chimerasamples">
+    <Reputation identifier="huskcult" amount="5" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,256,256,256" color="60,120,90" />
+    <LocationType from="Anyoutpost" to="Anyoutpost" />
+    <message header="missionheader0.chimerasamples" text="missionmessage0.chimerasamples" />
+    <TriggerEvent state="0" delay="0" eventidentifier="chimerasamplesmissionevent" />
+    <CompleteCheckDataAction identifier="chimerasamplesretrieved" condition="eq 1" />
+    <Metadata identifier="chimerasamplesnorepeat" value="1" />
+  </GotoMission>
+  <!-- CLOWNS -->
+  <!-- CLOWNS -->
+  <!-- CLOWNS -->
+  <!-- CLOWNS -->
+  <GotoMission name="" identifier="gotohiddenandclowngerous" type="GoTo" difficulty="1" commonness="0" reward="0" BlockLocationTypeChanges="true">
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="768,256,256,256" color="80,225,55" />
+    <TriggerEvent state="1" delay="5" eventidentifier="hiddenandclowngerous" campaignonly="true" />
+    <LocationType identifier="huskchurch" />
+  </GotoMission>
+  <!-- CUSTOM BEACON MISSIONS -->
+  <!-- CUSTOM BEACON MISSIONS -->
+  <!-- CUSTOM BEACON MISSIONS -->
+  <!-- CUSTOM BEACON MISSIONS -->
+  <!-- VERY IMPORTANT: SET COMMONNESS TO 0 AND ADD MISSION TAGS SO THEY DON'T APPEAR IN THE POOL OF BEACON MISSIONS -->
+  <!-- Husk research beacon - NPCs turn into husk when power is on TODO: change identifier it's too vague -->
+  <BeaconMission identifier="beaconhusk" textidentifier="beaconhusk" achievementidentifier="beaconmission" tags="beaconmissioncustomhusk" type="Beacon" difficulty="1" reward="1500" beacontags="huskbeacon" sonarlabel="beaconstationsonarlabel" sideobjective="true" Commonness="0">
+    <Reputation identifier="huskcult" amount="5" />
+    <TriggerEvent state="0" delay="5" eventidentifier="beaconhuskevent" campaignonly="true" />
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="0,256,256,256" color="50,150,120" />
+    <Metadata identifier="huskbeacon_active" value="true" />
+  </BeaconMission>
+  <!-- Rescue a beacon operator from a flooded beacon. Time sensitive -->
+  <BeaconMission identifier="beaconfloodedrescue" textidentifier="beaconfloodedrescue" achievementidentifier="beaconmission" tags="beaconmissioncustomflooded" type="Beacon" difficulty="1" reward="1800" beacontags="BeaconBrokenValves" sonarlabel="beaconstationsonarlabel" sideobjective="true" Commonness="0">
+    <Reputation identifier="location" amount="3" />
+    <TriggerEvent state="0" delay="5" eventidentifier="beaconfloodedrescueevent" campaignonly="true" />
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="0,256,256,256" color="140,155,120" />
+    <Metadata identifier="beaconfloodedrescue_complete" value="true" />
+    <CompleteCheckDataAction identifier="beaconoperatorsaved" condition="eq 1" />
+  </BeaconMission>
+  <!-- Rearm a beacon weapons platform with power and ammunition -->
+  <BeaconMission identifier="beaconrearmLASER" description="missiondescription.beaconrearmmissionLASER" textidentifier="beaconrearmmission" achievementidentifier="beaconmission" tags="beaconrearmmissiontag" type="Beacon" difficulty="1" reward="1500" beacontags="BeaconRearmLASER" sonarlabel="beaconstationsonarlabel" allowretry="true" sideobjective="true" Commonness="0">
+    <Reputation identifier="location" amount="3" />
+    <LocationType from="Any" to="Any" />
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="0,256,256,256" color="220,155,120" />
+    <TriggerEvent state="0" delay="5" eventidentifier="beaconrearmevent" campaignonly="true" />
+    <Metadata identifier="beaconrearm_complete" value="true" />
+    <CompleteCheckDataAction identifier="beaconrearmstate" condition="eq 4" />
+  </BeaconMission>
+  <BeaconMission identifier="beaconrearmFLAK" description="missiondescription.beaconrearmmissionFLAK" textidentifier="beaconrearmmission" achievementidentifier="beaconmission" tags="beaconrearmmissiontag" type="Beacon" difficulty="1" reward="1500" beacontags="BeaconRearmFLAK" sonarlabel="beaconstationsonarlabel" allowretry="true" sideobjective="true" Commonness="0">
+    <Reputation identifier="location" amount="3" />
+    <LocationType from="Any" to="Any" />
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="0,256,256,256" color="220,155,120" />
+    <TriggerEvent state="0" delay="5" eventidentifier="beaconrearmevent" campaignonly="true" />
+    <Metadata identifier="beaconrearm_complete" value="true" />
+    <CompleteCheckDataAction identifier="beaconrearmstate" condition="eq 4" />
+  </BeaconMission>
+  <!-- scan a radioactive moloch -->
+  <CustomMission identifier="scanradioactivemoloch" tags="scanningcreaturemission" type="Scanning" difficulty="3" commonness="100" reward="3000" successmessage="missionsuccess.scanradioactivemoloch" failuremessage="missionfailure.scanradioactivemoloch" successstate="2" failurestate="3">
+    <Reputation identifier="location" amount="3" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="768,512,256,256" color="100,60,150" />
+    <LocationType from="Anyoutpost" to="Anyoutpost" />
+    <message header="missionheader0.scanradioactivemoloch" text="missionmessage0.scanradioactivemoloch" />
+    <TriggerEvent state="0" delay="0" eventidentifier="scanradioactivemolochmissionevent" />
+    <!-- <CompleteCheckDataAction identifier="radioactivemolochscanned" condition="eq 1"/> -->
+    <Metadata identifier="completedscanningmission" operation="Add" value="1" />
+  </CustomMission>
+  <!-- escort one sick patient, spreads disease to nearby crew -->
+  <EscortMission identifier="escortrowdy" tags="escortrowdy,escort" type="Escort" difficulty="2" commonness="100" reward="2000" achievementidentifier="escortmission" baseescortedcharacters="5" scalingescortedcharacters="0.25">
+    <Characters>
+      <Character from="customnpcs" identifier="rowdyescort" color="240,160,70" />
+    </Characters>
+    <Reputation identifier="location" amount="3" />
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="768,512,256,256" color="220,100,60" />
+    <LocationType from="AnyOutpost" to="Anyoutpost" />
+    <message header="missionheader0.escortrowdy" text="missionmessage0.escortrowdy" />
+    <TriggerEvent state="0" delay="0" eventidentifier="escortrowdymissionevent" />
+  </EscortMission>
+  <!-- ///////////////////  UNUSED, BROKEN, OR WIP /////////////////// -->
+  <!-- ///////////////////  UNUSED, BROKEN, OR WIP /////////////////// -->
+  <!-- ///////////////////  UNUSED, BROKEN, OR WIP /////////////////// -->
+  <!-- ///////////////////  UNUSED, BROKEN, OR WIP /////////////////// -->
+  <!-- ///////////////////  UNUSED, BROKEN, OR WIP /////////////////// -->
+  <!-- ///////////////////  UNUSED, BROKEN, OR WIP /////////////////// -->
+  <!-- ///////////////////  UNUSED, BROKEN, OR WIP /////////////////// -->
+  <!-- ///////////////////  UNUSED, BROKEN, OR WIP /////////////////// -->
+  <!-- ///////////////////  UNUSED, BROKEN, OR WIP /////////////////// -->
+  <!-- ///////////////////  UNUSED, BROKEN, OR WIP /////////////////// -->
+  <!-- ///////////////////  UNUSED, BROKEN, OR WIP /////////////////// -->
+  <!-- ///////////////////  UNUSED, BROKEN, OR WIP /////////////////// -->
+  <!-- ///////////////////  UNUSED, BROKEN, OR WIP /////////////////// -->
+  <!-- ///////////////////  UNUSED, BROKEN, OR WIP /////////////////// -->
+  <!-- ///////////////////  UNUSED, BROKEN, OR WIP /////////////////// -->
+  <!-- ///////////////////  UNUSED, BROKEN, OR WIP /////////////////// -->
+  <!-- ///////////////////  UNUSED, BROKEN, OR WIP /////////////////// -->
+  <!-- test to spawn custom wreck in mission, make sure to not have vanilla spawnpoints or thalamus if you don't want to deal with random events -->
+  <!-- <SalvageMission
+      identifier="MISSIONWRECKTEST"
+      tags="salvagemissioncustom"
+      type="SalvageWreck"
+      difficulty="2"
+      commonness="0"
+      reward="2000"
+      achievementidentifier="salvagewreckmission"
+      spawntype="wreck"
+      itemidentifier="handheldterminal"
+      containertag="locker"
+      requirewreck="true"
+      maxleveldifficulty="35"
+      PickedUpMessage="missionmessage.wrecksalvage.pickedup"
+      wrecktags="WreckMissionTest">
+      <Portrait texture="Content/Map/LocationPortraits/Wreck1.png" sourcerect="0,0,2160,1080" premultiplyalpha="false"/>
+      <Portrait texture="Content/Map/LocationPortraits/Wreck2.png" sourcerect="0,0,2160,1080" premultiplyalpha="false"/>
+      <Reputation identifier="location" amount="2" amountforopposingfaction="-2" />
+      <chooserandom>
+        <StatusEffect target="This" showmessage="Receiving encrypted transmission: cbspusbvnbhbnf.dpn/efsfmjdu/[ERR:_INSERT_PASS].htm"/>
+      </chooserandom>
+      <Icon texture="Content/UI/MissionIcons2.png" sourcerect="0,512,256,256" color="255,0,255"/>
+      <message header="missionheader0.salvagewreck1" text="missionmessage0.salvagewreck1"/>
+    </SalvageMission> -->
+  <!-- UNUSED, take documents from briefcase, idk how to do this one -->
+  <!-- <SalvageMission
+    identifier="retrievesecretdocuments"
+    tags="UNUSED"
+    type="Salvage"
+    difficulty="3"
+    commonness="100"
+    reward="5000"
+    allowretry="true"
+    BlockLocationTypeChanges="true">
+    <Reputation identifier="separatists" amount="10" />
+    <Reputation identifier="coalition" amount="-10" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="0,512,256,256" color="49,93,233"/>
+    <Characters>
+      <Character from="customnpcs" identifier="briefcaseNPC" spawnlocation="Outpost" teamid="FriendlyNpc"/>
+    </Characters>
+    <TriggerEvent state="0" delay="0" eventidentifier="retrievesecretdocumentsevent" />
+    <target
+      spawntype="Outpost"
+      existingitemtag="administratorclothes"  
+      requireretrieval="Interact"
+      hidelabelwhennotfound="true"
+      hidelabelafterretrieved="true">
+    </target>
+    <LocationType identifier="AnyOutpost" />
+    <Metadata identifier="retrievesecretdocuments_norepeat" value="1" operation="Add" />
+  </SalvageMission> -->
+  <!-- UNUSED. TODO: rework, find a way to make sabotaging interesting somehow, put an item in deconstructor and it starts a fire or something -->
+  <!-- <AbandonedOutpostMission
+    identifier="industrialsabotage"
+    tags="industrialsabotage"
+    type="OutpostDestroy"
+    reward="1000"
+    difficulty="2"
+    commonness="100"
+    allowretry="true"
+    targetitem="fabricator"
+    maxleveldifficulty="65">
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="512,256,256,256" color="214,50,48"/>
+    <LocationType identifier="Factory" />
+    <TriggerEvent state="0" delay="5" eventidentifier="industrialsabotageevent" campaignonly="true"/>
+    <message header="missionheader0.sabotage" text="missionmessage0.sabotage"/>
+  </AbandonedOutpostMission> -->
+  <!-- Lithomorph retrieve minerals | BROKEN
+  <MineralMission
+    identifier="pyromorphitecollectionlithomorph"
+    textIdentifier="miningmission1"
+    tags="collectminerals,collectminerals_set1,collectminerals_mainpath"
+    achievementidentifier="miningmission"
+    type="Mineral"
+    difficulty="1"
+    commonness="50"
+    resourceHandoverAmount="0.25"
+    positionType="mainpath"
+    reward="1200">
+    <Items>
+      <Item identifier="lithomorphspawnerpyromorphite" />
+      <Item identifier="pyromorphite" />
+      <Item identifier="pyromorphite" />
+      <Item identifier="pyromorphite" />
+      <Item identifier="pyromorphite" />
+      <Item identifier="pyromorphite" />
+      <Item identifier="pyromorphite" />
+      <Item identifier="pyromorphite" />
+    </Items>
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,0,256,256" color="243,146,55"/>
+    <LocationType from="Outpost" to="City"/>
+    <LocationType from="Outpost" to="Outpost"/>
+    <LocationType from="Outpost" to="Military"/>
+    <LocationType from="Outpost" to="Research"/>
+    <LocationType from="Outpost" to="Mine"/>
+    <LocationType from="City" to="Mine"/>
+    <LocationType from="Military" to="Mine"/>
+    <LocationType from="Research" to="Mine"/>
+    <LocationType from="Mine" to="AnyOutpost"/>
+    <Reputation identifier="location" amount="1" />
+    <message header="missionheader0.pyromorphitecollection" text="missionmessage0.pyromorphitecollection"/>
+  </MineralMission>
+
+  <MineralMission
+    identifier="galenacollectionlithomorph"
+    textIdentifier="miningmission1"
+    tags="collectminerals,collectminerals_set1"
+    achievementidentifier="miningmission"
+    type="Mineral"
+    difficulty="2"
+    commonness="30"
+    resourceHandoverAmount="0.25"
+    reward="1600">
+    <Items>
+      <Item identifier="lithomorphspawnergalena" />
+      <Item identifier="galena" />
+      <Item identifier="galena" />
+      <Item identifier="galena" />
+      <Item identifier="galena" />
+      <Item identifier="galena" />
+      <Item identifier="galena" />
+      <Item identifier="galena" />
+    </Items>
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,0,256,256" color="243,146,55"/>
+    <LocationType from="Outpost" to="City"/>
+    <LocationType from="Outpost" to="Outpost"/>
+    <LocationType from="Outpost" to="Military"/>
+    <LocationType from="Outpost" to="Research"/>
+    <LocationType from="Outpost" to="Mine"/>
+    <LocationType from="City" to="Mine"/>
+    <LocationType from="Military" to="Mine"/>
+    <LocationType from="Research" to="Mine"/>
+    <LocationType from="Mine" to="AnyOutpost"/>
+    <Reputation identifier="location" amount="2" />
+    <message header="missionheader0.miningmission1" text="missionmessage0.miningmission1"/>
+  </MineralMission>
+
+  <MineralMission
+    identifier="triphylitecollectionlithomorph"
+    textIdentifier="miningmission1"
+    tags="collectminerals,collectminerals_set2"
+    achievementidentifier="miningmission"
+    type="Mineral"
+    difficulty="2"
+    commonness="75"
+    resourceHandoverAmount="0.33"
+    reward="2100">
+    <Items>
+      <Item identifier="lithomorphspawnertriphylite" />
+      <Item identifier="triphylite" />
+      <Item identifier="triphylite" />
+      <Item identifier="triphylite" />
+      <Item identifier="triphylite" />
+      <Item identifier="triphylite" />
+    </Items>
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,0,256,256" color="243,146,55"/>
+    <LocationType from="Outpost" to="City"/>
+    <LocationType from="Outpost" to="Outpost"/>
+    <LocationType from="Outpost" to="Military"/>
+    <LocationType from="Outpost" to="Research"/>
+    <LocationType from="Outpost" to="Mine"/>
+    <LocationType from="City" to="Mine"/>
+    <LocationType from="Military" to="Mine"/>
+    <LocationType from="Research" to="Mine"/>
+    <LocationType from="Mine" to="AnyOutpost"/>
+    <Reputation identifier="location" amount="1" />
+    <message header="missionheader0.miningmission1" text="missionmessage0.miningmission1"/>
+  </MineralMission>
+
+  <MineralMission
+    identifier="ilmenitechamositecollectionlithomorph"
+    textIdentifier="miningmission2"
+    tags="collectminerals,collectminerals_set2"
+    achievementidentifier="miningmission"
+    type="Mineral"
+    difficulty="2"
+    commonness="30"
+    resourceHandoverAmount="0.25"
+    reward="2400">
+    <Items>
+      <Item identifier="ilmenite" />
+      <Item identifier="ilmenite" />
+      <Item identifier="ilmenite" />
+      <Item identifier="ilmenite" />
+      <Item identifier="lithomorphspawnerchamosite" />
+      <Item identifier="chamosite" />
+      <Item identifier="chamosite" />
+      <Item identifier="chamosite" />
+    </Items>
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,0,256,256" color="243,146,55"/>
+    <LocationType from="Outpost" to="City"/>
+    <LocationType from="Outpost" to="Outpost"/>
+    <LocationType from="Outpost" to="Military"/>
+    <LocationType from="Outpost" to="Research"/>
+    <LocationType from="Outpost" to="Mine"/>
+    <LocationType from="City" to="Mine"/>
+    <LocationType from="Military" to="Mine"/>
+    <LocationType from="Research" to="Mine"/>
+    <LocationType from="Mine" to="AnyOutpost"/>
+    <Reputation identifier="location" amount="1" />
+    <message header="missionheader0.miningmission2" text="missionmessage0.miningmission2"/>
+  </MineralMission>
+
+  <MineralMission
+    identifier="titanitecollectionlithomorph"
+    textIdentifier="miningmission1"
+    tags="collectminerals,collectminerals_set3"
+    achievementidentifier="miningmission"
+    type="Mineral"
+    difficulty="2"
+    commonness="50"
+    resourceHandoverAmount="0.33"
+    reward="2700">
+    <Items>
+      <Item identifier="lithomorphspawnertitanite" />
+      <Item identifier="titanite" />
+      <Item identifier="titanite" />
+      <Item identifier="titanite" />
+      <Item identifier="titanite" />
+      <Item identifier="titanite" />
+    </Items>
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="256,0,256,256" color="243,146,55"/>
+    <LocationType from="Outpost" to="City"/>
+    <LocationType from="Outpost" to="Outpost"/>
+    <LocationType from="Outpost" to="Military"/>
+    <LocationType from="Outpost" to="Research"/>
+    <LocationType from="Outpost" to="Mine"/>
+    <LocationType from="City" to="Mine"/>
+    <LocationType from="Military" to="Mine"/>
+    <LocationType from="Research" to="Mine"/>
+    <LocationType from="Mine" to="AnyOutpost"/>
+    <Reputation identifier="location" amount="1" />
+    <message header="missionheader0.titanitecollection" text="missionmessage0.titanitecollection"/>
+  </MineralMission> -->
+  <!-- not possible to spawn custom beacons, maybe do custom shuttle-->
+  <!--   <BeaconMission
+      identifier="beaconspecialhusk"
+      textidentifier="beaconspecialhusk"
+      achievementidentifier="beaconmission"
+      tags="beacon"
+      type="Beacon"
+      difficulty="2"
+      commonness="100"
+      reward="1500">
+      <SubmarineTypes>
+        <Submarine path="Content/Map/BeaconStations/BeaconStation2_AlienResearch.sub" faction="huskcult" alternatereward="3200"/>
+      </SubmarineTypes>
+      <monsters commonness="100">
+        <monster character="Crawler" min="0" max="8"/>      
+      </monsters>
+      <monsters commonness="50">
+        <monster character="Mudraptor" min="0" max="1"/>
+        <monster character="Mudraptor_unarmored" min="0" max="3"/>
+      </monsters>
+      <monsters commonness="40">
+        <monster character="Husk" min="0" max="5"/>
+      </monsters>
+      <monsters commonness="20">
+        <monster character="Tigerthresher" min="0" max="2"/>
+        <monster character="Bonethresher" min="0" max="1"/>
+      </monsters>    
+      <Icon texture="Content/UI/MissionIcons.png" sourcerect="0,256,256,256" color="243,146,55"/>
+      <message text="missionmessage0.beaconspecialhusk" />
+    </BeaconMission> -->
+  <!--     <OutpostMission
+      identifier="poisonchalice"
+      name="missionname.poisonchalice"
+      successmessage="missionsuccess.poisonchalicewin"
+      failuremessage="missionfailure.poisonchalicefail"
+      tags="assasination"
+      achievementidentifier="abandonedoutpostassassinate"
+      type="OutpostDestroy"
+      reward="3000"
+      difficulty="3"
+      commonness="100"
+      allowretry="true"
+      sonarlabel="target">
+      <Icon texture="Content/UI/MissionIcons.png" sourcerect="0,512,256,256" color="214,50,48"/>
+      <LocationType identifier="huskchurch" />
+      <TriggerEvent state="0" delay="1" eventidentifier="poisonchaliceevent" campaignonly="true"/>
+      <message header="missionheader0.assassinatehuskresearcher" text="Put Calyx in the Cup"/>
+      <Reputation identifier="coalition" amount="15" />    
+      <Reputation identifier="huskcult" amount="-10" amountforopposingfaction="10" />
+      <CompleteCheckDataAction identifier="poisonedchalicecomplete" condition="eq 1"/>
+      <Metadata identifier="poisonchalicemissionnorepeat" value="1"/>
+    </OutpostMission> -->
+  <!-- Unused. BUGGED. TODO: reenable multiple documents if ever fixed -->
+  <!--   <SalvageMission identifier="stealingintel" tags="stealintel" type="Salvage" difficulty="3" commonness="0" reward="3000" sonarlabel="target" spawntype="Outpost" showmessagewhenpickedup="true" itemidentifier="documents" removeitem="true" containertag="admincabinet" requirewreck="false" BlockLocationTypeChanges="true">
+    <Reputation identifier="coalition" amount="-10" />
+    <Reputation identifier="separatists" amount="10" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="0,512,256,256" color="49,93,233" />
+    <LocationType identifier="City" />
+    <LocationType identifier="Colony" />
+    <LocationType identifier="Military" />
+    <LocationType identifier="Base" />
+    
+    <target
+      spawntype="Outpost"
+      itemidentifier="documents"  
+      containertag="locker"
+      sonarlabel="documents1"
+      requireretrieval="PickedUp"
+      allowcontinuebeforeretrieved="false"
+      hidelabelafterretrieved="true" >
+      <chooserandom>
+        <StatusEffect target="This" SpawnedInCurrentOutpost="true" AllowStealing="false"/>
+      </chooserandom>      
+    </target> 
+    <message header="" text="wrong documents"/>
+    
+    <target
+      spawntype="Outpost"
+      itemidentifier="documents"
+      containertag="locker"
+      sonarlabel="documents2"
+      requireretrieval="PickedUp"
+      allowcontinuebeforeretrieved="false"
+      hidelabelafterretrieved="true" >
+      <chooserandom>
+        <StatusEffect target="This" SpawnedInCurrentOutpost="true" AllowStealing="false"/>
+      </chooserandom>      
+    </target> 
+    <message header="" text="wrong documents"/>
+    
+    <target
+      spawntype="Outpost"
+      itemidentifier="classifieddocuments"
+      containertag="locker"
+      sonarlabel="documents3"
+      requireretrieval="RetrievedToSub"
+      allowcontinuebeforeretrieved="true">
+      <chooserandom>
+        <StatusEffect target="This" SpawnedInCurrentOutpost="true" AllowStealing="false"/>
+      </chooserandom>      
+    </target>  
+    
+    <message header="missionsuccess.stealingintel" text="missionmessage0.stealingintel" />    
+  </SalvageMission> -->
+  <!-- UNUSED, BUGGED. INTERACT DONT WORK https://github.com/FakeFishGames/Barotrauma/discussions/14489 -->
+  <!--   <SalvageMission
+    identifier="findhiddenpylons"
+    name="missionname.findhiddenpylons"
+    description="missiondescription.findhiddenpylons"
+    successmessage="missionsuccess.findhiddenpylons"
+    failuremessage="missionfailure.findhiddenpylons"
+    tags="findhiddenpylons"
+    type="Salvage"
+    difficulty="3"
+    commonness="100"
+    reward="2000"
+    requireddeliveryamount="1"
+    PartiallyRetrievedMessage="missionmessage.findhiddenpylons.partiallyretrieved"
+    AllRetrievedMessage="missionmessage.findhiddenpylons.allretrieved">
+    <Reputation identifier="location" amount="3" />
+    <Portrait texture="Content/Map/LocationPortraits/Wreck1.png" sourcerect="0,0,2160,1080" premultiplyalpha="false"/>
+    <LocationType from="AnyOutpost" to="AnyOutpost" />
+    <Icon texture="Content/UI/MissionIcons2.png" sourcerect="512,256,256,256" color="120,214,48"/>
+    <TriggerEvent state="0" delay="5" eventidentifier="findhiddenpylonsevent" />
+    <CompleteCheckDataAction identifier="pylonsdestroyed" condition="eq 1"/>      
+
+    <target
+      spawntype="mainpath"
+      itemidentifier="hiddenalienpylon"
+      sonarlabel="documents1"
+      requireretrieval="Interact"
+      PointToSub="true"
+      allowcontinuebeforeretrieved="true"
+      hidelabelafterretrieved="true" >
+    </target> 
+    <message header="objectivedone" text="objectivedone"/>
+    
+    <target
+      spawntype="mainpath"
+      itemidentifier="hiddenalienpylon"
+      sonarlabel="documents2"
+      requireretrieval="Interact"
+      allowcontinuebeforeretrieved="true"
+      hidelabelafterretrieved="true" >
+      <chooserandom>
+        <StatusEffect target="This" />
+      </chooserandom>      
+    </target> 
+    <message header="" text="wrong documents"/>
+    
+    <target
+      spawntype="mainpath"
+      itemidentifier="hiddenalienpylon"
+      sonarlabel="documents3"
+      requireretrieval="Interact"
+      allowcontinuebeforeretrieved="true"
+      hidelabelafterretrieved="true" >
+      <chooserandom>
+        <StatusEffect target="This" />
+      </chooserandom>      
+    </target>    
+    
+  </SalvageMission> -->
+  <!--   <SalvageMission
+    identifier="piezosample"
+    tags="piezosample"
+    type="Salvage"
+    difficulty="5"
+    commonness="0"
+    reward="2000"
+    requirewreck="false">
+
+    <target
+      spawntype="None"
+      existingitemtag="piezocrystal"
+      sonarlabel="missionsonarlabel.gotoend2.switch"
+      requireretrieval="Interact"
+      allowcontinuebeforeretrieved="false"
+      hidelabelafterretrieved="true">
+      <chooserandom>
+        <StatusEffect target="This" spritecolor="255,0,255,255" setvalue="true"/>
+      </chooserandom>
+    </target>
+    <message header="" text="eventtext.buttonpressed2.c1"/>
+
+    <Icon texture="Content/UI/MissionIcons.png" sourcerect="768,0,256,256" color="255,129,15"/>    
+  </SalvageMission> -->
+  <!-- Unused. TODO: stranded divers mission, still doesnt spawn the divers on the proper spawnlocation + it's jank + bots are stupid -->
+  <!-- <GotoMission    
+    identifier="rescuestrandeddivers"
+    name="missionname.rescuestrandeddivers"
+    description="missiondescription.rescuestrandeddivers"
+    tags="capturemission"
+    type="GoTo"
+    difficulty="3"
+    commonness="0"
+    reward="3500"
+    successmessage="missionsuccess.rescuestrandeddivers"
+    failuremessage="missionfailure.rescuestrandeddivers">
+  <Reputation identifier="location" amount="3" />
+  <Icon texture="Content/UI/MissionIcons.png" sourcerect="768,512,256,256" color="180,100,120" />
+  <LocationType from="AnyOutpost" to="AnyOutpost" />
+  <message header="missionheader0.rescuestrandeddivers" text="missionmessage0.rescuestrandeddivers" />
+  <TriggerEvent state="0" delay="0" eventidentifier="rescuestrandeddiversevent" />
+  <CompleteCheckDataAction identifier="rescueddivers" condition="eq 1"/>
+  </GotoMission> -->
+  <!-- ____________________________________________________________________________ -->
+  <!-- ____________________________________________________________________________ -->
+  <!-- ____________________________________________________________________________ -->
+  <!-- ____________________________________________________________________________ -->
+  <!-- ____________________________________________________________________________ -->
+  <!-- ____________________________________________________________________________ -->
+  <!-- ____________________________________________________________________________ -->
+  <!-- ____________________________________________________________________________ -->
+  <!-- ____________________________________________________________________________ -->
+  <!-- ____________________________________________________________________________ -->
+  <!-- 
+  Mission settings list I gathered from looking at the code so I don't have to search every time. 
+  Definitely not complete
+  
+  
+  GENERAL MISSION SETTINGS
+  
+  WinCondition=""
+  -CrewEliminated
+  -AnyoneFromCrewSurvived
+  -Never
+  -Always
+  -SubmarineIncapacitated (Submarine flooded, >20% enemy crew, no crew inside sub/outpost, submarine sunk in abyss)
+  -SubmarineNotIncapacitated (opposite of above)
+  -OutpostDestroyed (most of NPCs dead or reactor blown up)
+  
+  successstate="0"
+  failurestate="1"  
+  
+  showinmenus="false" 
+  ShowInMenusAfterReachingState="1" (mission only appears after reaching this "state")
+  showprogressbar="true"
+  showprogressinnumbers="true"
+  maxprogressstate="40"
+  progressbarlabel="text"   
+  ProgressBarColor="255,255,255"
+  
+  Allowretry="true"
+  
+  BlockLocationTypeChanges="true" (for outpost missions)
+  RequireDestinationReached="true"
+  
+  
+  SUBMARINEENCOUNTERMISSION SETTINGS  
+    type="Encounter"
+    team="FriendlyNPC"
+    ShowArrivalTime="false"
+    MapNotificationOnUnlock="text"
+    faction="coalition"
+    EnableLayers="Coalition"
+    EncounterType="Wreck"
+    WinCondition="CrewEliminated"
+    FailureCondition="Never"
+    requirewreck="true"
+    ShowStartMessage="false"
+    ShowEndMessage="OnlyWhenCompleted"
+    ShowCompletionState="false"
+    ShowOnMap="true"
+    TimeLimitWorldSteps="4"
+    CompleteWhenTimeLimitReached="false" (succeeds if time elapsed)
+    ContinuePathCondition="OnlyWhenCompleted" (repeats mission on reaching destination, for long-distance transport idk how it works)
+    DisallowMissionsOfSameType="true"     (if you don't want a second sub mission to spawn)
+    addedMissionDifficultyPerPlayer="3"
+    Denyboarding="true
+    ShouldSubmarineStartHidden="true" (Makes the submarine start hidden until an event uses UnhideSubmarineEncounterAction)
+      
+    SonarBehavior
+    -Hide         
+    -Approximate  
+    -Accurate     
+    
+    BoardingState
+    -None
+    -FirstWarningGiven
+    -SecondWarningGiven
+    -TurnHostile
+   -->
+</Missions>

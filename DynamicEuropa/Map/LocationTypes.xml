@@ -1,0 +1,992 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<locationtypes>
+  <!--
+  
+  AlwaysRefuseAutoDocking
+  AutoDockingRefuseText
+  RefuseAutoDockingOnFirstVisit
+  
+  InsufficientPopulationThreshold  
+  /// 0.25 What percentage of the default population must be alive before killed characters stop being replaced and the outpost starts a countdown to being abandoned?
+  
+  MissionDestinationPreferability
+  /// This can be used to increase/decrease the preference of choosing a path leading to this location type. Used as a multiplier for the weights of the paths (e.g. 10 would mean the path is x10 more likely to be selected).      
+      
+  AllowClaimingWhenPopulationLow="false"
+  /// Home & Harbor DLC only. If set to false, the location cannot be claimed using the prompt that pops up when it's population is very low or when it's fully abandoned. It can however be still be claimed with e.g. SetOutpostOwnerShipAction or console commands.
+  -->
+  <!--
+  ChangeTo:
+    
+    DisallowedAdjacentLocations             = The change can't happen if there's one or more of the given types of locations near this one
+    DisallowedProximity                     = How close the location needs to be to one of the DisallowedAdjacentLocations for the change to be disabled (defaults to 1).
+    
+    Probability                             = Base probability for the location change to trigger per world step. Can be further modified by the Modifiers (see below).
+        
+    RequireDiscovered                       = Does this location need to be discovered before the change can occur (defaults to false).
+    
+    RequiredDurationRange                   = If a type change is triggered, a value is randomly chosen within this range and the change is delayed for that many world steps.
+                                              NOTE: The maximum is exclusive (not included), ie. a range of "1,2" means just 1 being the only possible result.
+    RequiredDuration                        = Can be used in place of the previous attribute if you want to use a fixed delay.
+    
+    CooldownAfterChange                     = The location can't change it's type for this many world steps after this location type changes occurs.
+    
+      Modifier:
+        RequiredLocations                       = The modifier only takes effect if there's at least one of the given types of locations near this one.
+        RequiredProximity                       = How close the location needs to be to one of the RequiredLocations for the modifier to take effect.
+        ProbabilityModifier                     = How much the base probability changes when the conditions of this modifier are met. Can either be added to or multiplied by the base probability of the location type change.
+                                                  Defaults to 0 if the Function is Add, and 1 if it's Multiply (both meaning no change to the base probability).
+        RequiredProximityForProbabilityIncrease = How close the location needs to be to one of the RequiredLocations for the modifier to take effect.
+        Function                                = Add/Multiply. How does the ProbabilityModifier affect the base probability of the location type change? Defaults to adding to the base probability.
+        ProximityProbabilityIncrease            = How much the probability increases per world step if within RequiredProximityForProbabilityIncrease steps of RequiredLocations.
+        RequireBeaconStation                    = Does there need to be a beacon station within RequiredProximity?
+        RequireHuntingGrounds                   = Does there need to be hunting grounds within RequiredProximity?
+        MinPopulation                           = Minimum population in this location for the modifier to take effect. A percentage of the initial population, between 0-1. Defaults to 0.
+        MaxPopulation                           = Maximum population in this location for the modifier to take effect. A percentage of the initial population, between 0-1. Defaults to 1.
+      
+      NOTE: Modifiers are applied to the probability _in the order in which they're defined_, which matters when mixing Add and Multiply.
+            Importantly, a Modifier that multiplies the probability by 0 only prevents the change entirely if it's the last one in the list.
+      
+      All of the attributes of a Modifier, aside from ProximityProbabilityIncrease and RequiredProximityForProbabilityIncrease (and Function and ProbabilityModifier)
+      can also be used in the base ChangeTo element, which makes them act as hard requirements for the location type change to occur at all.
+        
+  -->
+  <!-- Store:
+    dailyspecialscount        = The number of daily specials for merchants at this location type. Defaults to 1.
+    requestedgoodscount       = The number of requested goods for merchants at this location type. Defaults to 1.
+    maxreputationmodifier     = The maximum effect reputation can have on store prices. Defaults to 0.1.
+    buypricemodifier          = Used to determine the buying price from the base price of an item. Defaults to 1.
+    sellpricemodifier         = Used to determine the selling price from the base price of an item. Defaults to 0.3.
+    dailyspecialpricemodifier = Change in buying price of daily specials. Defaults to 0.5.
+    requestgoodpricemodifier  = Change in selling price of requested goods. Defaults to 2.
+    initialbalance            = Initial balance of the store. Defaults to 5000.
+    pricemodifierrange        = The range of randomized price modifier. Randomized for each store individually. Defaults to 5. Note: value is direct percentage, i.e. 5 = 5%. 
+  -->
+  <!-- biome identifiers:
+  coldcaverns,
+  europanridge,
+  theaphoticplateau,
+  thegreatsea,
+  hydrothermalwastes,
+  endzone
+ -->
+  <!-- TODO: add MinPopulation MaxPopulation in all changeto for DLC compatibility -->
+  <Override>
+    <!-- GENERIC ////////// GENERIC ////////// GENERIC ////////// GENERIC ////////// GENERIC ////////// GENERIC ////////// GENERIC ////////// GENERIC ////////// GENERIC ////////// GENERIC ////////// GENERIC ////////// GENERIC ////////// GENERIC ////////// GENERIC ////////// GENERIC ////////// GENERIC ////////// GENERIC -->
+    <!-- STARTER OUTPOST
+    TODO: NEXTUPDATE THIS NEEDS FIXING BEFORE BEING USED. 
+    -FIGURE OUT A WAY TO MAKE PLAYERS SPAWN ON THE LEFT
+    -AFTER LEAVING FOR THE 1ST TIME, REPLACE THIS WITH ANOTHER VERSION OF THE OUTPOST THAT SPAWNS CREW INSIDE SUBMARINE -->
+    <StarterOutpost identifier="StarterOutpost" nameidentifiers="StarterOutpost" namefile="Content/Map/locationNames.txt" ForceAsStartOutpost="false" ignoregenericevents="false" Biomegate="Deny" beaconstationchance="0">
+      <AreaSettings zone="1" commonness="0" />
+      <AreaSettings zone="2" commonness="0" />
+      <AreaSettings zone="3" commonness="0" />
+      <AreaSettings zone="4" commonness="0" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="896,256,128,128" color="162,213,220,255" />
+      <ChangeTo type="StarterOutpostAFTER" probability="1" messagetag="locationchange.StarterOutpostSPAWN.changeto.StarterOutpostAFTER" />
+      <Portrait texture="Content/Map/LocationPortraits/HabitationOutpost2.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+      <Hireable identifier="captain" commonness="1" />
+      <Hireable identifier="securityofficer" commonness="1" />
+      <Hireable identifier="medicaldoctor" commonness="1" />
+      <Hireable identifier="engineer" commonness="1" />
+      <Hireable identifier="mechanic" commonness="1" />
+      <Hireable identifier="assistant" commonness="1" />
+      <Store sellpricemodifier="0.3" pricemodifierrange="5" dailyspecialscount="0" requestedgoodscount="0" />
+    </StarterOutpost>
+    <!-- Starter outpost is replaced with this version after leaving; changes spawn points and removes the lift -->
+    <StarterOutpostAFTER identifier="StarterOutpostAFTER" nameidentifiers="StarterOutpost" namefile="Content/Map/locationNames.txt" ForceAsStartOutpost="false" ignoregenericevents="true" hasoutpost="false" Biomegate="Deny" beaconstationchance="0">
+      <AreaSettings zone="1" commonness="0" />
+      <AreaSettings zone="2" commonness="0" />
+      <AreaSettings zone="3" commonness="0" />
+      <AreaSettings zone="4" commonness="0" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="896,256,128,128" color="162,213,220,255" />
+      <Portrait texture="Content/Map/LocationPortraits/HabitationOutpost2.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+      <Hireable identifier="captain" commonness="1" />
+      <Hireable identifier="securityofficer" commonness="1" />
+      <Hireable identifier="medicaldoctor" commonness="1" />
+      <Hireable identifier="engineer" commonness="1" />
+      <Hireable identifier="mechanic" commonness="1" />
+      <Hireable identifier="assistant" commonness="1" />
+      <Store sellpricemodifier="0.3" pricemodifierrange="5" dailyspecialscount="0" requestedgoodscount="0" />
+    </StarterOutpostAFTER>
+    <None identifier="None" namefile="Content/Map/locationNames.txt" hasoutpost="false" Biomegate="Deny" beaconstationchance="0.4">
+      <AreaSettings zone="1" commonness="3.0" />
+      <AreaSettings zone="2" commonness="3.0" />
+      <AreaSettings zone="3" commonness="2.0" />
+      <AreaSettings zone="4" commonness="2.0" />
+      <AreaSettings zone="5" commonness="3.0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="0,768,128,128" color="128,206,175,255" />
+      <Portrait texture="Content/Map/LocationPortraits/NaturalFormations.png" premultiplyalpha="false" />
+      <ChangeTo type="SinkingCircus" probability="0" disallowedadjacentlocations="SinkingCircus,Lair,LairMudraptor,LairThresher,HuskgroundsDE" disallowedproximity="1" messagetag="locationchange.none.changeto.circus">
+        <!-- May be settled if within 3 steps of any outpost, with an increasing chance should it be within 2 or less steps -->
+        <Requirement requiredlocations="Outpost,Settlement,Colony,City" requireddurationrange="1,2" probability="0.2" requiredproximity="3" requiredproximityforprobabilityincrease="2" proximityprobabilityincrease="0.1" />
+        <!-- doesnt generate a circus if another exists -->
+        <Requirement function="Multiply" requiredlocations="sinkingcircus" probability="0.0" requiredproximity="100" />
+      </ChangeTo>
+      <ChangeTo type="OuterLair" messagetag="locationchange.none.changeto.UnderAttack" requirediscovered="false">
+        <!-- May be infested if within 1 steps of a lair. -->
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" requireddurationrange="1,2" probability="1" requiredproximity="1" requirediscovered="false" />
+      </ChangeTo>
+      <ChangeTo type="OuterHuskLair" disallowedadjacentlocations="OuterHuskLair" disallowedproximity="3" locationtypechangecooldown="1" messagetag="locationchange.none.changeto.Huskswarm">
+        <!-- Needs to be within 3 steps of a lair, but not near another swarm within 3 steps -->
+        <Requirement requiredlocations="HuskgroundsDE" requireddurationrange="1,3" probability="1" requiredproximity="2" />
+      </ChangeTo>
+      <ChangeTo type="Survey" disallowedadjacentlocations="Survey,Mine,Lair,OuterLair,HuskgroundsDE,OuterHuskLair,LairMudraptor,LairThresher" probability="0" disallowedproximity="2" locationtypechangecooldown="2" messagetag="locationchange.construction.changeto.survey">
+        <Requirement function="Add" requiredlocations="Camp" probability="0.1" requiredproximity="3" />
+        <Requirement function="Add" requiredlocations="Camp,Blockade" probability="0.1" requiredproximity="3" />
+        <Requirement function="Add" requiredlocations="Base" probability="0.1" requiredproximity="3" />
+        <Requirement function="Add" requiredlocations="Military" probability="0.1" requiredproximity="3" />
+        <Requirement function="Add" requirebeaconstation="true" probability="0.15" requiredproximity="3" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.25" />
+        <!-- multiply probability by 0 if next to hunting grounds-->
+        <Requirement function="Multiply" requirehuntinggrounds="true" probability="0" requiredproximity="0" />
+      </ChangeTo>
+      <ChangeTo type="Construction" disallowedadjacentlocations="Lair,OuterLair,HuskgroundsDE,OuterHuskLair,LairMudraptor,LairThresher" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.none.changeto.outpost">
+        <!-- May be settled if within 5 steps of a colony, with an increasing chance should it be within 2 or less steps -->
+        <Requirement function="Add" requiredlocations="City" probability="0.1" requiredproximity="5" requiredproximityforprobabilityincrease="2" proximityprobabilityincrease="0.1" />
+        <Requirement function="Add" requiredlocations="Outpost,Settlement,Colony" probability="0.1" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.1" />
+        <!-- if near a beacon station, increase the probability -->
+        <Requirement function="Add" requirebeaconstation="true" probability="0.15" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.25" />
+        <!-- multiply probability by 0 if next to hunting grounds-->
+        <Requirement function="Multiply" requirehuntinggrounds="true" probability="0" requiredproximity="0" />
+      </ChangeTo>
+      <ChangeTo type="HuskChurch" disallowedadjacentlocations="Lair,OuterLair,LairMudraptor,LairThresher" disallowedproximity="1" locationtypechangecooldown="2" probability="0.5" messagetag="locationchange.none.changeto.huskchurch">
+        <!-- if near a beacon station, increase the probability -->
+        <Requirement function="Add" requirebeaconstation="true" probability="0.15" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.25" />
+        <!-- multiply probability by 0 if another church is within 4 steps -->
+        <Requirement function="Multiply" requiredlocations="HuskChurch" probability="0" requiredproximity="4" />
+        <Requirement function="Multiply" requirehuntinggrounds="true" probability="0" requiredproximity="0" />
+      </ChangeTo>
+      <!-- <ChangeTo type="MilitaryForces" probability="0" messagetag="locationchange.UnderAttack.changeto.militaryforces">
+        <Requirement requiredlocations="PirateOutpost" requireddurationrange="1,3" probability="0.2" requiredproximity="1" proximityprobabilityincrease="0.15" />
+        <Requirement requiredlocations="MilitaryForces" requireddurationrange="1,3" probability="0.25" requiredproximity="1" proximityprobabilityincrease="0.15" />
+      </ChangeTo> -->
+      <ChangeTo type="SinkingCircus" probability="0" disallowedadjacentlocations="SinkingCircus,Lair,LairMudraptor,LairThresher,HuskgroundsDE" disallowedproximity="1" messagetag="locationchange.none.changeto.circus">
+        <!-- May be settled if within 3 steps of any outpost, with an increasing chance should it be within 2 or less steps -->
+        <Requirement requiredlocations="Outpost,Settlement,Colony,City" requireddurationrange="1,2" probability="0.2" requiredproximity="3" requiredproximityforprobabilityincrease="2" proximityprobabilityincrease="0.1" />
+        <!-- doesnt generate a circus if another exists -->
+        <Requirement function="Multiply" requiredlocations="sinkingcircus" probability="0.0" requiredproximity="100" />
+      </ChangeTo>
+      <!-- Pirates may settle here if a city is nearby, but no military or fauna threats are nearby -->
+      <ChangeTo type="PirateOutpost" probability="0" disallowedadjacentlocations="Lair,LairMudraptor,LairThresher,Blockade,Military,Base,Camp,PirateOutpost" messagetag="locationchange.none.changeto.pirateoutpost">
+        <Requirement requiredlocations="PirateOutpost" function="Multiply" probability="0" requiredproximity="4" />
+        <Requirement function="Add" requiredlocations="City" probability="0.15" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.2" />
+        <Requirement function="Multiply" requirebeaconstation="true" probability="0" requiredproximity="2" />
+        <Requirement function="Multiply" requirehuntinggrounds="true" probability="0" requiredproximity="0" />
+      </ChangeTo>
+    </None>
+    <!-- Used as a buffer when destroying a station to not allow instant redocking to enter an abandoned station -->
+    <None identifier="DestroyedStation" namefile="Content/Map/locationNames.txt" hasoutpost="false" Biomegate="Deny" beaconstationchance="0">
+      <AreaSettings zone="1" commonness="0" />
+      <AreaSettings zone="2" commonness="0" />
+      <AreaSettings zone="3" commonness="0" />
+      <AreaSettings zone="4" commonness="0" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="0,512,128,128" color="245,105,105,255" />
+      <Portrait texture="Content/Map/LocationPortraits/HabitationOutpost.png" premultiplyalpha="false" />
+      <!-- Turns into an abandoned station after 1-4 rounds | originally was 2-4, but game bugs and ignores the changeto if range doesn't start with 1 -->
+      <ChangeTo type="Abandoned" probability="1" requireddurationrange="1,3" messagetag="locationchange.destroyedstation.changeto.abandoned" />
+      <ChangeTo type="Abandoned" probability="1" requiredduration="4" messagetag="locationchange.destroyedstation.changeto.abandoned" />
+    </None>
+    <Construction identifier="Construction" replaceinradiation="" namefile="Content/Map/cityNames.txt" Biomegate="Deny" beaconstationchance="0.00">
+      <AreaSettings zone="1" commonness="0" />
+      <AreaSettings zone="2" commonness="0.1" />
+      <AreaSettings zone="3" commonness="0.1" />
+      <AreaSettings zone="4" commonness="0.3" />
+      <AreaSettings zone="5" commonness="0.3" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="512,0,128,128" color="255,237,105,255" />
+      <Portrait texture="Content/Map/LocationPortraits/HabitationOutpost.png" premultiplyalpha="false" />
+      <!-- remove the construction if a lair is nearby -->
+      <ChangeTo type="None" messagetag="locationchange.construction.changeto.none">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher,HuskgroundsDE" requireddurationrange="1,3" probability="0.1" requiredproximity="1" />
+        <Requirement requirehuntinggrounds="true" probability="0.25" function="Add" requiredproximity="0" />
+      </ChangeTo>
+      <ChangeTo type="Outpost" disallowedadjacentlocations="Outpost,Settlement,Colony,City" probability="0" disallowedproximity="2" locationtypechangecooldown="2" messagetag="locationchange.construction.changeto.settlement">
+        <Requirement function="Add" requiredlocations="Hydroponics" probability="0.1" requiredproximity="3" />
+        <Requirement function="Add" requirebeaconstation="true" probability="0.15" requiredproximity="3" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.25" />
+        <!-- multiply probability by 0 if next to hunting grounds-->
+        <Requirement function="Multiply" requirehuntinggrounds="true" probability="0" requiredproximity="0" />
+      </ChangeTo>
+      <ChangeTo type="Hydroponics" disallowedadjacentlocations="Hydroponics" probability="0" disallowedproximity="2" locationtypechangecooldown="2" messagetag="locationchange.construction.changeto.Hydroponics">
+        <Requirement function="Add" requiredlocations="Settlement" probability="0.1" requiredproximity="3" />
+        <Requirement function="Add" requiredlocations="Outpost" probability="0.1" requiredproximity="3" />
+        <Requirement function="Add" requiredlocations="City" probability="0.1" requiredproximity="3" />
+        <Requirement function="Add" requiredlocations="Research,Study" probability="0.1" requiredproximity="3" />
+        <Requirement function="Add" requirebeaconstation="true" probability="0.15" requiredproximity="3" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.25" />
+        <!-- multiply probability by 0 if next to hunting grounds-->
+        <Requirement function="Multiply" requirehuntinggrounds="true" probability="0" requiredproximity="0" />
+      </ChangeTo>
+      <ChangeTo type="Factory" disallowedadjacentlocations="Factory" probability="0" disallowedproximity="2" locationtypechangecooldown="2" messagetag="locationchange.construction.changeto.factory">
+        <Requirement function="Add" requiredlocations="Settlement" probability="0.1" requiredproximity="1" />
+        <Requirement function="Add" requiredlocations="Outpost" probability="0.1" requiredproximity="1" />
+        <Requirement function="Add" requiredlocations="City" probability="0.1" requiredproximity="3" />
+        <Requirement function="Add" requirebeaconstation="true" probability="0.15" requiredproximity="3" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.25" />
+        <!-- multiply probability by 0 if next to hunting grounds-->
+        <Requirement function="Multiply" requirehuntinggrounds="true" probability="0" requiredproximity="0" />
+      </ChangeTo>
+      <ChangeTo type="Camp" disallowedadjacentlocations="Camp,Base,Military" probability="0" disallowedproximity="3" locationtypechangecooldown="2" messagetag="locationchange.construction.changeto.camp">
+        <Requirement function="Add" requiredlocations="Hydroponics" probability="0.1" requiredproximity="3" />
+        <Requirement function="Add" requirebeaconstation="true" probability="0.15" requiredproximity="3" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.25" />
+        <!-- multiply probability by 0 if next to hunting grounds-->
+        <Requirement function="Multiply" requirehuntinggrounds="true" probability="0" requiredproximity="0" />
+      </ChangeTo>
+      <ChangeTo type="Study" disallowedadjacentlocations="Study,Research" probability="0" disallowedproximity="2" locationtypechangecooldown="2" messagetag="locationchange.construction.changeto.study">
+        <Requirement function="Add" requiredlocations="Camp,Blockade" probability="0.1" requiredproximity="3" />
+        <Requirement function="Add" requiredlocations="Base" probability="0.1" requiredproximity="3" />
+        <Requirement function="Add" requiredlocations="Military" probability="0.1" requiredproximity="3" />
+        <Requirement function="Add" requiredlocations="Survey" probability="0.1" requiredproximity="3" />
+        <Requirement function="Add" requiredlocations="Mine" probability="0.1" requiredproximity="3" />
+        <Requirement function="Add" requirebeaconstation="true" probability="0.15" requiredproximity="3" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.25" />
+        <!-- multiply probability by 0 if next to hunting grounds-->
+        <Requirement function="Multiply" requirehuntinggrounds="true" probability="0" requiredproximity="0" />
+      </ChangeTo>
+      <ChangeTo type="Shipyard" disallowedadjacentlocations="Shipyard" probability="0" disallowedproximity="4" locationtypechangecooldown="2" messagetag="locationchange.construction.changeto.shipyard">
+        <Requirement function="Add" requiredlocations="Factory" probability="0.2" requiredproximity="3" />
+        <Requirement function="Add" requiredlocations="Military" probability="0.2" requiredproximity="3" />
+        <Requirement function="Add" requirebeaconstation="true" probability="0.15" requiredproximity="3" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.25" />
+        <!-- multiply probability by 0 if next to hunting grounds-->
+        <Requirement function="Multiply" requirehuntinggrounds="true" probability="0" requiredproximity="0" />
+      </ChangeTo>
+      <ChangeTo type="Clinic" disallowedadjacentlocations="Clinic,Hospital" probability="0" disallowedproximity="2" locationtypechangecooldown="2" messagetag="locationchange.construction.changeto.clinic">
+        <Requirement function="Add" requiredlocations="Settlement" probability="0.1" requiredproximity="1" />
+        <Requirement function="Add" requiredlocations="Outpost" probability="0.1" requiredproximity="1" />
+        <Requirement function="Add" requiredlocations="City" probability="0.1" requiredproximity="1" />
+        <Requirement function="Add" requiredlocations="Camp,Blockade" probability="0.1" requiredproximity="1" />
+        <Requirement function="Add" requiredlocations="Base" probability="0.1" requiredproximity="1" />
+        <Requirement function="Add" requiredlocations="Military" probability="0.1" requiredproximity="3" />
+        <Requirement function="Add" requirebeaconstation="true" probability="0.15" requiredproximity="3" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.25" />
+        <!-- multiply probability by 0 if next to hunting grounds-->
+        <Requirement function="Multiply" requirehuntinggrounds="true" probability="0" requiredproximity="0" />
+      </ChangeTo>
+      <Store initialbalance="3000" pricemodifierrange="5" maxreputationmodifier="0.1" sellpricemodifier="0.3" dailyspecialpricemodifier="0.5" requestedgoodscount="3" requestgoodpricemodifier="2" />
+    </Construction>
+    <UnderAttack identifier="UnderAttack" namefile="Content/Map/locationNames.txt" hasoutpost="false" Biomegate="Deny" beaconstationchance="0">
+      <AreaSettings zone="1" commonness="0" />
+      <AreaSettings zone="2" commonness="0" />
+      <AreaSettings zone="3" commonness="0" />
+      <AreaSettings zone="4" commonness="0" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="128,768,128,128" color="165,0,0,128" />
+      <Portrait texture="Content/Map/LocationPortraits/NaturalFormations.png" premultiplyalpha="false" />
+      <!-- Change back to None if no attackers are around -->
+      <ChangeTo type="None" disallowedadjacentlocations="Lair,LairMudraptor,LairThresher" disallowedproximity="1" messagetag="locationchange.UnderAttack.changeto.none" requiredduration="1" probability="1" />
+      <!-- Change to Outerlair if lair is adjacent -->
+      <ChangeTo type="OuterLair" messagetag="locationchange.none.changeto.lair" requirediscovered="false">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" requireddurationrange="1,3" probability="1" requiredproximity="1" requirediscovered="false" />
+      </ChangeTo>
+      <ChangeTo type="MilitaryForces" messagetag="locationchange.UnderAttack.changeto.militaryforces">
+        <!-- May be Blockaded if within 2 steps of a Military. -->
+        <Requirement requiredlocations="Camp" requireddurationrange="1,5" probability="0.5" requiredproximity="1" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.1" />
+        <Requirement requiredlocations="Base" requireddurationrange="1,5" probability="0.6" requiredproximity="1" />
+        <Requirement requiredlocations="Military" requireddurationrange="1,2" probability="0.75" requiredproximity="2" />
+      </ChangeTo>
+    </UnderAttack>
+    <Abandoned identifier="Abandoned" namefile="Content/Map/cityNames.txt" missiontags="abandonedoutpost" hideentitysubcategories="abandonedhuman,abandonedmonster" outpostteam="None" Biomegate="Deny" beaconstationchance="0.00" replaceinradiation="None" IsAnyOutpost="false">
+      <AreaSettings zone="1" commonness="0" />
+      <AreaSettings zone="2" commonness="0.2" mincount="0" maxcount="1" />
+      <AreaSettings zone="3" commonness="0.3" mincount="0" maxcount="2" />
+      <AreaSettings zone="4" commonness="0.3" mincount="0" maxcount="2" />
+      <AreaSettings zone="5" commonness="0.2" mincount="1" maxcount="3" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="0,640,128,128" color="245,105,105,255" />
+      <Portrait texture="Content/Map/LocationPortraits/HabitationOutpost.png" premultiplyalpha="false" />
+      <ChangeTo type="OuterLair" messagetag="locationchange.none.changeto.lair" requirediscovered="false">
+        <!-- Will be infested if within 1 steps of a lair. -->
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" requireddurationrange="1,2" probability="1" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="OuterHuskLair" messagetag="locationchange.none.changeto.Huskswarm">
+        <!-- Will be infested if within 1 steps of a husk lair. -->
+        <Requirement requiredlocations="OuterHuskLair,HuskgroundsDE" requireddurationrange="1,2" probability="1" requiredproximity="1" />
+      </ChangeTo>
+    </Abandoned>
+    <!-- HABITATION ////////// HABITATION ////////// HABITATION ////////// HABITATION ////////// HABITATION ////////// HABITATION ////////// HABITATION ////////// HABITATION ////////// HABITATION ////////// HABITATION ////////// HABITATION ////////// HABITATION ////////// HABITATION ////////// HABITATION ////////// HABITATION -->
+    <Outpost identifier="Outpost" replaceinradiation="" namefile="Content/Map/cityNames.txt" Biomegate="Deny" beaconstationchance="0.00">
+      <AreaSettings zone="1" commonness="0.2" />
+      <AreaSettings zone="2" commonness="0.1" />
+      <AreaSettings zone="3" commonness="0.1" />
+      <AreaSettings zone="4" commonness="0.1" />
+      <AreaSettings zone="5" commonness="0.1" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="0,0,128,128" color="162,213,220,255" />
+      <Portrait texture="Content/Map/LocationPortraits/HabitationOutpost.png" premultiplyalpha="false" />
+      <Hireable identifier="assistant" commonness="3" />
+      <Hireable identifier="engineer" commonness="1" />
+      <Hireable identifier="mechanic" commonness="1" />
+      <Hireable identifier="medicaldoctor" commonness="1" />
+      <Hireable identifier="securityofficer" commonness="1" />
+      <!-- mod compatibility hireables: -->
+      <Hireable identifier="passenger" commonness="1" />
+      <ChangeTo type="Settlement" disallowedadjacentlocations="Settlement" probability="0.5" disallowedproximity="2" locationtypechangecooldown="2" messagetag="locationchange.colony.changeto.settlement">
+        <Requirement function="Add" requiredlocations="Hydroponics" probability="0.1" requiredproximity="3" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.15" />
+        <!-- if near a beacon station, increase the probability -->
+        <Requirement function="Add" requirebeaconstation="true" probability="0.5" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.75" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" disallowedproximity="1" messagetag="locationchange.outpost.changeto.abandoned" requirediscovered="false">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" probability="1" requireddurationrange="1,2" requiredproximity="1" requirediscovered="false" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" disallowedproximity="1" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requiredlocations="OuterHuskLair,HuskgroundsDE" probability="0.15" requireddurationrange="3,5" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="DestroyedStation" requireddurationrange="1,2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requirehuntinggrounds="true" probability="0.5" requiredproximity="0" />
+      </ChangeTo>
+      <Store initialbalance="1000" pricemodifierrange="5" sellpricemodifier="0.3" dailyspecialscount="0" requestedgoodscount="0" />
+    </Outpost>
+    <!-- Set this as starter outpost until proper StarterOutpost -->
+    <Settlement identifier="Settlement" replaceinradiation="" namefile="Content/Map/cityNames.txt" Biomegate="Deny" beaconstationchance="0.00" ForceAsStartOutpost="true">
+      <AreaSettings zone="1" commonness="0.2" />
+      <AreaSettings zone="2" commonness="0.1" />
+      <AreaSettings zone="3" commonness="0.1" />
+      <AreaSettings zone="4" commonness="0.1" />
+      <AreaSettings zone="5" commonness="0.1" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="0,128,128,128" color="162,213,220,255" />
+      <Portrait texture="Content/Map/LocationPortraits/HabitationOutpost.png" premultiplyalpha="false" />
+      <Hireable identifier="assistant" commonness="2" />
+      <Hireable identifier="engineer" commonness="1" />
+      <Hireable identifier="mechanic" commonness="1" />
+      <Hireable identifier="medicaldoctor" commonness="1" />
+      <Hireable identifier="securityofficer" commonness="1" />
+      <!-- mod compatibility hireables: -->
+      <Hireable identifier="passenger" commonness="1" />
+      <Hireable identifier="janitor" commonness="1" />
+      <ChangeTo type="Colony" disallowedadjacentlocations="Colony" probability="0.1" disallowedproximity="3" locationtypechangecooldown="2" messagetag="locationchange.settlement.changeto.outpost">
+        <Requirement function="Add" requirebeaconstation="true" probability="0.15" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.25" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" disallowedproximity="1" messagetag="locationchange.outpost.changeto.abandoned" requirediscovered="false">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" probability="1" requireddurationrange="1,2" requiredproximity="1" requirediscovered="false" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" disallowedproximity="1" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requiredlocations="OuterHuskLair,HuskgroundsDE" probability="0.15" requireddurationrange="3,5" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="DestroyedStation" requireddurationrange="1,2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requirehuntinggrounds="true" probability="0.35" requiredproximity="0" />
+      </ChangeTo>
+      <Store initialbalance="2000" pricemodifierrange="5" maxreputationmodifier="0.1" sellpricemodifier="0.3" dailyspecialpricemodifier="0.5" requestedgoodscount="2" requestgoodpricemodifier="2" />
+    </Settlement>
+    <Colony identifier="Colony" replaceinradiation="" namefile="Content/Map/cityNames.txt" Biomegate="Deny" beaconstationchance="0.00">
+      <AreaSettings zone="1" commonness="0.3" />
+      <AreaSettings zone="2" commonness="0.2" />
+      <AreaSettings zone="3" commonness="0.1" />
+      <AreaSettings zone="4" commonness="0" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="0,256,128,128" color="162,213,220,255" />
+      <Portrait texture="Content/Map/LocationPortraits/HabitationOutpost.png" premultiplyalpha="false" />
+      <Hireable identifier="assistant" commonness="1" />
+      <Hireable identifier="captain" commonness="1" />
+      <Hireable identifier="engineer" commonness="1" />
+      <Hireable identifier="mechanic" commonness="1" />
+      <Hireable identifier="medicaldoctor" commonness="1" />
+      <Hireable identifier="securityofficer" commonness="1" />
+      <!-- mod compatibility hireables: -->
+      <Hireable identifier="passenger" commonness="1" />
+      <Hireable identifier="janitor" commonness="1" />
+      <Hireable identifier="lc_mercenary" commonness="1" />
+      <ChangeTo type="City" disallowedadjacentlocations="City" probability="0.1" disallowedproximity="3" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.city">
+        <Requirement function="Add" requirebeaconstation="true" probability="0.10" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.10" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned" requirediscovered="false">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" probability="1" requireddurationrange="1,2" requiredproximity="1" requirediscovered="false" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requiredlocations="OuterHuskLair,HuskgroundsDE" probability="0.15" requireddurationrange="3,5" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="DestroyedStation" requireddurationrange="1,2" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requirehuntinggrounds="true" probability="0.2" requiredproximity="0" />
+      </ChangeTo>
+      <Store initialbalance="3000" pricemodifierrange="5" maxreputationmodifier="0.1" sellpricemodifier="0.3" dailyspecialpricemodifier="0.5" requestedgoodscount="3" requestgoodpricemodifier="2" />
+    </Colony>
+    <City identifier="City" replaceinradiation="" namefile="Content/Map/cityNames.txt" Biomegate="Deny" beaconstationchance="0.00">
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="0,384,128,128" color="162,213,220,255" />
+      <Portrait texture="Content/Map/LocationPortraits/Colony.png" premultiplyalpha="false" />
+      <AreaSettings zone="1" commonness="0" mincount="1" maxcount="1" desiredposition="0.5" />
+      <AreaSettings zone="2" commonness="0" />
+      <AreaSettings zone="3" commonness="0" />
+      <AreaSettings zone="4" commonness="0" mincount="1" maxcount="1" desiredposition="0.25" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Hireable identifier="assistant" commonness="1" />
+      <Hireable identifier="engineer" commonness="2" />
+      <Hireable identifier="mechanic" commonness="2" />
+      <Hireable identifier="medicaldoctor" commonness="2" />
+      <Hireable identifier="securityofficer" commonness="2" />
+      <Hireable identifier="captain" commonness="1" />
+      <!-- mod compatibility hireables: -->
+      <Hireable identifier="he-chef" commonness="1" />
+      <Hireable identifier="navigator" commonness="1" />
+      <Hireable identifier="passenger" commonness="1" />
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned" requirediscovered="false">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" requireddurationrange="1,2" probability="1" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requiredlocations="OuterHuskLair,HuskgroundsDE" probability="0.15" requireddurationrange="3,5" requiredproximity="1" />
+      </ChangeTo>
+      <Store initialbalance="6000" pricemodifierrange="5" maxreputationmodifier="0.1" sellpricemodifier="0.3" dailyspecialscount="3" dailyspecialpricemodifier="0.5" requestedgoodscount="3" requestgoodpricemodifier="2" />
+    </City>
+    <!-- MILITARY ////////// MILITARY ////////// MILITARY ////////// MILITARY ////////// MILITARY ////////// MILITARY ////////// MILITARY ////////// MILITARY ////////// MILITARY ////////// MILITARY ////////// MILITARY ////////// MILITARY ////////// MILITARY ////////// MILITARY ////////// MILITARY ////////// MILITARY -->
+    <Camp identifier="Camp" replaceinradiation="" namefile="Content/Map/locationNames.txt" Biomegate="Deny" beaconstationchance="0.00">
+      <AreaSettings zone="1" commonness="0.1" />
+      <AreaSettings zone="2" commonness="0.1" />
+      <AreaSettings zone="3" commonness="0.1" />
+      <AreaSettings zone="4" commonness="0.1" />
+      <AreaSettings zone="5" commonness="0.1" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="128,0,128,128" color="50,255,148,255" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampMilitary.png" premultiplyalpha="false" />
+      <Hireable identifier="securityofficer" commonness="1" />
+      <!-- mod compatibility hireables: -->
+      <Hireable identifier="inmate" commonness="1" />
+      <Hireable identifier="lc_mercenary" commonness="1" />
+      <ChangeTo type="Base" probability="0.1" disallowedadjacentlocations="Base" disallowedproximity="3" locationtypechangecooldown="2" messagetag="locationchange.camp.changeto.base">
+        <Requirement function="Add" requiredlocations="City" probability="0.5" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.15" />
+        <Requirement function="Add" requiredlocations="Colony" probability="0.35" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.15" />
+        <Requirement function="Add" requiredlocations="Settlement" probability="0.20" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.15" />
+        <Requirement function="Add" requiredlocations="Outpost" probability="0.1" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.15" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned" requirediscovered="false">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" probability="1" requireddurationrange="1,2" requiredproximity="1" requirediscovered="false" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requiredlocations="OuterHuskLair,HuskgroundsDE" probability="0.15" requireddurationrange="3,5" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="DestroyedStation" requiredduration="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requirehuntinggrounds="true" probability="0.5" requiredproximity="0" />
+      </ChangeTo>
+      <Store initialbalance="1500" pricemodifierrange="5" maxreputationmodifier="0.1" sellpricemodifier="0.3" dailyspecialpricemodifier="0.5" requestgoodpricemodifier="2" />
+    </Camp>
+    <Base identifier="Base" replaceinradiation="" namefile="Content/Map/locationNames.txt" Biomegate="Deny" beaconstationchance="0.00">
+      <AreaSettings zone="1" commonness="0.1" />
+      <AreaSettings zone="2" commonness="0.2" />
+      <AreaSettings zone="3" commonness="0.1" />
+      <AreaSettings zone="4" commonness="0.1" />
+      <AreaSettings zone="5" commonness="0.1" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="128,128,128,128" color="50,255,148,255" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampMilitary.png" premultiplyalpha="false" />
+      <Hireable identifier="securityofficer" commonness="2" />
+      <Hireable identifier="assistant" commonness="1" />
+      <!-- mod compatibility hireables: -->
+      <Hireable identifier="head_of_security" commonness="1" />
+      <ChangeTo type="Military" probability="0.1" disallowedadjacentlocations="Military" disallowedproximity="3" locationtypechangecooldown="2" messagetag="locationchange.base.changeto.military">
+        <Requirement function="Add" requiredlocations="City" probability="0.5" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.15" />
+        <Requirement function="Add" requiredlocations="Colony" probability="0.35" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.15" />
+        <Requirement function="Add" requiredlocations="Settlement" probability="0.20" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.15" />
+        <Requirement function="Add" requiredlocations="Outpost" probability="0.1" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.15" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned" requirediscovered="false">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" probability="1" requireddurationrange="1,2" requiredproximity="1" requirediscovered="false" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requiredlocations="OuterHuskLair,HuskgroundsDE" probability="0.1" requireddurationrange="3,5" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="DestroyedStation" requiredduration="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requirehuntinggrounds="true" probability="0.25" requiredproximity="0" />
+      </ChangeTo>
+      <Store initialbalance="3000" pricemodifierrange="5" maxreputationmodifier="0.1" sellpricemodifier="0.3" dailyspecialpricemodifier="0.5" requestgoodpricemodifier="2" />
+    </Base>
+    <Military identifier="Military" replaceinradiation="" namefile="Content/Map/locationNames.txt" Biomegate="Deny" beaconstationchance="0.00">
+      <AreaSettings zone="1" commonness="0.1" />
+      <AreaSettings zone="2" commonness="0.3" />
+      <AreaSettings zone="3" commonness="0.1" />
+      <AreaSettings zone="4" commonness="0.1" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="128,256,128,128" color="50,255,148,255" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampMilitary.png" premultiplyalpha="false" />
+      <Hireable identifier="securityofficer" commonness="3" />
+      <Hireable identifier="captain" commonness="1" />
+      <Hireable identifier="assistant" commonness="1" />
+      <!-- mod compatibility hireables: -->
+      <Hireable identifier="executive_officer" commonness="1" />
+      <ChangeTo type="Abandoned" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned" requirediscovered="false">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" probability="1" requireddurationrange="1,2" requiredproximity="1" requirediscovered="false" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requiredlocations="OuterHuskLair,HuskgroundsDE" probability="0.1" requireddurationrange="3,5" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="DestroyedStation" requireddurationrange="2,4" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requirehuntinggrounds="true" probability="0.1" requiredproximity="0" />
+      </ChangeTo>
+      <Store initialbalance="5000" pricemodifierrange="5" maxreputationmodifier="0.1" sellpricemodifier="0.3" dailyspecialpricemodifier="0.5" requestedgoodscount="3" requestgoodpricemodifier="2" />
+    </Military>
+    <MilitaryForces identifier="MilitaryForces" replaceinradiation="None" namefile="Content/Map/locationNames.txt" Biomegate="Deny" beaconstationchance="0.00" hasoutpost="true">
+      <AreaSettings zone="1" commonness="0" />
+      <AreaSettings zone="2" commonness="0" />
+      <AreaSettings zone="3" commonness="0" />
+      <AreaSettings zone="4" commonness="0" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="896,128,128,128" color="50,255,148,255" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampMining1.png" premultiplyalpha="false" />
+      <ChangeTo type="None" disallowedadjacentlocations="Lair,LairMudraptor,LairThresher,OuterHuskLair,HuskgroundsDE,PirateOutpost,UnderAttack" disallowedproximity="1" probability="0.5" requireddurationrange="1,2" messagetag="locationchange.militaryforces.changeto.None" />
+      <Store initialbalance="1000" pricemodifierrange="5" maxreputationmodifier="0.1" sellpricemodifier="0.3" dailyspecialpricemodifier="0.5" requestgoodpricemodifier="2" />
+    </MilitaryForces>
+    <!-- I could use biomegate="force" in areasettings but it doesnt seem to work at all -->
+    <Blockade identifier="Blockade" replaceinradiation="Blockade" namefile="Content/Map/locationNames.txt" Biomegate="Force" beaconstationchance="0.00">
+      <AreaSettings zone="1" commonness="0" />
+      <AreaSettings zone="2" commonness="0" />
+      <AreaSettings zone="3" commonness="0" />
+      <AreaSettings zone="4" commonness="0" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="896,0,128,128" color="255,220,150,255" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampMining1.png" premultiplyalpha="false" />
+      <Store initialbalance="3000" pricemodifierrange="5" maxreputationmodifier="0.1" sellpricemodifier="0.3" dailyspecialpricemodifier="0.5" requestgoodpricemodifier="2" />
+    </Blockade>
+    <!-- RESEARCH ////////// RESEARCH ////////// RESEARCH ////////// RESEARCH ////////// RESEARCH ////////// RESEARCH ////////// RESEARCH ////////// RESEARCH ////////// RESEARCH ////////// RESEARCH ////////// RESEARCH ////////// RESEARCH ////////// RESEARCH ////////// RESEARCH ////////// RESEARCH ////////// RESEARCH -->
+    <Study identifier="Study" replaceinradiation="" namefile="Content/Map/locationNames.txt" Biomegate="Deny" beaconstationchance="0.00">
+      <AreaSettings zone="1" commonness="0.1" />
+      <AreaSettings zone="2" commonness="0.2" />
+      <AreaSettings zone="3" commonness="0" />
+      <AreaSettings zone="4" commonness="0.1" />
+      <AreaSettings zone="5" commonness="0.1" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="768,0,128,128" color="180,83,255,255" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <ChangeTo type="Research" probability="0.1" disallowedadjacentlocations="Research" disallowedproximity="3" locationtypechangecooldown="2" messagetag="locationchange.study.changeto.lab">
+        <Requirement function="Add" requiredlocations="City" probability="0.5" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.15" />
+        <Requirement function="Add" requiredlocations="Colony" probability="0.35" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.15" />
+        <Requirement function="Add" requiredlocations="Settlement" probability="0.20" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.15" />
+        <Requirement function="Add" requiredlocations="Outpost" probability="0.1" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.15" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned" requirediscovered="false">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" probability="1" requireddurationrange="1,2" requiredproximity="1" requirediscovered="false" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requiredlocations="OuterHuskLair,HuskgroundsDE" probability="0.1" requireddurationrange="3,5" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="DestroyedStation" requiredduration="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requirehuntinggrounds="true" probability="0.5" requiredproximity="0" />
+      </ChangeTo>
+      <Store initialbalance="1500" pricemodifierrange="5" maxreputationmodifier="0.1" sellpricemodifier="0.3" dailyspecialpricemodifier="0.5" requestgoodpricemodifier="2" />
+    </Study>
+    <Research identifier="Research" replaceinradiation="" namefile="Content/Map/locationNames.txt" Biomegate="Deny" beaconstationchance="0.00">
+      <AreaSettings zone="1" commonness="0.1" />
+      <AreaSettings zone="2" commonness="0.2" />
+      <AreaSettings zone="3" commonness="0" />
+      <AreaSettings zone="4" commonness="0" mincount="1" maxcount="1" desiredposition="0.5" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="768,128,128,128" color="180,83,255,255" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Hireable identifier="medicaldoctor" commonness="1" />
+      <Hireable identifier="assistant" commonness="2" />
+      <!-- mod compatibility hireables: -->
+      <Hireable identifier="navigator" commonness="1" />
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned" requirediscovered="false">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" probability="1" requireddurationrange="1,2" requiredproximity="1" requirediscovered="false" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requiredlocations="OuterHuskLair,HuskgroundsDE" probability="0.1" requireddurationrange="3,5" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="DestroyedStation" requiredduration="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requirehuntinggrounds="true" probability="0.35" requiredproximity="0" />
+      </ChangeTo>
+      <Store initialbalance="3000" pricemodifierrange="5" maxreputationmodifier="0.1" sellpricemodifier="0.3" dailyspecialpricemodifier="0.5" requestgoodpricemodifier="2" />
+    </Research>
+    <!-- FOOD ////////// FOOD ////////// FOOD ////////// FOOD ////////// FOOD ////////// FOOD ////////// FOOD ////////// FOOD ////////// FOOD ////////// FOOD ////////// FOOD ////////// FOOD ////////// FOOD ////////// FOOD ////////// FOOD ////////// FOOD ////////// FOOD ////////// FOOD ////////// FOOD ////////// FOOD -->
+    <Hydroponics identifier="Hydroponics" replaceinradiation="" namefile="Content/Map/locationNames.txt" Biomegate="Deny" beaconstationchance="0.00">
+      <AreaSettings zone="1" commonness="0.3" />
+      <AreaSettings zone="2" commonness="0.5" />
+      <AreaSettings zone="3" commonness="0.1" />
+      <AreaSettings zone="4" commonness="0.1" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="384,0,128,128" color="233,149,99,255" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Hireable identifier="assistant" commonness="1" />
+      <Hireable identifier="he-chef" commonness="1" />
+      <!-- mod compatibility hireables: -->
+      <Hireable identifier="janitor" commonness="1" />
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned" requirediscovered="false">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" probability="1" requireddurationrange="1,2" requiredproximity="1" requirediscovered="false" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requiredlocations="OuterHuskLair,HuskgroundsDE" probability="0.1" requireddurationrange="3,5" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="DestroyedStation" requiredduration="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requirehuntinggrounds="true" probability="0.5" requiredproximity="0" />
+      </ChangeTo>
+      <Store initialbalance="3000" pricemodifierrange="5" maxreputationmodifier="0.1" sellpricemodifier="0.3" dailyspecialpricemodifier="0.5" requestgoodpricemodifier="2" />
+    </Hydroponics>
+    <!-- MINING ////////// MINING ////////// MINING ////////// MINING ////////// MINING ////////// MINING ////////// MINING ////////// MINING ////////// MINING ////////// MINING ////////// MINING ////////// MINING ////////// MINING ////////// MINING ////////// MINING ////////// MINING ////////// MINING ////////// MINING -->
+    <Survey identifier="Survey" replaceinradiation="None" namefile="Content/Map/locationNames.txt" Biomegate="Deny" beaconstationchance="0.00" IsAnyOutpost="false" Faction="none" AllowClaimingWhenPopulationLow="False">
+      <AreaSettings zone="1" commonness="0.1" />
+      <AreaSettings zone="2" commonness="0.1" />
+      <AreaSettings zone="3" commonness="0.1" />
+      <AreaSettings zone="4" commonness="0.1" />
+      <AreaSettings zone="5" commonness="0.1" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="640,0,128,128" color="143,465,239,255" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampMining1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampMining1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampMining1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampMining1.png" premultiplyalpha="false" />
+      <ChangeTo type="Mine" disallowedadjacentlocations="Mine" disallowedproximity="4" locationtypechangecooldown="2" messagetag="locationchange.survey.changeto.extraction">
+        <Requirement function="Add" requiredlocations="City" probability="0.75" requiredproximity="1" />
+        <Requirement function="Add" requiredlocations="Colony" probability="0.5" requiredproximity="1" />
+        <Requirement function="Add" requiredlocations="Settlement" probability="0.25" requiredproximity="1" />
+        <Requirement function="Add" requiredlocations="Outpost" probability="0.1" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="None" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned" requirediscovered="false">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" probability="1" requireddurationrange="1,2" requiredproximity="1" requirediscovered="false" />
+      </ChangeTo>
+      <ChangeTo type="None" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requiredlocations="OuterHuskLair,HuskgroundsDE" probability="0.15" requireddurationrange="3,5" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="None" requiredduration="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requirehuntinggrounds="true" probability="0.5" requiredproximity="0" />
+      </ChangeTo>
+    </Survey>
+    <Mine identifier="Mine" replaceinradiation="None" namefile="Content/Map/locationNames.txt" Biomegate="Deny" beaconstationchance="0.00" IsAnyOutpost="false">
+      <AreaSettings zone="1" commonness="0.1" mincount="1" maxcount="1" desiredposition="0.7" />
+      <AreaSettings zone="2" commonness="0.1" />
+      <AreaSettings zone="3" commonness="0.1" />
+      <AreaSettings zone="4" commonness="0" mincount="1" maxcount="1" desiredposition="0.2" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="640,256,128,128" color="143,465,239,255" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampMining1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampMining1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampMining1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampMining1.png" premultiplyalpha="false" />
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned" requirediscovered="false">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" probability="1" requireddurationrange="1,2" requiredproximity="1" requirediscovered="false" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requiredlocations="OuterHuskLair,HuskgroundsDE" probability="0.15" requireddurationrange="3,5" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="DestroyedStation" requiredduration="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requirehuntinggrounds="true" probability="0.35" requiredproximity="0" />
+      </ChangeTo>
+      <Store initialbalance="3000" pricemodifierrange="5" maxreputationmodifier="0.1" sellpricemodifier="0.3" dailyspecialpricemodifier="0.5" requestgoodpricemodifier="2" />
+    </Mine>
+    <!-- MEDICAL ////////// MEDICAL ////////// MEDICAL ////////// MEDICAL ////////// MEDICAL ////////// MEDICAL ////////// MEDICAL ////////// MEDICAL ////////// MEDICAL ////////// MEDICAL ////////// MEDICAL ////////// MEDICAL ////////// MEDICAL ////////// MEDICAL ////////// MEDICAL ////////// MEDICAL ////////// MEDICAL -->
+    <Clinic identifier="Clinic" replaceinradiation="" namefile="Content/Map/locationNames.txt" Biomegate="Deny" beaconstationchance="0.00">
+      <AreaSettings zone="1" commonness="0.3" />
+      <AreaSettings zone="2" commonness="0.1" />
+      <AreaSettings zone="3" commonness="0" />
+      <AreaSettings zone="4" commonness="0" />
+      <AreaSettings zone="5" commonness="0.1" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="256,0,128,128" color="255,83,121,255" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <ChangeTo type="Hospital" probability="0.1" disallowedadjacentlocations="Hospital" disallowedproximity="3" locationtypechangecooldown="2" messagetag="locationchange.clinic.changeto.hospital">
+        <Requirement function="Add" requiredlocations="City" probability="0.5" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.15" />
+        <Requirement function="Add" requiredlocations="Colony" probability="0.35" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.15" />
+        <Requirement function="Add" requiredlocations="Settlement" probability="0.20" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.15" />
+        <Requirement function="Add" requiredlocations="Outpost" probability="0.1" requiredproximity="2" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.15" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned" requirediscovered="false">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" probability="1" requireddurationrange="1,2" requiredproximity="1" requirediscovered="false" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requiredlocations="OuterHuskLair,HuskgroundsDE" probability="0.15" requireddurationrange="3,5" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="DestroyedStation" requiredduration="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requirehuntinggrounds="true" probability="0.5" requiredproximity="0" />
+      </ChangeTo>
+      <Store initialbalance="1500" pricemodifierrange="5" maxreputationmodifier="0.1" sellpricemodifier="0.3" dailyspecialpricemodifier="0.5" requestgoodpricemodifier="2" />
+    </Clinic>
+    <Hospital identifier="Hospital" replaceinradiation="" namefile="Content/Map/locationNames.txt" Biomegate="Deny" beaconstationchance="0.00">
+      <AreaSettings zone="1" commonness="0.1" />
+      <AreaSettings zone="2" commonness="0.3" />
+      <AreaSettings zone="3" commonness="0.2" />
+      <AreaSettings zone="4" commonness="0" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="256,128,128,128" color="255,83,121,255" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Hireable identifier="assistant" commonness="1" />
+      <Hireable identifier="medicaldoctor" commonness="2" />
+      <!-- mod compatibility hireables: -->
+      <Hireable identifier="chiefmedicaldoctor" commonness="1" />
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned" requirediscovered="false">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" probability="1" requireddurationrange="1,2" requiredproximity="1" requirediscovered="false" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requiredlocations="OuterHuskLair,HuskgroundsDE" probability="0.15" requireddurationrange="3,5" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="DestroyedStation" requiredduration="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requirehuntinggrounds="true" probability="0.35" requiredproximity="0" />
+      </ChangeTo>
+      <Store initialbalance="3000" pricemodifierrange="5" maxreputationmodifier="0.1" sellpricemodifier="0.3" dailyspecialpricemodifier="0.5" requestgoodpricemodifier="2" />
+    </Hospital>
+    <!-- INDUSTRIAL ////////// INDUSTRIAL ////////// INDUSTRIAL ////////// INDUSTRIAL ////////// INDUSTRIAL ////////// INDUSTRIAL ////////// INDUSTRIAL ////////// INDUSTRIAL ////////// INDUSTRIAL ////////// INDUSTRIAL ////////// INDUSTRIAL ////////// INDUSTRIAL ////////// INDUSTRIAL ////////// INDUSTRIAL ////////// INDUSTRIAL -->
+    <Factory identifier="Factory" replaceinradiation="" namefile="Content/Map/locationNames.txt" Biomegate="Deny" beaconstationchance="0.00">
+      <AreaSettings zone="1" commonness="0.4" />
+      <AreaSettings zone="2" commonness="0.3" />
+      <AreaSettings zone="3" commonness="0.2" />
+      <AreaSettings zone="4" commonness="0.1" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="512,256,128,128" color="255,237,105,255" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Hireable identifier="mechanic" commonness="2" />
+      <Hireable identifier="assistant" commonness="1" />
+      <!-- mod compatibility hireables: -->
+      <Hireable identifier="quartermaster" commonness="1" />
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned" requirediscovered="false">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" probability="1" requireddurationrange="1,2" requiredproximity="1" requirediscovered="false" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requiredlocations="OuterHuskLair,HuskgroundsDE" probability="0.15" requireddurationrange="3,5" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="DestroyedStation" requiredduration="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requirehuntinggrounds="true" probability="0.5" requiredproximity="0" />
+      </ChangeTo>
+      <!-- Normal "sell" price is set very low (1mk for all things), but requested goods are 0.8 (vs 0.6 for other outposts) -->
+      <Store initialbalance="5000" pricemodifierrange="5" maxreputationmodifier="0.1" sellpricemodifier="0.05" dailyspecialscount="8" dailyspecialpricemodifier="0.75" requestedgoodscount="0" requestgoodpricemodifier="2" />
+    </Factory>
+    <Shipyard identifier="Shipyard" replaceinradiation="" namefile="Content/Map/locationNames.txt" Biomegate="Deny" beaconstationchance="0.00">
+      <AreaSettings zone="1" commonness="0.3" />
+      <AreaSettings zone="2" commonness="0.3" mincount="1" maxcount="1" desiredposition="0.5" />
+      <AreaSettings zone="3" commonness="0.2" />
+      <AreaSettings zone="4" commonness="0.1" mincount="1" maxcount="1" desiredposition="0.7" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="512,128,128,128" color="255,237,105,255" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Portrait texture="Content/Map/LocationPortraits/WorkCampResearchFacility1.png" premultiplyalpha="false" />
+      <Hireable identifier="engineer" commonness="1" />
+      <Hireable identifier="mechanic" commonness="1" />
+      <Hireable identifier="assistant" commonness="1" />
+      <!-- mod compatibility hireables: -->
+      <Hireable identifier="chief" commonness="1" />
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned" requirediscovered="false">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" probability="1" requireddurationrange="1,2" requiredproximity="1" requirediscovered="false" />
+      </ChangeTo>
+      <ChangeTo type="Abandoned" disallowedproximity="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requiredlocations="OuterHuskLair,HuskgroundsDE" probability="0.15" requireddurationrange="3,5" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="DestroyedStation" requiredduration="1" locationtypechangecooldown="2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requirehuntinggrounds="true" probability="0.35" requiredproximity="0" />
+      </ChangeTo>
+      <Store initialbalance="5000" pricemodifierrange="5" maxreputationmodifier="0.1" sellpricemodifier="0.2" dailyspecialscount="0" dailyspecialpricemodifier="0.5" requestedgoodscount="0" requestgoodpricemodifier="0.5" />
+    </Shipyard>
+    <!-- FACTION ////////// FACTION ////////// FACTION ////////// FACTION ////////// FACTION ////////// FACTION ////////// FACTION ////////// FACTION ////////// FACTION ////////// FACTION ////////// FACTION ////////// FACTION ////////// FACTION ////////// FACTION ////////// FACTION -->
+    <HuskChurch identifier="HuskChurch" nameidentifiers="huskchurch" Faction="huskcult" replaceinradiation="" Biomegate="Deny" beaconstationchance="0.00">
+      <AreaSettings zone="1" commonness="0.15" mincount="1" maxcount="1" />
+      <AreaSettings zone="2" commonness="0.3" mincount="0" maxcount="1" />
+      <AreaSettings zone="3" commonness="0.3" mincount="1" maxcount="1" />
+      <AreaSettings zone="4" commonness="0.3" mincount="0" maxcount="1" />
+      <AreaSettings zone="5" commonness="0.1" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="246,640,128,128" color="58,165,121,255" />
+      <Portrait texture="Content/Map/LocationPortraits/HabitationOutpost.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+      <!-- mod compatibility hireables: -->
+      <Hireable identifier="acolyte" commonness="1" />
+      <ChangeTo type="Abandoned" disallowedproximity="1" messagetag="locationchange.outpost.changeto.abandoned" requirediscovered="false">
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher" probability="1" requireddurationrange="3,5" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="DestroyedStation" requireddurationrange="1,2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requirehuntinggrounds="true" probability="0.5" requiredproximity="0" />
+      </ChangeTo>
+      <Store maxreputationmodifier="0.1" sellpricemodifier="0.3" dailyspecialpricemodifier="0.5" requestgoodpricemodifier="2" initialbalance="3000" pricemodifierrange="5" />
+    </HuskChurch>
+    <Circus identifier="SinkingCircus" replaceinradiation="None" nameidentifiers="generic,city" Faction="clowns" Biomegate="Deny">
+      <AreaSettings zone="1" commonness="0" />
+      <AreaSettings zone="2" commonness="0" />
+      <AreaSettings zone="3" commonness="0" />
+      <AreaSettings zone="4" commonness="0" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="384,640,128,128" color="230,20,20,255" />
+      <Portrait texture="Content/Map/LocationPortraits/HabitationOutpost.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+      <!-- mod compatibility hireables: -->
+      <Hireable identifier="harlequin" commonness="1" />
+      <ChangeTo type="None" messagetag="locationchange.circus.changeto.none" requireddurationrange="1,2" probability="1" />
+      <Store initialbalance="5000" pricemodifierrange="5" maxreputationmodifier="0.1" sellpricemodifier="0.3" dailyspecialpricemodifier="0.5" requestedgoodscount="0" dailyspecialscount="10" />
+    </Circus>
+    <!-- PIRATES ////////// PIRATES ////////// PIRATES ////////// PIRATES ////////// PIRATES ////////// PIRATES ////////// PIRATES ////////// PIRATES ////////// PIRATES ////////// PIRATES ////////// PIRATES ////////// PIRATES ////////// PIRATES ////////// PIRATES ////////// PIRATES ////////// PIRATES ////////// PIRATES -->
+    <PirateOutpost identifier="PirateOutpost" nameidentifiers="pirateoutpost" faction="bandits" replaceinradiation="" missiontags="pirateoutpostmission" IsAnyOutpost="false" Biomegate="Deny">
+      <AreaSettings zone="1" commonness="0" />
+      <AreaSettings zone="2" commonness="0.10" mincount="1" maxcount="1" />
+      <AreaSettings zone="3" commonness="0.10" mincount="0" maxcount="1" />
+      <AreaSettings zone="4" commonness="0.10" mincount="0" maxcount="1" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="128,640,128,128" color="255,148,96,255" />
+      <Portrait texture="Content/Map/LocationPortraits/HabitationOutpost2.png" premultiplyalpha="false" />
+      <ChangeTo type="Abandoned" locationtypechangecooldown="2" messagetag="locationchange.none.changeto.lair" disallowedproximity="1" disallowedadjacentlocations="Military,Blockade">
+        <!-- May be infested if within 1 steps of a lair. -->
+        <Requirement requiredlocations="Lair,LairMudraptor,LairThresher,HuskgroundsDE" requireddurationrange="3,7" probability="0.25" requiredproximity="1" requiredproximityforprobabilityincrease="1" proximityprobabilityincrease="0.1" />
+      </ChangeTo>
+      <ChangeTo type="DestroyedStation" requireddurationrange="1,2" messagetag="locationchange.outpost.changeto.abandoned">
+        <Requirement requirehuntinggrounds="true" probability="0.35" requiredproximity="0" />
+      </ChangeTo>
+      <ChangeTo type="DestroyedStation" messagetag="locationchange.PirateOutpost.changeto.UnderAttack">
+        <Requirement requiredlocations="MilitaryForces" requireddurationrange="3,10" probability="0.25" requiredproximity="1" />
+        <Requirement requiredlocations="Camp" requireddurationrange="3,6" probability="0.25" requiredproximity="1" />
+        <Requirement requiredlocations="Base" requireddurationrange="2,5" probability="0.5" requiredproximity="1" />
+        <Requirement requiredlocations="Military" requireddurationrange="2,4" probability="0.75" requiredproximity="1" />
+      </ChangeTo>
+      <Store initialbalance="6000" pricemodifierrange="5" maxreputationmodifier="0.1" buypricemodifier="1.5" sellpricemodifier="0.45" dailyspecialscount="3" dailyspecialpricemodifier="0.75" requestedgoodscount="5" requestgoodpricemodifier="2" />
+    </PirateOutpost>
+    <!-- LAIRS ////////// LAIRS ////////// LAIRS ////////// LAIRS ////////// LAIRS ////////// LAIRS ////////// LAIRS ////////// LAIRS ////////// LAIRS ////////// LAIRS ////////// LAIRS ////////// LAIRS ////////// LAIRS ////////// LAIRS ////////// LAIRS ////////// LAIRS ////////// LAIRS ////////// LAIRS ////////// LAIRS -->
+    <Lair namefile="Content/Map/locationNames.txt" identifier="Lair" outpostteam="None" missiontags="destroylair" hasoutpost="true" IsAnyOutpost="false" Biomegate="Deny" AllowClaimingWhenPopulationLow="False">
+      <AreaSettings zone="1" commonness="0" />
+      <AreaSettings zone="2" commonness="0" mincount="1" maxcount="1" />
+      <AreaSettings zone="3" commonness="0" mincount="1" maxcount="1" />
+      <AreaSettings zone="4" commonness="0" mincount="1" maxcount="1" />
+      <AreaSettings zone="5" commonness="0" mincount="1" maxcount="1" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="0,896,128,128" color="80,155,80,255" />
+      <Portrait texture="Content/Map/LocationPortraits/NaturalFormations.png" premultiplyalpha="false" />
+    </Lair>
+    <OuterLair namefile="Content/Map/locationNames.txt" identifier="OuterLair" outpostteam="None" hasoutpost="false" Biomegate="Deny">
+      <AreaSettings zone="1" commonness="0" />
+      <AreaSettings zone="2" commonness="0" />
+      <AreaSettings zone="3" commonness="0" />
+      <AreaSettings zone="4" commonness="0" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="384,768,128,128" color="80,155,80,255" />
+      <Portrait texture="Content/Map/LocationPortraits/NaturalFormations.png" premultiplyalpha="false" />
+      <!-- different changeto speeds based on type of military outpost -->
+      <!-- <ChangeTo type="UnderAttack" messagetag="locationchange.lair.changeto.none">
+        <Requirement requiredlocations="Military" requireddurationrange="1,2" probability="1" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="UnderAttack" messagetag="locationchange.lair.changeto.none">
+        <Requirement requiredlocations="Blockade,Base,MilitaryForces" requireddurationrange="1,3" probability="0.5" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="UnderAttack" messagetag="locationchange.lair.changeto.none">
+        <Requirement requiredlocations="Camp" requireddurationrange="1,3" probability="0.35" requiredproximity="1" />
+      </ChangeTo> -->
+      <ChangeTo type="None" probability="1" messagetag="locationchange.lair.changeto.none">
+        <Requirement function="Multiply" requiredlocations="Lair,LairMudraptor,LairThresher,HuskgroundsDE" probability="0" requiredproximity="1" />
+      </ChangeTo>
+    </OuterLair>
+    <HuskgroundsDE namefile="Content/Map/locationNames.txt" identifier="HuskgroundsDE" outpostteam="None" missiontags="husklair" Biomegate="Deny" IsAnyOutpost="false" AllowClaimingWhenPopulationLow="False">
+      <AreaSettings zone="1" commonness="0" />
+      <AreaSettings zone="2" commonness="0.03" />
+      <AreaSettings zone="3" commonness="0.05" mincount="1" maxcount="2" />
+      <AreaSettings zone="4" commonness="0.07" />
+      <AreaSettings zone="5" commonness="0.07" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="128,896,128,128" color="145,117,230,255" />
+      <Portrait texture="Content/Map/LocationPortraits/NaturalFormations.png" premultiplyalpha="false" />
+    </HuskgroundsDE>
+    <OuterHuskLair namefile="Content/Map/locationNames.txt" identifier="OuterHuskLair" outpostteam="None" hasoutpost="false" Biomegate="Deny">
+      <AreaSettings zone="1" commonness="0" />
+      <AreaSettings zone="2" commonness="0" />
+      <AreaSettings zone="3" commonness="0" />
+      <AreaSettings zone="4" commonness="0" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="0" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" sourcerect="512,768,128,128" color="145,117,230,255" />
+      <Portrait texture="Content/Map/LocationPortraits/NaturalFormations.png" premultiplyalpha="false" />
+      <ChangeTo type="None" messagetag="locationchange.Huskswarm.changeto.none" requireddurationrange="1,2" probability="1" />
+      <!--       <ChangeTo type="None" messagetag="locationchange.Huskswarm.changeto.none">
+        <Requirement requiredlocations="Blockade,Base,MilitaryForces" requiredduration="1" probability="0.7" requiredproximity="1" />
+      </ChangeTo>
+      <ChangeTo type="None" messagetag="locationchange.lair.changeto.none">
+        <Requirement requiredlocations="Camp" requireddurationrange="1,3" probability="0.35" requiredproximity="1" />
+      </ChangeTo> -->
+    </OuterHuskLair>
+    <!-- END LOCATION ////////// END LOCATION ////////// END LOCATION ////////// END LOCATION ////////// END LOCATION ////////// END LOCATION ////////// END LOCATION ////////// END LOCATION ////////// END LOCATION ////////// END LOCATION ////////// END LOCATION ////////// END LOCATION ////////// END LOCATION ////////// END LOCATION -->
+    <EndLocation identifier="EndLocation" name="eyeofeuropa" showsonarmarker="false" hasoutpost="true" outpostteam="None" allowinrandomlevels="false" UsePortraitInRandomLoadingScreens="false" Biomegate="Deny">
+      <AreaSettings zone="1" commonness="0" />
+      <AreaSettings zone="2" commonness="0" />
+      <AreaSettings zone="3" commonness="0" />
+      <AreaSettings zone="4" commonness="0" />
+      <AreaSettings zone="5" commonness="0" />
+      <AreaSettings zone="6" commonness="1" />
+      <Symbol texture="%ModDir:2532991202%/Map/MapAtlasDE.png" color="14,255,222,255" sourcerect="384,896,128,128" />
+      <Portrait texture="Content/Map/LocationPortraits/EndPortrait4.png" sourcerect="0,0,2160,1080" premultiplyalpha="false" />
+    </EndLocation>
+    <!-- Keeping these unique locations disabled for now until I figure out what to do with them. Currently they cause the game to be massively coalition favored with the Iapetus quest -->
+    <!-- <Uusi-Turcu
+    name="Uusi-Turcu"
+    identifier="uusi-turcu"
+    forceoutpostgenerationparams="uusiturcu"
+    ForceLocationName="locationname.uusi-turcu"
+    ForceLocationTypeName="city"
+    allowinrandomlevels="false"
+    DisallowLocationTypeChanges="true"
+    BackgroundMusicLocationType="city"
+    EventLocationType="city"
+    SubmarineTierLocationType="city"
+    faction="coalition"> 
+
+    <AreaSettings zone="1" count="1" desiredPosition="0.7" />
+    <Symbol texture="Content/Map/MapAtlas.png" sourcerect="523,911,98,89" color="62,177,182,255"/>
+    <RadiationSymbol texture="Content/Map/MapAtlas.png" sourcerect="896,512,128,128" color="245,105,105"/>
+    <Portrait texture="Content/Map/LocationPortraits/Colony.png" sourcerect="0,0,2160,1080" premultiplyalpha="false"/>
+    <Portrait texture="Content/Map/LocationPortraits/Colony2.png" sourcerect="0,0,2160,1080" premultiplyalpha="false"/>
+
+    <Hireable identifier="assistant" commonness="10" AlwaysAvailableIfMissingFromCrew="true"/>
+    <Hireable identifier="engineer" commonness="3" AlwaysAvailableIfMissingFromCrew="true"/>
+    <Hireable identifier="mechanic" commonness="3" AlwaysAvailableIfMissingFromCrew="true"/>
+    <Hireable identifier="medicaldoctor" commonness="1" AlwaysAvailableIfMissingFromCrew="true"/>
+    <Hireable identifier="securityofficer" commonness="1" AlwaysAvailableIfMissingFromCrew="true"/>
+    <Hireable identifier="captain" commonness="1" AlwaysAvailableIfMissingFromCrew="true"/>
+
+    <Store
+      maxreputationmodifier="0.1"
+      minreputationmodifier="1.0"
+      sellpricemodifier="0.3"
+      dailyspecialpricemodifier="0.5"
+      requestgoodpricemodifier="2"
+      initialbalance="5000"
+      pricemodifierrange="5" />
+  </Uusi-Turcu>
+  
+  <NewIapetus
+    name="New Iapetus"
+    identifier="newiapetus"
+    forceoutpostgenerationparams="newiapetus"
+    ForceLocationName="locationname.newiapetus"
+    ForceLocationTypeName="city"
+    allowinrandomlevels="false"
+    DisallowLocationTypeChanges="true"
+    BackgroundMusicLocationType="city"
+    EventLocationType="city"
+    SubmarineTierLocationType="city"
+    faction="coalition"> 
+
+    <AreaSettings zone="2" count="1" desiredPosition="0.5" />
+    <Symbol texture="Content/Map/MapAtlas.png" sourcerect="523,911,98,89" color="62,177,182,255"/>
+    <RadiationSymbol texture="Content/Map/MapAtlas.png" sourcerect="896,512,128,128" color="245,105,105"/>
+    <Portrait texture="Content/Map/LocationPortraits/Colony.png" sourcerect="0,0,2160,1080" premultiplyalpha="false"/>
+    <Portrait texture="Content/Map/LocationPortraits/Colony2.png" sourcerect="0,0,2160,1080" premultiplyalpha="false"/>
+
+    <Hireable identifier="assistant" commonness="10" AlwaysAvailableIfMissingFromCrew="true"/>
+    <Hireable identifier="engineer" commonness="3" AlwaysAvailableIfMissingFromCrew="true"/>
+    <Hireable identifier="mechanic" commonness="3" AlwaysAvailableIfMissingFromCrew="true"/>
+    <Hireable identifier="medicaldoctor" commonness="1" AlwaysAvailableIfMissingFromCrew="true"/>
+    <Hireable identifier="securityofficer" commonness="1" AlwaysAvailableIfMissingFromCrew="true"/>
+    <Hireable identifier="captain" commonness="1" AlwaysAvailableIfMissingFromCrew="true"/>
+
+    <Store
+      maxreputationmodifier="0.1"
+      minreputationmodifier="1.0"
+      sellpricemodifier="0.3"
+      dailyspecialpricemodifier="0.5"
+      requestgoodpricemodifier="2"
+      initialbalance="5000"
+      pricemodifierrange="5" />
+  </NewIapetus> -->
+  </Override>
+</locationtypes>

@@ -1,0 +1,447 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<infotext language="English" nowhitespace="false" translatedname="English">
+  <Override>
+    <!-- Locations -->
+    <!-- Location names and descriptions -->
+    <locationname.destroyedstation>Destroyed Station</locationname.destroyedstation>
+    <locationnameformat.destroyedstation>[name] (Destroyed)</locationnameformat.destroyedstation>
+    <locationdescription.destroyedstation>
+  A recently destroyed station. Its entrance is inaccessible by submarines. 
+  It is impossible to dock here.
+  </locationdescription.destroyedstation>
+    <locationname.starteroutpost>Great Europan Elevator</locationname.starteroutpost>
+    <locationnameformat.starteroutpost>[name] Boarding Dock</locationnameformat.starteroutpost>
+    <locationdescription.starteroutpost>
+  These old elevator shafts ferry personel and resources all the way through the crust of Europa to the icy depths below. 
+  It is the unavoidable starting point for any would-be submariner.
+  
+  Offers:
+  -Missions
+  -Crew for Hire
+  -Shops: General Goods  
+  </locationdescription.starteroutpost>
+    <starteroutpost.welcomemessage>Welcome to all new personnel. Current location: Cold Caverns. Please stand in line for a security check.</starteroutpost.welcomemessage>
+    <locationname.outpost>Outpost</locationname.outpost>
+    <locationnameformat.outpost>[name] Outpost</locationnameformat.outpost>
+    <locationnameformat.outpost>[name] Station</locationnameformat.outpost>
+    <locationnameformat.outpost>[name] Residence</locationnameformat.outpost>
+    <locationdescription.outpost>
+  A small, newly established civilian outpost.
+  
+  Offers:
+  -Missions
+  </locationdescription.outpost>
+    <locationname.settlement>Settlement</locationname.settlement>
+    <locationnameformat.settlement>[name] Settlement</locationnameformat.settlement>
+    <locationnameformat.settlement>[name] Habitat</locationnameformat.settlement>
+    <locationnameformat.settlement>[name] Hamlet</locationnameformat.settlement>
+    <locationdescription.settlement>
+  A growing civilian outpost.
+  
+  Offers:
+  -Missions
+  -Crew for Hire
+  -Fabrication
+  -Shops: General Goods
+  </locationdescription.settlement>
+    <locationname.colony>Colony</locationname.colony>
+    <locationnameformat.colony>[name] Colony</locationnameformat.colony>
+    <locationnameformat.colony>[name] Community</locationnameformat.colony>
+    <locationnameformat.colony>[name] Civilian Site</locationnameformat.colony>
+    <locationdescription.colony>
+  A developed civilian outpost.
+  
+  Offers:
+  -Missions
+  -Crew for Hire
+  -Fabrication
+  -Upgrades
+  -Shops: General Goods
+  </locationdescription.colony>
+    <locationname.city>City</locationname.city>
+    <locationnameformat.city>[name] City</locationnameformat.city>
+    <locationnameformat.city>[name] Metropolis</locationnameformat.city>
+    <locationnameformat.city>[name] Aquapolis</locationnameformat.city>
+    <locationnameformat.city>[name] Urban Center</locationnameformat.city>
+    <locationdescription.city>
+  A landmark of Europan colonization, bustling with activity.
+  
+  Offers the largest variety of stores and services
+  </locationdescription.city>
+    <locationname.camp>Camp</locationname.camp>
+    <locationnameformat.camp>[name] Camp</locationnameformat.camp>
+    <locationnameformat.camp>[name] Barracks</locationnameformat.camp>
+    <locationnameformat.camp>[name] Encampment</locationnameformat.camp>
+    <locationnameformat.camp>[name] Garrison</locationnameformat.camp>
+    <locationdescription.camp>
+  A small military encampment.
+  
+  Offers:
+  -Missions
+  -Crew for Hire
+  </locationdescription.camp>
+    <locationname.base>Base</locationname.base>
+    <locationnameformat.base>[name] Base</locationnameformat.base>
+    <locationnameformat.base>[name] Bunker</locationnameformat.base>
+    <locationnameformat.base>[name] Fort</locationnameformat.base>
+    <locationnameformat.base>[name] Bastion</locationnameformat.base>
+    <locationdescription.base>
+  A medium-sized military base.  
+  
+  Offers:
+  -Missions
+  -Crew for Hire
+  -Fabrication
+  -Shops: Armory
+  </locationdescription.base>
+    <locationname.military>Fortress</locationname.military>
+    <locationnameformat.military>[name] Fortress</locationnameformat.military>
+    <locationnameformat.military>[name] Military Facility</locationnameformat.military>
+    <locationnameformat.military>[name] Stronghold</locationnameformat.military>
+    <locationnameformat.military>[name] Military Command</locationnameformat.military>
+    <locationdescription.military>
+  A large military stronghold.
+  
+  Offers:
+  -Missions
+  -Crew for Hire
+  -Fabrication
+  -Submarines
+  -Upgrades
+  -Shops: Military, Engineering Supplies
+  </locationdescription.military>
+    <locationname.blockade>Military Blockade</locationname.blockade>
+    <locationnameformat.blockade>[name] Blockade</locationnameformat.blockade>
+    <locationnameformat.blockade>[name] Checkpoint</locationnameformat.blockade>
+    <locationnameformat.blockade>[name] Fortification</locationnameformat.blockade>
+    <locationdescription.blockade>  
+  Military fortification blocking off access to deeper areas.
+  
+  Offers:
+  -Missions
+  -Medical Doctor
+  -Shops: Armory
+  </locationdescription.blockade>
+    <locationname.militaryforces>Military Forces</locationname.militaryforces>
+    <locationnameformat.militaryforces>Military Forces at [name]</locationnameformat.militaryforces>
+    <locationdescription.militaryforces>
+  A military submarine fighting off enemy monsters in the area.
+  
+  Offers:
+  -Missions
+  -Medical Doctor
+  -Shops: Armory
+  </locationdescription.militaryforces>
+    <locationname.clinic>Clinic</locationname.clinic>
+    <locationnameformat.clinic>[name] Clinic</locationnameformat.clinic>
+    <locationnameformat.clinic>[name] Infirmary</locationnameformat.clinic>
+    <locationnameformat.clinic>[name] Medical Pod</locationnameformat.clinic>
+    <locationnameformat.clinic>[name] Dispensary</locationnameformat.clinic>
+    <locationdescription.clinic>
+  A small medical outpost for treating injuries.
+  
+  Offers:
+  -Missions
+  -Doctor
+  </locationdescription.clinic>
+    <locationname.hospital>Hospital</locationname.hospital>
+    <locationnameformat.hospital>[name] Pharmacy</locationnameformat.hospital>
+    <locationnameformat.hospital>[name] Sick Bay</locationnameformat.hospital>
+    <locationnameformat.hospital>[name] Health Center</locationnameformat.hospital>
+    <locationnameformat.hospital>[name] Hospital</locationnameformat.hospital>
+    <locationdescription.hospital>
+  A large medical outpost with doctors and medical supplies
+  
+  Offers:
+  -Missions
+  -Crew for Hire
+  -Doctor
+  -Fabrication
+  -Shops: Medical
+  </locationdescription.hospital>
+    <locationname.hydroponics>Hydroponics</locationname.hydroponics>
+    <locationnameformat.hydroponics>[name] Hydroponics</locationnameformat.hydroponics>
+    <locationnameformat.hydroponics>[name] Geoponics</locationnameformat.hydroponics>
+    <locationnameformat.hydroponics>[name] Aquaculture</locationnameformat.hydroponics>
+    <locationdescription.hydroponics>
+  An agricultural station for growing plants and feeding hungry Europans.
+    
+  Offers:
+  -Missions
+  -Crew for Hire
+  -Food
+  </locationdescription.hydroponics>
+    <locationname.construction>Construction Site</locationname.construction>
+    <locationnameformat.construction>[name] Construction Site</locationnameformat.construction>
+    <locationnameformat.construction>[name] Build Site</locationnameformat.construction>
+    <locationnameformat.construction>[name] Planning Zone</locationnameformat.construction>
+    <locationdescription.construction>
+  A construction site working on a new type of station.
+  
+  Offers:
+  -Missions  
+  -Fabrication
+  </locationdescription.construction>
+    <locationname.factory>Factory</locationname.factory>
+    <locationnameformat.factory>[name] Industry</locationnameformat.factory>
+    <locationnameformat.factory>[name] Workshop</locationnameformat.factory>
+    <locationnameformat.factory>[name] Mill</locationnameformat.factory>
+    <locationnameformat.factory>[name] Manufactory</locationnameformat.factory>
+    <locationdescription.factory>
+  A production center, making and distributing all sorts of goods.
+  
+  Offers:
+  -Missions
+  -Crew for Hire
+  -Fabrication
+  -Upgrades
+  -Shops: General Goods, Minerals</locationdescription.factory>
+    <locationname.shipyard>Shipyard</locationname.shipyard>
+    <locationnameformat.shipyard>[name] Shipyard</locationnameformat.shipyard>
+    <locationnameformat.shipyard>[name] Naval Yard</locationnameformat.shipyard>
+    <locationnameformat.shipyard>[name] Dockyard</locationnameformat.shipyard>
+    <locationnameformat.shipyard>[name] Dry Dock</locationnameformat.shipyard>
+    <locationdescription.shipyard>
+  A large industrial site, equipped to build submarines.
+  
+  Offers:
+  -Missions
+  -Crew for Hire
+  -Fabrication
+  -Submarines
+  -Upgrades
+  -Shops: General Goods, Engineering Supplies
+  </locationdescription.shipyard>
+    <locationname.survey>Survey</locationname.survey>
+    <locationnameformat.survey>[name] Survey</locationnameformat.survey>
+    <locationnameformat.survey>[name] Prospecting Drone</locationnameformat.survey>
+    <locationnameformat.survey>[name] Automated Scan</locationnameformat.survey>
+    <locationdescription.survey>
+  A small automated module scanning the surrounding area for minerals.
+  
+  Offers mining missions
+  </locationdescription.survey>
+    <locationname.mine>Excavation</locationname.mine>
+    <locationnameformat.mine>[name] Excavation</locationnameformat.mine>
+    <locationnameformat.mine>[name] Quarry</locationnameformat.mine>
+    <locationnameformat.mine>[name] Dig Site</locationnameformat.mine>
+    <locationnameformat.mine>[name] Mine</locationnameformat.mine>
+    <locationnameformat.mine>[name] Bore Site</locationnameformat.mine>
+    <locationdescription.mine>
+  A mining operation exploiting pockets of dry caves for minerals.
+  
+  Offers:
+  -Fabrication
+  -Shops: Minerals
+  </locationdescription.mine>
+    <locationname.study>Study</locationname.study>
+    <locationnameformat.study>[name] Study Site</locationnameformat.study>
+    <locationnameformat.study>[name] Biostudy</locationnameformat.study>
+    <locationnameformat.study>[name] Geostudy</locationnameformat.study>
+    <locationnameformat.study>[name] Observatory</locationnameformat.study>
+    <locationdescription.study>
+  A small research center.
+  
+  Offers:
+  -Missions
+  -Research Labs
+  -Shops: Research.
+  </locationdescription.study>
+    <locationname.research>Institute</locationname.research>
+    <locationnameformat.research>Institute of [name]</locationnameformat.research>
+    <locationnameformat.research>[name] University</locationnameformat.research>
+    <locationnameformat.research>[name] Institution</locationnameformat.research>
+    <locationnameformat.research>[name] Research Foundation</locationnameformat.research>
+    <locationdescription.research>
+  A deep-sea research complex.
+  
+  Offers:
+  -Missions
+  -Crew for Hire
+  -Fabrication
+  -Research Labs
+  -Submarines
+  -Shops: Research.
+  </locationdescription.research>
+    <locationname.PirateOutpost>Pirate Haven</locationname.PirateOutpost>
+    <locationnameformat.pirateoutpost>[name] Haven</locationnameformat.pirateoutpost>
+    <locationnameformat.pirateoutpost>[name] Bay</locationnameformat.pirateoutpost>
+    <locationnameformat.pirateoutpost>[name] Hideout</locationnameformat.pirateoutpost>
+    <locationdescription.pirateoutpost>
+  A safe haven where pirates trade their ill-gotten goods. Hates the coalition.
+  
+  Offers:
+  -Missions
+  -Crew for Hire
+  -Medical Doctor
+  -Submarines
+  -Upgrades
+  -Shops: General Goods, Pharmacy, Electronics, Armory
+  </locationdescription.pirateoutpost>
+    <locationname.huskchurch>Husk Temple</locationname.huskchurch>
+    <locationnameformat.huskchurch>Temple of [name]</locationnameformat.huskchurch>
+    <locationnameformat.huskchurch>Abbey of [name]</locationnameformat.huskchurch>
+    <locationnameformat.huskchurch>Cathedral of [name]</locationnameformat.huskchurch>
+    <locationnameformat.huskchurch>Chapel of [name]</locationnameformat.huskchurch>
+    <locationdescription.huskchurch>
+  A temple belonging the Church of Husk, specialized in research, medicine and worship.
+  
+  Offers:
+  -Missions
+  -Crew for Hire
+  -Doctor
+  -Fabrication
+  -Shops: Research, Medical.
+  </locationdescription.huskchurch>
+    <locationname.sinkingcircus>Sinking Circus</locationname.sinkingcircus>
+    <locationnameformat.sinkingcircus>The Circus on tour at [name]</locationnameformat.sinkingcircus>
+    <locationdescription.sinkingcircus>
+  Entertainers, travelling the cold seas of Europa.
+  </locationdescription.sinkingcircus>
+    <locationname.Lair>Monster Lair</locationname.Lair>
+    <locationnameformat.Lair>[name] Breeding Grounds</locationnameformat.Lair>
+    <locationdescription.Lair>Local fauna has nested deep inside a cave and is using it as breeding grounds.</locationdescription.Lair>
+    <locationname.outerlair>Feeding Grounds</locationname.outerlair>
+    <locationdescription.outerlair>An area infested with monsters due to the presence of a nearby lair.</locationdescription.outerlair>
+    <locationname.HuskgroundsDE>Husked Grounds</locationname.HuskgroundsDE>
+    <locationnameformat.HuskGroundsDE>Husked Grounds of [name]</locationnameformat.HuskGroundsDE>
+    <locationdescription.HuskgroundsDE>A hotspot of fauna infected with the husk parasite spreading rapidly.</locationdescription.HuskgroundsDE>
+    <locationname.outerhusklair>Swarm of Husk Infected</locationname.outerhusklair>
+    <locationdescription.outerhusklair>Swarms of husk infected monsters are spreading from a nearby infected lair.</locationdescription.outerhusklair>
+    <locationnameformat.UnderAttack>[name]</locationnameformat.UnderAttack>
+    <locationname.UnderAttack>Under Attack</locationname.UnderAttack>
+    <locationname.PirateNone>Pirate Infestation</locationname.PirateNone>
+    <locationnameformat.PirateNone>[name] Pirate Build Site</locationnameformat.PirateNone>
+    <locationdescription.PirateNone>Pirates are taking apart the abandoned outpost to build a new haven from its pieces.</locationdescription.PirateNone>
+    <!-- CHANGETOS -->
+    <!-- TODO: you can add .coalition or .separatists if you want faction specific notifications. I personally won't bother   -->
+    <locationchange.destroyedstation.changeto.abandoned>Movement was detected near the remnants of [name].</locationchange.destroyedstation.changeto.abandoned>
+    <locationchange.circus.changeto.none>The Sinking Circus has left the area.</locationchange.circus.changeto.none>
+    <locationchange.none.changeto.circus>The Sinking Circus has arrived in [previousname].</locationchange.none.changeto.circus>
+    <locationchange.UnderAttack.changeto.militaryforces>Military Forces moved into [previousname].</locationchange.UnderAttack.changeto.militaryforces>
+    <locationchange.UnderAttack.changeto.militaryforces>Military Forces have gathered at [previousname].</locationchange.UnderAttack.changeto.militaryforces>
+    <locationchange.UnderAttack.changeto.militaryforces>Military Forces have been seen moving into [previousname].</locationchange.UnderAttack.changeto.militaryforces>
+    <locationchange.militaryforces.changeto.None>Military Forces have left the area.</locationchange.militaryforces.changeto.None>
+    <locationchange.PirateOutpost.changeto.UnderAttack>The pirates of [previousname] have been eradicated.</locationchange.PirateOutpost.changeto.UnderAttack>
+    <locationchange.PirateOutpost.changeto.UnderAttack>The pirates of [previousname] were eliminated.</locationchange.PirateOutpost.changeto.UnderAttack>
+    <locationchange.PirateOutpost.changeto.UnderAttack>[previousname] has been freed from the pirates.</locationchange.PirateOutpost.changeto.UnderAttack>
+    <locationchange.construction.changeto.none>Construction work at [name] was stopped due to nearby dangers.</locationchange.construction.changeto.none>
+    <locationchange.construction.changeto.none>Ongoing constructions at [name] were abandoned due to nearby dangers.</locationchange.construction.changeto.none>
+    <locationchange.construction.changeto.none>The construction site at [name] was closed down and abandoned due to nearby dangers.</locationchange.construction.changeto.none>
+    <locationchange.construction.changeto.settlement>The constructions of a new settlement at [previousname] are now concluded. More settlers are moving into their new homes.</locationchange.construction.changeto.settlement>
+    <locationchange.survey.changeto.extraction>Surveys at [previousname] found a mineral deposit and workers are now beginning the excavation.</locationchange.survey.changeto.extraction>
+    <locationchange.hydroponics.changeto.biosphere>The hydroponics at [previousname] upgraded their facilities into a biosphere to provide enough meat for local stations.</locationchange.hydroponics.changeto.biosphere>
+    <locationchange.abandoned.changeto.piratenone>Pirates are taking apart the abandoned outpost and build a new haven from its pieces.</locationchange.abandoned.changeto.piratenone>
+    <locationchange.biosphere.changeto.nourishment>The biosphere of [previousname] was successfully upgraded to a nourishment facility.</locationchange.biosphere.changeto.nourishment>
+    <locationchange.study.changeto.lab>Studies at [previousname] were concluded and the facility was upgraded to research laboratories.</locationchange.study.changeto.lab>
+    <locationchange.settlement.changeto.outpost>The Colonists at [previousname] have expanded the colony to hold more people.</locationchange.settlement.changeto.outpost>
+    <locationchange.settlement.changeto.outpost>The colony at [previousname] has grown.</locationchange.settlement.changeto.outpost>
+    <locationchange.lab.changeto.research>More researchers are drawn towards [previousname] and are founding an institute.</locationchange.lab.changeto.research>
+    <locationchange.excavation.changeto.mine>Excavation at [previousname] has finished and workers are now starting a mine.</locationchange.excavation.changeto.mine>
+    <locationchange.hospital.changeto.surgery>The hospital of [previousname] was successfully upgraded to a surgery center.</locationchange.hospital.changeto.surgery>
+    <locationchange.clinic.changeto.hospital>The clinic of [previousname] was in need for more capacity so they upgraded it into a hospital.</locationchange.clinic.changeto.hospital>
+    <locationchange.outpost.changeto.abandoned>We have lost contact with [previousname] unexpectedly. We advise you to investigate with caution.</locationchange.outpost.changeto.abandoned>
+    <locationchange.outpost.changeto.abandoned>The beacon station nearby [previousname] recieved an automated SOS broadcast from the station, but no further communication has been recieved.</locationchange.outpost.changeto.abandoned>
+    <locationchange.outpost.changeto.abandoned>Reports at [previousname] indicate hostiles have overrun the outpost. No survivors have been found.</locationchange.outpost.changeto.abandoned>
+    <locationchange.outpost.changeto.abandoned>Reports at [previousname] indicate hostiles have overrun the outpost. Survivors are being extracted via shuttle.</locationchange.outpost.changeto.abandoned>
+    <locationchange.none.changeto.waypoint>[previousname] has been marked for colonization.</locationchange.none.changeto.waypoint>
+    <locationchange.none.changeto.waypoint>[previousname] has a good chunk of space to set up an outpost.</locationchange.none.changeto.waypoint>
+    <locationchange.none.changeto.waypoint>[previousname] is ready for colonization.</locationchange.none.changeto.waypoint>
+    <locationchange.none.changeto.waypoint>Exploration teams have marked [previousname] as a good location to colonize.</locationchange.none.changeto.waypoint>
+    <locationchange.none.changeto.lair>[previousname] has been infested with monsters.</locationchange.none.changeto.lair>
+    <locationchange.none.changeto.Huskswarm>Swarms of husk-infected monsters were spotted around [previousname].</locationchange.none.changeto.Huskswarm>
+    <locationchange.none.changeto.UnderAttack>[previousname] is under attack by monsters.</locationchange.none.changeto.UnderAttack>
+    <locationchange.UnderAttack.changeto.none>[previousname] has been saved from infestation.</locationchange.UnderAttack.changeto.none>
+    <locationchange.Huskswarm.changeto.none>Husk activity has decreased around [previousname].</locationchange.Huskswarm.changeto.none>
+    <locationchange.colony.changeto.settlement>The Colonists at [previousname] have expanded the colony to hold more people.</locationchange.colony.changeto.settlement>
+    <locationchange.colony.changeto.settlement>The colony at [previousname] has grown.</locationchange.colony.changeto.settlement>
+    <locationchange.colony.changeto.settlement>[previousname] is expanding.</locationchange.colony.changeto.settlement>
+    <locationchange.colony.changeto.construction>The colonists at [previousname] have started construction on the station.</locationchange.colony.changeto.construction>
+    <locationchange.colony.changeto.construction>The colonists at [previousname] have started working on making amenities.</locationchange.colony.changeto.construction>
+    <locationchange.colony.changeto.construction>[previousname] began construction on more infrastructure.</locationchange.colony.changeto.construction>
+    <locationchange.construction.changeto.hydroponics>The Engineers at [previousname] have finished wiring the hydroponics bay.</locationchange.construction.changeto.hydroponics>
+    <locationchange.construction.changeto.hydroponics>The Mechanics at [previousname] have finished welding on a hydroponics bay.</locationchange.construction.changeto.hydroponics>
+    <locationchange.construction.changeto.hydroponics>[previousname] is now growing crops for the surrounding area.</locationchange.construction.changeto.hydroponics>
+    <locationchange.construction.changeto.factory>The Engineers at [previousname] have finished setting up the fabricators.</locationchange.construction.changeto.factory>
+    <locationchange.construction.changeto.factory>The Mechanics at [previousname] have started production on consumer goods.</locationchange.construction.changeto.factory>
+    <locationchange.construction.changeto.factory>Industry at [previousname] is booming!</locationchange.construction.changeto.factory>
+    <locationchange.construction.changeto.camp>Security Forces have started setting up a camp at [previousname].</locationchange.construction.changeto.camp>
+    <locationchange.construction.changeto.camp>Soldiers are deploying  a camp at [previousname]</locationchange.construction.changeto.camp>
+    <locationchange.construction.changeto.camp>A military camp has been set up at [previousname].</locationchange.construction.changeto.camp>
+    <locationchange.construction.changeto.study>A study of the area around [previousname] showed there is lots of exotic life in the region.</locationchange.construction.changeto.study>
+    <locationchange.construction.changeto.study>[previousname] noticed a facinating floral specimen growing in the cavern.</locationchange.construction.changeto.study>
+    <locationchange.construction.changeto.study>Flora near [previousname] sparks scientific curiosity.</locationchange.construction.changeto.study>
+    <locationchange.construction.changeto.survey>A survey of the area around [previousname] showed that valuable ore is present.</locationchange.construction.changeto.survey>
+    <locationchange.construction.changeto.survey>[previousname] Noticed minerals around the station.</locationchange.construction.changeto.survey>
+    <locationchange.construction.changeto.survey>Rich mining areas found near [previousname].</locationchange.construction.changeto.survey>
+    <locationchange.construction.changeto.fusion>Engineers and Scientists at [previousname] have finished the fusion power plant.</locationchange.construction.changeto.fusion>
+    <locationchange.construction.changeto.fusion>[previousname] now provides fusion power to the surrounding area.</locationchange.construction.changeto.fusion>
+    <locationchange.construction.changeto.fusion>The cooling turbine for the fusion power plant at [previousname] is complete.</locationchange.construction.changeto.fusion>
+    <locationchange.construction.changeto.shipyard>Engineers and Mechanics at [previousname] have started selling ship and ship parts.</locationchange.construction.changeto.shipyard>
+    <locationchange.construction.changeto.shipyard>[previousname] has finished the dry dock.</locationchange.construction.changeto.shipyard>
+    <locationchange.construction.changeto.shipyard>The Shipyard at [previousname] has finished construction.</locationchange.construction.changeto.shipyard>
+    <locationchange.construction.changeto.clinic>Medical Treatment is now available at [previousname].</locationchange.construction.changeto.clinic>
+    <locationchange.construction.changeto.clinic>[previousname] has set up a small infirmary.</locationchange.construction.changeto.clinic>
+    <locationchange.construction.changeto.clinic>A clinic has finished being built at [previousname].</locationchange.construction.changeto.clinic>
+    <locationchange.camp.changeto.base>Security forces have fortified [previousname] into a base.</locationchange.camp.changeto.base>
+    <locationchange.camp.changeto.base>A military camp at [previousname] has expanded.</locationchange.camp.changeto.base>
+    <locationchange.base.changeto.military>Security forces have set up a large fortress at [previousname].</locationchange.base.changeto.military>
+    <locationchange.base.changeto.military>The base at [previousname] has been reinforced with new military installations.</locationchange.base.changeto.military>
+    <locationchange.base.changeto.military>[previousname] has been upgraded to a fortress to defend nearby passages.</locationchange.base.changeto.military>
+    <locationchange.base.changeto.military>[previousname] has become a fortress to defend nearby stations.</locationchange.base.changeto.military>
+    <locationchange.none.changeto.pirateoutpost>Pirates established a new haven at [previousname].</locationchange.none.changeto.pirateoutpost>
+    <locationchange.none.changeto.pirateoutpost>Pirates ventured into [previousname] and established a new haven.</locationchange.none.changeto.pirateoutpost>
+    <locationchange.none.changeto.huskchurch>Chuch of Husk missionaries have baptized the new [name].</locationchange.none.changeto.huskchurch>
+    <locationchange.StarterOutpostSPAWN.changeto.StarterOutpostAFTER>The docking area at [name] is servicing other submarines and is inaccessible for the moment. </locationchange.StarterOutpostSPAWN.changeto.StarterOutpostAFTER>
+    <!-- Special Location Names -->
+    <locationname.huskchurch.0>St. Mendel</locationname.huskchurch.0>
+    <locationname.huskchurch.1>St. Darwin</locationname.huskchurch.1>
+    <locationname.huskchurch.2>St. Newton</locationname.huskchurch.2>
+    <locationname.huskchurch.3>St. Curie</locationname.huskchurch.3>
+    <locationname.huskchurch.4>St. Archimedes</locationname.huskchurch.4>
+    <locationname.huskchurch.5>St. Avogadro</locationname.huskchurch.5>
+    <locationname.huskchurch.6>St. Bohr</locationname.huskchurch.6>
+    <locationname.huskchurch.7>St. Einstein</locationname.huskchurch.7>
+    <locationname.huskchurch.8>St. Ohm</locationname.huskchurch.8>
+    <locationname.huskchurch.9>St. Kepler</locationname.huskchurch.9>
+    <locationname.huskchurch.10>St. Copernicus</locationname.huskchurch.10>
+    <locationname.huskchurch.11>Holy Bernoulli</locationname.huskchurch.11>
+    <locationname.huskchurch.12>Holy Fermi</locationname.huskchurch.12>
+    <locationname.huskchurch.13>Holy Mendeleev</locationname.huskchurch.13>
+    <locationname.huskchurch.14>Holy Al-Haytham</locationname.huskchurch.14>
+    <locationname.huskchurch.15>Pious Planck</locationname.huskchurch.15>
+    <locationname.huskchurch.16>Pious Pascal</locationname.huskchurch.16>
+    <locationname.huskchurch.17>Blessed Boyle</locationname.huskchurch.17>
+    <locationname.huskchurch.18>Sanctus Gauss</locationname.huskchurch.18>
+    <locationname.huskchurch.19>Guiding Galileo</locationname.huskchurch.19>
+    <locationname.huskchurch.20>Sacred Schrödinger</locationname.huskchurch.20>
+    <locationname.huskchurch.21>Hopeful Hypatia</locationname.huskchurch.21>
+    <locationname.huskchurch.22>Victorious Volta</locationname.huskchurch.22>
+    <locationname.huskchurch.23>Laplace's Grace</locationname.huskchurch.23>
+    <locationname.huskchurch.24>Faithful Fourier</locationname.huskchurch.24>
+    <locationname.huskchurch.25>Glorious Goodall</locationname.huskchurch.25>
+    <locationname.pirateoutpost.0>Port Royal</locationname.pirateoutpost.0>
+    <locationname.pirateoutpost.1>Tortuga</locationname.pirateoutpost.1>
+    <locationname.pirateoutpost.2>New Providence</locationname.pirateoutpost.2>
+    <locationname.pirateoutpost.3>Barataria</locationname.pirateoutpost.3>
+    <locationname.pirateoutpost.4>Matanzas</locationname.pirateoutpost.4>
+    <locationname.pirateoutpost.5>Eyl</locationname.pirateoutpost.5>
+    <locationname.pirateoutpost.6>Libertalia</locationname.pirateoutpost.6>
+    <locationname.pirateoutpost.7>Hai Tac</locationname.pirateoutpost.7>
+    <locationname.pirateoutpost.8>New Nassau</locationname.pirateoutpost.8>
+    <locationname.pirateoutpost.9>Clew</locationname.pirateoutpost.9>
+    <locationname.pirateoutpost.10>Barbary Rift</locationname.pirateoutpost.10>
+    <locationname.pirateoutpost.11>Campeche</locationname.pirateoutpost.11>
+    <locationname.pirateoutpost.12>Hodeidah</locationname.pirateoutpost.12>
+    <locationname.pirateoutpost.13>Emule</locationname.pirateoutpost.13>
+    <locationname.pirateoutpost.14>Plank</locationname.pirateoutpost.14>
+    <locationname.pirateoutpost.15>Bilgebath</locationname.pirateoutpost.15>
+    <locationname.pirateoutpost.16>Drunken Masts</locationname.pirateoutpost.16>
+    <locationname.pirateoutpost.17>Rumgone</locationname.pirateoutpost.17>
+    <locationname.pirateoutpost.18>Grim</locationname.pirateoutpost.18>
+  </Override>
+  <!-- Overriding this so every location name doesn't begin with "Checkpoint to..." it just clutters the sonar screen -->
+  <Override>
+    <sonarlabel.outpostentrance>[locationname]</sonarlabel.outpostentrance>
+  </Override>
+</infotext>
