@@ -118,9 +118,9 @@
           <CharacterAbilityGiveStat stattype="DualWieldingPenaltyReduction" value="0.5" />
         </Abilities>
       </AbilityGroupEffect>
-      <AddedRecipe itemidentifier="44_round_explosive" />
-      <AddedRecipe itemidentifier="38_round_explosive" />
-      <AddedRecipe itemidentifier="45_round_explosive" />
+      <AddedRecipe itemidentifier="44_round_ap" />
+      <AddedRecipe itemidentifier="38_round_jhp" />
+      <AddedRecipe itemidentifier="45_round_rip" />
     </Talent>
     <Talent identifier="bountyhunter">
       <Description tag="talentdescription.logisticsexpert">

@@ -29,9 +29,9 @@
           <Item identifier="38_round" showpreview="false" amount="5" />
         </Item>
         <Item identifier="revolver_38_talent" equip="false" GameMode="PvP">
-          <Item identifier="38_round_noff" showpreview="false" amount="4" />
+          <Item identifier="38_round_ap" showpreview="false" amount="4" />
         </Item>
-        <Item identifier="38_round_noff" showpreview="false" amount="4" GameMode="PvP" />
+        <Item identifier="38_round_ap" showpreview="false" amount="4" GameMode="PvP" />
         <Item identifier="guidebook1" GameMode="PvE" equip="false" />
         <Item identifier="divingknife" equip="false" GameMode="PvP" />
       </ItemSet>
@@ -52,7 +52,7 @@
         </Item>
         <Item identifier="45_carbine" equip="false" GameMode="PvP">
           <Item identifier="pistol45_magazine">
-            <Item identifier="45_round_noff" showpreview="false" amount="8" />
+            <Item identifier="45_round" showpreview="false" amount="8" />
           </Item>
         </Item>
         <Item identifier="guidebook1" GameMode="PvE" equip="false" />
@@ -75,7 +75,7 @@
         </Item>
         <Item identifier="9mm_pistol_water" GameMode="PvP">
           <Item identifier="pistol9mm_magazine" showpreview="false">
-            <Item identifier="9mm_round_noff" showpreview="false" amount="10" />
+            <Item identifier="9mm_round_ap" showpreview="false" amount="10" />
           </Item>
         </Item>
         <Item identifier="guidebook1" GameMode="PvE" equip="false" />
@@ -120,7 +120,7 @@
         <Item identifier="divingknife" equip="false" GameMode="PvP" />
         <Item identifier="9mm_pistol_water" GameMode="PvP">
           <Item identifier="pistol9mm_magazine" showpreview="false">
-            <Item identifier="9mm_round_noff" showpreview="false" amount="10" />
+            <Item identifier="9mm_round_ap" showpreview="false" amount="10" />
           </Item>
         </Item>
       </ItemSet>
@@ -137,7 +137,7 @@
         <Item identifier="divingknife" equip="false" GameMode="PvP" />
         <Item identifier="45_carbine" equip="false" GameMode="PvP">
           <Item identifier="pistol45_magazine">
-            <Item identifier="45_round_noff" showpreview="false" amount="8" />
+            <Item identifier="45_round" showpreview="false" amount="8" />
           </Item>
         </Item>
       </ItemSet>
@@ -190,7 +190,7 @@
         <Item identifier="divingknife" equip="false" GameMode="PvP" />
         <Item identifier="9mm_pistol_water" GameMode="PvP">
           <Item identifier="pistol9mm_magazine" showpreview="false">
-            <Item identifier="9mm_round_noff" showpreview="false" amount="10" />
+            <Item identifier="9mm_round_ap" showpreview="false" amount="10" />
           </Item>
         </Item>
       </ItemSet>
@@ -213,7 +213,7 @@
         <Item identifier="divingknife" equip="false" GameMode="PvP" />
         <Item identifier="45_carbine" equip="false" GameMode="PvP">
           <Item identifier="pistol45_magazine">
-            <Item identifier="45_round_noff" showpreview="false" amount="8" />
+            <Item identifier="45_round" showpreview="false" amount="8" />
           </Item>
         </Item>
       </ItemSet>
@@ -259,9 +259,9 @@
           <Item identifier="batterycell" showpreview="false" />
         </Item>
         <Item identifier="revolver_38_talent" equip="false" GameMode="PvP">
-          <Item identifier="38_round_noff" showpreview="false" amount="4" />
+          <Item identifier="38_round_ap" showpreview="false" amount="4" />
         </Item>
-        <Item identifier="38_round_noff" showpreview="false" amount="4" GameMode="PvP" />
+        <Item identifier="38_round_ap" showpreview="false" amount="4" GameMode="PvP" />
         <Item identifier="guidebook1" GameMode="PvE" equip="false" />
       </ItemSet>
       <ItemSet>
@@ -277,7 +277,7 @@
         </Item>
         <Item identifier="9mm_pistol_water" GameMode="PvP">
           <Item identifier="pistol9mm_magazine" showpreview="false">
-            <Item identifier="9mm_round_noff" showpreview="false" amount="10" />
+            <Item identifier="9mm_round_ap" showpreview="false" amount="10" />
           </Item>
         </Item>
         <Item identifier="guidebook1" GameMode="PvE" equip="false" />
@@ -295,7 +295,7 @@
         </Item>
         <Item identifier="45_carbine" equip="false" GameMode="PvP">
           <Item identifier="pistol45_magazine">
-            <Item identifier="45_round_noff" showpreview="false" amount="8" />
+            <Item identifier="45_round" showpreview="false" amount="8" />
           </Item>
         </Item>
         <Item identifier="guidebook1" GameMode="PvE" equip="false" />
@@ -340,7 +340,7 @@
         <Item identifier="divingknife" equip="false" GameMode="PvP" />
         <Item identifier="45_carbine" equip="false" GameMode="PvP">
           <Item identifier="pistol45_magazine">
-            <Item identifier="45_round_noff" showpreview="false" amount="8" />
+            <Item identifier="45_round" showpreview="false" amount="8" />
           </Item>
         </Item>
       </ItemSet>
@@ -357,7 +357,7 @@
         <Item identifier="divingknife" equip="false" GameMode="PvP" />
         <Item identifier="9mm_pistol_water" GameMode="PvP">
           <Item identifier="pistol9mm_magazine" showpreview="false">
-            <Item identifier="9mm_round_noff" showpreview="false" amount="10" />
+            <Item identifier="9mm_round_ap" showpreview="false" amount="10" />
           </Item>
         </Item>
       </ItemSet>
@@ -396,9 +396,9 @@
         <Item identifier="armband_coal" identifierteam2="armband_sep" GameMode="PvP" equip="true" showpreview="false" />
         <Item identifier="divingknife" equip="false" GameMode="PvP" />
         <Item identifier="revolver_38_talent" equip="false" GameMode="PvP">
-          <Item identifier="38_round_noff" showpreview="false" amount="4" />
+          <Item identifier="38_round_ap" showpreview="false" amount="4" />
         </Item>
-        <Item identifier="38_round_noff" showpreview="false" amount="4" GameMode="PvP" />
+        <Item identifier="38_round_ap" showpreview="false" amount="4" GameMode="PvP" />
       </ItemSet>
       <AutonomousObjectives>
         <Order identifier="extinguishfires" prioritymodifier="1" />
@@ -414,9 +414,9 @@
         <Item identifier="watchmanclothes" equip="true" />
         <Item identifier="idcard" equip="true" showpreview="false" />
         <Item identifier="revolver_38_talent" equip="false" GameMode="PvP">
-          <Item identifier="38_round_noff" showpreview="false" amount="4" />
+          <Item identifier="38_round_ap" showpreview="false" amount="4" />
         </Item>
-        <Item identifier="38_round_noff" showpreview="false" amount="4" GameMode="PvP" />
+        <Item identifier="38_round_ap" showpreview="false" amount="4" GameMode="PvP" />
       </ItemSet>
     </Job>
     <!--NPC only jobs-->

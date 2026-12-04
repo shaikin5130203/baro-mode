@@ -136,14 +136,14 @@
       <Description tag="talentdescription.unlockrecipe">
         <Replace tag="[itemname]" value="text_talentammo.depleted" color="gui.orange" />
       </Description>
-      <AddedRecipe itemidentifier="5.56mm_round_df" />
-      <AddedRecipe itemidentifier="7.62mm_round_df" />
-      <AddedRecipe itemidentifier="38_round_df" />
-      <AddedRecipe itemidentifier="44_round_df" />
-      <AddedRecipe itemidentifier="9x39mm_round_df" />
-      <AddedRecipe itemidentifier="5.7mm_round_piercing" />
+      <AddedRecipe itemidentifier="5.56mm_round_m995" />
+      <AddedRecipe itemidentifier="7.62mm_round_m61" />
+      <AddedRecipe itemidentifier="38_round_ap" />
+      <AddedRecipe itemidentifier="44_round_ap" />
+      <AddedRecipe itemidentifier="9x39mm_round_bp" />
+      <AddedRecipe itemidentifier="5.7mm_round_ss190" />
       <AddedRecipe itemidentifier="co_shotgunslug" />
-      <AddedRecipe itemidentifier="mg_round_ripper" />
+      <AddedRecipe itemidentifier="mg_round_thermobaric" />
     </Talent>
     <Talent identifier="nuclearoption">
       <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="3,7" sheetelementsize="128,128" />

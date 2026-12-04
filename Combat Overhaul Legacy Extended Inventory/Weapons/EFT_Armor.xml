@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <!-- =========================================================
+       EFT-INSPIRED ARMOR PLATES (DISPOSABLE - NO REPAIR)
+       ========================================================= -->
+  <Item name="" identifier="eft_plate_3_steel" category="Equipment" subcategory="armor" tags="smallitem,eft_armor_plate,eft_plate_c3" health="100" maxstacksize="1" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_heavy" scale="0.4" allowsellingwhenbroken="false">
+    <PreferredContainer primary="armcab,secarmcab" />
+    <PreferredContainer secondary="wreckarmcab,wrecksecarmcab" spawnprobability="0.15" minamount="1" maxamount="2" />
+    <Price baseprice="185" soldeverywhere="false" buyingpricemultiplier="1.8">
+      <Price storeidentifier="merchantoutpost" multiplier="1.15" minavailable="3" maxavailable="5" />
+      <Price storeidentifier="merchantcity" multiplier="1.05" minavailable="4" maxavailable="6" />
+      <Price storeidentifier="merchantresearch" multiplier="1.2" sold="false" />
+      <Price storeidentifier="merchantmilitary" multiplier="0.9" minavailable="6" maxavailable="10" />
+      <Price storeidentifier="merchantarmory" multiplier="0.9" minavailable="6" maxavailable="10" />
+      <Price storeidentifier="merchantmine" multiplier="1.1" minavailable="2" maxavailable="4" />
+    </Price>
+    <Deconstruct time="8">
+      <Item identifier="steel" amount="2" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="12">
+      <RequiredSkill identifier="weapons" level="25" />
+      <RequiredItem identifier="steel" amount="3" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="0,0,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="0,0,128,128" depth="0.6" origin="0.5,0.5" />
+    <Body width="64" height="78" density="35" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="25,-15" handle1="0,0" aimable="false" msg="ItemMsgPickUpSelect" />
+  </Item>
+
+  <Item name="" identifier="eft_plate_4_ceramic" category="Equipment" subcategory="armor" tags="smallitem,eft_armor_plate,eft_plate_c4" health="100" maxstacksize="1" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_light" scale="0.4" allowsellingwhenbroken="false">
+    <PreferredContainer primary="armcab,secarmcab" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedarmcab" spawnprobability="0.08" minamount="1" maxamount="1" />
+    <Price baseprice="420" soldeverywhere="false" minleveldifficulty="15" buyingpricemultiplier="2.0">
+      <Price storeidentifier="merchantoutpost" multiplier="1.2" sold="false" />
+      <Price storeidentifier="merchantcity" multiplier="1.15" minavailable="1" maxavailable="2">
+        <Reputation faction="coalition" min="30" />
+      </Price>
+      <Price storeidentifier="merchantresearch" multiplier="1.1" sold="false" />
+      <Price storeidentifier="merchantmilitary" multiplier="0.95" minavailable="2" maxavailable="4">
+        <Reputation faction="coalition" min="30" />
+      </Price>
+      <Price storeidentifier="merchantarmory" multiplier="0.95" minavailable="2" maxavailable="4">
+        <Reputation faction="separatists" min="30" />
+      </Price>
+      <Price storeidentifier="merchantmine" multiplier="1.2" sold="false" />
+    </Price>
+    <Deconstruct time="10">
+      <Item identifier="carbon" />
+      <Item identifier="silicon" />
+      <Item identifier="ballisticfiber" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="milfabricator" requiredtime="18" requiresrecipe="false">
+      <RequiredSkill identifier="weapons" level="45" />
+      <RequiredItem identifier="carbon" amount="2" />
+      <RequiredItem identifier="silicon" amount="2" />
+      <RequiredItem identifier="ballisticfiber" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="128,0,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="128,0,128,128" depth="0.6" origin="0.5,0.5" />
+    <Body width="64" height="78" density="28" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="25,-15" handle1="0,0" aimable="false" msg="ItemMsgPickUpSelect" />
+  </Item>
+
+  <Item name="" identifier="eft_plate_4_titanium" category="Equipment" subcategory="armor" tags="smallitem,eft_armor_plate,eft_plate_c4" health="100" maxstacksize="1" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_heavy" scale="0.4" allowsellingwhenbroken="false">
+    <PreferredContainer primary="armcab,secarmcab" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.06" minamount="1" maxamount="1" />
+    <Price baseprice="540" soldeverywhere="false" minleveldifficulty="20" buyingpricemultiplier="2.0">
+      <Price storeidentifier="merchantoutpost" multiplier="1.2" sold="false" />
+      <Price storeidentifier="merchantcity" multiplier="1.15" minavailable="1" maxavailable="2">
+        <Reputation faction="coalition" min="35" />
+      </Price>
+      <Price storeidentifier="merchantresearch" multiplier="1.1" sold="false" />
+      <Price storeidentifier="merchantmilitary" multiplier="0.95" minavailable="2" maxavailable="3">
+        <Reputation faction="coalition" min="35" />
+      </Price>
+      <Price storeidentifier="merchantarmory" multiplier="0.95" minavailable="2" maxavailable="3">
+        <Reputation faction="separatists" min="35" />
+      </Price>
+      <Price storeidentifier="merchantmine" multiplier="1.1" sold="false" />
+    </Price>
+    <Deconstruct time="10">
+      <Item identifier="titanium" amount="2" />
+      <Item identifier="ballisticfiber" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="milfabricator" requiredtime="20" requiresrecipe="false">
+      <RequiredSkill identifier="weapons" level="55" />
+      <RequiredItem identifier="titanium" amount="3" />
+      <RequiredItem identifier="ballisticfiber" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="256,0,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="256,0,128,128" depth="0.6" origin="0.5,0.5" />
+    <Body width="64" height="78" density="32" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="25,-15" handle1="0,0" aimable="false" msg="ItemMsgPickUpSelect" />
+  </Item>
+
+  <Item name="" identifier="eft_plate_5_uhmwpe" category="Equipment" subcategory="armor" tags="smallitem,eft_armor_plate,eft_plate_c5" health="100" maxstacksize="1" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_light" scale="0.4" allowsellingwhenbroken="false">
+    <PreferredContainer primary="secarmcab" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.03" minamount="1" maxamount="1" />
+    <Price baseprice="960" soldeverywhere="false" minleveldifficulty="30" buyingpricemultiplier="2.2">
+      <Price storeidentifier="merchantoutpost" sold="false" />
+      <Price storeidentifier="merchantcity" sold="false" />
+      <Price storeidentifier="merchantresearch" multiplier="1.15" minavailable="0" maxavailable="1">
+        <Reputation faction="coalition" min="60" />
+      </Price>
+      <Price storeidentifier="merchantmilitary" multiplier="1.0" minavailable="1" maxavailable="2">
+        <Reputation faction="coalition" min="60" />
+      </Price>
+      <Price storeidentifier="merchantarmory" multiplier="1.0" minavailable="1" maxavailable="2">
+        <Reputation faction="separatists" min="60" />
+      </Price>
+      <Price storeidentifier="merchantmine" sold="false" />
+    </Price>
+    <Deconstruct time="12">
+      <Item identifier="plastic" amount="2" />
+      <Item identifier="ballisticfiber" amount="2" />
+      <Item identifier="titaniumaluminiumalloy" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="milfabricator" requiredtime="28" requiresrecipe="true">
+      <RequiredSkill identifier="weapons" level="70" />
+      <RequiredItem identifier="plastic" amount="2" />
+      <RequiredItem identifier="ballisticfiber" amount="3" />
+      <RequiredItem identifier="titaniumaluminiumalloy" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="0,128,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="0,128,128,128" depth="0.6" origin="0.5,0.5" />
+    <Body width="64" height="78" density="24" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="25,-15" handle1="0,0" aimable="false" msg="ItemMsgPickUpSelect" />
+  </Item>
+
+  <Item name="" identifier="eft_plate_6_coalition" category="Equipment" subcategory="armor" tags="smallitem,eft_armor_plate,eft_plate_c6,coalition" health="100" maxstacksize="1" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_heavy" scale="0.4" allowsellingwhenbroken="false">
+    <PreferredContainer primary="secarmcab" />
+    <Price baseprice="1680" soldeverywhere="false" minleveldifficulty="45" buyingpricemultiplier="2.5">
+      <Price storeidentifier="merchantoutpost" sold="false" />
+      <Price storeidentifier="merchantcity" sold="false" />
+      <Price storeidentifier="merchantresearch" sold="false" />
+      <Price storeidentifier="merchantmilitary" multiplier="1.05" minavailable="0" maxavailable="1">
+        <Reputation faction="coalition" min="80" />
+      </Price>
+      <Price storeidentifier="merchantarmory" sold="false" />
+      <Price storeidentifier="merchantmine" sold="false" />
+    </Price>
+    <Deconstruct time="15">
+      <Item identifier="physicorium" />
+      <Item identifier="titaniumaluminiumalloy" />
+      <Item identifier="ballisticfiber" amount="2" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="milfabricator" requiredtime="40" requiresrecipe="true">
+      <RequiredSkill identifier="weapons" level="85" />
+      <RequiredItem identifier="physicorium" />
+      <RequiredItem identifier="titaniumaluminiumalloy" amount="2" />
+      <RequiredItem identifier="ballisticfiber" amount="3" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="128,128,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="128,128,128,128" depth="0.6" origin="0.5,0.5" />
+    <Body width="64" height="78" density="42" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="25,-15" handle1="0,0" aimable="false" msg="ItemMsgPickUpSelect" />
+  </Item>
+
+  <Item name="" identifier="eft_plate_6_separatist" category="Equipment" subcategory="armor" tags="smallitem,eft_armor_plate,eft_plate_c6,separatists" health="100" maxstacksize="1" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_heavy" scale="0.4" allowsellingwhenbroken="false">
+    <PreferredContainer primary="secarmcab" />
+    <Price baseprice="1580" soldeverywhere="false" minleveldifficulty="45" buyingpricemultiplier="2.5">
+      <Price storeidentifier="merchantoutpost" sold="false" />
+      <Price storeidentifier="merchantcity" sold="false" />
+      <Price storeidentifier="merchantresearch" sold="false" />
+      <Price storeidentifier="merchantmilitary" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="1.05" minavailable="0" maxavailable="1">
+        <Reputation faction="separatists" min="80" />
+      </Price>
+      <Price storeidentifier="merchantmine" sold="false" />
+    </Price>
+    <Deconstruct time="15">
+      <Item identifier="fulgurium" />
+      <Item identifier="titaniumaluminiumalloy" />
+      <Item identifier="ballisticfiber" amount="2" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="milfabricator" requiredtime="40" requiresrecipe="true">
+      <RequiredSkill identifier="weapons" level="85" />
+      <RequiredItem identifier="fulgurium" />
+      <RequiredItem identifier="titaniumaluminiumalloy" amount="2" />
+      <RequiredItem identifier="ballisticfiber" amount="3" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="256,128,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="256,128,128,128" depth="0.6" origin="0.5,0.5" />
+    <Body width="64" height="78" density="40" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="25,-15" handle1="0,0" aimable="false" msg="ItemMsgPickUpSelect" />
+  </Item>
+
+  <!-- =========================================================
+       PLATE CARRIERS (VestSlotType 131072, dedicated 1 plate slot)
+       ========================================================= -->
+  <Item name="" identifier="eft_pc_slick" category="Equipment" subcategory="armor" tags="mediumitem,clothing,eft_plate_carrier" scale="0.4" cargocontaineridentifier="metalcrate" impactsoundtag="impact_soft">
+    <PreferredContainer primary="armcab,secarmcab" />
+    <PreferredContainer secondary="wreckarmcab" spawnprobability="0.06" />
+    <Price baseprice="260" soldeverywhere="false" buyingpricemultiplier="1.8">
+      <Price storeidentifier="merchantoutpost" multiplier="1.15" minavailable="1" maxavailable="2" />
+      <Price storeidentifier="merchantcity" multiplier="1.05" minavailable="2" maxavailable="3" />
+      <Price storeidentifier="merchantresearch" sold="false" />
+      <Price storeidentifier="merchantmilitary" multiplier="0.9" minavailable="2" maxavailable="4" />
+      <Price storeidentifier="merchantarmory" multiplier="0.9" minavailable="2" maxavailable="4" />
+      <Price storeidentifier="merchantmine" sold="false" />
+    </Price>
+    <Deconstruct time="10">
+      <Item identifier="organicfiber" amount="2" />
+      <Item identifier="ballisticfiber" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="16">
+      <RequiredSkill identifier="weapons" level="30" />
+      <RequiredItem identifier="organicfiber" amount="3" />
+      <RequiredItem identifier="ballisticfiber" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/Weapons/EFT_ArmorIcons.png" sourcerect="0,0,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Weapons/EFT_ArmorIcons.png" sourcerect="0,0,128,128" depth="0.6" origin="0.5,0.5" />
+    <Body width="82" height="96" density="24" />
+    <Wearable slots="OuterClothes" msg="ItemMsgPickUpSelect" armorvalue="0.0" displaycontainedstatus="true">
+      <sprite name="Slick Plate Carrier Torso" texture="%ModDir%/Weapons/EFT_WornArmor.png" limb="Torso" hidelimb="false" inheritscale="true" scale="0.7" inheritorigin="false" origin="0.5,0.5" inheritsourcerect="false" sourcerect="0,0,128,192" />
+      <damagemodifier afflictiontypes="burn" armorsector="0.0,360.0" damagemultiplier="0.75" />
+      <damagemodifier afflictionidentifiers="acidburn,necroacid" armorsector="0.0,360.0" damagemultiplier="0.80" />
+      <StatValue stattype="WalkingSpeed" value="-0.01" />
+    </Wearable>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" showcontainedstateindicator="true" containedstateindicatorstyle="default" containedstateindicatorslot="0" slotsperrow="1">
+      <SlotIcon slotindex="0" texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="0,0,128,128" origin="0.5,0.5" />
+      <Containable items="eft_armor_plate" excludebroken="false" />
+    </ItemContainer>
+  </Item>
+
+  <Item name="" identifier="eft_pc_coalition" category="Equipment" subcategory="armor" tags="mediumitem,clothing,eft_plate_carrier,coalition" scale="0.4" cargocontaineridentifier="metalcrate" impactsoundtag="impact_soft">
+    <PreferredContainer primary="armcab,secarmcab" />
+    <Price baseprice="440" soldeverywhere="false" minleveldifficulty="15" buyingpricemultiplier="1.9">
+      <Price storeidentifier="merchantoutpost" sold="false" />
+      <Price storeidentifier="merchantcity" multiplier="1.1" minavailable="1" maxavailable="2">
+        <Reputation faction="coalition" min="25" />
+      </Price>
+      <Price storeidentifier="merchantresearch" sold="false" />
+      <Price storeidentifier="merchantmilitary" multiplier="0.95" minavailable="1" maxavailable="3">
+        <Reputation faction="coalition" min="25" />
+      </Price>
+      <Price storeidentifier="merchantarmory" sold="false" />
+      <Price storeidentifier="merchantmine" sold="false" />
+    </Price>
+    <Deconstruct time="12">
+      <Item identifier="ballisticfiber" amount="2" />
+      <Item identifier="organicfiber" amount="2" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="milfabricator" requiredtime="20">
+      <RequiredSkill identifier="weapons" level="45" />
+      <RequiredItem identifier="ballisticfiber" amount="2" />
+      <RequiredItem identifier="organicfiber" amount="3" />
+      <RequiredItem identifier="steel" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/Weapons/EFT_ArmorIcons.png" sourcerect="128,0,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Weapons/EFT_ArmorIcons.png" sourcerect="128,0,128,128" depth="0.6" origin="0.5,0.5" />
+    <Body width="86" height="98" density="28" />
+    <Wearable slots="OuterClothes" msg="ItemMsgPickUpSelect" armorvalue="10.0" displaycontainedstatus="true">
+      <sprite name="Coalition Carrier Torso" texture="%ModDir%/Weapons/EFT_WornArmor.png" limb="Torso" hidelimb="false" inheritscale="true" scale="0.7" inheritorigin="false" origin="0.5,0.5" inheritsourcerect="false" sourcerect="128,0,128,192" />
+      <damagemodifier afflictiontypes="burn" armorsector="0.0,360.0" damagemultiplier="0.62" />
+      <damagemodifier afflictionidentifiers="acidburn,necroacid" armorsector="0.0,360.0" damagemultiplier="0.70" />
+      <damagemodifier afflictionidentifiers="explosiondamage,lacerations,bitewounds" armorsector="0.0,360.0" damagemultiplier="0.68" />
+      <StatValue stattype="WalkingSpeed" value="-0.03" />
+    </Wearable>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" showcontainedstateindicator="true" containedstateindicatorstyle="default" containedstateindicatorslot="0" slotsperrow="1">
+      <SlotIcon slotindex="0" texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="0,0,128,128" origin="0.5,0.5" />
+      <Containable items="eft_armor_plate" excludebroken="false" />
+    </ItemContainer>
+  </Item>
+
+  <Item name="" identifier="eft_pc_separatist" category="Equipment" subcategory="armor" tags="mediumitem,clothing,eft_plate_carrier,separatists" scale="0.4" cargocontaineridentifier="metalcrate" impactsoundtag="impact_soft">
+    <PreferredContainer primary="armcab,secarmcab" />
+    <Price baseprice="430" soldeverywhere="false" minleveldifficulty="15" buyingpricemultiplier="1.9">
+      <Price storeidentifier="merchantoutpost" sold="false" />
+      <Price storeidentifier="merchantcity" sold="false" />
+      <Price storeidentifier="merchantresearch" sold="false" />
+      <Price storeidentifier="merchantmilitary" sold="false" />
+      <Price storeidentifier="merchantarmory" multiplier="0.95" minavailable="1" maxavailable="3">
+        <Reputation faction="separatists" min="25" />
+      </Price>
+      <Price storeidentifier="merchantmine" multiplier="1.15" minavailable="1" maxavailable="2">
+        <Reputation faction="separatists" min="25" />
+      </Price>
+    </Price>
+    <Deconstruct time="12">
+      <Item identifier="ballisticfiber" amount="2" />
+      <Item identifier="organicfiber" amount="2" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="milfabricator" requiredtime="20">
+      <RequiredSkill identifier="weapons" level="45" />
+      <RequiredItem identifier="ballisticfiber" amount="2" />
+      <RequiredItem identifier="organicfiber" amount="3" />
+      <RequiredItem identifier="steel" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/Weapons/EFT_ArmorIcons.png" sourcerect="256,0,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Weapons/EFT_ArmorIcons.png" sourcerect="256,0,128,128" depth="0.6" origin="0.5,0.5" />
+    <Body width="86" height="98" density="28" />
+    <Wearable slots="OuterClothes" msg="ItemMsgPickUpSelect" armorvalue="10.0" displaycontainedstatus="true">
+      <sprite name="Separatist Carrier Torso" texture="%ModDir%/Weapons/EFT_WornArmor.png" limb="Torso" hidelimb="false" inheritscale="true" scale="0.7" inheritorigin="false" origin="0.5,0.5" inheritsourcerect="false" sourcerect="256,0,128,192" />
+      <damagemodifier afflictiontypes="burn" armorsector="0.0,360.0" damagemultiplier="0.62" />
+      <damagemodifier afflictionidentifiers="acidburn,necroacid" armorsector="0.0,360.0" damagemultiplier="0.70" />
+      <damagemodifier afflictionidentifiers="explosiondamage,lacerations,bitewounds" armorsector="0.0,360.0" damagemultiplier="0.68" />
+      <StatValue stattype="WalkingSpeed" value="-0.03" />
+    </Wearable>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" showcontainedstateindicator="true" containedstateindicatorstyle="default" containedstateindicatorslot="0" slotsperrow="1">
+      <SlotIcon slotindex="0" texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="0,0,128,128" origin="0.5,0.5" />
+      <Containable items="eft_armor_plate" excludebroken="false" />
+    </ItemContainer>
+  </Item>
+
+  <Item name="" identifier="eft_pc_juggernaut" category="Equipment" subcategory="armor" tags="mediumitem,clothing,eft_plate_carrier" scale="0.42" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="secarmcab" />
+    <Price baseprice="740" soldeverywhere="false" minleveldifficulty="30" buyingpricemultiplier="2.2">
+      <Price storeidentifier="merchantoutpost" sold="false" />
+      <Price storeidentifier="merchantcity" sold="false" />
+      <Price storeidentifier="merchantresearch" sold="false" />
+      <Price storeidentifier="merchantmilitary" multiplier="1.0" minavailable="1" maxavailable="1">
+        <Reputation faction="coalition" min="55" />
+      </Price>
+      <Price storeidentifier="merchantarmory" multiplier="1.0" minavailable="1" maxavailable="1">
+        <Reputation faction="separatists" min="55" />
+      </Price>
+      <Price storeidentifier="merchantmine" sold="false" />
+    </Price>
+    <Deconstruct time="16">
+      <Item identifier="ballisticfiber" amount="3" />
+      <Item identifier="titanium" />
+      <Item identifier="organicfiber" amount="2" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="milfabricator" requiredtime="28">
+      <RequiredSkill identifier="weapons" level="65" />
+      <RequiredItem identifier="ballisticfiber" amount="3" />
+      <RequiredItem identifier="titanium" amount="2" />
+      <RequiredItem identifier="organicfiber" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/Weapons/EFT_ArmorIcons.png" sourcerect="384,0,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Weapons/EFT_ArmorIcons.png" sourcerect="384,0,128,128" depth="0.6" origin="0.5,0.5" />
+    <Body width="92" height="104" density="34" />
+    <Wearable slots="OuterClothes" msg="ItemMsgPickUpSelect" armorvalue="20.0" displaycontainedstatus="true">
+      <sprite name="Juggernaut Carrier Torso" texture="%ModDir%/Weapons/EFT_WornArmor.png" limb="Torso" hidelimb="false" inheritscale="true" scale="0.7" inheritorigin="false" origin="0.5,0.5" inheritsourcerect="false" sourcerect="384,0,128,192" />
+      <damagemodifier afflictiontypes="burn" armorsector="0.0,360.0" damagemultiplier="0.45" />
+      <damagemodifier afflictionidentifiers="acidburn,necroacid" armorsector="0.0,360.0" damagemultiplier="0.55" />
+      <damagemodifier afflictionidentifiers="explosiondamage,lacerations,bitewounds" armorsector="0.0,360.0" damagemultiplier="0.48" />
+      <StatValue stattype="WalkingSpeed" value="-0.07" />
+    </Wearable>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" showcontainedstateindicator="true" containedstateindicatorstyle="default" containedstateindicatorslot="0" slotsperrow="1">
+      <SlotIcon slotindex="0" texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="0,0,128,128" origin="0.5,0.5" />
+      <Containable items="eft_armor_plate" excludebroken="false" />
+    </ItemContainer>
+  </Item>
+
+  <!-- =========================================================
+       ARMORED CHEST RIGS (1 Plate Slot + 4..8 Magazine Slots)
+       ========================================================= -->
+  <Item name="" identifier="eft_rig_scout" category="Equipment" subcategory="armor" tags="mediumitem,clothing,eft_armored_rig" scale="0.4" cargocontaineridentifier="metalcrate" impactsoundtag="impact_soft">
+    <PreferredContainer primary="armcab,secarmcab" />
+    <PreferredContainer secondary="wreckarmcab" spawnprobability="0.06" />
+    <Price baseprice="360" soldeverywhere="false" buyingpricemultiplier="1.8">
+      <Price storeidentifier="merchantoutpost" multiplier="1.1" minavailable="1" maxavailable="2" />
+      <Price storeidentifier="merchantcity" multiplier="1.05" minavailable="2" maxavailable="3" />
+      <Price storeidentifier="merchantresearch" sold="false" />
+      <Price storeidentifier="merchantmilitary" multiplier="0.95" minavailable="2" maxavailable="4" />
+      <Price storeidentifier="merchantarmory" multiplier="0.95" minavailable="2" maxavailable="4" />
+      <Price storeidentifier="merchantmine" minavailable="1" maxavailable="2" />
+    </Price>
+    <Deconstruct time="12">
+      <Item identifier="organicfiber" amount="3" />
+      <Item identifier="ballisticfiber" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="18">
+      <RequiredSkill identifier="weapons" level="35" />
+      <RequiredItem identifier="organicfiber" amount="4" />
+      <RequiredItem identifier="ballisticfiber" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/Weapons/EFT_ArmorIcons.png" sourcerect="0,128,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Weapons/EFT_ArmorIcons.png" sourcerect="0,128,128,128" depth="0.6" origin="0.5,0.5" />
+    <Body width="86" height="96" density="25" />
+    <Wearable slots="OuterClothes" msg="ItemMsgPickUpSelect" armorvalue="0.0" displaycontainedstatus="true">
+      <sprite name="Scout Rig Torso" texture="%ModDir%/Weapons/EFT_WornArmor.png" limb="Torso" hidelimb="false" inheritscale="true" scale="0.7" inheritorigin="false" origin="0.5,0.5" inheritsourcerect="false" sourcerect="0,192,128,192" />
+      <damagemodifier afflictiontypes="burn" armorsector="0.0,360.0" damagemultiplier="0.78" />
+      <damagemodifier afflictionidentifiers="acidburn,necroacid" armorsector="0.0,360.0" damagemultiplier="0.82" />
+      <StatValue stattype="WalkingSpeed" value="-0.01" />
+    </Wearable>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" showcontainedstateindicator="true" containedstateindicatorstyle="default" containedstateindicatorslot="0" slotsperrow="5" drawinventory="true">
+      <SlotIcon slotindex="0" texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="0,0,128,128" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="2" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="3" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="4" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <Containable items="eft_armor_plate" excludebroken="false" />
+      <SubContainer capacity="4" maxstacksize="10">
+        <Containable items="magazine,bullet,shotgunammo,pistolammoitem,ammo,grenade" />
+      </SubContainer>
+    </ItemContainer>
+  </Item>
+
+  <Item name="" identifier="eft_rig_bastion" category="Equipment" subcategory="armor" tags="mediumitem,clothing,eft_armored_rig" scale="0.4" cargocontaineridentifier="metalcrate" impactsoundtag="impact_soft">
+    <PreferredContainer primary="armcab,secarmcab" />
+    <Price baseprice="540" soldeverywhere="false" minleveldifficulty="20" buyingpricemultiplier="2.0">
+      <Price storeidentifier="merchantoutpost" sold="false" />
+      <Price storeidentifier="merchantcity" multiplier="1.15" minavailable="1" maxavailable="2">
+        <Reputation faction="coalition" min="35" />
+      </Price>
+      <Price storeidentifier="merchantresearch" sold="false" />
+      <Price storeidentifier="merchantmilitary" multiplier="0.95" minavailable="1" maxavailable="2">
+        <Reputation faction="coalition" min="35" />
+      </Price>
+      <Price storeidentifier="merchantarmory" multiplier="0.95" minavailable="1" maxavailable="2">
+        <Reputation faction="separatists" min="35" />
+      </Price>
+      <Price storeidentifier="merchantmine" sold="false" />
+    </Price>
+    <Deconstruct time="14">
+      <Item identifier="ballisticfiber" amount="2" />
+      <Item identifier="organicfiber" amount="2" />
+      <Item identifier="steel" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="milfabricator" requiredtime="24">
+      <RequiredSkill identifier="weapons" level="55" />
+      <RequiredItem identifier="ballisticfiber" amount="2" />
+      <RequiredItem identifier="organicfiber" amount="3" />
+      <RequiredItem identifier="steel" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/Weapons/EFT_ArmorIcons.png" sourcerect="128,128,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Weapons/EFT_ArmorIcons.png" sourcerect="128,128,128,128" depth="0.6" origin="0.5,0.5" />
+    <Body width="90" height="100" density="30" />
+    <Wearable slots="OuterClothes" msg="ItemMsgPickUpSelect" armorvalue="10.0" displaycontainedstatus="true">
+      <sprite name="Bastion Rig Torso" texture="%ModDir%/Weapons/EFT_WornArmor.png" limb="Torso" hidelimb="false" inheritscale="true" scale="0.7" inheritorigin="false" origin="0.5,0.5" inheritsourcerect="false" sourcerect="128,192,128,192" />
+      <damagemodifier afflictiontypes="burn" armorsector="0.0,360.0" damagemultiplier="0.60" />
+      <damagemodifier afflictionidentifiers="acidburn,necroacid" armorsector="0.0,360.0" damagemultiplier="0.68" />
+      <damagemodifier afflictionidentifiers="explosiondamage,lacerations,bitewounds" armorsector="0.0,360.0" damagemultiplier="0.65" />
+      <StatValue stattype="WalkingSpeed" value="-0.04" />
+    </Wearable>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" showcontainedstateindicator="true" containedstateindicatorstyle="default" containedstateindicatorslot="0" slotsperrow="7" drawinventory="true">
+      <SlotIcon slotindex="0" texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="0,0,128,128" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="2" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="3" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="4" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="5" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="6" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <Containable items="eft_armor_plate" excludebroken="false" />
+      <SubContainer capacity="6" maxstacksize="10">
+        <Containable items="magazine,bullet,shotgunammo,pistolammoitem,ammo,grenade" />
+      </SubContainer>
+    </ItemContainer>
+  </Item>
+
+  <Item name="" identifier="eft_rig_vanguard" category="Equipment" subcategory="armor" tags="mediumitem,clothing,eft_armored_rig" scale="0.4" cargocontaineridentifier="metalcrate" impactsoundtag="impact_soft">
+    <PreferredContainer primary="armcab,secarmcab" />
+    <Price baseprice="580" soldeverywhere="false" minleveldifficulty="25" buyingpricemultiplier="2.0">
+      <Price storeidentifier="merchantoutpost" sold="false" />
+      <Price storeidentifier="merchantcity" multiplier="1.1" minavailable="1" maxavailable="1">
+        <Reputation faction="coalition" min="45" />
+      </Price>
+      <Price storeidentifier="merchantresearch" sold="false" />
+      <Price storeidentifier="merchantmilitary" multiplier="0.95" minavailable="1" maxavailable="2">
+        <Reputation faction="coalition" min="45" />
+      </Price>
+      <Price storeidentifier="merchantarmory" multiplier="0.95" minavailable="1" maxavailable="2">
+        <Reputation faction="separatists" min="45" />
+      </Price>
+      <Price storeidentifier="merchantmine" sold="false" />
+    </Price>
+    <Deconstruct time="15">
+      <Item identifier="ballisticfiber" amount="2" />
+      <Item identifier="organicfiber" amount="2" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="milfabricator" requiredtime="24">
+      <RequiredSkill identifier="weapons" level="60" />
+      <RequiredItem identifier="ballisticfiber" amount="2" />
+      <RequiredItem identifier="organicfiber" amount="3" />
+      <RequiredItem identifier="titanium" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/Weapons/EFT_ArmorIcons.png" sourcerect="256,128,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Weapons/EFT_ArmorIcons.png" sourcerect="256,128,128,128" depth="0.6" origin="0.5,0.5" />
+    <Body width="90" height="100" density="29" />
+    <Wearable slots="OuterClothes" msg="ItemMsgPickUpSelect" armorvalue="10.0" displaycontainedstatus="true">
+      <sprite name="Vanguard Rig Torso" texture="%ModDir%/Weapons/EFT_WornArmor.png" limb="Torso" hidelimb="false" inheritscale="true" scale="0.7" inheritorigin="false" origin="0.5,0.5" inheritsourcerect="false" sourcerect="256,192,128,192" />
+      <damagemodifier afflictiontypes="burn" armorsector="0.0,360.0" damagemultiplier="0.60" />
+      <damagemodifier afflictionidentifiers="acidburn,necroacid" armorsector="0.0,360.0" damagemultiplier="0.68" />
+      <damagemodifier afflictionidentifiers="explosiondamage,lacerations,bitewounds" armorsector="0.0,360.0" damagemultiplier="0.65" />
+      <StatValue stattype="WalkingSpeed" value="-0.03" />
+    </Wearable>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" showcontainedstateindicator="true" containedstateindicatorstyle="default" containedstateindicatorslot="0" slotsperrow="7" drawinventory="true">
+      <SlotIcon slotindex="0" texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="0,0,128,128" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="2" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="3" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="4" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="5" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="6" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <Containable items="eft_armor_plate" excludebroken="false" />
+      <SubContainer capacity="6" maxstacksize="10">
+        <Containable items="magazine,bullet,shotgunammo,pistolammoitem,ammo,grenade,medical,chem" />
+      </SubContainer>
+    </ItemContainer>
+  </Item>
+
+  <Item name="" identifier="eft_rig_aegis" category="Equipment" subcategory="armor" tags="mediumitem,clothing,eft_armored_rig" scale="0.42" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="secarmcab" />
+    <Price baseprice="860" soldeverywhere="false" minleveldifficulty="35" buyingpricemultiplier="2.2">
+      <Price storeidentifier="merchantoutpost" sold="false" />
+      <Price storeidentifier="merchantcity" sold="false" />
+      <Price storeidentifier="merchantresearch" sold="false" />
+      <Price storeidentifier="merchantmilitary" multiplier="1.0" minavailable="1" maxavailable="1">
+        <Reputation faction="coalition" min="65" />
+      </Price>
+      <Price storeidentifier="merchantarmory" multiplier="1.0" minavailable="1" maxavailable="1">
+        <Reputation faction="separatists" min="65" />
+      </Price>
+      <Price storeidentifier="merchantmine" sold="false" />
+    </Price>
+    <Deconstruct time="18">
+      <Item identifier="ballisticfiber" amount="3" />
+      <Item identifier="titaniumaluminiumalloy" />
+      <Item identifier="organicfiber" amount="2" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="milfabricator" requiredtime="30">
+      <RequiredSkill identifier="weapons" level="75" />
+      <RequiredItem identifier="ballisticfiber" amount="3" />
+      <RequiredItem identifier="titaniumaluminiumalloy" amount="2" />
+      <RequiredItem identifier="organicfiber" amount="3" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/Weapons/EFT_ArmorIcons.png" sourcerect="384,128,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Weapons/EFT_ArmorIcons.png" sourcerect="384,128,128,128" depth="0.6" origin="0.5,0.5" />
+    <Body width="94" height="104" density="36" />
+    <Wearable slots="OuterClothes" msg="ItemMsgPickUpSelect" armorvalue="20.0" displaycontainedstatus="true">
+      <sprite name="Aegis Rig Torso" texture="%ModDir%/Weapons/EFT_WornArmor.png" limb="Torso" hidelimb="false" inheritscale="true" scale="0.7" inheritorigin="false" origin="0.5,0.5" inheritsourcerect="false" sourcerect="384,192,128,192" />
+      <damagemodifier afflictiontypes="burn" armorsector="0.0,360.0" damagemultiplier="0.48" />
+      <damagemodifier afflictionidentifiers="acidburn,necroacid" armorsector="0.0,360.0" damagemultiplier="0.55" />
+      <damagemodifier afflictionidentifiers="explosiondamage,lacerations,bitewounds" armorsector="0.0,360.0" damagemultiplier="0.52" />
+      <StatValue stattype="WalkingSpeed" value="-0.08" />
+    </Wearable>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" showcontainedstateindicator="true" containedstateindicatorstyle="default" containedstateindicatorslot="0" slotsperrow="5" drawinventory="true">
+      <SlotIcon slotindex="0" texture="%ModDir%/Weapons/EFT_Plates.png" sourcerect="0,0,128,128" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="2" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="3" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="4" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="5" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="6" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="7" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <SlotIcon slotindex="8" texture="%ModDir%/magazineicons.png" sourcerect="315,19,240,240" origin="0.45,0.5" />
+      <Containable items="eft_armor_plate" excludebroken="false" />
+      <SubContainer capacity="8" maxstacksize="10">
+        <Containable items="magazine,bullet,shotgunammo,pistolammoitem,ammo,grenade" />
+      </SubContainer>
+    </ItemContainer>
+  </Item>
+</Items>

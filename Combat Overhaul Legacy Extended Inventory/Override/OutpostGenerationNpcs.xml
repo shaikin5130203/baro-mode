@@ -3712,9 +3712,9 @@
           <Item identifier="idcard" equip="true" />
           <Item identifier="headset" equip="true" showpreview="false" />
           <Item identifier="revolver_44_com" equip="false">
-            <Item identifier="44_round_hs" showpreview="false" amount="5" />
+            <Item identifier="44_round_acid" showpreview="false" amount="5" />
           </Item>
-          <Item identifier="44_round_hs" showpreview="false" amount="5" />
+          <Item identifier="44_round_acid" showpreview="false" amount="5" />
           <Item identifier="divingknife" />
           <Item identifier="bodyarmor_m" equip="true" />
           <Item identifier="light_tachelm_upgrade" equip="true" />

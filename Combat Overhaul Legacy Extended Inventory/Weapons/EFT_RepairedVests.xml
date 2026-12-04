@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <!-- =========================================================
+       ONE-TIME REPAIRED VESTS (Class - 1, Max Health 75, No Re-Repair)
+       ========================================================= -->
+  <Item name="" identifier="makeshiftarmor_repaired" nameidentifier="makeshiftarmor_repaired" descriptionidentifier="makeshiftarmor_repaired" variantof="makeshiftarmor" health="75" allowsellingwhenbroken="true" hideinmenus="false">
+    <PreferredContainer />
+    <Price baseprice="77" sold="false" />
+    <Deconstruct time="8">
+      <Item identifier="organicfiber" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="15">
+      <RequiredSkill identifier="weapons" level="25" />
+      <RequiredItem identifier="makeshiftarmor" mincondition="0.0" maxcondition="0.99" />
+      <RequiredItem identifier="organicfiber" />
+      <RequiredItem identifier="steel" />
+    </Fabricate>
+    <Wearable armorvalue="10.0">
+      <damagemodifier afflictionidentifiers="gunshotwound,explosiondamage" armorsector="0.0,360.0" damagemultiplier="0.82" damagesound="LimbArmor" deflectprojectiles="true" />
+    </Wearable>
+  </Item>
+
+  <Item name="" identifier="co_bodyarmor_improvised_repaired" nameidentifier="co_bodyarmor_improvised_repaired" descriptionidentifier="co_bodyarmor_improvised_repaired" variantof="co_bodyarmor_improvised" health="75" allowsellingwhenbroken="true" hideinmenus="false">
+    <PreferredContainer />
+    <Price baseprice="66" sold="false" />
+    <Deconstruct time="8">
+      <Item identifier="organicfiber" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="15">
+      <RequiredSkill identifier="weapons" level="25" />
+      <RequiredItem identifier="co_bodyarmor_improvised" mincondition="0.0" maxcondition="0.99" />
+      <RequiredItem identifier="organicfiber" />
+      <RequiredItem identifier="steel" />
+    </Fabricate>
+    <Wearable armorvalue="10.0">
+      <damagemodifier afflictionidentifiers="blunttrauma,lacerations,gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.82" damagesound="LimbArmor" deflectprojectiles="true" />
+    </Wearable>
+  </Item>
+
+  <Item name="" identifier="flaksuit_repaired" nameidentifier="flaksuit_repaired" descriptionidentifier="flaksuit_repaired" variantof="flaksuit" health="75" allowsellingwhenbroken="true" hideinmenus="false">
+    <PreferredContainer />
+    <Price baseprice="74" sold="false" />
+    <Deconstruct time="8">
+      <Item identifier="organicfiber" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="15">
+      <RequiredSkill identifier="weapons" level="25" />
+      <RequiredItem identifier="flaksuit" mincondition="0.0" maxcondition="0.99" />
+      <RequiredItem identifier="organicfiber" />
+      <RequiredItem identifier="ballisticfiber" />
+    </Fabricate>
+    <Wearable armorvalue="12.0">
+      <damagemodifier afflictionidentifiers="gunshotwound,bitewounds" armorsector="0.0,360.0" damagemultiplier="0.80" />
+    </Wearable>
+  </Item>
+
+  <Item name="" identifier="bodyarmor_repaired" nameidentifier="bodyarmor_repaired" descriptionidentifier="bodyarmor_repaired" variantof="bodyarmor" health="75" allowsellingwhenbroken="true" hideinmenus="false">
+    <PreferredContainer />
+    <Price baseprice="176" sold="false" />
+    <Deconstruct time="8">
+      <Item identifier="ballisticfiber" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="15">
+      <RequiredSkill identifier="weapons" level="25" />
+      <RequiredItem identifier="bodyarmor" mincondition="0.0" maxcondition="0.99" />
+      <RequiredItem identifier="ballisticfiber" />
+      <RequiredItem identifier="organicfiber" />
+    </Fabricate>
+    <Wearable armorvalue="20.0">
+      <damagemodifier afflictionidentifiers="lacerations,gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.65" damagesound="LimbArmor" deflectprojectiles="true" />
+    </Wearable>
+  </Item>
+
+  <Item name="" identifier="bodyarmor_upgrade_inventory_repaired" nameidentifier="bodyarmor_upgrade_inventory_repaired" descriptionidentifier="bodyarmor_upgrade_inventory_repaired" variantof="bodyarmor_upgrade_inventory" health="75" allowsellingwhenbroken="true" hideinmenus="false">
+    <PreferredContainer />
+    <Price baseprice="198" sold="false" />
+    <Deconstruct time="8">
+      <Item identifier="ballisticfiber" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="15">
+      <RequiredSkill identifier="weapons" level="25" />
+      <RequiredItem identifier="bodyarmor_upgrade_inventory" mincondition="0.0" maxcondition="0.99" />
+      <RequiredItem identifier="ballisticfiber" />
+      <RequiredItem identifier="organicfiber" />
+    </Fabricate>
+    <Wearable armorvalue="20.0">
+      <damagemodifier afflictionidentifiers="lacerations,gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.65" damagesound="LimbArmor" deflectprojectiles="true" />
+    </Wearable>
+  </Item>
+
+  <Item name="" identifier="bodyarmor_upgrade_toughness_repaired" nameidentifier="bodyarmor_upgrade_toughness_repaired" descriptionidentifier="bodyarmor_upgrade_toughness_repaired" variantof="bodyarmor_upgrade_toughness" health="75" allowsellingwhenbroken="true" hideinmenus="false">
+    <PreferredContainer />
+    <Price baseprice="231" sold="false" />
+    <Deconstruct time="8">
+      <Item identifier="ballisticfiber" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="15">
+      <RequiredSkill identifier="weapons" level="25" />
+      <RequiredItem identifier="bodyarmor_upgrade_toughness" mincondition="0.0" maxcondition="0.99" />
+      <RequiredItem identifier="ballisticfiber" />
+      <RequiredItem identifier="titanium" />
+    </Fabricate>
+    <Wearable armorvalue="28.0">
+      <damagemodifier afflictionidentifiers="lacerations,gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.50" damagesound="LimbArmor" deflectprojectiles="true" />
+    </Wearable>
+  </Item>
+
+  <Item name="" identifier="piratebodyarmor_repaired" nameidentifier="piratebodyarmor_repaired" descriptionidentifier="piratebodyarmor_repaired" variantof="piratebodyarmor" health="75" allowsellingwhenbroken="true" hideinmenus="false">
+    <PreferredContainer />
+    <Price baseprice="176" sold="false" />
+    <Deconstruct time="8">
+      <Item identifier="ballisticfiber" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="15">
+      <RequiredSkill identifier="weapons" level="25" />
+      <RequiredItem identifier="piratebodyarmor" mincondition="0.0" maxcondition="0.99" />
+      <RequiredItem identifier="ballisticfiber" />
+      <RequiredItem identifier="organicfiber" />
+    </Fabricate>
+    <Wearable armorvalue="20.0">
+      <damagemodifier afflictionidentifiers="lacerations,gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.65" damagesound="LimbArmor" deflectprojectiles="true" />
+    </Wearable>
+  </Item>
+
+  <Item name="" identifier="piratebodyarmor_upgrade_inventory_repaired" nameidentifier="piratebodyarmor_upgrade_inventory_repaired" descriptionidentifier="piratebodyarmor_upgrade_inventory_repaired" variantof="piratebodyarmor_upgrade_inventory" health="75" allowsellingwhenbroken="true" hideinmenus="false">
+    <PreferredContainer />
+    <Price baseprice="198" sold="false" />
+    <Deconstruct time="8">
+      <Item identifier="ballisticfiber" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="15">
+      <RequiredSkill identifier="weapons" level="25" />
+      <RequiredItem identifier="piratebodyarmor_upgrade_inventory" mincondition="0.0" maxcondition="0.99" />
+      <RequiredItem identifier="ballisticfiber" />
+      <RequiredItem identifier="organicfiber" />
+    </Fabricate>
+    <Wearable armorvalue="20.0">
+      <damagemodifier afflictionidentifiers="lacerations,gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.65" damagesound="LimbArmor" deflectprojectiles="true" />
+    </Wearable>
+  </Item>
+
+  <Item name="" identifier="co_bodyarmor_alt_repaired" nameidentifier="co_bodyarmor_alt_repaired" descriptionidentifier="co_bodyarmor_alt_repaired" variantof="co_bodyarmor_alt" health="75" allowsellingwhenbroken="true" hideinmenus="false">
+    <PreferredContainer />
+    <Price baseprice="176" sold="false" />
+    <Deconstruct time="8">
+      <Item identifier="ballisticfiber" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="15">
+      <RequiredSkill identifier="weapons" level="25" />
+      <RequiredItem identifier="co_bodyarmor_alt" mincondition="0.0" maxcondition="0.99" />
+      <RequiredItem identifier="ballisticfiber" />
+      <RequiredItem identifier="organicfiber" />
+    </Fabricate>
+    <Wearable armorvalue="22.0">
+      <damagemodifier afflictionidentifiers="lacerations,gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.60" damagesound="LimbArmor" deflectprojectiles="true" />
+    </Wearable>
+  </Item>
+
+  <Item name="" identifier="bodyarmor_m_repaired" nameidentifier="bodyarmor_m_repaired" descriptionidentifier="bodyarmor_m_repaired" variantof="bodyarmor_m" health="75" allowsellingwhenbroken="true" hideinmenus="false">
+    <PreferredContainer />
+    <Price baseprice="319" sold="false" />
+    <Deconstruct time="10">
+      <Item identifier="ballisticfiber" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="20">
+      <RequiredSkill identifier="weapons" level="40" />
+      <RequiredItem identifier="bodyarmor_m" mincondition="0.0" maxcondition="0.99" />
+      <RequiredItem identifier="ballisticfiber" />
+      <RequiredItem identifier="titanium" />
+    </Fabricate>
+    <Wearable armorvalue="30.0">
+      <damagemodifier afflictionidentifiers="gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.45" damagesound="LimbArmor" deflectprojectiles="true" />
+    </Wearable>
+  </Item>
+
+  <Item name="" identifier="bodyarmor_m_upgrade_coverage_repaired" nameidentifier="bodyarmor_m_upgrade_coverage_repaired" descriptionidentifier="bodyarmor_m_upgrade_coverage_repaired" variantof="bodyarmor_m_upgrade_coverage" health="75" allowsellingwhenbroken="true" hideinmenus="false">
+    <PreferredContainer />
+    <Price baseprice="341" sold="false" />
+    <Deconstruct time="10">
+      <Item identifier="ballisticfiber" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="20">
+      <RequiredSkill identifier="weapons" level="40" />
+      <RequiredItem identifier="bodyarmor_m_upgrade_coverage" mincondition="0.0" maxcondition="0.99" />
+      <RequiredItem identifier="ballisticfiber" />
+      <RequiredItem identifier="titanium" />
+    </Fabricate>
+    <Wearable armorvalue="32.0">
+      <damagemodifier afflictionidentifiers="gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.42" damagesound="LimbArmor" deflectprojectiles="true" />
+    </Wearable>
+  </Item>
+
+  <Item name="" identifier="bodyarmor_m_upgrade_smallitem_repaired" nameidentifier="bodyarmor_m_upgrade_smallitem_repaired" descriptionidentifier="bodyarmor_m_upgrade_smallitem_repaired" variantof="bodyarmor_m_upgrade_smallitem" health="75" allowsellingwhenbroken="true" hideinmenus="false">
+    <PreferredContainer />
+    <Price baseprice="341" sold="false" />
+    <Deconstruct time="10">
+      <Item identifier="ballisticfiber" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="20">
+      <RequiredSkill identifier="weapons" level="40" />
+      <RequiredItem identifier="bodyarmor_m_upgrade_smallitem" mincondition="0.0" maxcondition="0.99" />
+      <RequiredItem identifier="ballisticfiber" />
+      <RequiredItem identifier="titanium" />
+    </Fabricate>
+    <Wearable armorvalue="30.0">
+      <damagemodifier afflictionidentifiers="gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.45" damagesound="LimbArmor" deflectprojectiles="true" />
+    </Wearable>
+  </Item>
+
+  <Item name="" identifier="co_riotarmor_lightweight_repaired" nameidentifier="co_riotarmor_lightweight_repaired" descriptionidentifier="co_riotarmor_lightweight_repaired" variantof="co_riotarmor_lightweight" health="75" allowsellingwhenbroken="true" hideinmenus="false">
+    <PreferredContainer />
+    <Price baseprice="330" sold="false" />
+    <Deconstruct time="10">
+      <Item identifier="ballisticfiber" />
+      <Item identifier="titanium" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator,milfabricator" requiredtime="20">
+      <RequiredSkill identifier="weapons" level="40" />
+      <RequiredItem identifier="co_riotarmor_lightweight" mincondition="0.0" maxcondition="0.99" />
+      <RequiredItem identifier="ballisticfiber" />
+      <RequiredItem identifier="titanium" />
+    </Fabricate>
+    <Wearable armorvalue="32.0">
+      <damagemodifier afflictionidentifiers="gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.42" damagesound="LimbArmor" deflectprojectiles="true" />
+    </Wearable>
+  </Item>
+
+  <Item name="" identifier="co_riotarmor_repaired" nameidentifier="co_riotarmor_repaired" descriptionidentifier="co_riotarmor_repaired" variantof="co_riotarmor" health="75" allowsellingwhenbroken="true" hideinmenus="false">
+    <PreferredContainer />
+    <Price baseprice="429" sold="false" />
+    <Deconstruct time="12">
+      <Item identifier="ballisticfiber" amount="2" />
+      <Item identifier="titaniumaluminiumalloy" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="milfabricator" requiredtime="24">
+      <RequiredSkill identifier="weapons" level="55" />
+      <RequiredItem identifier="co_riotarmor" mincondition="0.0" maxcondition="0.99" />
+      <RequiredItem identifier="ballisticfiber" amount="2" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+    </Fabricate>
+    <Wearable armorvalue="40.0">
+      <damagemodifier afflictionidentifiers="gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.28" damagesound="LimbArmor" deflectprojectiles="true" />
+    </Wearable>
+  </Item>
+
+  <Item name="" identifier="co_riotarmor_upgrade_injector_repaired" nameidentifier="co_riotarmor_upgrade_injector_repaired" descriptionidentifier="co_riotarmor_upgrade_injector_repaired" variantof="co_riotarmor_upgrade_injector" health="75" allowsellingwhenbroken="true" hideinmenus="false">
+    <PreferredContainer />
+    <Price baseprice="451" sold="false" />
+    <Deconstruct time="12">
+      <Item identifier="ballisticfiber" amount="2" />
+      <Item identifier="titaniumaluminiumalloy" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="milfabricator" requiredtime="24">
+      <RequiredSkill identifier="weapons" level="55" />
+      <RequiredItem identifier="co_riotarmor_upgrade_injector" mincondition="0.0" maxcondition="0.99" />
+      <RequiredItem identifier="ballisticfiber" amount="2" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+    </Fabricate>
+    <Wearable armorvalue="40.0">
+      <damagemodifier afflictionidentifiers="gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.28" damagesound="LimbArmor" deflectprojectiles="true" />
+    </Wearable>
+  </Item>
+
+  <Item name="" identifier="separatistbodyarmor_heavy_repaired" nameidentifier="separatistbodyarmor_heavy_repaired" descriptionidentifier="separatistbodyarmor_heavy_repaired" variantof="separatistbodyarmor_heavy" health="75" allowsellingwhenbroken="true" hideinmenus="false">
+    <PreferredContainer />
+    <Price baseprice="440" sold="false" />
+    <Deconstruct time="12">
+      <Item identifier="ballisticfiber" amount="2" />
+      <Item identifier="titaniumaluminiumalloy" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="milfabricator" requiredtime="24">
+      <RequiredSkill identifier="weapons" level="55" />
+      <RequiredItem identifier="separatistbodyarmor_heavy" mincondition="0.0" maxcondition="0.99" />
+      <RequiredItem identifier="ballisticfiber" amount="2" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+    </Fabricate>
+    <Wearable armorvalue="42.0">
+      <damagemodifier afflictionidentifiers="gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.26" damagesound="LimbArmor" deflectprojectiles="true" />
+    </Wearable>
+  </Item>
+</Items>

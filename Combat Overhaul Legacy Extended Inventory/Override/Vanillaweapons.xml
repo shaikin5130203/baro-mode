@@ -192,7 +192,7 @@
       <Fabricate />
       <Fabricate />
     </Item>
-    <Item nameidentifier="38_round_df" descriptionidentifier="38_round_df" identifier="revolverrounddepletedfuel" variantof="38_round_df" allowasextracargo="false" hideinmenus="true">
+    <Item nameidentifier="38_round_ap" descriptionidentifier="38_round_ap" identifier="revolverrounddepletedfuel" variantof="38_round_ap" allowasextracargo="false" hideinmenus="true">
       <PreferredContainer />
       <Price />
       <Fabricate />

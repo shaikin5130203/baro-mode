@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <Items>
   <Item name="1bandithelm" description="" identifier="co_bandithelnet" category="Equipment" tags="smallitem,clothing" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_heavy" scale="0.35">
     <PreferredContainer secondary="locker" />
@@ -118,10 +118,15 @@
         <ParticleEmitter particle="weldspark" particleamount="1" anglemin="0" anglemax="360" velocitymin="300" velocitymax="450" scalemin="0.1" scalemax="0.34" drawontop="true" colormultiplier="15,15,225,180" />
         <ParticleEmitter particle="muzzleflashpulselaser" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="0.1,0.05" colormultiplier="15,15,255,255" />
       </StatusEffect>
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="6" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" />
       </StatusEffect>
     </Projectile>
     <Upgrade gameversion="0.10.0.0" Scale="0.45" />
@@ -209,19 +214,16 @@
     <SkillRequirementHint identifier="weapons" level="35" />
     <ItemContainer capacity="1" maxstacksize="1" itempos="-12,18" hideitems="false" containedstateindicatorstyle="battery" spawnwithid="electromedround" containedstateindicatorslot="0" containedspritedepths="0.551">
       <Containable items="mobilebattery" ExcludeBroken="false" excludeditems="laser_magazine_co">
-        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="3.25" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <!-- hide and show magazines short -->
+        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true" />
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="3.25" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,0" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
         </StatusEffect>
         <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,255" delay="1.5" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
         </StatusEffect>
-        <!-- lock the magazine to awoid spamming -->
-        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="3.25" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <!-- short reload -->
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true" />
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="3.25" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="This" ison="false" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
         </StatusEffect>
@@ -267,19 +269,16 @@
         </StatusEffect>
       </Containable>
       <Containable items="laser_magazine_co" ExcludeBroken="false" rotation="270">
-        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="3.25" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <!-- hide and show magazines short -->
+        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true" />
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="3.25" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,0" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
         </StatusEffect>
         <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,255" delay="1.5" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
         </StatusEffect>
-        <!-- lock the magazine to awoid spamming -->
-        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="3.25" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <!-- short reload -->
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true" />
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="3.25" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="This" ison="false" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
         </StatusEffect>
@@ -387,7 +386,6 @@
       <StatusEffect tags="medical" type="OnSuccess" target="UseTarget" duration="7">
         <Affliction identifier="acidburn" amount="0.5" />
       </StatusEffect>
-      <!-- Remove the item when fully used -->
       <StatusEffect type="OnBroken" target="This">
         <Remove />
       </StatusEffect>
@@ -396,11 +394,17 @@
     <Projectile characterusable="false" launchimpulse="20.0" sticktocharacters="true" launchrotation="-90" inheritstatuseffectsfrom="MeleeWeapon" inheritrequiredskillsfrom="MeleeWeapon" />
   </necroacidsyringe>
   <Item name="1tachelmcap" identifier="tacticalhelmet_cap" description="" category="Equipment" tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.35" impactsoundtag="impact_metal_heavy">
-    <Price baseprice="385" soldeverywhere="false" minleveldifficulty="35" buyingpricemultiplier="2">
-      <Price storeidentifier="merchantoutpost" multiplier="1.25" minavailable="1" />
-      <Price storeidentifier="merchantcity" multiplier="1.1" minavailable="1" />
+    <Price baseprice="440" soldeverywhere="false" minleveldifficulty="35" buyingpricemultiplier="2">
+      <Price storeidentifier="merchantoutpost" multiplier="1.25" minavailable="1">
+        <Reputation faction="coalition" min="40" />
+      </Price>
+      <Price storeidentifier="merchantcity" multiplier="1.1" minavailable="1">
+        <Reputation faction="coalition" min="40" />
+      </Price>
       <Price storeidentifier="merchantresearch" multiplier="1.2" sold="false" />
-      <Price storeidentifier="merchantarmory" multiplier="1.1" minavailable="1" />
+      <Price storeidentifier="merchantarmory" multiplier="1.1" minavailable="1">
+        <Reputation faction="coalition" min="40" />
+      </Price>
       <Price storeidentifier="merchantmine" multiplier="1.1" sold="false" />
     </Price>
     <Deconstruct time="10">
@@ -539,7 +543,7 @@
       <sprite name="light tac sep worn" texture="MilitaryVest.png" limb="Head" hidewearablesoftype="Hair,Beard" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="0.65" sourcerect="736,16,84,93" origin="0.5,0.55" />
     </Wearable>
   </Item>
-  <Item name="" description="" identifier="co_bodyarmor_alt" category="Equipment" tags="mediumitem,clothing" scale="0.375" cargocontaineridentifier="metalcrate" impactsoundtag="impact_soft">
+  <Item name="" description="" identifier="co_bodyarmor_alt" category="Equipment" tags="mediumitem,clothing" scale="0.375" cargocontaineridentifier="metalcrate" impactsoundtag="impact_soft" health="100" allowsellingwhenbroken="true">
     <Upgrade gameversion="0.9.3.0" scale="0.45" />
     <PreferredContainer primary="armcab" />
     <Price baseprice="355" soldeverywhere="false" buyingpricemultiplier="2">
@@ -556,9 +560,9 @@
     <InventoryIcon texture="MilitaryVest.png" sourcerect="630,248,105,176" origin="0.5,0.5" />
     <Sprite name="Alt Sep Vest Item" texture="MilitaryVest.png" sourcerect="630,248,105,176" depth="0.6" origin="0.5,0.5" />
     <Body radius="45" height="50" density="40" />
-    <Wearable slots="OuterClothes" armorvalue="30.0" msg="ItemMsgPickUpSelect">
+    <Wearable slots="OuterClothes" armorvalue="32.0" msg="ItemMsgPickUpSelect">
       <damagemodifier afflictiontypes="burn" armorsector="0.0,360.0" damagemultiplier="0.5" />
-      <damagemodifier afflictionidentifiers="lacerations,gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.35" damagesound="LimbArmor" deflectprojectiles="true" />
+      <damagemodifier afflictionidentifiers="lacerations,gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.42" damagesound="LimbArmor" deflectprojectiles="true" />
       <damagemodifier afflictionidentifiers="bitewounds" armorsector="0.0,360.0" damagemultiplier="0.22" damagesound="LimbArmor" deflectprojectiles="true" />
       <damagemodifier afflictionidentifiers="blunttrauma" armorsector="0.0,360.0" damagemultiplier="0.35" damagesound="LimbArmor" deflectprojectiles="true" />
       <damagemodifier afflictionidentifiers="progressivestun,incrementalstun" armorsector="0.0,360.0" damagemultiplier="0" damagesound="LimbArmor" deflectprojectiles="true" />
@@ -603,7 +607,6 @@
     <Sprite texture="%ModDir%/CO_spritelist_pistols.png" sourcerect="819,920,56,27" depth="0.55" origin="0.5,0.5" />
     <Body width="50" height="25" density="30" />
     <Holdable canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect">
-      <!-- Remove the item when fully used -->
       <StatusEffect type="OnBroken" target="This">
         <Remove />
       </StatusEffect>
@@ -694,7 +697,6 @@
         <Affliction identifier="killpill_limit" amount="200" />
         <GiveTalentInfo talentidentifiers="kill_pill" />
       </StatusEffect>
-      <!-- Remove the item when fully used -->
       <StatusEffect type="OnBroken" target="This">
         <Remove />
       </StatusEffect>
@@ -1878,10 +1880,15 @@
         <ParticleEmitter particle="steamspray" particleamount="75" anglemin="0" anglemax="360" velocitymin="100" velocitymax="600" scalemin="0.6" scalemax="0.95" />
         <Removecharacter />
       </StatusEffect>
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="6" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" />
       </StatusEffect>
     </Projectile>
     <Upgrade gameversion="0.10.0.0" Scale="0.45" />
@@ -1920,10 +1927,15 @@
         <ParticleEmitter particle="steamspray" particleamount="75" anglemin="0" anglemax="360" velocitymin="100" velocitymax="600" scalemin="0.6" scalemax="0.95" />
         <Removecharacter />
       </StatusEffect>
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="6" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" />
       </StatusEffect>
     </Projectile>
     <Upgrade gameversion="0.10.0.0" Scale="0.45" />
@@ -2106,7 +2118,7 @@
         <Conditional condition="66" />
         <Conditional condition="99" />
       </StatusEffect>
-      <StatusEffect type="OnSecondaryUse" targettype="This" target="this" duration="0.05" setvalue="true" cameraaimoffset="500"></StatusEffect>
+      <StatusEffect type="OnSecondaryUse" targettype="This" target="this" duration="0.05" setvalue="true" cameraaimoffset="500" />
     </Holdable>
     <LightComponent range="1.0" lightcolor="0,255,0,155" alphablend="true" powerconsumption="0" IsOn="true" castshadows="true" allowingameediting="false">
       <sprite texture="%ModDir%/railduzlo.png" sourcerect="1,89,186,78" depth="0.1" origin="0.5,0.5" />
@@ -2176,17 +2188,15 @@
           <StatusEffect type="OnRemoved" forceplaysounds="true" target="This">
             <Sound file="%ModDir%/Sounds/las_remove.ogg" range="500" loop="false" />
           </StatusEffect>
-          <!-- hide and show magazines short -->
           <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,0" setvalue="true" comparison="and" allowwhenbroken="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
           </StatusEffect>
           <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,255" delay="1.5" setvalue="true" comparison="and" allowwhenbroken="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
           </StatusEffect>
-          <!-- lock the magazine to awoid spamming -->
-          <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-          <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-          <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+          <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true" />
+          <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true" />
+          <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true" />
           <StatusEffect type="OnInserted" target="This" aimangle="10" holdangle="10" holdpos="40,-15" aimpos="40,-15" delay="0.25" handle2="-80,-40" setvalue="true" comparison="and" allowwhenbroken="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" />
           </StatusEffect>
@@ -2207,7 +2217,7 @@
           <StatusEffect type="OnInserted" target="This" aimangle="5" holdangle="5" holdpos="44,-10" aimpos="55,2" handle1="-18,-9" handle2="26,4" delay="2" setvalue="true" comparison="and" allowwhenbroken="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" />
           </StatusEffect>
-          <StatusEffect type="OnInserted" target="This" noninteractable="False" IsShootable="True" condition="100" holdpos="44,-10" aimpos="55,2" handle1="-18,-9" handle2="30,10" holdangle="-40" aimangle="0" reloadtimer="0.0" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+          <StatusEffect type="OnInserted" target="This" noninteractable="False" IsShootable="True" condition="100" holdpos="44,-10" aimpos="55,2" handle1="-18,-9" handle2="30,10" holdangle="-40" aimangle="0" reloadtimer="0.0" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true" />
         </Containable>
       </SubContainer>
       <SubContainer capacity="1" maxstacksize="1">
@@ -2276,18 +2286,18 @@
   </Item>
   <Item name="" identifier="tacticalhelmet_separatists" category="Equipment" tags="smallitem,clothing,separatists" cargocontaineridentifier="metalcrate" description="" impactsoundtag="impact_metal_heavy" scale="0.35">
     <PreferredContainer secondary="locker" />
-    <Price baseprice="225" soldeverywhere=" false" minleveldifficulty="15" buyingpricemultiplier="2">
+    <Price baseprice="480" soldeverywhere=" false" minleveldifficulty="15" buyingpricemultiplier="2">
       <Price storeidentifier="merchantoutpost" multiplier="1.2" sold="false" />
       <Price storeidentifier="merchantcity" multiplier="1.0" minavailable="1">
-        <Reputation faction="separatists" min="40" />
+        <Reputation faction="separatists" min="55" />
       </Price>
       <Price storeidentifier="merchantresearch" multiplier="1.25" sold="false" />
       <Price storeidentifier="merchantarmory" multiplier="0.9" minavailable="2">
-        <Reputation faction="separatists" min="40" />
+        <Reputation faction="separatists" min="55" />
       </Price>
       <Price storeidentifier="merchantmine" multiplier="1.25" sold="false" />
       <Price storeidentifier="merchantmilitary" multiplier="0.85" minavailable="1">
-        <Reputation faction="separatists" min="40" />
+        <Reputation faction="separatists" min="55" />
       </Price>
     </Price>
     <Deconstruct time="10">
@@ -2308,7 +2318,7 @@
       <sprite name="separate ballz" texture="%ModDir%/CO_spritelist2.png" limb="Head" hidewearablesoftype="Hair,Moustache,Beard" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="0.66" sourcerect="329,343,97,98" origin="0.53527784,0.4407626" />
     </Wearable>
   </Item>
-  <Item name="" description="" identifier="separatistbodyarmor_heavy" category="Equipment" tags="mediumitem,clothing,separatists" scale="0.35" cargocontaineridentifier="metalcrate" impactsoundtag="impact_soft">
+  <Item name="" description="" identifier="separatistbodyarmor_heavy" category="Equipment" tags="mediumitem,clothing,separatists" scale="0.35" cargocontaineridentifier="metalcrate" impactsoundtag="impact_soft" health="100" allowsellingwhenbroken="true">
     <Upgrade gameversion="0.9.3.0" scale="0.45" />
     <PreferredContainer primary="armcab" />
     <Deconstruct time="40">
@@ -2317,25 +2327,25 @@
       <Item identifier="plastic" />
       <Item identifier="titanium" />
     </Deconstruct>
-    <Price baseprice="240" soldeverywhere=" false" minleveldifficulty="15" buyingpricemultiplier="2">
+    <Price baseprice="720" soldeverywhere=" false" minleveldifficulty="15" buyingpricemultiplier="2">
       <Price storeidentifier="merchantoutpost" multiplier="1.2" sold="false" />
       <Price storeidentifier="merchantcity" multiplier="1.0" minavailable="1">
-        <Reputation faction="separatists" min="40" />
+        <Reputation faction="separatists" min="55" />
       </Price>
       <Price storeidentifier="merchantresearch" multiplier="1.25" sold="false" />
       <Price storeidentifier="merchantarmory" multiplier="0.9" minavailable="2">
-        <Reputation faction="separatists" min="40" />
+        <Reputation faction="separatists" min="55" />
       </Price>
       <Price storeidentifier="merchantmine" multiplier="1.25" sold="false" />
       <Price storeidentifier="merchantmilitary" multiplier="0.85" minavailable="1">
-        <Reputation faction="separatists" min="40" />
+        <Reputation faction="separatists" min="55" />
       </Price>
     </Price>
     <Sprite name="Riot sep Vest Item" texture="%ModDir%/CO_spritelist2.png" sourcerect="317,464,118,193" depth="0.6" origin="0.5,0.5" />
     <Body radius="45" height="50" density="40" />
-    <Wearable slots="OuterClothes" armorvalue="80.0" msg="ItemMsgPickUpSelect">
+    <Wearable slots="OuterClothes" armorvalue="52.0" msg="ItemMsgPickUpSelect">
       <damagemodifier afflictionidentifiers="blunttrauma,lacerations" armorsector="0.0,360.0" damagemultiplier="0.08" damagesound="LimbArmor" deflectprojectiles="true" />
-      <damagemodifier afflictionidentifiers="gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.185" damagesound="LimbArmor" deflectprojectiles="true" />
+      <damagemodifier afflictionidentifiers="gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.15" damagesound="LimbArmor" deflectprojectiles="true" />
       <damagemodifier afflictionidentifiers="explosiondamage,burn" armorsector="0.0,360.0" damagemultiplier="0.3" damagesound="LimbArmor" deflectprojectiles="true" />
       <damagemodifier afflictionidentifiers="progressivestun,incrementalstun" armorsector="0.0,360.0" damagemultiplier="0" damagesound="LimbArmor" deflectprojectiles="true" />
       <damagemodifier afflictionidentifiers="bitewounds" armorsector="0.0,360.0" damagemultiplier="0.2" damagesound="LimbArmor" deflectprojectiles="true" />
@@ -2408,12 +2418,20 @@
     </Wearable>
   </Item>
   <Item name="" identifier="heavyriothelmet" description="" category="Equipment" tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.4" impactsoundtag="impact_metal_heavy">
-    <Price baseprice="250" soldeverywhere="false" minleveldifficulty="15" buyingpricemultiplier="2">
-      <Price storeidentifier="merchantoutpost" multiplier="1.1" minavailable="2" />
-      <Price storeidentifier="merchantcity" multiplier="1.1" minavailable="2" />
+    <Price baseprice="480" soldeverywhere="false" minleveldifficulty="15" buyingpricemultiplier="2">
+      <Price storeidentifier="merchantoutpost" multiplier="1.1" minavailable="2">
+        <Reputation faction="coalition" min="55" />
+      </Price>
+      <Price storeidentifier="merchantcity" multiplier="1.1" minavailable="2">
+        <Reputation faction="coalition" min="55" />
+      </Price>
       <Price storeidentifier="merchantresearch" multiplier="1.2" sold="false" />
-      <Price storeidentifier="merchantarmory" multiplier="1.1" minavailable="3" />
-      <Price storeidentifier="merchantmine" multiplier="1.1" minavailable="1" />
+      <Price storeidentifier="merchantarmory" multiplier="1.1" minavailable="3">
+        <Reputation faction="coalition" min="55" />
+      </Price>
+      <Price storeidentifier="merchantmine" multiplier="1.1" minavailable="1">
+        <Reputation faction="coalition" min="55" />
+      </Price>
     </Price>
     <Deconstruct time="10">
       <Item identifier="ballisticfiber" />
@@ -2593,7 +2611,6 @@
     <Sprite texture="%ModDir%/CO_spritelist_anims3.png" sourcerect="13,459,239,52" depth="0.55" origin="0.5,0.5" />
     <Body width="45" height="20" density="25" />
     <Holdable canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" handle1="0,22" holdangle="90" msg="ItemMsgPickUpSelect">
-      <!-- Remove the item when fully used -->
       <StatusEffect type="OnBroken" target="This">
         <Remove />
       </StatusEffect>
@@ -2616,7 +2633,6 @@
     <Sprite texture="%ModDir%/CO_spritelist_anims3.png" sourcerect="19,528,183,67" depth="0.55" origin="0.5,0.5" />
     <Body width="45" height="20" density="25" />
     <Holdable canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" handle1="0,24" holdangle="90" msg="ItemMsgPickUpSelect">
-      <!-- Remove the item when fully used -->
       <StatusEffect type="OnBroken" target="This">
         <Remove />
       </StatusEffect>
@@ -2637,7 +2653,6 @@
     <Sprite texture="%ModDir%/CO_spritelist_anims3.png" sourcerect="105,279,73,46" depth="0.55" origin="0.5,0.5" />
     <Body width="45" height="20" density="25" />
     <Holdable canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" handle1="0,10" holdangle="90" msg="ItemMsgPickUpSelect">
-      <!-- Remove the item when fully used -->
       <StatusEffect type="OnBroken" target="This">
         <Remove />
       </StatusEffect>
@@ -2659,7 +2674,6 @@
     <Sprite texture="%ModDir%/CO_spritelist_anims3.png" sourcerect="11,401,216,54" depth="0.55" origin="0.5,0.5" />
     <Body width="45" height="20" density="25" />
     <Holdable canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" handle1="0,20" holdangle="90" msg="ItemMsgPickUpSelect">
-      <!-- Remove the item when fully used -->
       <StatusEffect type="OnBroken" target="This">
         <Remove />
       </StatusEffect>
@@ -2681,7 +2695,6 @@
     <Sprite texture="%ModDir%/CO_spritelist_anims3.png" sourcerect="15,604,179,57" depth="0.55" origin="0.5,0.5" />
     <Body width="45" height="20" density="25" />
     <Holdable canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" handle1="0,10" holdangle="90" msg="ItemMsgPickUpSelect">
-      <!-- Remove the item when fully used -->
       <StatusEffect type="OnBroken" target="This">
         <Remove />
       </StatusEffect>
@@ -2703,7 +2716,6 @@
     <Sprite texture="%ModDir%/CO_spritelist_anims3.png" sourcerect="10,343,183,43" depth="0.55" origin="0.5,0.5" />
     <Body width="45" height="20" density="25" />
     <Holdable canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" handle1="-15,20" holdangle="90" msg="ItemMsgPickUpSelect">
-      <!-- Remove the item when fully used -->
       <StatusEffect type="OnBroken" target="This">
         <Remove />
       </StatusEffect>
@@ -2723,7 +2735,6 @@
     <Sprite texture="%ModDir%/CO_spritelist_anims3.png" sourcerect="23,278,63,41" depth="0.55" origin="0.5,0.5" />
     <Body width="45" height="20" density="25" />
     <Holdable canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" handle1="-10,3" holdangle="90" msg="ItemMsgPickUpSelect">
-      <!-- Remove the item when fully used -->
       <StatusEffect type="OnBroken" target="This">
         <Remove />
       </StatusEffect>
@@ -2745,7 +2756,6 @@
     <Sprite texture="%ModDir%/CO_spritelist_anims3.png" sourcerect="18,229,156,35" depth="0.55" origin="0.5,0.5" />
     <Body width="45" height="20" density="25" />
     <Holdable canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" handle1="0,0" holdangle="90" msg="ItemMsgPickUpSelect">
-      <!-- Remove the item when fully used -->
       <StatusEffect type="OnBroken" target="This">
         <Remove />
       </StatusEffect>
@@ -3121,7 +3131,6 @@
         <Affliction identifier="dontfall_afl" amount="225" />
         <GiveTalentInfo talentidentifiers="stim_dontfall" />
       </StatusEffect>
-      <!-- Remove the item when fully used -->
       <StatusEffect type="OnBroken" target="This">
         <Remove />
       </StatusEffect>
@@ -3217,7 +3226,6 @@
         <Explosion range="150.0" force="0.2" shockwave="false" smoke="false" flash="true" sparks="false" flames="false" underwaterbubble="false" camerashake="8.0" />
       </StatusEffect>
       <StatusEffect type="OnUse" target="this" SetValue="true" noninteractable="True" />
-      <!-- long no bolt -->
       <StatusEffect type="OnUse" target="this" handle2="-20,15" delay="0.40" setvalue="true">
         <Conditional hasstatustag="neq bolt" />
       </StatusEffect>
@@ -3233,7 +3241,6 @@
       <StatusEffect type="OnUse" target="this" handle2="-25,0" delay="1.25" setvalue="true">
         <Conditional hasstatustag="neq bolt" />
       </StatusEffect>
-      <!-- short with bolt -->
       <StatusEffect type="OnUse" target="this" handle2="-20,15" delay="0.40" setvalue="true">
         <Conditional hasstatustag="neq bolt" />
       </StatusEffect>
@@ -3265,14 +3272,12 @@
     <ItemContainer capacity="0" maxstacksize="0" slotsperrow="3" hideitems="false" containedspritedepths="0.561" containedstateindicatorslot="0" containedstateindicatorstyle="tank">
       <SubContainer capacity="1" maxstacksize="1">
         <Containable items="oxygensource" rotation="91" ExcludeBroken="false" itempos="22,-4">
-          <!-- hide and show magazines short -->
           <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,0" setvalue="true" comparison="and" allowwhenbroken="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
           </StatusEffect>
           <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,255" delay="1.5" setvalue="true" comparison="and" allowwhenbroken="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
           </StatusEffect>
-          <!-- lock the magazine to awoid spamming -->
           <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
           </StatusEffect>
@@ -3340,12 +3345,9 @@
       </SubContainer>
       <SubContainer capacity="6" maxstacksize="1" containedstateindicatorstyle="tank">
         <Containable items="airgunammo" hide="true" ExcludeBroken="false">
-          <!-- count the amount of rounds loadded -->
-          <StatusEffect type="OnInserted" target="This" MaxOutputLength="1" disabledeltatime="true"></StatusEffect>
-          <!-- lock the weapon -->
+          <StatusEffect type="OnInserted" target="This" MaxOutputLength="1" disabledeltatime="true" />
           <StatusEffect type="OnInserted" target="This" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true" />
           <StatusEffect type="OnInserted" target="This" noninteractable="True" delay="0.01" setvalue="true" comparison="and" allowwhenbroken="true" />
-          <!-- pre pose -->
           <StatusEffect type="OnInserted" target="This" holdangle="0" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" />
           </StatusEffect>
@@ -3365,7 +3367,6 @@
           <StatusEffect type="OnInserted" target="This" aimangle="13" holdangle="13" handle2="-80,-30" delay="1" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" />
           </StatusEffect>
-          <!-- 1 round -->
           <StatusEffect type="OnInserted" target="This" aimangle="13" holdangle="13" handle2="-20,10" delay="1.25" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" />
             <Conditional MaxOutputLength="gt 0" />
@@ -3387,7 +3388,6 @@
           <StatusEffect type="OnInserted" target="This" MaxOutputLength="0" noninteractable="false" isshootable="True" holdpos="60,-15" aimpos="65,5" handle1="-60,-30" handle2="-25,0" holdangle="-40" aimangle="0" condition="100" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
             <Conditional MaxOutputLength="1" />
           </StatusEffect>
-          <!-- 2 round -->
           <StatusEffect type="OnInserted" target="This" aimangle="13" holdangle="13" handle2="-20,10" delay="1.75" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" />
             <Conditional MaxOutputLength="gt 1" />
@@ -3409,7 +3409,6 @@
           <StatusEffect type="OnInserted" target="This" MaxOutputLength="0" noninteractable="false" isshootable="True" holdpos="60,-15" aimpos="65,5" handle1="-60,-30" handle2="-25,0" holdangle="-40" aimangle="0" condition="100" delay="2.75" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
             <Conditional MaxOutputLength="2" />
           </StatusEffect>
-          <!-- 3 round -->
           <StatusEffect type="OnInserted" target="This" aimangle="13" holdangle="13" handle2="-20,10" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" />
             <Conditional MaxOutputLength="gt 2" />
@@ -3431,7 +3430,6 @@
           <StatusEffect type="OnInserted" target="This" MaxOutputLength="0" noninteractable="false" isshootable="True" holdpos="60,-15" aimpos="65,5" handle1="-60,-30" handle2="-25,0" holdangle="-40" aimangle="0" condition="100" delay="3.25" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
             <Conditional MaxOutputLength="3" />
           </StatusEffect>
-          <!-- 4 round -->
           <StatusEffect type="OnInserted" target="This" aimangle="13" holdangle="13" handle2="-20,10" delay="2.75" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" />
             <Conditional MaxOutputLength="gt 3" />
@@ -3453,7 +3451,6 @@
           <StatusEffect type="OnInserted" target="This" MaxOutputLength="0" noninteractable="false" isshootable="True" holdpos="60,-15" aimpos="65,5" handle1="-60,-30" handle2="-25,0" holdangle="-40" aimangle="0" condition="100" delay="3.75" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
             <Conditional MaxOutputLength="4" />
           </StatusEffect>
-          <!-- 5 round -->
           <StatusEffect type="OnInserted" target="This" aimangle="13" holdangle="13" handle2="-20,10" delay="3.25" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" />
             <Conditional MaxOutputLength="gt 4" />
@@ -3475,7 +3472,6 @@
           <StatusEffect type="OnInserted" target="This" MaxOutputLength="0" noninteractable="false" isshootable="True" holdpos="60,-15" aimpos="65,5" handle1="-60,-30" handle2="-25,0" holdangle="-40" aimangle="0" condition="100" delay="4.25" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
             <Conditional MaxOutputLength="5" />
           </StatusEffect>
-          <!-- 6 round -->
           <StatusEffect type="OnInserted" target="This" aimangle="13" holdangle="13" handle2="-20,10" delay="3.75" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" />
             <Conditional MaxOutputLength="6" />
@@ -3679,18 +3675,15 @@
     <SkillRequirementHint identifier="weapons" level="40" />
     <ItemContainer autofill="true" capacity="1" maxstacksize="1" canbeselected="true" drawinventory="true" hideitems="false" containedstateindicatorstyle="bullet" itempos="55,22" containedspritedepths="0.551" removecontaineditemsondeconstruct="true">
       <Containable identifiers="faustammo" ExcludeBroken="false">
-        <!-- lock the weapon to awoid spamming -->
-        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="4.5" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <!-- hide and show magazines short -->
+        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true" />
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true" />
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="4.5" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,0" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
         </StatusEffect>
         <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,255" delay="2.5" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
         </StatusEffect>
-        <!-- pre pose -->
         <StatusEffect type="OnInserted" target="This" handle2="50,-20" handle1="40,-20" holdpos="22,2" aimpos="22,0" aimangle="-15" holdangle="-15" stackable="false" setvalue="true" disabledeltatime="true" comparison="and">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
         </StatusEffect>
@@ -3876,7 +3869,6 @@
       <StatusEffect type="OnImpact" target="This" allowwhenbroken="true">
         <ParticleEmitter particle="shrapnel" copyentityangle="true" anglemin="0" anglemax="360" particleamount="10" velocitymin="100" velocitymax="200" scalemin="0.3" scalemax="0.4" />
       </StatusEffect>
-      <!-- Remove the item after exploding -->
       <StatusEffect type="OnImpact" target="This">
         <Remove />
       </StatusEffect>
@@ -3988,7 +3980,7 @@
     </Fabricate>
     <Fabricate suitablefabricators="ammo_arsenal" requiredtime="0" />
     <MeleeWeapon slots="Any,RightHand,LeftHand" aimpos="40,5" holdpos="0,0" handle1="0,0" holdangle="70" aimangle="190" reload="1.0" msg="ItemMsgPickUpSelect">
-      <StatusEffect type="OnUse" target="This" Condition="-100.0" setvalue="true"></StatusEffect>
+      <StatusEffect type="OnUse" target="This" Condition="-100.0" setvalue="true" />
     </MeleeWeapon>
     <Projectile characterusable="true" launchimpulse="32.0" sticktocharacters="false" maxtargetstohit="1">
       <Attack structuredamage="500" itemdamage="300" stun="5" penetration="1">
@@ -4621,7 +4613,6 @@
         <Conditional HasStatusTag="neq deflect" />
         <Remove />
       </StatusEffect>
-      <!-- Skip the removal of safeties and explode immediatly if inside of a detonator, railgun shell or a depth charge-->
       <StatusEffect type="OnUse" targettype="This" Condition="0" setvalue="true" comparison="OR">
         <Conditional HasTag="detonator" targetcontainer="true" />
         <Conditional HasTag="railgunammo" targetcontainer="true" />
@@ -4643,19 +4634,15 @@
       <StatusEffect type="OnImpact" target="This" tags="impact" duration="3" stackable="false" />
     </Throwable>
     <ItemComponent IsActive="false" CharacterUsable="true">
-      <!--reduce condition by 1 to mark the user as the one responsible for the item breaking and exploding -->
       <StatusEffect type="OnUse" targettype="This" IsActive="true" IsDangerous="true" tags="provocativetohumanai" comparison="AND" condition="-1">
         <Conditional HasTag="neq detonator" targetcontainer="true" />
         <Conditional HasTag="neq railgunammo" targetcontainer="true" />
         <Conditional HasTag="neq depthchargeammo" targetcontainer="true" />
         <Conditional IsActive="false" targetitemcomponent="ItemComponent" />
-        <!-- particles that immitate a lever and a pin of grenade -->
         <ParticleEmitter particle="grenpin" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="70" anglemax="100" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
         <ParticleEmitter particle="grenlever" emitinterval="2.1" particleamount="1" particlespersecond="50" anglemin="120" anglemax="210" velocitymin="100" velocitymax="200" copyentityangle="true" scalemin="0.5" scalemax="0.5" />
-        <!-- each grenade has its own activation sound usefull for pvp i guess-->
         <Sound file="%ModDir%/Sounds/grenadepin.ogg" type="OnUse" range="720" />
       </StatusEffect>
-      <!-- emmit smoke when live like normal grenades irl do. Also helps to distinguish a live grenade from one that still has safeties on -->
       <StatusEffect type="OnActive" targettype="This" Condition="-0.4" disabledeltatime="true" stackable="true">
         <ParticleEmitter particle="flamethrowersmoke" particlespersecond="25" anglemin="0" anglemax="0" velocitymin="75" velocitymax="125" copyentityangle="true" scalemin="0.1" scalemax="0.15" colormultiplier="255,255,255,150" />
       </StatusEffect>
@@ -4699,7 +4686,7 @@
       <RequiredItem identifier="tin" amount="2" />
     </Fabricate>
     <WifiComponent range="35000.0" LinkToChat="true" MinChatMessageInterval="0.0">
-      <!--RequiredItems items="mobilebattery" type="Contained" /-->
+      
     </WifiComponent>
     <Upgrade gameversion="0.18.0.0">
       <WifiComponent>
@@ -4733,10 +4720,15 @@
         <ParticleEmitter particle="weldspark" particleamount="1" anglemin="0" anglemax="360" velocitymin="300" velocitymax="350" scalemin="0.5" scalemax="0.9" drawontop="true" colormultiplier="255,255,225,180" />
         <ParticleEmitter particle="muzzleflashpulselaser" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="0.1,0.05" colormultiplier="255,100,100,130" />
       </StatusEffect>
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="6" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" />
       </StatusEffect>
     </Projectile>
     <Upgrade gameversion="0.10.0.0" Scale="0.45" />
@@ -4761,10 +4753,15 @@
         <ParticleEmitter particle="weldspark" particleamount="1" anglemin="0" anglemax="360" velocitymin="300" velocitymax="350" scalemin="0.5" scalemax="0.9" drawontop="true" colormultiplier="255,255,225,180" />
         <ParticleEmitter particle="muzzleflashpulselaser" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="0.1,0.05" colormultiplier="255,255,0,255" />
       </StatusEffect>
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="6" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" />
       </StatusEffect>
     </Projectile>
     <Upgrade gameversion="0.10.0.0" Scale="0.45" />
@@ -4804,7 +4801,6 @@
         <SpawnItem identifiers="lasergun_round_co" spawnposition="ThisInventory" />
       </StatusEffect>
     </ItemContainer>
-    <!--Magazines can be combined to raise condition.-->
     <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
     <Quality>
       <QualityStat stattype="Condition" value="0.1" />
@@ -4880,19 +4876,16 @@
     <SkillRequirementHint identifier="weapons" level="35" />
     <ItemContainer capacity="1" maxstacksize="1" itempos="1,-8" hideitems="false" containedstateindicatorstyle="battery" containedstateindicatorslot="0" containedspritedepths="0.551">
       <Containable items="laser_magazine_co" ExcludeBroken="false">
-        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <!-- hide and show magazines short -->
+        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true" />
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,0" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
         </StatusEffect>
         <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,255" delay="1.5" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
         </StatusEffect>
-        <!-- lock the magazine to awoid spamming -->
-        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2.5" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <!-- short reload -->
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true" />
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2.5" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="This" aimangle="5" holdangle="5" holdpos="35,-10" aimpos="35,-10" delay="0.25" handle2="-10,-15" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
         </StatusEffect>
@@ -5079,20 +5072,16 @@
       <Containable items="lasergun_shotgunshell_co" hide="true" />
       <SubContainer capacity="1" maxstacksize="1">
         <Containable items="laser_magazine_co" hide="false" itempos="-22,-4" rotation="15" ExcludeBroken="false">
-          <!-- lock da gun -->
-          <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+          <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true" />
           <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true" />
-          <!-- hide and show magazines short -->
           <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,0" setvalue="true" comparison="and" allowwhenbroken="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
           </StatusEffect>
           <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,255" delay="1.5" setvalue="true" comparison="and" allowwhenbroken="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
           </StatusEffect>
-          <!-- lock the magazine to awoid spamming -->
-          <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-          <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2.75" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-          <!-- short reload -->
+          <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true" />
+          <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2.75" setvalue="true" comparison="and" allowwhenbroken="true" />
           <StatusEffect type="OnInserted" target="This" aimangle="30" holdangle="30" holdpos="25,-35" aimpos="30,-5" delay="0.25" handle2="-20,-15" setvalue="true" comparison="and" allowwhenbroken="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" />
           </StatusEffect>
@@ -5292,7 +5281,7 @@
       <Containable items="lasergun_round_co" hide="true" />
       <SubContainer capacity="1" maxstacksize="1">
         <Containable items="laser_magazine_co" hide="false" itempos="-1,-5" rotation="23" ExcludeBroken="false">
-          <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+          <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true" />
           <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="3" setvalue="true" comparison="and" allowwhenbroken="true">
             <Conditional Timeframe="gt 0" />
             <Conditional skillrequirement="true" weapons="lt 50" targetcontainer="true" />
@@ -5304,17 +5293,14 @@
           <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true">
             <Conditional Timeframe="0" />
           </StatusEffect>
-          <!-- hide and show magazines short -->
           <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,0" setvalue="true" comparison="and" allowwhenbroken="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
           </StatusEffect>
           <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,255" delay="1.5" setvalue="true" comparison="and" allowwhenbroken="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
           </StatusEffect>
-          <!-- lock the magazine to awoid spamming -->
-          <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-          <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2.75" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-          <!-- short reload -->
+          <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true" />
+          <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2.75" setvalue="true" comparison="and" allowwhenbroken="true" />
           <StatusEffect type="OnInserted" target="This" aimangle="5" holdangle="5" holdpos="45,-18" aimpos="45,-15" delay="0.25" handle2="22,-15" setvalue="true" comparison="and" allowwhenbroken="true">
             <Conditional IsActive="true" TargetItemComponent="Holdable" />
           </StatusEffect>
@@ -5413,10 +5399,15 @@
       <StatusEffect type="OnImpact" target="UseTarget">
         <ParticleEmitter particle="impactfirearm" particleamount="1" velocitymin="0" velocitymax="0" />
       </StatusEffect>
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" colormultiplier="56,56,255,175" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="6" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" colormultiplier="56,56,255,175" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" colormultiplier="56,56,255,175" />
       </StatusEffect>
     </Projectile>
     <Upgrade gameversion="0.10.0.0" Scale="0.45" />
@@ -5536,16 +5527,12 @@
     </Rangedweapon>
     <ItemContainer capacity="1" maxstacksize="8" hideitems="false" containedstateindicatorstyle="bullet" itempos="17,-10" showcontainedstateindicator="false" containedspritedepths="0.551">
       <Containable items="concussion_round,45_round" ExcludeBroken="false" hide="true">
-        <!-- lock the weapon to awoid spamming -->
         <StatusEffect type="OnInserted" target="This" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="This" noninteractable="True" delay="0.01" setvalue="true" comparison="and" allowwhenbroken="true" />
-        <!-- count the amount of rounds loadded -->
-        <StatusEffect type="OnInserted" target="This" Timeframe="1" disabledeltatime="true"></StatusEffect>
-        <!-- reset the fired bullets count if reloading in an inventory -->
+        <StatusEffect type="OnInserted" target="This" Timeframe="1" disabledeltatime="true" />
         <StatusEffect type="OnInserted" target="This" MaxOutputLength="0" setvalue="true" disabledeltatime="true">
           <Conditional IsActive="false" TargetItemComponent="Holdable" />
         </StatusEffect>
-        <!-- pre pose -->
         <StatusEffect type="OnInserted" target="This" aimpos="30,-18" holdpos="30,-18" handle2="-70,-40" aimangle="10" holdangle="10" stackable="false" setvalue="true" disabledeltatime="true" comparison="and">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
         </StatusEffect>
@@ -5563,7 +5550,6 @@
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="0" />
         </StatusEffect>
-        <!-- short reloads -->
         <StatusEffect type="OnInserted" target="This" handle2="15,2" aimangle="17" holdangle="17" stackable="false" setvalue="true" disabledeltatime="true" delay="1.25" comparison="and" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Sound file="%ModDir%/Sounds/rev_magin.ogg" type="OnUse" range="500" />
@@ -5584,7 +5570,6 @@
         <StatusEffect type="OnInserted" target="This" holdpos="45,-15" aimpos="35,-18" handle1="-25,-10" handle2="20,5" holdangle="-15" aimangle="0" stackable="false" MaxOutputLength="0" Timeframe="0" condition="100" noninteractable="False" isshootable="True" reloadtimer="0" setvalue="true" disabledeltatime="true" delay="2.25" comparison="and" checkconditionalalways="true">
           <Conditional MaxOutputLength="0" />
         </StatusEffect>
-        <!-- long reloads -->
         <StatusEffect type="OnInserted" target="This" aimpos="25,-18" holdpos="25,-18" handle2="25,5" aimangle="15" holdangle="15" stackable="false" setvalue="true" disabledeltatime="true" delay="1.0" comparison="and">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="gt 0" />
@@ -5593,7 +5578,6 @@
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="gt 0" />
         </StatusEffect>
-        <!-- eject the correct amount of casings -->
         <StatusEffect type="OnInserted" target="This" stackable="false" setvalue="true" disabledeltatime="true" delay="1.5" comparison="and" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="1" />
@@ -5887,12 +5871,16 @@
       </SubContainer>
     </ItemContainer>
   </Item>
-  <Item name="" description="" identifier="co_riotarmor" category="Equipment" tags="mediumitem,clothing" scale="0.35" cargocontaineridentifier="metalcrate" impactsoundtag="impact_soft">
+  <Item name="" description="" identifier="co_riotarmor" category="Equipment" tags="mediumitem,clothing" scale="0.35" cargocontaineridentifier="metalcrate" impactsoundtag="impact_soft" health="100" allowsellingwhenbroken="true">
     <Upgrade gameversion="0.9.3.0" scale="0.45" />
     <PreferredContainer primary="armcab" />
-    <Price baseprice="685" soldeverywhere="false" buyingpricemultiplier="2" minleveldifficulty="35">
-      <Price storeidentifier="merchantoutpost" multiplier="1.3" minavailable="1" />
-      <Price storeidentifier="merchantcity" multiplier="1.2" minavailable="1" />
+    <Price baseprice="720" soldeverywhere="false" buyingpricemultiplier="2" minleveldifficulty="35">
+      <Price storeidentifier="merchantoutpost" multiplier="1.3" minavailable="1">
+        <Reputation faction="coalition" min="55" />
+      </Price>
+      <Price storeidentifier="merchantcity" multiplier="1.2" minavailable="1">
+        <Reputation faction="coalition" min="55" />
+      </Price>
       <Price storeidentifier="merchantresearch" multiplier="1" sold="false" />
       <Price storeidentifier="merchantarmory" multiplier="0.9" sold="false" />
       <Price storeidentifier="merchantmine" multiplier="1" sold="false" />
@@ -5913,10 +5901,10 @@
     <InventoryIcon texture="MilitaryVest.png" sourcerect="507,230,108,183" origin="0.5,0.5" />
     <Sprite name="Riot Vest Item" texture="MilitaryVest.png" sourcerect="508,229,103,184" depth="0.6" origin="0.5,0.5" />
     <Body radius="45" height="50" density="40" />
-    <Wearable slots="OuterClothes" armorvalue="40.0" msg="ItemMsgPickUpSelect">
+    <Wearable slots="OuterClothes" armorvalue="50.0" msg="ItemMsgPickUpSelect">
       <damagemodifier afflictiontypes="burn" armorsector="0.0,360.0" damagemultiplier="0.5" />
       <damagemodifier afflictionidentifiers="blunttrauma,lacerations" armorsector="0.0,360.0" damagemultiplier="0.08" damagesound="LimbArmor" deflectprojectiles="true" />
-      <damagemodifier afflictionidentifiers="gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.35" damagesound="LimbArmor" deflectprojectiles="true" />
+      <damagemodifier afflictionidentifiers="gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.16" damagesound="LimbArmor" deflectprojectiles="true" />
       <damagemodifier afflictionidentifiers="explosiondamage,burn" armorsector="0.0,360.0" damagemultiplier="0.2" damagesound="LimbArmor" deflectprojectiles="true" />
       <damagemodifier afflictionidentifiers="progressivestun,incrementalstun" armorsector="0.0,360.0" damagemultiplier="0" damagesound="LimbArmor" deflectprojectiles="true" />
       <damagemodifier afflictionidentifiers="bitewounds" armorsector="0.0,360.0" damagemultiplier="0.4" damagesound="LimbArmor" deflectprojectiles="true" />
@@ -6240,7 +6228,7 @@
         <StatusEffect type="OnUse" target="Contained" allowwhenbroken="true">
           <Use />
         </StatusEffect>
-        <StatusEffect type="OnUse" target="Contained" targetitemcomponent="Projectile" RequireAimToUse="False"></StatusEffect>
+        <StatusEffect type="OnUse" target="Contained" targetitemcomponent="Projectile" RequireAimToUse="False" />
         <StatusEffect type="OnUse" target="Contained" targetitemcomponent="Projectile">
           <Use />
         </StatusEffect>
@@ -6375,7 +6363,7 @@
         <StatusEffect type="OnUse" target="Contained" allowwhenbroken="true">
           <Use />
         </StatusEffect>
-        <StatusEffect type="OnUse" target="Contained" targetitemcomponent="Projectile" RequireAimToUse="False"></StatusEffect>
+        <StatusEffect type="OnUse" target="Contained" targetitemcomponent="Projectile" RequireAimToUse="False" />
         <StatusEffect type="OnUse" target="Contained" targetitemcomponent="Projectile">
           <Use />
         </StatusEffect>
@@ -6567,7 +6555,7 @@
         <StatusEffect type="OnUse" target="Contained" allowwhenbroken="true">
           <Use />
         </StatusEffect>
-        <StatusEffect type="OnUse" target="Contained" targetitemcomponent="Projectile" RequireAimToUse="False"></StatusEffect>
+        <StatusEffect type="OnUse" target="Contained" targetitemcomponent="Projectile" RequireAimToUse="False" />
         <StatusEffect type="OnUse" target="Contained" targetitemcomponent="Projectile">
           <Use />
         </StatusEffect>
@@ -6681,7 +6669,7 @@
       </SubContainer>
     </ItemContainer>
   </Item>
-  <Item name="" description="" identifier="co_bodyarmor_improvised" category="Equipment" tags="mediumitem,clothing" scale="0.35" cargocontaineridentifier="metalcrate" impactsoundtag="impact_soft">
+  <Item name="" description="" identifier="co_bodyarmor_improvised" category="Equipment" tags="mediumitem,clothing" scale="0.35" cargocontaineridentifier="metalcrate" impactsoundtag="impact_soft" health="100" allowsellingwhenbroken="true">
     <Upgrade gameversion="0.9.3.0" scale="0.45" />
     <PreferredContainer primary="armcab" />
     <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.09" />
@@ -6710,9 +6698,9 @@
     <InventoryIcon texture="MilitaryVest.png" sourcerect="21,261,111,162" origin="0.5,0.5" />
     <Sprite name="improvised Vest Item" texture="MilitaryVest.png" sourcerect="27,261,103,180" depth="0.6" origin="0.5,0.5" />
     <Body radius="45" height="50" density="40" />
-    <Wearable slots="OuterClothes,Any" armorvalue="10.0" msg="ItemMsgPickUpSelect">
+    <Wearable slots="OuterClothes,Any" armorvalue="20.0" msg="ItemMsgPickUpSelect">
       <damagemodifier afflictiontypes="burn" armorsector="0.0,360.0" damagemultiplier="0.4" />
-      <damagemodifier afflictionidentifiers="blunttrauma,lacerations,gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.60" damagesound="LimbArmor" deflectprojectiles="true" />
+      <damagemodifier afflictionidentifiers="blunttrauma,lacerations,gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.65" damagesound="LimbArmor" deflectprojectiles="true" />
       <damagemodifier afflictionidentifiers="explosiondamage" armorsector="0.0,360.0" damagemultiplier="0.65" damagesound="LimbArmor" deflectprojectiles="true" />
       <damagemodifier afflictionidentifiers="progressivestun,incrementalstun" armorsector="0.0,360.0" damagemultiplier="0" damagesound="LimbArmor" deflectprojectiles="true" />
       <damagemodifier afflictionidentifiers="bitewounds" armorsector="0.0,360.0" damagemultiplier="0.7" damagesound="LimbArmor" deflectprojectiles="true" />
@@ -6917,7 +6905,6 @@
       <StatusEffect type="OnWearing" target="Character" ObstructVisionAmount="0.5" LowPassMultiplier="0.2" setvalue="true" disabledeltatime="true">
         <Conditional hasstatustag="neq hastachelm" />
       </StatusEffect>
-      <!-- Refill oxygen when the suit is contained. -->
       <StatusEffect type="OnContained" target="Contained" Condition="1.0" interval="1" disabledeltatime="true">
         <Conditional Voltage="gt 0.01" TargetContainer="true" TargetGrandparent="true" targetitemcomponent="Powered" />
         <RequiredItem items="refillableoxygensource" type="Contained" excludebroken="false" excludefullcondition="true" />
@@ -7057,12 +7044,9 @@
       <SlotIcon slotindex="2" texture="Content/UI/StatusMonitorUI.png" sourcerect="448,448,64,64" origin="0.5,0.5" />
       <SlotIcon slotindex="3" texture="Content/UI/StatusMonitorUI.png" sourcerect="448,448,64,64" origin="0.5,0.5" />
       <Containable items="proximitymine" hide="true" ExcludeBroken="false">
-        <!-- count the amount of rounds loadded -->
-        <StatusEffect type="OnInserted" target="This" Timeframe="1" disabledeltatime="true"></StatusEffect>
-        <!-- lock the weapon -->
+        <StatusEffect type="OnInserted" target="This" Timeframe="1" disabledeltatime="true" />
         <StatusEffect type="OnInserted" target="This" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="This" noninteractable="True" delay="0.01" setvalue="true" comparison="and" allowwhenbroken="true" />
-        <!-- pre pose -->
         <StatusEffect type="OnInserted" holdpos="35,-20" aimpos="35,-20" target="This" holdangle="0" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
         </StatusEffect>
@@ -7079,7 +7063,6 @@
         <StatusEffect type="OnInserted" target="This" handle2="-80,-20" holdangle="15" aimangle="15" delay="1" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
         </StatusEffect>
-        <!-- 1 round-->
         <StatusEffect type="OnInserted" target="This" handle2="-40,-5" holdangle="13" aimangle="13" delay="1.25" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional Timeframe="gte 1" />
@@ -7104,7 +7087,6 @@
         <StatusEffect type="OnInserted" target="This" noninteractable="False" MaxOutputLength="0" Timeframe="0" IsShootable="true" holdpos="45,-15" aimpos="45,-10" handle1="-15,-19" handle2="26,4" holdangle="-40" aimangle="0" delay="2.25" condition="100" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional Timeframe="1" />
         </StatusEffect>
-        <!-- 2 rounds-->
         <StatusEffect type="OnInserted" target="This" handle2="-80,-30" holdangle="16" aimangle="16" delay="1.75" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional Timeframe="gte 2" />
@@ -7136,7 +7118,6 @@
         <StatusEffect type="OnInserted" target="This" noninteractable="False" MaxOutputLength="0" Timeframe="0" IsShootable="true" holdpos="45,-15" aimpos="45,-10" handle1="-15,-19" handle2="26,4" holdangle="-40" aimangle="0" delay="3.25" condition="100" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional Timeframe="2" />
         </StatusEffect>
-        <!-- 3 rounds-->
         <StatusEffect type="OnInserted" target="This" handle2="-80,-30" holdangle="16" aimangle="16" delay="2.75" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional Timeframe="gte 3" />
@@ -7168,7 +7149,6 @@
         <StatusEffect type="OnInserted" target="This" noninteractable="False" MaxOutputLength="0" Timeframe="0" IsShootable="true" holdpos="45,-15" aimpos="45,-10" handle1="-15,-19" handle2="26,4" holdangle="-40" aimangle="0" delay="4.25" condition="100" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional Timeframe="3" />
         </StatusEffect>
-        <!-- 4 rounds-->
         <StatusEffect type="OnInserted" target="This" handle2="-80,-30" holdangle="16" aimangle="16" delay="3.75" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="0" />
@@ -7214,7 +7194,7 @@
     <CustomInterface canbeselected="true" drawhudwhenequipped="true">
       <GuiFrame relativesize="0.15,0.15" anchor="BottomLeft" absoluteoffset="20,20" style="ItemUI" />
       <Button text="text_detonate">
-        <StatusEffect type="OnUse" target="NearbyItems" targettags="proximitymine" tags="detonate" duration="1" disabledeltatime="true" range="10000"></StatusEffect>
+        <StatusEffect type="OnUse" target="NearbyItems" targettags="proximitymine" tags="detonate" duration="1" disabledeltatime="true" range="10000" />
         <StatusEffect type="OnUse" target="This">
           <sound file="Content\Items\Button\Switch1.ogg" type="OnActive" range="250.0" loop="true" volume="0.8" />
         </StatusEffect>
@@ -7476,10 +7456,15 @@
         <Remove />
       </StatusEffect>
       <StatusEffect type="OnImpact" target="This" Condition="-100" disabledeltatime="true" />
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="6" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" />
       </StatusEffect>
     </Projectile>
     <Upgrade gameversion="0.10.0.0" Scale="0.45" />
@@ -7530,7 +7515,6 @@
       </Attack>
       <sound file="Content/Items/Weapons/FragGrenade40mmShot1.ogg" type="OnImpact" range="500" selectionmode="Random" />
       <sound file="Content/Items/Weapons/FragGrenade40mmShot2.ogg" type="OnImpact" range="500" />
-      <!--Grenade launcher ammo explodes on impact-->
       <StatusEffect type="OnImpact" target="This" disabledeltatime="true">
         <Explosion range="400.0" ballastfloradamage="180" structuredamage="25" levelwalldamage="120" itemdamage="400" force="5.0" severlimbsprobability="0.6" decal="explosion" decalsize="0.45">
           <Affliction identifier="burn" strength="80" />
@@ -7576,7 +7560,6 @@
     <Price baseprice="1" />
     <InventoryIcon texture="%ModDir%/CO_spritelist_mod.png" sourcerect="474,277,91,81" origin="0.5,0.5" />
     <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="476,276,89,82" depth="0.56" origin="0.5,0.5" />
-    <!--<Sprite texture="Content/Items/Containers/crates.png" depth="0.54" sourcerect="1,0,68,39"/>-->
     <Body width="90" height="60" density="20" />
     <MeleeWeapon slots="RightHand,LeftHand" controlpose="true" aimpos="45,10" handle1="0,20" handle2="0,20" holdangle="90" reload="1" range="50" combatpriority="6" msg="ItemMsgPickUpSelect">
       <Attack structuredamage="1" itemdamage="3" targetimpulse="2">
@@ -7982,7 +7965,6 @@
         <ParticleEmitter particle="shrapnel" copyentityangle="true" anglemin="0" anglemax="360" particleamount="50" velocitymin="100" velocitymax="2000" scalemin="1.0" scalemax="1.0" />
       </StatusEffect>
       <StatusEffect type="OnImpact" target="This" Condition="-100.0" disabledeltatime="true" />
-      <!-- Remove the item after exploding -->
       <StatusEffect type="OnBroken" target="This">
         <Conditional Removed="false" />
         <SpawnItem identifier="gravitybolteffect" spawnposition="This" count="1" aimspread="0" rotationtype="Collider" rotation="0" />
@@ -7996,20 +7978,16 @@
     <Projectile characterusable="false" launchimpulse="0.0" impulsespread="0.5" damagedoors="true">
       <StatusEffect type="OnSpawn" target="This">
         <sound file="Content/Items/Weapons/GRAVITYSHELLS_boom.ogg" volume="2" range="50000" type="OnUse" />
-        <!-- initial "explosion" -->
         <ParticleEmitter particle="cyborgammotracer" particleamount="25" anglemin="0" anglemax="360" distancemin="0" distancemax="75" scalemin="1" scalemax="1.5" velocitymin="-50" velocitymax="0" />
         <ParticleEmitter particle="gravityshellfx" particleamount="100" anglemin="0" anglemax="360" distancemin="0" distancemax="0" scalemin="0.1" scalemax="0.5" />
-        <!-- just camera shake and some particles-->
         <Explosion range="1000.0" structuredamage="0" force="0.0" camerashake="25.0" flames="false" smoke="false" sparks="false" underwaterbubble="false" />
       </StatusEffect>
-      <!-- sound and effects for a duration -->
       <StatusEffect type="OnSpawn" target="This" duration="2" stackable="false">
         <ParticleEmitter particle="gravityshellfx" particlespersecond="15" scalemin="0.5" scalemax="1.5" />
       </StatusEffect>
       <StatusEffect type="Always" target="This" stackable="false">
         <sound file="Content/Items/Weapons/GRAVITYSHELLS_loop.ogg" volume="2" range="10000.0" loop="true" />
       </StatusEffect>
-      <!-- a 2 second lifetime after being fired -->
       <StatusEffect type="OnNotContained" target="This" stackable="false" delay="2">
         <Explosion range="150.0" structuredamage="50" force="80" camerashake="80.0" camerashakerange="10000" itemdamage="50" severlimbsprobability="0.75" penetration="0.75" decal="explosion" decalsize="0.8">
           <Affliction identifier="internaldamage" strength="70" />
@@ -8019,10 +7997,8 @@
         <Remove />
       </StatusEffect>
     </Projectile>
-    <!--Apply force towards the center, affecting creatures, humans and items -->
     <TriggerComponent triggeredby="Creature,Human,Item" force="500" radius="1500" distancebasedforce="false" />
     <TriggerComponent triggeredby="Submarine" force="10000" radius="1500" distancebasedforce="false" />
-    <!--Heavily damage entities close to the center-->
     <TriggerComponent triggeredby="Creature,Human,Item" force="0" radius="100">
       <Attack>
         <Affliction identifier="internaldamage" strength="20" />
@@ -8103,17 +8079,15 @@
     <SkillRequirementHint identifier="weapons" level="15" />
     <ItemContainer itempos="45,18" hideitems="false" capacity="1" maxstacksize="1" showcontainedstateindicator="false" containedstateindicatorstyle="spear" containedspritedepths="0.551" AllowSwappingContainedItems="False">
       <Containable items="harpoonammo,crossbowammo">
-        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="Contained" spritecolor="255,255,255,0" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
         </StatusEffect>
         <StatusEffect type="OnInserted" target="Contained" spritecolor="255,255,255,255" delay="1.15" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
         </StatusEffect>
-        <!-- lock the magazine to awoid spamming -->
-        <StatusEffect type="OnInserted" target="Contained" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <StatusEffect type="OnInserted" target="Contained" noninteractable="False" delay="2" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <!--pre pose-->
+        <StatusEffect type="OnInserted" target="Contained" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true" />
+        <StatusEffect type="OnInserted" target="Contained" noninteractable="False" delay="2" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="This" aimangle="15" holdangle="15" holdpos="25,-25" aimpos="25,-25" delay="0.1" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
         </StatusEffect>
@@ -8380,18 +8354,15 @@
     </Wearable>
     <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itempos="18,-7" containedspritedepth="0.56" showcontainedstateindicator="false">
       <Containable items="nucleargun_magazine" rotation="22" ExcludeBroken="false">
-        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <!-- hide and show magazines short -->
+        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,0" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
         </StatusEffect>
         <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,255" delay="1.75" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
         </StatusEffect>
-        <!-- lock the magazine to awoid spamming -->
-        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2.75" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <!-- short reload -->
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true" />
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2.75" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="This" aimangle="5" holdangle="5" holdpos="30,-15" aimpos="30,-15" delay="0.25" handle2="0,-15" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
         </StatusEffect>
@@ -8414,7 +8385,7 @@
         <StatusEffect type="OnInserted" target="This" aimangle="0" holdangle="0" holdpos="50,-15" aimpos="40,-18" delay="2" handle2="20,0" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
         </StatusEffect>
-        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" holdpos="50,-15" aimpos="40,-18" handle1="-40,-12" handle2="30,-2" holdangle="-25" aimangle="0" reloadtimer="0.0" TimeFrame="0" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" holdpos="50,-15" aimpos="40,-18" handle1="-40,-12" handle2="30,-2" holdangle="-25" aimangle="0" reloadtimer="0.0" TimeFrame="0" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnRemoved" forceplaysounds="true" target="Contained">
           <Sound file="%ModDir%/Sounds/light_out.ogg" range="300" loop="false" />
         </StatusEffect>
@@ -8567,20 +8538,16 @@
     </Rangedweapon>
     <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itempos="-52,-5" containedspritedepth="0.56" showcontainedstateindicator="false">
       <Containable items="pyrogentank" ExcludeBroken="false">
-        <!-- lock da gun -->
-        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" delay="2.5" setvalue="true" comparison="and" allowwhenbroken="true" />
-        <!-- hide and show magazines short -->
         <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,0" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
         </StatusEffect>
         <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,255" delay="1.5" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
         </StatusEffect>
-        <!-- lock the magazine to awoid spamming -->
-        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2.75" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <!-- short reload -->
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true" />
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2.75" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="This" aimangle="30" holdangle="30" holdpos="25,-35" aimpos="30,-5" delay="0.25" handle2="-20,-15" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
         </StatusEffect>
@@ -8663,10 +8630,15 @@
         <ParticleEmitter particle="plasmaspark" copyentityangle="true" anglemin="-20" anglemax="25" particleamount="20" velocitymin="-800" velocitymax="-1200" colormultiplier="250,10,10,250" scalemin="0.5" scalemax="0.75" />
         <Explosion range="160.0" structuredamage="10" ballastfloradamage="20" empstrength="15" itemdamage="25" force="10" decalsize="0.2" shockwave="false" smoke="true" flash="false" sparks="false" flames="false" underwaterbubble="false" />
       </StatusEffect>
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="6" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" />
       </StatusEffect>
     </Projectile>
     <Upgrade gameversion="0.10.0.0" Scale="0.45" />
@@ -8779,17 +8751,15 @@
     <SkillRequirementHint identifier="weapons" level="40" />
     <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itempos="-25,22" itemrotation="271" containedspritedepth="0.56" containedstateindicatorstyle="tank">
       <Containable items="incendiumfueltank" ExcludeBroken="false">
-        <!-- hide and show magazines short -->
         <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,0" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
         </StatusEffect>
         <StatusEffect type="OnInserted" target="Contained" targetslot="0" spritecolor="255,255,255,255" delay="1.5" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" targetcontainer="true" />
         </StatusEffect>
-        <!-- lock the magazine to awoid spamming -->
-        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="True" setvalue="true" comparison="and" allowwhenbroken="true" />
+        <StatusEffect type="OnInserted" target="Contained" targetslot="0" noninteractable="False" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true" />
+        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="This" aimangle="10" holdangle="10" holdpos="45,-15" aimpos="45,-15" delay="0.25" handle2="-80,-40" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
         </StatusEffect>
@@ -8810,7 +8780,7 @@
         <StatusEffect type="OnInserted" target="This" aimangle="5" holdangle="5" holdpos="45,-15" aimpos="45,-10" handle1="-15,-19" handle2="26,4" delay="2" setvalue="true" comparison="and" allowwhenbroken="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
         </StatusEffect>
-        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" holdpos="45,-15" aimpos="45,-10" handle1="-15,-19" handle2="26,4" holdangle="-40" aimangle="0" reloadtimer="0.0" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
+        <StatusEffect type="OnInserted" target="This" noninteractable="False" isshootable="True" holdpos="45,-15" aimpos="45,-10" handle1="-15,-19" handle2="26,4" holdangle="-40" aimangle="0" reloadtimer="0.0" delay="2.25" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" forceplaysounds="true" target="This">
           <Sound file="%ModDir%/Sounds/tank_chamber.ogg" range="500" loop="false" />
           <Conditional IsActive="false" TargetItemComponent="Holdable" />
@@ -9091,7 +9061,6 @@
     </Price>
     <InventoryIcon texture="%ModDir%/CO_spritelist_mod.png" sourcerect="212,177,98,146" origin="0.5,0.5" />
     <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="216,188,89,123" depth="0.56" origin="0.5,0.5" />
-    <!--<Sprite texture="Content/Items/Containers/crates.png" depth="0.54" sourcerect="1,0,68,39"/>-->
     <Body width="90" height="60" density="20" />
     <MeleeWeapon slots="RightHand+LeftHand" controlpose="true" aimpos="45,10" handle1="0,30" holdangle="90" reload="1.4" range="50" combatpriority="8" msg="ItemMsgPickUpSelect">
       <Attack structuredamage="3" itemdamage="5" targetimpulse="9">
@@ -9107,7 +9076,7 @@
     <aitarget sightrange="1000" soundrange="1000" fadeouttime="2" />
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
   </Item>
-  <Item name="" identifier="flaksuit" description="" category="Equipment" tags="smallitem,clothing" scale="0.5" cargocontaineridentifier="metalcrate" allowasextracargo="true" impactsoundtag="impact_soft">
+  <Item name="" identifier="flaksuit" description="" category="Equipment" tags="smallitem,clothing" scale="0.5" cargocontaineridentifier="metalcrate" allowasextracargo="true" impactsoundtag="impact_soft" health="100" allowsellingwhenbroken="true">
     <PreferredContainer primary="crewcab" secondary="engcab" />
     <Price baseprice="135">
       <Price storeidentifier="merchantoutpost" multiplier="1.1" minavailable="3" />
@@ -9124,9 +9093,9 @@
     <InventoryIcon texture="flakjacket.png" sourcerect="0,73,113,101" origin="0.5,0.5" />
     <Sprite texture="flakjacket.png" sourcerect="0,-1,117,41" depth="0.6" origin="0.5,0.5" />
     <Body width="120" height="35" density="25" />
-    <Wearable slots="Any,OuterClothes" msg="ItemMsgPickUpSelect" armorvalue="10">
+    <Wearable slots="Any,OuterClothes" msg="ItemMsgPickUpSelect" armorvalue="22.0">
       <damagemodifier afflictiontypes="burn" armorsector="0.0,360.0" damagemultiplier="0.25" />
-      <damagemodifier afflictionidentifiers="gunshotwound,bitewounds" armorsector="0.0,360.0" damagemultiplier="0.75" />
+      <damagemodifier afflictionidentifiers="gunshotwound,bitewounds" armorsector="0.0,360.0" damagemultiplier="0.65" />
       <damagemodifier afflictionidentifiers="lacerations,explosiondamage,bleeding" armorsector="0.0,360.0" damagemultiplier="0.35" />
       <sprite name="flak Torso" texture="flakjacket.png" limb="Torso" hidelimb="false" hideotherwearables="false" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" sourcerect="0,0,0,0" origin="0.5,0.5" />
       <sprite name="flak Right Lower Arm" texture="flakjacket.png" limb="RightArm" hidelimb="false" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" sourcerect="0,0,0,0" origin="0.5,0.5" />
@@ -9183,13 +9152,21 @@
   </Item>
   <Item name="" identifier="ballistichelmet_bandit_alt" category="Equipment" tags="smallitem,clothing" cargocontaineridentifier="metalcrate" description="" impactsoundtag="impact_metal_heavy" scale="0.35">
     <PreferredContainer secondary="locker" />
-    <Price baseprice="350" minleveldifficulty="15">
-      <Price storeidentifier="merchantoutpost" multiplier="1.3" minavailable="2" />
+    <Price baseprice="360" minleveldifficulty="15">
+      <Price storeidentifier="merchantoutpost" multiplier="1.3" minavailable="2">
+        <Reputation faction="separatists" min="25" />
+      </Price>
       <Price storeidentifier="merchantcity" multiplier="1.2" sold="false" />
       <Price storeidentifier="merchantresearch" multiplier="1.3" sold="false" />
-      <Price storeidentifier="merchantmilitary" multiplier="0.9" minavailable="5" />
-      <Price storeidentifier="merchantmine" multiplier="1.1" minavailable="1" />
-      <Price storeidentifier="merchantarmory" multiplier="0.9" minavailable="2" />
+      <Price storeidentifier="merchantmilitary" multiplier="0.9" minavailable="5">
+        <Reputation faction="separatists" min="25" />
+      </Price>
+      <Price storeidentifier="merchantmine" multiplier="1.1" minavailable="1">
+        <Reputation faction="separatists" min="25" />
+      </Price>
+      <Price storeidentifier="merchantarmory" multiplier="0.9" minavailable="2">
+        <Reputation faction="separatists" min="25" />
+      </Price>
     </Price>
     <Fabricate suitablefabricators="milfabricator" requiredtime="13">
       <RequiredSkill identifier="weapons" level="45" />
@@ -9213,12 +9190,18 @@
     </Wearable>
   </Item>
   <Item name="" identifier="tachelm_alt" description="" category="Equipment" tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.4" impactsoundtag="impact_metal_heavy">
-    <Price baseprice="450" soldeverywhere="false" minleveldifficulty="20">
-      <Price storeidentifier="merchantoutpost" multiplier="1.25" minavailable="1" />
+    <Price baseprice="460" soldeverywhere="false" minleveldifficulty="20">
+      <Price storeidentifier="merchantoutpost" multiplier="1.25" minavailable="1">
+        <Reputation faction="coalition" min="30" />
+      </Price>
       <Price storeidentifier="merchantcity" multiplier="1.1" sold="false" />
-      <Price storeidentifier="merchantmilitary" multiplier="0.9" minavailable="2" />
+      <Price storeidentifier="merchantmilitary" multiplier="0.9" minavailable="2">
+        <Reputation faction="coalition" min="30" />
+      </Price>
       <Price storeidentifier="merchantresearch" multiplier="1.2" sold="false" />
-      <Price storeidentifier="merchantarmory" multiplier="1.1" minavailable="2" />
+      <Price storeidentifier="merchantarmory" multiplier="1.1" minavailable="2">
+        <Reputation faction="coalition" min="30" />
+      </Price>
       <Price storeidentifier="merchantmine" multiplier="1.1" sold="false" />
     </Price>
     <Deconstruct time="10">
@@ -9472,7 +9455,6 @@
     </Price>
     <InventoryIcon texture="%ModDir%/CO_spritelist_mod.png" sourcerect="40,188,146,103" origin="0.5,0.6" />
     <Sprite texture="%ModDir%/CO_spritelist_mod.png" sourcerect="99,15,94,74" origin="0.5,0.5" depth="0.6" />
-    <!--<Sprite texture="Content/Items/Containers/crates.png" depth="0.54" sourcerect="1,0,68,39"/>-->
     <Body width="90" height="60" density="20" />
     <MeleeWeapon slots="RightHand,LeftHand" controlpose="true" aimpos="45,10" handle1="0,18" holdangle="90" reload="1" range="50" combatpriority="1" msg="ItemMsgPickUpSelect">
       <Attack structuredamage="20" itemdamage="5" targetimpulse="2">
@@ -9725,18 +9707,22 @@
       <StatusEffect type="OnImpact" target="UseTarget">
         <ParticleEmitter particle="impactfirearm" particleamount="5" colormultiplier="110,100,250,250" velocitymin="0" velocitymax="0" />
       </StatusEffect>
-      <!-- a 3 second lifetime after being fired -->
       <StatusEffect type="OnNotContained" target="This" stackable="false">
         <Remove />
       </StatusEffect>
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
         <Sound file="%ModDir%/Sounds/impact1.ogg" range="500" selectionmode="Random" />
         <Sound file="%ModDir%/Sounds/impact2.ogg" range="500" />
         <Sound file="%ModDir%/Sounds/impact3.ogg" range="500" />
         <Sound file="%ModDir%/Sounds/impact4.ogg" range="500" volume="0.7" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="6" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" />
       </StatusEffect>
     </Projectile>
     <Upgrade gameversion="0.10.0.0" Scale="0.45" />
@@ -9826,16 +9812,21 @@
         <SpawnItem identifiers="nucleargun_round" spawnposition="ThisInventory" />
       </StatusEffect>
     </ItemContainer>
-    <!--Magazines can be combined to raise condition.-->
-    <Holdable canBeCombined="true" slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect"></Holdable>
+    <Holdable canBeCombined="true" slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
     <Upgrade gameversion="0.10.0.0" Scale="0.45" />
   </Item>
   <Item name="" identifier="tacticalhelmet" description="" category="Equipment" tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.4" impactsoundtag="impact_metal_heavy">
-    <Price baseprice="350" soldeverywhere="false" minleveldifficulty="25" buyingpricemultiplier="2">
-      <Price storeidentifier="merchantoutpost" multiplier="1.25" minavailable="2" />
-      <Price storeidentifier="merchantcity" multiplier="1.1" minavailable="1" />
+    <Price baseprice="420" soldeverywhere="false" minleveldifficulty="25" buyingpricemultiplier="2">
+      <Price storeidentifier="merchantoutpost" multiplier="1.25" minavailable="2">
+        <Reputation faction="coalition" min="35" />
+      </Price>
+      <Price storeidentifier="merchantcity" multiplier="1.1" minavailable="1">
+        <Reputation faction="coalition" min="35" />
+      </Price>
       <Price storeidentifier="merchantresearch" multiplier="1.2" sold="false" />
-      <Price storeidentifier="merchantarmory" multiplier="1.1" minavailable="3" />
+      <Price storeidentifier="merchantarmory" multiplier="1.1" minavailable="3">
+        <Reputation faction="coalition" min="35" />
+      </Price>
       <Price storeidentifier="merchantmine" multiplier="1.1" sold="false" />
     </Price>
     <Deconstruct time="10">
@@ -9891,14 +9882,18 @@
       <Containable items="oxygensource,weldingtoolfuel" />
     </ItemContainer>
   </Item>
-  <Item name="" description="" identifier="bodyarmor_m" category="Equipment" tags="mediumitem,clothing" scale="0.35" cargocontaineridentifier="metalcrate" impactsoundtag="impact_soft">
+  <Item name="" description="" identifier="bodyarmor_m" category="Equipment" tags="mediumitem,clothing" scale="0.35" cargocontaineridentifier="metalcrate" impactsoundtag="impact_soft" health="100" allowsellingwhenbroken="true">
     <Upgrade gameversion="0.9.3.0" scale="0.45" />
     <PreferredContainer primary="armcab" />
-    <Price baseprice="275" soldeverywhere="false" buyingpricemultiplier="3" minleveldifficulty="25">
-      <Price storeidentifier="merchantoutpost" multiplier="1.3" minavailable="2" />
+    <Price baseprice="380" soldeverywhere="false" buyingpricemultiplier="3" minleveldifficulty="25">
+      <Price storeidentifier="merchantoutpost" multiplier="1.3" minavailable="2">
+        <Reputation faction="coalition" min="35" />
+      </Price>
       <Price storeidentifier="merchantcity" multiplier="1.2" sold="false" />
       <Price storeidentifier="merchantresearch" multiplier="1" sold="false" />
-      <Price storeidentifier="merchantarmory" multiplier="0.9" minavailable="6" />
+      <Price storeidentifier="merchantarmory" multiplier="0.9" minavailable="6">
+        <Reputation faction="coalition" min="35" />
+      </Price>
       <Price storeidentifier="merchantmine" multiplier="1" sold="false" />
     </Price>
     <Deconstruct time="20">
@@ -9918,10 +9913,10 @@
     <InventoryIcon texture="MilitaryVest.png" sourcerect="10,43,111,162" origin="0.5,0.5" />
     <Sprite name="Military Vest Item" texture="MilitaryVest.png" sourcerect="14,45,103,180" depth="0.6" origin="0.5,0.5" />
     <Body radius="45" height="50" density="40" />
-    <Wearable slots="OuterClothes" armorvalue="50.0" msg="ItemMsgPickUpSelect">
+    <Wearable slots="OuterClothes" armorvalue="40.0" msg="ItemMsgPickUpSelect">
       <damagemodifier afflictiontypes="burn" armorsector="0.0,360.0" damagemultiplier="0.5" />
       <damagemodifier afflictionidentifiers="blunttrauma,lacerations" armorsector="0.0,360.0" damagemultiplier="0.35" damagesound="LimbArmor" deflectprojectiles="true" />
-      <damagemodifier afflictionidentifiers="gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.15" damagesound="LimbArmor" deflectprojectiles="true" />
+      <damagemodifier afflictionidentifiers="gunshotwound" armorsector="0.0,360.0" damagemultiplier="0.28" damagesound="LimbArmor" deflectprojectiles="true" />
       <damagemodifier afflictionidentifiers="explosiondamage" armorsector="0.0,360.0" damagemultiplier="0.35" damagesound="LimbArmor" deflectprojectiles="true" />
       <damagemodifier afflictionidentifiers="progressivestun,incrementalstun" armorsector="0.0,360.0" damagemultiplier="0" damagesound="LimbArmor" deflectprojectiles="true" />
       <damagemodifier afflictionidentifiers="bitewounds" armorsector="0.0,360.0" damagemultiplier="0.2" damagesound="LimbArmor" deflectprojectiles="true" />
@@ -10056,15 +10051,11 @@
         </Explosion>
       </StatusEffect>
     </Rangedweapon>
-    <!--Holds one grenade at a time-->
     <ItemContainer capacity="6" maxstacksize="1" itempos="27,10" hideitems="false" showcontainedstateindicator="false" AllowSwappingContainedItems="False">
       <Containable items="grenade" hide="true" ExcludeBroken="false">
-        <!-- count the amount of rounds loadded -->
-        <StatusEffect type="OnInserted" target="This" Timeframe="1" disabledeltatime="true"></StatusEffect>
-        <!-- lock the weapon -->
+        <StatusEffect type="OnInserted" target="This" Timeframe="1" disabledeltatime="true" />
         <StatusEffect type="OnInserted" target="This" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="This" noninteractable="True" delay="0.01" setvalue="true" comparison="and" allowwhenbroken="true" />
-        <!-- pre pose -->
         <StatusEffect type="OnInserted" holdpos="35,-20" aimpos="35,-20" target="This" holdangle="0" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
         </StatusEffect>
@@ -10075,7 +10066,6 @@
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Sound file="%ModDir%/Sounds/mgl_open.ogg" range="500" loop="false" />
         </StatusEffect>
-        <!-- with casings-->
         <StatusEffect type="OnInserted" target="This" handle2="40,5" holdangle="14" aimangle="14" delay="0.75" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="gt 0" />
@@ -10128,7 +10118,6 @@
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="gt 0" />
         </StatusEffect>
-        <!-- 1 round-->
         <StatusEffect type="OnInserted" target="This" handle2="-40,-5" holdangle="13" aimangle="13" delay="2" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional Timeframe="gte 1" />
@@ -10157,7 +10146,6 @@
           <Conditional Timeframe="1" />
           <Conditional MaxOutputLength="gt 0" />
         </StatusEffect>
-        <!-- 2 rounds-->
         <StatusEffect type="OnInserted" target="This" handle2="-80,-30" holdangle="16" aimangle="16" delay="2.5" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="gt 0" />
@@ -10196,7 +10184,6 @@
           <Conditional Timeframe="2" />
           <Conditional MaxOutputLength="gt 0" />
         </StatusEffect>
-        <!-- 3 rounds-->
         <StatusEffect type="OnInserted" target="This" handle2="-80,-30" holdangle="16" aimangle="16" delay="3.5" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="gt 0" />
@@ -10235,7 +10222,6 @@
           <Conditional Timeframe="3" />
           <Conditional MaxOutputLength="gt 0" />
         </StatusEffect>
-        <!-- 4 rounds-->
         <StatusEffect type="OnInserted" target="This" handle2="-80,-30" holdangle="16" aimangle="16" delay="4.5" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="gt 0" />
@@ -10274,7 +10260,6 @@
           <Conditional Timeframe="4" />
           <Conditional MaxOutputLength="gt 0" />
         </StatusEffect>
-        <!-- 5 rounds-->
         <StatusEffect type="OnInserted" target="This" handle2="-80,-30" holdangle="16" aimangle="16" delay="5.5" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="gt 0" />
@@ -10313,7 +10298,6 @@
           <Conditional Timeframe="5" />
           <Conditional MaxOutputLength="gt 0" />
         </StatusEffect>
-        <!-- 6 rounds-->
         <StatusEffect type="OnInserted" target="This" handle2="-80,-30" holdangle="16" aimangle="16" delay="6.5" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="gt 0" />
@@ -10352,7 +10336,6 @@
           <Conditional Timeframe="6" />
           <Conditional MaxOutputLength="gt 0" />
         </StatusEffect>
-        <!-- 0 casings-->
         <StatusEffect type="OnInserted" target="This" handle2="-80,-30" holdangle="15" aimangle="15" delay="0.75" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="0" />
@@ -10361,7 +10344,6 @@
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="0" />
         </StatusEffect>
-        <!-- 1 round-->
         <StatusEffect type="OnInserted" target="This" handle2="-40,-5" holdangle="13" aimangle="13" delay="1.25" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional Timeframe="gte 1" />
@@ -10390,7 +10372,6 @@
           <Conditional Timeframe="1" />
           <Conditional MaxOutputLength="0" />
         </StatusEffect>
-        <!-- 2 rounds-->
         <StatusEffect type="OnInserted" target="This" handle2="-80,-30" holdangle="16" aimangle="16" delay="1.75" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="0" />
@@ -10429,7 +10410,6 @@
           <Conditional Timeframe="2" />
           <Conditional MaxOutputLength="0" />
         </StatusEffect>
-        <!-- 3 rounds-->
         <StatusEffect type="OnInserted" target="This" handle2="-80,-30" holdangle="16" aimangle="16" delay="2.75" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="0" />
@@ -10468,7 +10448,6 @@
           <Conditional Timeframe="3" />
           <Conditional MaxOutputLength="0" />
         </StatusEffect>
-        <!-- 4 rounds-->
         <StatusEffect type="OnInserted" target="This" handle2="-80,-30" holdangle="16" aimangle="16" delay="3.75" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="0" />
@@ -10507,7 +10486,6 @@
           <Conditional Timeframe="4" />
           <Conditional MaxOutputLength="0" />
         </StatusEffect>
-        <!-- 5 rounds-->
         <StatusEffect type="OnInserted" target="This" handle2="-80,-30" holdangle="16" aimangle="16" delay="4.75" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="0" />
@@ -10546,7 +10524,6 @@
           <Conditional Timeframe="5" />
           <Conditional MaxOutputLength="0" />
         </StatusEffect>
-        <!-- 6 rounds-->
         <StatusEffect type="OnInserted" target="This" handle2="-80,-30" holdangle="16" aimangle="16" delay="5.75" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="0" />
@@ -10698,7 +10675,8 @@
         <Conditional HasStatusTag="neq laser" TargetItemComponent="Holdable" />
       </StatusEffect>
       <StatusEffect type="OnUse" target="This" tags="firin" duration="0.05" stackable="false" setvalue="true">'
-      <Conditional IsBot="false" targetcontainer="true" /></StatusEffect>
+      <Conditional IsBot="false" targetcontainer="true" />
+      </StatusEffect>
       <StatusEffect type="OnSecondaryUse" target="This" reloadtimer="0.1" setvalue="true" stackable="false" disabledeltatime="true" conditional="or">
         <Conditional HasStatusTag="firin" />
         <Conditional HasStatusTag="cantfire" />
@@ -10743,7 +10721,6 @@
       <StatusEffect type="Always" oneshot="true" target="This" noninteractable="False" IsShootable="true" TimeFrame="0" MaxOutputLength="0" holdpos="40,-5" aimpos="25,-15" handle1="-36,-29" handle2="60,-15" holdangle="-40" aimangle="0" condition="100" setvalue="true" comparison="and" allowwhenbroken="true" />
       <StatusEffect type="Always" oneshot="true" target="Contained" noninteractable="False" setvalue="true" comparison="and" allowwhenbroken="true" disableineditor="true" />
       <StatusEffect type="OnUse" target="this" SetValue="true" noninteractable="True" />
-      <!-- long no bolt -->
       <StatusEffect type="OnUse" target="this" handle2="10,-15" Condition="95" delay="0.75" setvalue="true">
         <Explosion range="150.0" force="0.5" shockwave="false" smoke="false" flash="false" sparks="false" flames="false" underwaterbubble="false" camerashake="20.0" />
         <Sound file="%ModDir%/Sounds/rgm_cock_back.ogg" type="OnUse" range="500" />
@@ -10757,7 +10734,6 @@
         <Sound file="%ModDir%/Sounds/rgm_cock_forward.ogg" type="OnUse" range="500" />
         <Conditional hasstatustag="neq bolt" />
       </StatusEffect>
-      <!-- short with bolt -->
       <StatusEffect type="OnUse" target="this" handle2="10,-15" Condition="95" delay="0.75" setvalue="true">
         <Explosion range="150.0" force="0.5" shockwave="false" smoke="false" flash="false" sparks="false" flames="false" underwaterbubble="false" camerashake="20.0" />
         <Sound file="%ModDir%/Sounds/rgm_cock_back.ogg" type="OnUse" range="500" />
@@ -10782,16 +10758,12 @@
     <GreaterComponent TimeFrame="0" MaxOutputLength="0" />
     <ItemContainer capacity="3" maxstacksize="1" itempos="27,10" hideitems="false" showcontainedstateindicator="false" AllowSwappingContainedItems="False">
       <Containable items="grenade" hide="true" ExcludeBroken="false">
-        <!-- count the amount of rounds loadded -->
-        <StatusEffect type="OnInserted" target="This" MaxOutputLength="1" disabledeltatime="true"></StatusEffect>
-        <!-- lock the weapon -->
+        <StatusEffect type="OnInserted" target="This" MaxOutputLength="1" disabledeltatime="true" />
         <StatusEffect type="OnInserted" target="This" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="This" noninteractable="True" delay="0.01" setvalue="true" comparison="and" allowwhenbroken="true" />
-        <!-- pre pose -->
         <StatusEffect type="OnInserted" holdpos="35,-15" aimpos="35,-15" target="This" holdangle="0" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
         </StatusEffect>
-        <!-- 1 shell -->
         <StatusEffect type="OnInserted" handle2="-100,-40" holdangle="7" aimangle="7" delay="0.25" target="This" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="gt 0" />
@@ -10814,7 +10786,6 @@
           <Conditional MaxOutputLength="1" />
           <Sound file="%ModDir%/Sounds/rgm_closetube.ogg" range="500" loop="false" volume="0.85" />
         </StatusEffect>
-        <!-- 2 shell -->
         <StatusEffect type="OnInserted" handle2="-100,-40" holdangle="7" aimangle="7" delay="1.25" target="This" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="gt 1" />
@@ -10838,7 +10809,6 @@
           <Conditional MaxOutputLength="2" />
           <Sound file="%ModDir%/Sounds/rgm_closetube.ogg" range="500" loop="false" volume="0.85" />
         </StatusEffect>
-        <!-- 3 shell -->
         <StatusEffect type="OnInserted" handle2="44,-15" holdpos="30,-15" aimpos="30,-15" holdangle="3" aimangle="3" delay="2.25" target="This" setvalue="true" comparison="and" allowwhenbroken="true" checkconditionalalways="true">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
           <Conditional MaxOutputLength="3" />
@@ -11014,19 +10984,15 @@
         </Explosion>
       </StatusEffect>
     </RangedWeapon>
-    <!--Holds one grenade at a time-->
     <ItemContainer capacity="1" maxstacksize="1" itempos="27,10" hideitems="false" showcontainedstateindicator="false" AllowSwappingContainedItems="False">
       <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="448,448,64,64" origin="0.5,0.5" />
       <SlotIcon slotindex="1" texture="Content/UI/CampaignUIAtlas2.png" sourcerect="896,536,128,64" origin="0.45,0.5" />
       <SlotIcon slotindex="2" texture="%ModDir%/magazineicons.png" sourcerect="872,55,240,240" origin="0.45,0.5" />
       <Containable items="grenade" hide="true" ExcludeBroken="false">
-        <!-- lock the weapon to awoid spamming -->
-        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true"></StatusEffect>
-        <!-- reset the fired bullets count if reloading in an inventory -->
+        <StatusEffect type="OnInserted" target="This" noninteractable="True" isshootable="False" setvalue="true" comparison="and" allowwhenbroken="true" />
         <StatusEffect type="OnInserted" target="This" MaxOutputLength="0" setvalue="true" disabledeltatime="true">
           <Conditional IsActive="false" TargetItemComponent="Holdable" />
         </StatusEffect>
-        <!-- pre pose -->
         <StatusEffect type="OnInserted" target="This" aimpos="40,-15" holdpos="40,-20" handle2="20,0" aimangle="12" holdangle="12" stackable="false" setvalue="true" disabledeltatime="true" comparison="and">
           <Conditional IsActive="true" TargetItemComponent="Holdable" />
         </StatusEffect>
@@ -11113,7 +11079,7 @@
     <PreferredContainer primary="none" minamount="0" maxamount="0" spawnprobability="0.0" />
     <PreferredContainer primary="none" minamount="0" maxamount="0" spawnprobability="0.0" />
     <Price sold="false" canbespecial="false">
-      <Price storeidentifier="merchantclown" minavailable="0" sold="false"></Price>
+      <Price storeidentifier="merchantclown" minavailable="0" sold="false" />
     </Price>
     <Deconstruct />
     <ItemComponent>

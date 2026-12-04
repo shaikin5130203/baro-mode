@@ -229,6 +229,55 @@ namespace ApiMod
         public static readonly InvSlotType FlashlightSlotType = (InvSlotType)262144;
         public const int FlashlightSlotIndex = GlassesSlotIndex + 4;
 
+        private static readonly IEnumerable<Item> EmptyItems = Array.Empty<Item>();
+
+        public static bool SafeGetSlotType(CharacterInventory inventory, int index, out InvSlotType slotType)
+        {
+            slotType = InvSlotType.None;
+            InvSlotType[] slotTypes = inventory?.SlotTypes;
+            if (slotTypes == null || index < 0 || index >= slotTypes.Length || index >= inventory.Capacity) { return false; }
+            slotType = slotTypes[index];
+            return true;
+        }
+
+        public static bool TryFindSlotIndex(CharacterInventory inventory, InvSlotType slotType, out int index)
+        {
+            index = -1;
+            InvSlotType[] slotTypes = inventory?.SlotTypes;
+            if (slotTypes == null) { return false; }
+            int count = Math.Min(inventory.Capacity, slotTypes.Length);
+            for (int i = 0; i < count; i++)
+            {
+                if (slotTypes[i] == slotType)
+                {
+                    index = i;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public static Item SafeGetItemAt(Inventory inventory, int index)
+        {
+            if (inventory == null || index < 0 || index >= inventory.Capacity) { return null; }
+            return inventory.GetItemAt(index);
+        }
+
+        public static IEnumerable<Item> SafeGetItemsAt(Inventory inventory, int index)
+        {
+            if (inventory == null || index < 0 || index >= inventory.Capacity) { return EmptyItems; }
+            return inventory.GetItemsAt(index) ?? EmptyItems;
+        }
+
+        public static bool SafeGetVisualSlot(Inventory inventory, int index, out VisualSlot slot)
+        {
+            slot = null;
+            VisualSlot[] visualSlots = inventory?.visualSlots;
+            if (visualSlots == null || index < 0 || index >= visualSlots.Length) { return false; }
+            slot = visualSlots[index];
+            return slot != null;
+        }
+
         public static void RelocateItemSafely(Character character, Item item, bool createNetworkEvent = true)
         {
             if (character?.Inventory == null || item == null) { return; }
@@ -252,32 +301,42 @@ namespace ApiMod
             return false;
         }
 
+        private static readonly InvSlotType[] WornContainerSlotTypes =
+        {
+            InvSlotType.Bag, BeltSlotType, VestSlotType, InvSlotType.InnerClothes, InvSlotType.OuterClothes
+        };
+
         private static bool TryPlaceInWornContainer(Character character, Item item, bool createNetworkEvent)
         {
             CharacterInventory inventory = character?.Inventory;
-            if (inventory == null) { return false; }
-            int[] containerSlots = { BagSlotIndex, BeltSlotIndex, VestSlotIndex, 3, 4 };
-            foreach (int slotIndex in containerSlots)
+            InvSlotType[] slotTypes = inventory?.SlotTypes;
+            if (inventory == null || slotTypes == null) { return false; }
+            int count = Math.Min(inventory.Capacity, slotTypes.Length);
+            foreach (InvSlotType targetType in WornContainerSlotTypes)
             {
-                if (slotIndex < 0 || slotIndex >= inventory.Capacity) { continue; }
-                Item worn = inventory.GetItemAt(slotIndex);
-                if (worn?.OwnInventory == null) { continue; }
-                if (TryPlaceInContainerInventory(worn.OwnInventory, item, character, createNetworkEvent)) { return true; }
+                for (int slotIndex = 0; slotIndex < count; slotIndex++)
+                {
+                    if (slotTypes[slotIndex] != targetType) { continue; }
+                    Item worn = SafeGetItemAt(inventory, slotIndex);
+                    if (worn?.OwnInventory == null) { continue; }
+                    if (TryPlaceInContainerInventory(worn.OwnInventory, item, character, createNetworkEvent)) { return true; }
+                }
             }
             return false;
         }
 
         private static bool TryPlaceInContainerInventory(Inventory containerInventory, Item item, Character character, bool createNetworkEvent)
         {
+            if (containerInventory == null) { return false; }
             for (int i = 0; i < containerInventory.Capacity; i++)
             {
-                Item existing = containerInventory.GetItemAt(i);
+                Item existing = SafeGetItemAt(containerInventory, i);
                 if (existing == null || existing.Prefab != item.Prefab) { continue; }
                 if (containerInventory.TryPutItem(item, i, false, true, character, createNetworkEvent, false)) { return true; }
             }
             for (int i = 0; i < containerInventory.Capacity; i++)
             {
-                if (containerInventory.GetItemAt(i) != null) { continue; }
+                if (SafeGetItemAt(containerInventory, i) != null) { continue; }
                 if (containerInventory.TryPutItem(item, i, true, true, character, createNetworkEvent, false)) { return true; }
             }
             return false;
@@ -285,18 +344,21 @@ namespace ApiMod
 
         private static bool TryFindEmptySlot(CharacterInventory inventory, Item item, Character character, InvSlotType type, bool createNetworkEvent)
         {
-            for (int i = 0; i < inventory.Capacity; i++)
+            InvSlotType[] slotTypes = inventory?.SlotTypes;
+            if (inventory == null || slotTypes == null) { return false; }
+            int count = Math.Min(inventory.Capacity, slotTypes.Length);
+            for (int i = 0; i < count; i++)
             {
-                if (inventory.SlotTypes[i] != type) { continue; }
-                Item existing = inventory.GetItemAt(i);
+                if (slotTypes[i] != type) { continue; }
+                Item existing = SafeGetItemAt(inventory, i);
                 if (existing == null || existing.Prefab != item.Prefab) { continue; }
                 if (inventory.TryPutItem(item, i, false, true, character, createNetworkEvent, false)) { return true; }
             }
 
-            for (int i = 0; i < inventory.Capacity; i++)
+            for (int i = 0; i < count; i++)
             {
-                if (inventory.SlotTypes[i] != type) { continue; }
-                if (inventory.GetItemAt(i) != null) { continue; }
+                if (slotTypes[i] != type) { continue; }
+                if (SafeGetItemAt(inventory, i) != null) { continue; }
                 if (inventory.TryPutItem(item, i, true, true, character, createNetworkEvent, false)) { return true; }
             }
             return false;
@@ -334,8 +396,8 @@ namespace ApiMod
         public static bool IsInGlassesSlot(Item item)
         {
             if (!(item?.ParentInventory is CharacterInventory inventory)) { return false; }
-            if (GlassesSlotIndex >= inventory.Capacity) { return false; }
-            return inventory.GetItemsAt(GlassesSlotIndex).Contains(item);
+            if (!TryFindSlotIndex(inventory, GlassesSlotType, out int glassesIndex)) { return false; }
+            return SafeGetItemsAt(inventory, glassesIndex).Contains(item);
         }
 
         // Description d'un objet gere par un de nos trois nouveaux
@@ -1016,6 +1078,31 @@ namespace ApiMod
             // natif Bag (Wearable slots="Bag,Any"), comme la bandouliere.
             { "co_aps", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.Bag } },
             { "co_aps_upgrade_inventory", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.Bag } },
+            // EFT Plate Carriers, Armored Rigs & One-Time Repaired Vests -> dedicated Vest slot
+            { "eft_pc_slick", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "eft_pc_coalition", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "eft_pc_separatist", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "eft_pc_juggernaut", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "eft_rig_scout", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "eft_rig_bastion", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "eft_rig_vanguard", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "eft_rig_aegis", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "makeshiftarmor_repaired", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "co_bodyarmor_improvised_repaired", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "flaksuit_repaired", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "bodyarmor_repaired", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "bodyarmor_upgrade_inventory_repaired", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "bodyarmor_upgrade_toughness_repaired", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "piratebodyarmor_repaired", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "piratebodyarmor_upgrade_inventory_repaired", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "co_bodyarmor_alt_repaired", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "bodyarmor_m_repaired", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "bodyarmor_m_upgrade_coverage_repaired", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "bodyarmor_m_upgrade_smallitem_repaired", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "co_riotarmor_lightweight_repaired", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "co_riotarmor_repaired", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "co_riotarmor_upgrade_injector_repaired", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
+            { "separatistbodyarmor_heavy_repaired", new ManagedItemDef { SlotType = VestSlotType, SlotIndex = VestSlotIndex, NativeWearableSlot = InvSlotType.OuterClothes } },
             // 2026-09-14 -- Combat Overhaul Legacy, armes a deux mains jouables
             // (102). Regle : RangedWeapon/MeleeWeapon avec RightHand+LeftHand,
             // sans Wearable de vetement, hors variantes PNJ (_noninteractable,
@@ -1886,7 +1973,8 @@ namespace ApiMod
             }
             if (!isHidingItem) { return; }
 
-            Item vestItem = character.Inventory.GetItemAt(VestSlotIndex);
+            if (!TryFindSlotIndex(character.Inventory, VestSlotType, out int vestSlotIndex)) { return; }
+            Item vestItem = SafeGetItemAt(character.Inventory, vestSlotIndex);
             Wearable vestWearable = vestItem?.GetComponent<Wearable>();
             if (vestWearable == null || vestWearable == wearable) { return; }
             if (!(WearableSpritesField.GetValue(vestWearable) is WearableSprite[] vestSprites)) { return; }
@@ -2240,10 +2328,13 @@ namespace ApiMod
         {
             if (character?.Inventory == null) { yield break; }
 
-            Item slotItem = character.Inventory.GetItemAt(FlashlightSlotIndex);
-            if (slotItem != null && TryGetManagedItem(slotItem, out var slotDef) && slotDef.SlotType == FlashlightSlotType)
+            if (TryFindSlotIndex(character.Inventory, FlashlightSlotType, out int flashlightSlotIndex))
             {
-                yield return slotItem;
+                Item slotItem = SafeGetItemAt(character.Inventory, flashlightSlotIndex);
+                if (slotItem != null && TryGetManagedItem(slotItem, out var slotDef) && slotDef.SlotType == FlashlightSlotType)
+                {
+                    yield return slotItem;
+                }
             }
 
             foreach (Item held in character.HeldItems)
@@ -2292,8 +2383,8 @@ namespace ApiMod
         {
             if (character?.Inventory == null || item == null) { return false; }
 
-            if (FlashlightSlotIndex < character.Inventory.Capacity
-                && character.Inventory.GetItemAt(FlashlightSlotIndex) == item
+            if (TryFindSlotIndex(character.Inventory, FlashlightSlotType, out int flashlightSlotIndex)
+                && SafeGetItemAt(character.Inventory, flashlightSlotIndex) == item
                 && TryGetManagedItem(item, out var slotDef) && slotDef.SlotType == FlashlightSlotType)
             {
                 return true;
@@ -2329,22 +2420,20 @@ namespace ApiMod
         public static bool TryGetHandIndicatorTargetPos(CharacterInventory inventory, bool isLeftHand, out Vector2 targetPos)
         {
             targetPos = default;
-            if (inventory?.visualSlots == null) { return false; }
+            if (inventory?.visualSlots == null || inventory.SlotTypes == null) { return false; }
 
             InvSlotType[] slotTypes = inventory.SlotTypes;
+            int count = Math.Min(inventory.Capacity, slotTypes.Length);
             int rank = 0;
             int wantedRank = isLeftHand ? 0 : 1;
             int found = -1;
-            for (int i = 0; i < slotTypes.Length; i++)
+            for (int i = 0; i < count; i++)
             {
                 if (slotTypes[i] != InvSlotType.Any) { continue; }
                 if (rank == wantedRank) { found = i; break; }
                 rank++;
             }
-            if (found < 0) { return false; }
-
-            VisualSlot slot = inventory.visualSlots[found];
-            if (slot == null) { return false; }
+            if (!SafeGetVisualSlot(inventory, found, out VisualSlot slot)) { return false; }
 
             targetPos = new Vector2(slot.Rect.Center.X, slot.Rect.Y - HandIndicatorGapAboveHotbar);
             return true;
@@ -2540,23 +2629,27 @@ namespace ApiMod
                 }
             }
 
-            CharacterInventory inventory = character.Inventory;
-            InvSlotType[] slotTypes = inventory.SlotTypes;
-            for (int i = 0; i < inventory.Capacity; i++)
+            CharacterInventory inventory = character?.Inventory;
+            InvSlotType[] slotTypes = inventory?.SlotTypes;
+            if (inventory == null || slotTypes == null) { yield break; }
+            int count = Math.Min(inventory.Capacity, slotTypes.Length);
+            for (int i = 0; i < count; i++)
             {
                 if (slotTypes[i] != InvSlotType.Any) { continue; }
-                Item item = inventory.GetItemAt(i);
+                Item item = SafeGetItemAt(inventory, i);
                 if (IsValidReloadCandidate(item, targetHeldItem)) { yield return item; }
             }
-            int[] wornContainerSlots = { BagSlotIndex, BeltSlotIndex, VestSlotIndex, 3, 4 };
-            foreach (int slotIndex in wornContainerSlots)
+            foreach (InvSlotType targetType in WornContainerSlotTypes)
             {
-                if (slotIndex < 0 || slotIndex >= inventory.Capacity) { continue; }
-                Item worn = inventory.GetItemAt(slotIndex);
-                if (worn?.OwnInventory == null) { continue; }
-                foreach (Item contained in worn.OwnInventory.AllItems)
+                for (int slotIndex = 0; slotIndex < count; slotIndex++)
                 {
-                    if (IsValidReloadCandidate(contained, targetHeldItem)) { yield return contained; }
+                    if (slotTypes[slotIndex] != targetType) { continue; }
+                    Item worn = SafeGetItemAt(inventory, slotIndex);
+                    if (worn?.OwnInventory == null) { continue; }
+                    foreach (Item contained in worn.OwnInventory.AllItems)
+                    {
+                        if (IsValidReloadCandidate(contained, targetHeldItem)) { yield return contained; }
+                    }
                 }
             }
         }
@@ -2572,9 +2665,9 @@ namespace ApiMod
         // synchroniser pour lui.
         public static bool IsInManagedSlot(Item item, ManagedItemDef def)
         {
-            if (!(item?.ParentInventory is CharacterInventory inventory)) { return false; }
-            if (def.SlotIndex >= inventory.Capacity) { return false; }
-            return inventory.GetItemsAt(def.SlotIndex).Contains(item);
+            if (def == null || !(item?.ParentInventory is CharacterInventory inventory)) { return false; }
+            if (!TryFindSlotIndex(inventory, def.SlotType, out int slotIndex)) { return false; }
+            return SafeGetItemsAt(inventory, slotIndex).Contains(item);
         }
 
         public const int SlotSpacing = 4;
@@ -2679,14 +2772,16 @@ namespace ApiMod
         public static bool TryGetDualLayoutHotbarPosition(CharacterInventory inventory, VisualSlot slot, int slotIndex, out Point targetLocation)
         {
             targetLocation = default;
-            if (inventory.CurrentLayout == CharacterInventory.Layout.Default) { return false; }
-            if (inventory.SlotTypes[slotIndex] != InvSlotType.Any) { return false; }
+            if (inventory == null || slot == null || inventory.CurrentLayout == CharacterInventory.Layout.Default) { return false; }
+            if (!SafeGetSlotType(inventory, slotIndex, out InvSlotType hotbarSlotType) || hotbarSlotType != InvSlotType.Any) { return false; }
             if (!IsDualCharacterDisplayActive()) { return false; }
 
             InvSlotType[] slotTypes = inventory.SlotTypes;
+            if (slotTypes == null) { return false; }
+            int limit = Math.Min(inventory.Capacity, slotTypes.Length);
             int order = 0;
             int totalCount = 0;
-            for (int i = 0; i < slotTypes.Length; i++)
+            for (int i = 0; i < limit; i++)
             {
                 if (slotTypes[i] != InvSlotType.Any) { continue; }
                 if (i < slotIndex) { order++; }
@@ -2751,13 +2846,15 @@ namespace ApiMod
             // charge le vrai cas a deux personnages -- celle-ci doit donc
             // s'activer des que ce n'est PAS le cas, quel que soit
             // CurrentLayout.
-            if (IsDualCharacterDisplayActive()) { return false; }
-            if (inventory.SlotTypes[slotIndex] != InvSlotType.Any) { return false; }
+            if (inventory == null || slot == null || IsDualCharacterDisplayActive()) { return false; }
+            if (!SafeGetSlotType(inventory, slotIndex, out InvSlotType singleSlotType) || singleSlotType != InvSlotType.Any) { return false; }
 
             InvSlotType[] slotTypes = inventory.SlotTypes;
+            if (slotTypes == null) { return false; }
+            int limit = Math.Min(inventory.Capacity, slotTypes.Length);
             int order = 0;
             int totalCount = 0;
-            for (int i = 0; i < slotTypes.Length; i++)
+            for (int i = 0; i < limit; i++)
             {
                 if (slotTypes[i] != InvSlotType.Any) { continue; }
                 if (i < slotIndex) { order++; }
@@ -2816,10 +2913,11 @@ namespace ApiMod
         {
             bounds = Rectangle.Empty;
             VisualSlot[] visualSlots = inventory?.visualSlots;
-            if (visualSlots == null) { return false; }
+            InvSlotType[] slotTypes = inventory?.SlotTypes;
+            if (visualSlots == null || slotTypes == null) { return false; }
 
-            InvSlotType[] slotTypes = inventory.SlotTypes;
-            for (int i = 0; i < slotTypes.Length && i < visualSlots.Length; i++)
+            int limit = Math.Min(inventory.Capacity, Math.Min(slotTypes.Length, visualSlots.Length));
+            for (int i = 0; i < limit; i++)
             {
                 if (slotTypes[i] == InvSlotType.None || !CharacterInventory.PersonalSlots.HasFlag(slotTypes[i])) { continue; }
                 VisualSlot personalSlot = visualSlots[i];
@@ -2838,11 +2936,12 @@ namespace ApiMod
         {
             bounds = Rectangle.Empty;
             VisualSlot[] visualSlots = inventory?.visualSlots;
-            if (visualSlots == null) { return false; }
+            InvSlotType[] slotTypes = inventory?.SlotTypes;
+            if (visualSlots == null || slotTypes == null) { return false; }
 
-            int first = Array.IndexOf(inventory.SlotTypes, InvSlotType.Any);
-            int last = Array.LastIndexOf(inventory.SlotTypes, InvSlotType.Any);
-            if (first < 0 || last >= visualSlots.Length) { return false; }
+            int first = Array.IndexOf(slotTypes, InvSlotType.Any);
+            int last = Array.LastIndexOf(slotTypes, InvSlotType.Any);
+            if (first < 0 || last < 0 || last >= visualSlots.Length || last >= inventory.Capacity) { return false; }
             VisualSlot firstSlot = visualSlots[first];
             VisualSlot lastSlot = visualSlots[last];
             if (firstSlot == null || lastSlot == null) { return false; }
@@ -2858,11 +2957,13 @@ namespace ApiMod
         {
             targetLocation = default;
             int order = Array.IndexOf(EquipmentExtensionTypes, slotType);
-            if (order < 0 || slot == null || inventory?.visualSlots == null) { return false; }
+            if (order < 0 || slot == null || inventory?.visualSlots == null || inventory.SlotTypes == null) { return false; }
 
-            int bagIndex = Array.IndexOf(inventory.SlotTypes, InvSlotType.Bag);
-            if (bagIndex < 0) { bagIndex = BagSlotIndex; }
-            if (bagIndex >= inventory.visualSlots.Length) { return false; }
+            if (!TryFindSlotIndex(inventory, InvSlotType.Bag, out int bagIndex))
+            {
+                bagIndex = BagSlotIndex;
+            }
+            if (bagIndex < 0 || bagIndex >= inventory.visualSlots.Length || bagIndex >= inventory.Capacity) { return false; }
             VisualSlot bagSlot = inventory.visualSlots[bagIndex];
             if (bagSlot == null) { return false; }
 
@@ -3082,14 +3183,12 @@ namespace ApiMod
     {
         static bool Prefix(CharacterInventory __instance, Item item, int i, bool ignoreCondition, ref bool __result)
         {
-            if (i < 0 || i >= __instance.SlotTypes.Length) { return true; }
-
-            InvSlotType targetSlotType = __instance.SlotTypes[i];
+            if (!ApiHelpers.SafeGetSlotType(__instance, i, out InvSlotType targetSlotType)) { return true; }
 
             if (targetSlotType == ApiHelpers.GlassesSlotType)
             {
                 if (!ApiHelpers.IsGlassesItem(item)) { return true; }
-                if (__instance.GetItemAt(i) != null) { return true; }
+                if (ApiHelpers.SafeGetItemAt(__instance, i) != null) { return true; }
                 __result = true;
                 return false;
             }
@@ -3114,7 +3213,7 @@ namespace ApiMod
                 || targetSlotType == ApiHelpers.FlashlightSlotType)
             {
                 if (!ApiHelpers.TryGetManagedItem(item, out var def) || def.SlotType != targetSlotType) { return true; }
-                if (__instance.GetItemAt(i) != null) { return true; }
+                if (ApiHelpers.SafeGetItemAt(__instance, i) != null) { return true; }
                 __result = true;
                 return false;
             }
@@ -3141,7 +3240,7 @@ namespace ApiMod
                 && holdable.AllowedSlots != null
                 && holdable.AllowedSlots.Any(s => s.HasFlag(targetSlotType)))
             {
-                if (__instance.GetItemAt(i) != null) { return true; }
+                if (ApiHelpers.SafeGetItemAt(__instance, i) != null) { return true; }
                 __result = true;
                 return false;
             }
@@ -3162,9 +3261,7 @@ namespace ApiMod
 
         static bool Prefix(CharacterInventory __instance, Item item, int index, bool __2, Character user, bool createNetworkEvent, ref bool __result)
         {
-            if (index < 0 || index >= __instance.SlotTypes.Length) { return true; }
-
-            InvSlotType targetSlotType = __instance.SlotTypes[index];
+            if (!ApiHelpers.SafeGetSlotType(__instance, index, out InvSlotType targetSlotType)) { return true; }
             bool allowSwapping = __2;
 
             if (targetSlotType == ApiHelpers.GlassesSlotType)
@@ -3227,9 +3324,9 @@ namespace ApiMod
             CharacterInventory inventory, Item item, int index, ApiHelpers.ManagedItemDef def,
             bool allowSwapping, Character user, bool createNetworkEvent, ref bool result)
         {
-            if (PutItemMethod == null) { return true; }
+            if (PutItemMethod == null || inventory == null || index < 0 || index >= inventory.Capacity) { return true; }
 
-            Item existing = inventory.GetItemAt(index);
+            Item existing = ApiHelpers.SafeGetItemAt(inventory, index);
             if (existing == item)
             {
                 result = true;
@@ -3292,19 +3389,23 @@ namespace ApiMod
             bool twoHanded = holdable.AllowedSlots.Any(s => s.HasFlag(InvSlotType.RightHand) && s.HasFlag(InvSlotType.LeftHand));
 
             var requiredIndices = new List<int>();
-            if (twoHanded)
+            if (twoHanded && ApiHelpers.TryFindSlotIndex(inventory, InvSlotType.LeftHand, out int leftIdx))
             {
-                int leftIdx = Array.IndexOf(inventory.SlotTypes, InvSlotType.LeftHand);
-                int rightIdx = Array.IndexOf(inventory.SlotTypes, InvSlotType.RightHand);
-                if (leftIdx >= 0) { requiredIndices.Add(leftIdx); }
-                if (rightIdx >= 0 && rightIdx != leftIdx) { requiredIndices.Add(rightIdx); }
+                requiredIndices.Add(leftIdx);
             }
-            if (!requiredIndices.Contains(targetHandIndex)) { requiredIndices.Add(targetHandIndex); }
+            if (twoHanded && ApiHelpers.TryFindSlotIndex(inventory, InvSlotType.RightHand, out int rightIdx) && !requiredIndices.Contains(rightIdx))
+            {
+                requiredIndices.Add(rightIdx);
+            }
+            if (targetHandIndex >= 0 && targetHandIndex < inventory.Capacity && !requiredIndices.Contains(targetHandIndex))
+            {
+                requiredIndices.Add(targetHandIndex);
+            }
 
             var displaced = new List<Item>();
             foreach (int handIdx in requiredIndices)
             {
-                Item held = inventory.GetItemAt(handIdx);
+                Item held = ApiHelpers.SafeGetItemAt(inventory, handIdx);
                 if (held != null && held != item && !displaced.Contains(held))
                 {
                     displaced.Add(held);
@@ -3317,11 +3418,12 @@ namespace ApiMod
                 return false;
             }
 
+            bool hasBackSlot = ApiHelpers.TryFindSlotIndex(inventory, ApiHelpers.BackWeaponSlotType, out int backSlotIndex);
             bool swapDisplacedToBack = displaced.Count == 1
                 && ApiHelpers.TryGetManagedItem(displaced[0], out var displacedDef)
                 && displacedDef.SlotType == ApiHelpers.BackWeaponSlotType
-                && ApiHelpers.BackWeaponSlotIndex < inventory.Capacity
-                && inventory.GetItemAt(ApiHelpers.BackWeaponSlotIndex) == null
+                && hasBackSlot
+                && ApiHelpers.SafeGetItemAt(inventory, backSlotIndex) == null
                 && PutItemMethod != null;
 
             isPerformingCustomMove = true;
@@ -3339,14 +3441,14 @@ namespace ApiMod
                     inventory.RemoveItem(d);
                 }
 
-                // Si l'objet deplace retourne dans BackWeaponSlotIndex sur le meme inventaire,
+                // Si l'objet deplace retourne dans BackWeaponSlotType sur le meme inventaire,
                 // on n'emet qu'un seul evenement reseau final une fois les deux slots mis a jour.
                 bool placed = inventory.TryPutItem(item, targetHandIndex, false, false, user, swapDisplacedToBack ? false : createNetworkEvent, false, true);
                 if (!placed)
                 {
-                    if (PutItemMethod != null && ApiHelpers.BackWeaponSlotIndex < inventory.Capacity)
+                    if (PutItemMethod != null && hasBackSlot)
                     {
-                        PutItemMethod.Invoke(inventory, new object[] { item, ApiHelpers.BackWeaponSlotIndex, user, false, false, false });
+                        PutItemMethod.Invoke(inventory, new object[] { item, backSlotIndex, user, false, false, false });
                     }
                     else if (createNetworkEvent || !(GameMain.NetworkMember?.IsClient == true))
                     {
@@ -3367,7 +3469,7 @@ namespace ApiMod
 
                 if (swapDisplacedToBack)
                 {
-                    PutItemMethod.Invoke(inventory, new object[] { displaced[0], ApiHelpers.BackWeaponSlotIndex, user, false, createNetworkEvent, true });
+                    PutItemMethod.Invoke(inventory, new object[] { displaced[0], backSlotIndex, user, false, createNetworkEvent, true });
                 }
                 else
                 {
@@ -3389,12 +3491,16 @@ namespace ApiMod
 
         private static bool RedirectToManagedSlot(CharacterInventory inventory, Item item, ApiHelpers.ManagedItemDef def, Character user, bool createNetworkEvent, ref bool result)
         {
-            if (ReferenceEquals(item.ParentInventory, inventory) && inventory.GetItemsAt(def.SlotIndex).Contains(item))
+            if (def == null || !ApiHelpers.TryFindSlotIndex(inventory, def.SlotType, out int targetSlotIndex))
+            {
+                return true;
+            }
+            if (ReferenceEquals(item.ParentInventory, inventory) && ApiHelpers.SafeGetItemsAt(inventory, targetSlotIndex).Contains(item))
             {
                 result = true;
                 return false;
             }
-            if (inventory.GetItemAt(def.SlotIndex) != null)
+            if (ApiHelpers.SafeGetItemAt(inventory, targetSlotIndex) != null)
             {
                 if (ApiHelpers.IsRestoringInventory && !(GameMain.NetworkMember?.IsClient == true)) { item.Drop(user); }
                 result = false;
@@ -3405,8 +3511,8 @@ namespace ApiMod
                 result = false;
                 return false;
             }
-            PutItemMethod.Invoke(inventory, new object[] { item, def.SlotIndex, user, true, createNetworkEvent, true });
-            if (def != null && !def.UseHoldableEquip)
+            PutItemMethod.Invoke(inventory, new object[] { item, targetSlotIndex, user, true, createNetworkEvent, true });
+            if (!def.UseHoldableEquip)
             {
                 Character owner = user ?? (inventory.Owner as Character);
                 item.GetComponent<Holdable>()?.Unequip(owner);
@@ -3421,8 +3527,8 @@ namespace ApiMod
             if (!ApiHelpers.IsRestoringInventory) { return; }
             if (GameMain.NetworkMember != null && GameMain.NetworkMember.IsClient) { return; }
             if (item == null || item.Removed || item.ParentInventory != null) { return; }
+            if (!ApiHelpers.SafeGetSlotType(__instance, index, out InvSlotType slotType)) { return; }
 
-            InvSlotType slotType = __instance.SlotTypes[index];
             bool isManagedSlotType = slotType == ApiHelpers.BeltSlotType || slotType == ApiHelpers.BackWeaponSlotType
                 || slotType == ApiHelpers.VestSlotType || slotType == ApiHelpers.FlashlightSlotType
                 || slotType == ApiHelpers.GlassesSlotType;
@@ -3452,17 +3558,17 @@ namespace ApiMod
         private static int FindFreeHandSlotForItem(CharacterInventory inventory, Item item)
         {
             Holdable holdable = item?.GetComponent<Holdable>();
-            if (holdable?.AllowedSlots == null) { return -1; }
+            if (inventory == null || holdable?.AllowedSlots == null) { return -1; }
 
-            int rightIdx = Array.IndexOf(inventory.SlotTypes, InvSlotType.RightHand);
-            int leftIdx = Array.IndexOf(inventory.SlotTypes, InvSlotType.LeftHand);
+            bool hasRight = ApiHelpers.TryFindSlotIndex(inventory, InvSlotType.RightHand, out int rightIdx);
+            bool hasLeft = ApiHelpers.TryFindSlotIndex(inventory, InvSlotType.LeftHand, out int leftIdx);
 
             bool twoHanded = holdable.AllowedSlots.Any(s => s.HasFlag(InvSlotType.RightHand) && s.HasFlag(InvSlotType.LeftHand));
             if (twoHanded)
             {
-                if (rightIdx >= 0 && leftIdx >= 0
-                    && inventory.GetItemAt(rightIdx) == null
-                    && inventory.GetItemAt(leftIdx) == null)
+                if (hasRight && hasLeft
+                    && ApiHelpers.SafeGetItemAt(inventory, rightIdx) == null
+                    && ApiHelpers.SafeGetItemAt(inventory, leftIdx) == null)
                 {
                     return rightIdx;
                 }
@@ -3470,12 +3576,12 @@ namespace ApiMod
             }
 
             if (holdable.AllowedSlots.Any(s => s.HasFlag(InvSlotType.RightHand))
-                && rightIdx >= 0 && inventory.GetItemAt(rightIdx) == null)
+                && hasRight && ApiHelpers.SafeGetItemAt(inventory, rightIdx) == null)
             {
                 return rightIdx;
             }
             if (holdable.AllowedSlots.Any(s => s.HasFlag(InvSlotType.LeftHand))
-                && leftIdx >= 0 && inventory.GetItemAt(leftIdx) == null)
+                && hasLeft && ApiHelpers.SafeGetItemAt(inventory, leftIdx) == null)
             {
                 return leftIdx;
             }
@@ -3484,9 +3590,7 @@ namespace ApiMod
 
         static bool Prefix(CharacterInventory __instance, Item item, int i, Character user, bool removeItem, bool createNetworkEvent, bool triggerOnInsertedEffects)
         {
-            if (i < 0 || i >= __instance.SlotTypes.Length) { return true; }
-
-            InvSlotType slotType = __instance.SlotTypes[i];
+            if (!ApiHelpers.SafeGetSlotType(__instance, i, out InvSlotType slotType)) { return true; }
 
             if (slotType == InvSlotType.Head && ApiHelpers.IsGlassesItem(item)
                 && ReferenceEquals(item.ParentInventory, __instance) && ApiHelpers.IsInGlassesSlot(item))
@@ -3495,11 +3599,12 @@ namespace ApiMod
             }
             if (slotType != InvSlotType.Bag && slotType != InvSlotType.OuterClothes) { return true; }
             if (!ApiHelpers.TryGetManagedItem(item, out var def)) { return true; }
+            if (!ApiHelpers.TryFindSlotIndex(__instance, def.SlotType, out int targetSlotIndex)) { return true; }
 
             try
             {
                 if (ReferenceEquals(item.ParentInventory, __instance)
-                    && __instance.GetItemsAt(def.SlotIndex).Contains(item))
+                    && ApiHelpers.SafeGetItemsAt(__instance, targetSlotIndex).Contains(item))
                 {
                     return false;
                 }
@@ -3527,7 +3632,7 @@ namespace ApiMod
                     }
                 }
 
-                if (__instance.GetItemAt(def.SlotIndex) != null)
+                if (ApiHelpers.SafeGetItemAt(__instance, targetSlotIndex) != null)
                 {
                     if (GameMain.NetworkMember != null && GameMain.NetworkMember.IsClient && (!createNetworkEvent || ApiHelpers.IsRestoringInventory))
                     {
@@ -3540,7 +3645,7 @@ namespace ApiMod
                 }
                 if (PutItemMethod == null) { return false; }
 
-                PutItemMethod.Invoke(__instance, new object[] { item, def.SlotIndex, user, removeItem, createNetworkEvent, triggerOnInsertedEffects });
+                PutItemMethod.Invoke(__instance, new object[] { item, targetSlotIndex, user, removeItem, createNetworkEvent, triggerOnInsertedEffects });
                 if (!def.UseHoldableEquip)
                 {
                     Character owner = user ?? (__instance.Owner as Character);
@@ -3563,12 +3668,9 @@ namespace ApiMod
         {
             if (!__result) { return; }
             if (__instance.Owner != Character.Controlled) { return; }
-            if (i < 0 || i >= __instance.SlotTypes.Length) { return; }
-
-            InvSlotType slotType = __instance.SlotTypes[i];
+            if (!ApiHelpers.SafeGetSlotType(__instance, i, out InvSlotType slotType)) { return; }
             if (slotType != InvSlotType.LeftHand && slotType != InvSlotType.RightHand) { return; }
             if (Inventory.DraggingItems == null || Inventory.DraggingItems.Count == 0) { return; }
-
             foreach (Item dragged in Inventory.DraggingItems)
             {
                 if (dragged == null) { continue; }
@@ -3598,11 +3700,11 @@ namespace ApiMod
 
             if (__result == CharacterInventory.QuickUseAction.None
                 && !ApiHelpers.IsAcceptedInVanillaAnySlot(item)
-                && ApiHelpers.BackWeaponSlotIndex < __instance.Capacity
-                && __instance.GetItemAt(ApiHelpers.BackWeaponSlotIndex) == null
+                && ApiHelpers.TryFindSlotIndex(__instance, ApiHelpers.BackWeaponSlotType, out int backSlotIndex)
+                && ApiHelpers.SafeGetItemAt(__instance, backSlotIndex) == null
                 && __instance.FindIndices(item).Any(idx =>
-                    idx >= 0 && idx < __instance.SlotTypes.Length
-                    && (__instance.SlotTypes[idx] == InvSlotType.LeftHand || __instance.SlotTypes[idx] == InvSlotType.RightHand)))
+                    ApiHelpers.SafeGetSlotType(__instance, idx, out InvSlotType heldSlotType)
+                    && (heldSlotType == InvSlotType.LeftHand || heldSlotType == InvSlotType.RightHand)))
             {
                 __result = CharacterInventory.QuickUseAction.Equip;
             }
@@ -3622,10 +3724,11 @@ namespace ApiMod
             if (ApiHelpers.IsInManagedSlot(item, def))
             {
                 Holdable holdable = item.GetComponent<Holdable>();
-                if (holdable?.AllowedSlots == null) { return true; }
+                if (holdable?.AllowedSlots == null || __instance.SlotTypes == null) { return true; }
 
-                int rightIdx = Array.IndexOf(__instance.SlotTypes, InvSlotType.RightHand);
-                int leftIdx = Array.IndexOf(__instance.SlotTypes, InvSlotType.LeftHand);
+                bool hasRight = ApiHelpers.TryFindSlotIndex(__instance, InvSlotType.RightHand, out int rightIdx);
+                bool hasLeft = ApiHelpers.TryFindSlotIndex(__instance, InvSlotType.LeftHand, out int leftIdx);
+
                 bool allowsRight = holdable.AllowedSlots.Any(s => s.HasFlag(InvSlotType.RightHand));
                 bool allowsLeft = holdable.AllowedSlots.Any(s => s.HasFlag(InvSlotType.LeftHand));
                 bool twoHanded = holdable.AllowedSlots.Any(s => s.HasFlag(InvSlotType.RightHand) && s.HasFlag(InvSlotType.LeftHand));
@@ -3633,20 +3736,20 @@ namespace ApiMod
                 int targetHandIndex = -1;
                 if (!twoHanded)
                 {
-                    if (allowsRight && rightIdx >= 0 && __instance.GetItemAt(rightIdx) == null)
+                    if (allowsRight && hasRight && ApiHelpers.SafeGetItemAt(__instance, rightIdx) == null)
                     {
                         targetHandIndex = rightIdx;
                     }
-                    else if (allowsLeft && leftIdx >= 0 && __instance.GetItemAt(leftIdx) == null)
+                    else if (allowsLeft && hasLeft && ApiHelpers.SafeGetItemAt(__instance, leftIdx) == null)
                     {
                         targetHandIndex = leftIdx;
                     }
                 }
-                if (targetHandIndex < 0 && allowsRight && rightIdx >= 0)
+                if (targetHandIndex < 0 && allowsRight && hasRight)
                 {
                     targetHandIndex = rightIdx;
                 }
-                if (targetHandIndex < 0 && allowsLeft && leftIdx >= 0)
+                if (targetHandIndex < 0 && allowsLeft && hasLeft)
                 {
                     targetHandIndex = leftIdx;
                 }
@@ -3657,13 +3760,13 @@ namespace ApiMod
             }
 
             if (!ApiHelpers.IsAcceptedInVanillaAnySlot(item)
-                && ApiHelpers.BackWeaponSlotIndex < __instance.Capacity
-                && __instance.GetItemAt(ApiHelpers.BackWeaponSlotIndex) == null
+                && ApiHelpers.TryFindSlotIndex(__instance, ApiHelpers.BackWeaponSlotType, out int backSlotIndex)
+                && ApiHelpers.SafeGetItemAt(__instance, backSlotIndex) == null
                 && __instance.FindIndices(item).Any(idx =>
-                    idx >= 0 && idx < __instance.SlotTypes.Length
-                    && (__instance.SlotTypes[idx] == InvSlotType.LeftHand || __instance.SlotTypes[idx] == InvSlotType.RightHand)))
+                    ApiHelpers.SafeGetSlotType(__instance, idx, out InvSlotType heldSlotType)
+                    && (heldSlotType == InvSlotType.LeftHand || heldSlotType == InvSlotType.RightHand)))
             {
-                __instance.TryPutItem(item, ApiHelpers.BackWeaponSlotIndex, true, false, owner, true, false, true);
+                __instance.TryPutItem(item, backSlotIndex, true, false, owner, true, false, true);
                 return false;
             }
 
@@ -3755,9 +3858,11 @@ namespace ApiMod
 
             foreach (Character character in ApiHelpers.GetDisplayedCharacters())
             {
-                CharacterInventory inventory = character.Inventory;
+                CharacterInventory inventory = character?.Inventory;
+                if (inventory?.SlotTypes == null || inventory.visualSlots == null) { continue; }
+                int count = Math.Min(inventory.Capacity, Math.Min(inventory.SlotTypes.Length, inventory.visualSlots.Length));
 
-                for (int i = 0; i < inventory.Capacity; i++)
+                for (int i = 0; i < count; i++)
                 {
                     InvSlotType slotType = inventory.SlotTypes[i];
                     if (!ApiHelpers.RequiresCustomPositioning(inventory, slotType)) { continue; }
@@ -3767,7 +3872,7 @@ namespace ApiMod
                     // superposaient au sien et un objet depose disparaissait dans
                     // notre propre stockage sans qu on le voie.
 
-                    VisualSlot slot = inventory.visualSlots?[i];
+                    VisualSlot slot = inventory.visualSlots[i];
                     if (slot == null) { continue; }
 
                     if (!ApiHelpers.TryGetTargetRect(inventory, slot, i, slotType, out Rectangle rect)) { continue; }
@@ -3862,8 +3967,7 @@ namespace ApiMod
         {
             if (ApiHelpers.IsSubEditorOutsideWiringMode()) { return; }
             if (!(__instance is CharacterInventory characterInventory)) { return; }
-
-            InvSlotType slotType = characterInventory.SlotTypes[slotIndex];
+            if (!ApiHelpers.SafeGetSlotType(characterInventory, slotIndex, out InvSlotType slotType)) { return; }
             if (!ApiHelpers.RequiresCustomPositioning(characterInventory, slotType)) { return; }
 
             ApiHelpers.ApplyTargetPosition(characterInventory, slot, slotIndex, slotType);
@@ -3923,10 +4027,11 @@ namespace ApiMod
         private static void SyncCharacter(Character character)
         {
             CharacterInventory inventory = character?.Inventory;
-            if (inventory?.visualSlots == null) { return; }
+            InvSlotType[] slotTypes = inventory?.SlotTypes;
+            if (inventory?.visualSlots == null || slotTypes == null) { return; }
 
-            InvSlotType[] slotTypes = inventory.SlotTypes;
-            for (int i = 0; i < inventory.Capacity; i++)
+            int count = Math.Min(inventory.Capacity, Math.Min(slotTypes.Length, inventory.visualSlots.Length));
+            for (int i = 0; i < count; i++)
             {
                 if (Array.IndexOf(HandTypes, slotTypes[i]) < 0) { continue; }
 
@@ -3957,15 +4062,17 @@ namespace ApiMod
 
             foreach (Character character in ApiHelpers.GetDisplayedCharacters())
             {
-                CharacterInventory inventory = character.Inventory;
+                CharacterInventory inventory = character?.Inventory;
+                if (inventory?.SlotTypes == null || inventory.visualSlots == null) { continue; }
+                int count = Math.Min(inventory.Capacity, Math.Min(inventory.SlotTypes.Length, inventory.visualSlots.Length));
 
-                for (int i = 0; i < inventory.Capacity; i++)
+                for (int i = 0; i < count; i++)
                 {
                     InvSlotType slotType = inventory.SlotTypes[i];
                     if (!ApiHelpers.RequiresCustomPositioning(inventory, slotType)) { continue; }
                     if (inventory.HideSlot(i)) { continue; }
 
-                    VisualSlot slot = inventory.visualSlots?[i];
+                    VisualSlot slot = inventory.visualSlots[i];
                     if (slot == null) { continue; }
 
                     if (!ApiHelpers.TryGetTargetRect(inventory, slot, i, slotType, out Rectangle rect)) { continue; }
@@ -4002,15 +4109,17 @@ namespace ApiMod
 
             foreach (Character character in ApiHelpers.GetDisplayedCharacters())
             {
-                CharacterInventory inventory = character.Inventory;
+                CharacterInventory inventory = character?.Inventory;
+                if (inventory?.SlotTypes == null || inventory.visualSlots == null) { continue; }
+                int count = Math.Min(inventory.Capacity, Math.Min(inventory.SlotTypes.Length, inventory.visualSlots.Length));
 
-                for (int i = 0; i < inventory.Capacity; i++)
+                for (int i = 0; i < count; i++)
                 {
                     InvSlotType slotType = inventory.SlotTypes[i];
                     if (!ApiHelpers.RequiresCustomPositioning(inventory, slotType)) { continue; }
                     if (inventory.HideSlot(i)) { continue; }
 
-                    VisualSlot slot = inventory.visualSlots?[i];
+                    VisualSlot slot = inventory.visualSlots[i];
                     if (slot == null) { continue; }
 
                     if (!ApiHelpers.TryGetTargetRect(inventory, slot, i, slotType, out Rectangle rect)) { continue; }
@@ -4032,6 +4141,7 @@ namespace ApiMod
         {
             if (!(inventory is CharacterInventory characterInventory)) { return; }
             if (ApiHelpers.IsSubEditorOutsideWiringMode()) { return; }
+            if (slot == null || slotIndex < 0 || slotIndex >= characterInventory.Capacity) { return; }
 
             if (ApiHelpers.RequiresCustomPositioning(characterInventory, type))
             {
@@ -4099,8 +4209,8 @@ namespace ApiMod
         {
             if (character?.Inventory == null) { return; }
 
-            Item glassesInSlot = ApiHelpers.GlassesSlotIndex < character.Inventory.Capacity
-                ? character.Inventory.GetItemAt(ApiHelpers.GlassesSlotIndex)
+            Item glassesInSlot = ApiHelpers.TryFindSlotIndex(character.Inventory, ApiHelpers.GlassesSlotType, out int glassesIndex)
+                ? ApiHelpers.SafeGetItemAt(character.Inventory, glassesIndex)
                 : null;
 
             currentlyEquippedGlasses.TryGetValue(character, out Item previous);
@@ -4399,12 +4509,12 @@ namespace ApiMod
     [HarmonyPatch(typeof(CharacterHUD), nameof(CharacterHUD.Draw))]
     static class Patch_ManagedItemVisualSync
     {
-        private static readonly int[] TrackedSlotIndices =
+        private static readonly InvSlotType[] TrackedSlotTypes =
         {
-            ApiHelpers.BeltSlotIndex, ApiHelpers.BackWeaponSlotIndex, ApiHelpers.VestSlotIndex,
-            ApiHelpers.FlashlightSlotIndex
+            ApiHelpers.BeltSlotType, ApiHelpers.BackWeaponSlotType, ApiHelpers.VestSlotType,
+            ApiHelpers.FlashlightSlotType
         };
-        private static readonly Dictionary<(Character, int), Item> currentlyEquipped = new Dictionary<(Character, int), Item>();
+        private static readonly Dictionary<(Character, InvSlotType), Item> currentlyEquipped = new Dictionary<(Character, InvSlotType), Item>();
 
         static void Postfix(Character character)
         {
@@ -4423,12 +4533,12 @@ namespace ApiMod
         {
             if (character?.Inventory == null) { return; }
 
-            foreach (int slotIndex in TrackedSlotIndices)
+            foreach (InvSlotType trackedType in TrackedSlotTypes)
             {
-                if (slotIndex >= character.Inventory.Capacity) { continue; }
+                if (!ApiHelpers.TryFindSlotIndex(character.Inventory, trackedType, out int slotIndex)) { continue; }
 
-                var key = (character, slotIndex);
-                Item current = character.Inventory.GetItemAt(slotIndex);
+                var key = (character, trackedType);
+                Item current = ApiHelpers.SafeGetItemAt(character.Inventory, slotIndex);
                 currentlyEquipped.TryGetValue(key, out Item previous);
 
                 bool changed = current != previous;
@@ -4503,12 +4613,12 @@ namespace ApiMod
 
         internal static void PruneRemovedCharacters()
         {
-            List<(Character, int)> staleKeys = null;
-            foreach ((Character, int) key in currentlyEquipped.Keys)
+            List<(Character, InvSlotType)> staleKeys = null;
+            foreach ((Character, InvSlotType) key in currentlyEquipped.Keys)
             {
-                if (key.Item1 == null || key.Item1.Removed) { (staleKeys ??= new List<(Character, int)>()).Add(key); }
+                if (key.Item1 == null || key.Item1.Removed) { (staleKeys ??= new List<(Character, InvSlotType)>()).Add(key); }
             }
-            if (staleKeys != null) { foreach ((Character, int) key in staleKeys) { currentlyEquipped.Remove(key); } }
+            if (staleKeys != null) { foreach ((Character, InvSlotType) key in staleKeys) { currentlyEquipped.Remove(key); } }
 
             List<Character> staleCharacters = null;
             foreach (Character c in nextOtherRefreshTime.Keys)
@@ -4551,8 +4661,7 @@ namespace ApiMod
                 if (character == displayedAlly) { return; }
 
                 CharacterInventory inventory = character.Inventory;
-                if (inventory == null || ApiHelpers.FlashlightSlotIndex >= inventory.Capacity) { return; }
-                if (inventory.SlotTypes[ApiHelpers.GlassesSlotIndex] != ApiHelpers.GlassesSlotType) { return; }
+                if (inventory == null || !ApiHelpers.TryFindSlotIndex(inventory, ApiHelpers.GlassesSlotType, out _)) { return; }
 
                 Patch_GlassesVisualSync.SyncOtherCharacter(character);
                 Patch_ManagedItemVisualSync.SyncOtherCharacter(character);
@@ -4859,11 +4968,11 @@ namespace ApiMod
             if (slots == null || slots.Length != expected) { return false; }
             for (int i = 0; i < VanillaHumanSlotPattern.Length; i++)
             {
-                if (!string.Equals(slots[i].Trim(), VanillaHumanSlotPattern[i], StringComparison.OrdinalIgnoreCase)) { return false; }
+                if (!string.Equals(slots[i]?.Trim(), VanillaHumanSlotPattern[i], StringComparison.OrdinalIgnoreCase)) { return false; }
             }
             for (int i = 0; i < VanillaHuman115ProstheticTail.Length; i++)
             {
-                if (!string.Equals(slots[VanillaHumanSlotPattern.Length + i].Trim(), VanillaHuman115ProstheticTail[i], StringComparison.OrdinalIgnoreCase)) { return false; }
+                if (!string.Equals(slots[VanillaHumanSlotPattern.Length + i]?.Trim(), VanillaHuman115ProstheticTail[i], StringComparison.OrdinalIgnoreCase)) { return false; }
             }
             return true;
         }
@@ -4874,7 +4983,7 @@ namespace ApiMod
             if (slots == null || slots.Length != VanillaHumanSlotPattern.Length) { return false; }
             for (int i = 0; i < slots.Length; i++)
             {
-                if (!string.Equals(slots[i].Trim(), VanillaHumanSlotPattern[i], StringComparison.OrdinalIgnoreCase)) { return false; }
+                if (!string.Equals(slots[i]?.Trim(), VanillaHumanSlotPattern[i], StringComparison.OrdinalIgnoreCase)) { return false; }
             }
             return true;
         }
@@ -4887,7 +4996,7 @@ namespace ApiMod
             if (slots == null || offset < 0 || offset + ExtraSlots.Length > slots.Length) { return false; }
             for (int i = 0; i < ExtraSlots.Length; i++)
             {
-                if (slots[offset + i].Trim() != ExtraSlots[i]) { return false; }
+                if (slots[offset + i]?.Trim() != ExtraSlots[i]) { return false; }
             }
             return true;
         }
@@ -4923,7 +5032,8 @@ namespace ApiMod
                 int match = -1;
                 for (int i = 0; i < slots.Length; i++)
                 {
-                    if (!used[i] && string.Equals(slots[i].Trim(), VanillaHumanSlotPattern[v], StringComparison.OrdinalIgnoreCase)) { match = i; break; }
+                    string slotName = slots[i]?.Trim() ?? string.Empty;
+                    if (!used[i] && string.Equals(slotName, VanillaHumanSlotPattern[v], StringComparison.OrdinalIgnoreCase)) { match = i; break; }
                 }
                 if (match >= 0)
                 {
@@ -4939,12 +5049,12 @@ namespace ApiMod
             var otherModSlots = new List<string>();
             for (int i = 0; i < slots.Length; i++)
             {
-                if (!used[i]) { otherModSlots.Add(slots[i]); }
+                if (!used[i] && slots[i] != null) { otherModSlots.Add(slots[i]); }
             }
 
             __result = basePart.Concat(ExtraSlots).Concat(otherModSlots).ToArray();
 
-            string layoutKey = species + "|" + string.Join(",", slots.Select(s => s.Trim()));
+            string layoutKey = species + "|" + string.Join(",", slots.Select(s => s?.Trim() ?? string.Empty));
             if (ReportedNonVanillaLayouts.Add(layoutKey))
             {
                 LuaCsLogger.Log("[API] Inventaire de l'espece \"" + species + "\" modifie par un autre mod ("

@@ -32,11 +32,11 @@
       <AddedRecipe itemidentifier="co_homingrailgunshell" />
       <AddedRecipe itemidentifier="defensebotspawner" />
       <AddedRecipe itemidentifier="defensebotammobox" />
-      <AddedRecipe itemidentifier="5.56mm_round_homing" />
-      <AddedRecipe itemidentifier="9x39mm_round_homing" />
-      <AddedRecipe itemidentifier="44_round_homing" />
+      <AddedRecipe itemidentifier="5.56mm_round_raptorbane" />
+      <AddedRecipe itemidentifier="9x39mm_round_barbed" />
+      <AddedRecipe itemidentifier="44_round_fmj" />
       <AddedRecipe itemidentifier="40mmgrenadeguided" />
-      <AddedRecipe itemidentifier="45_round_rifle" />
+      <AddedRecipe itemidentifier="45_round_ap" />
     </Talent>
     <Talent identifier="toolmaintenance">
       <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="5,5" sheetelementsize="128,128" />

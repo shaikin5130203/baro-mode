@@ -213,7 +213,7 @@
           <CharacterAbilityModifyAttackData addeddamagemultiplier="0.15" />
         </Abilities>
       </AbilityGroupEffect>
-      <AddedRecipe itemidentifier="45_round_rifle" />
+      <AddedRecipe itemidentifier="45_round_ap" />
       <AddedRecipe itemidentifier="545_carbine" />
       <AddedRecipe itemidentifier="5.45mm_round" />
       <AddedRecipe itemidentifier="5.45mm_round_sb" />

@@ -60,7 +60,7 @@
       <SpawnItemPerk identifier="shotgunshell" MinAmount="12" perplayer="6" PriorityContainerTag="shotgun_water" />
       <SpawnItemPerk identifier="machinegun_unique" MinAmount="1" perplayer="0" />
       <SpawnItemPerk identifier="mg_magazine" MinAmount="1" perplayer="0" PriorityContainerTag="machinegun_unique" />
-      <SpawnItemPerk identifier="mg_round_noff" MinAmount="80" perplayer="0" PriorityContainerTag="mg_magazine" />
+      <SpawnItemPerk identifier="mg_round_pp" MinAmount="80" perplayer="0" PriorityContainerTag="mg_magazine" />
       <SpawnItemPerk identifier="57_pistol" MinAmount="1" perplayer="0.5" />
       <SpawnItemPerk identifier="57_magazine" MinAmount="2" perplayer="1" PriorityContainerTag="57_pistol" />
       <SpawnItemPerk identifier="5.7mm_round" MinAmount="30" perplayer="15" PriorityContainerTag="57_magazine" />
@@ -76,7 +76,7 @@
       <SpawnItemPerk identifier="5.56_magazine" MinAmount="2" perplayer="1" PriorityContainerTag="556_ar" />
       <SpawnItemPerk identifier="5.56mm_round" MinAmount="60" perplayer="30" PriorityContainerTag="5.56_magazine" />
       <SpawnItemPerk identifier="762_rifle" MinAmount="2" perplayer="1" />
-      <SpawnItemPerk identifier="7.62mm_round_noff" MinAmount="16" perplayer="8" PriorityContainerTag="762_rifle" />
+      <SpawnItemPerk identifier="7.62mm_round" MinAmount="16" perplayer="8" PriorityContainerTag="762_rifle" />
     </DisembarkPerk>
     <DisembarkPerk identifier="armorypeacekeeping" cost="2" sortcategory="Armory">
       <SpawnItemPerk identifier="militaryclothes_weak" MinAmount="1" perplayer="0.5" />

@@ -11,7 +11,7 @@
         <Containable items="smallitem,mediumitem" excludeditems="toolbelt,toolbox,bandolier,cargoscooter,largemobilecontainer" />
         <StatusEffect type="OnSpawn" target="this">
           <SpawnItem identifier="revolver_38_talent" spawnposition="ThisInventory" count="1" />
-          <SpawnItem identifier="38_round_noff" spawnposition="ThisInventory" mincount="12" maxcount="24" />
+          <SpawnItem identifier="38_round_ap" spawnposition="ThisInventory" mincount="12" maxcount="24" />
           <SpawnItem identifiers="ballistichelmet2" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="medicinebelt_tier1" spawnposition="ThisInventory" count="1" />
         </StatusEffect>
@@ -30,7 +30,7 @@
           <Clear />
           <SpawnItem identifier="9mm_pistol_water" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="pistol9mm_magazine" spawnposition="ThisInventory" mincount="1" maxcount="2" />
-          <SpawnItem identifier="9mm_round_noff" showpreview="false" spawnposition="ThisInventory" mincount="10" maxcount="40" />
+          <SpawnItem identifier="9mm_round_ap" showpreview="false" spawnposition="ThisInventory" mincount="10" maxcount="40" />
           <SpawnItem identifiers="ballistichelmet_bandit" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="medicinebelt_tier1" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="crowbar" spawnposition="ThisInventory" probability="0.5" />
@@ -42,7 +42,7 @@
         <StatusEffect type="OnSpawn" target="this">
           <Clear />
           <SpawnItem identifier="revolver_44_auto" spawnposition="ThisInventory" count="1" />
-          <SpawnItem identifier="44_round_noff" spawnposition="ThisInventory" mincount="10" maxcount="40" />
+          <SpawnItem identifier="44_round_fmj" spawnposition="ThisInventory" mincount="10" maxcount="40" />
           <SpawnItem identifiers="ballistichelmet_bandit_alt3" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="medicinebelt_tier1" spawnposition="ThisInventory" count="1" />
         </StatusEffect>
@@ -54,7 +54,7 @@
           <Clear />
           <SpawnItem identifier="45_pistol_uw2" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="pistol45_magazine" spawnposition="ThisInventory" mincount="1" maxcount="2" />
-          <SpawnItem identifier="45_round_noff" spawnposition="ThisInventory" mincount="10" maxcount="40" />
+          <SpawnItem identifier="45_round" spawnposition="ThisInventory" mincount="10" maxcount="40" />
           <SpawnItem identifiers="ballistichelmet_bandit_alt3" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="medicinebelt_tier1" spawnposition="ThisInventory" count="1" />
         </StatusEffect>
@@ -66,7 +66,7 @@
         <StatusEffect type="OnSpawn" target="this">
           <Clear />
           <SpawnItem identifier="38_rifle_lever" spawnposition="ThisInventory" count="1" />
-          <SpawnItem identifier="38_round_noff" spawnposition="ThisInventory" mincount="10" maxcount="40" />
+          <SpawnItem identifier="38_round_ap" spawnposition="ThisInventory" mincount="10" maxcount="40" />
           <SpawnItem identifier="divingknife_thermal" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="assaulthelmet" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="militaryclothes_eng" spawnposition="ThisInventory" count="1" />
@@ -110,7 +110,7 @@
           <Clear />
           <SpawnItem identifier="45_smg_uw" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="smg45_magazine" spawnposition="ThisInventory" mincount="1" maxcount="2" />
-          <SpawnItem identifier="45_round_noff" spawnposition="ThisInventory" mincount="50" maxcount="75" />
+          <SpawnItem identifier="45_round" spawnposition="ThisInventory" mincount="50" maxcount="75" />
           <SpawnItem identifier="medicinebelt_tier2" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="thermalgoggles" spawnposition="ThisInventory" probability="0.2" />
           <SpawnItem identifiers="ballistichelmet_bandit_alt" spawnposition="ThisInventory" count="1" />
@@ -137,7 +137,7 @@
         <StatusEffect type="OnSpawn" target="this">
           <Clear />
           <SpawnItem identifier="762_rifle" spawnposition="ThisInventory" count="1" />
-          <SpawnItem identifier="7.62mm_round_noff" spawnposition="ThisInventory" mincount="12" maxcount="24" />
+          <SpawnItem identifier="7.62mm_round" spawnposition="ThisInventory" mincount="12" maxcount="24" />
           <SpawnItem identifier="bodyarmor" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifiers="ballistichelmet_bandit_balaklava" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="incendiumgrenade" spawnposition="ThisInventory" mincount="1" maxcount="3" />
@@ -151,7 +151,7 @@
         <StatusEffect type="OnSpawn" target="this">
           <Clear />
           <SpawnItem identifier="545_carbine" spawnposition="ThisInventory" count="1" />
-          <SpawnItem identifier="5.45mm_round_noff" spawnposition="ThisInventory" mincount="12" maxcount="24" />
+          <SpawnItem identifier="5.45mm_round_pp" spawnposition="ThisInventory" mincount="12" maxcount="24" />
           <SpawnItem identifier="medicinebelt_tier2" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="bodyarmor" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifiers="ballistichelmet_bandit_alt_upgrade" spawnposition="ThisInventory" count="1" />
@@ -166,7 +166,7 @@
         <StatusEffect type="OnSpawn" target="this">
           <Clear />
           <SpawnItem identifier="38_carbine" spawnposition="ThisInventory" count="1" />
-          <SpawnItem identifier="38_round_noff" spawnposition="ThisInventory" mincount="12" maxcount="24" />
+          <SpawnItem identifier="38_round_ap" spawnposition="ThisInventory" mincount="12" maxcount="24" />
           <SpawnItem identifier="38_magazine" spawnposition="ThisInventory" mincount="1" maxcount="2" />
           <SpawnItem identifier="medicinebelt_tier2" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="bodyarmor" spawnposition="ThisInventory" count="1" />
@@ -182,7 +182,7 @@
         <StatusEffect type="OnSpawn" target="this">
           <Clear />
           <SpawnItem identifier="revolver_38_uw" spawnposition="ThisInventory" count="1" />
-          <SpawnItem identifier="38_round_noff" spawnposition="ThisInventory" mincount="12" maxcount="24" />
+          <SpawnItem identifier="38_round_ap" spawnposition="ThisInventory" mincount="12" maxcount="24" />
           <SpawnItem identifier="medicinebelt_tier2" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="thermalgoggles" spawnposition="ThisInventory" probability="0.2" />
           <SpawnItem identifiers="ballistichelmet_bandit_alt" spawnposition="ThisInventory" count="1" />
@@ -254,7 +254,7 @@
           <Clear />
           <SpawnItem identifier="45_smg_micro" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="smg45_magazine" spawnposition="ThisInventory" mincount="1" maxcount="2" />
-          <SpawnItem identifier="45_round_noff" spawnposition="ThisInventory" mincount="25" maxcount="50" />
+          <SpawnItem identifier="45_round" spawnposition="ThisInventory" mincount="25" maxcount="50" />
           <SpawnItem identifier="riotshield" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="medicinebelt_tier3" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="bodyarmor_m" spawnposition="ThisInventory" count="1" />
@@ -276,7 +276,7 @@
           <Clear />
           <SpawnItem identifier="556_dmr" spawnposition="ThisInventory" />
           <SpawnItem identifier="5.56_magazine" spawnposition="ThisInventory" mincount="1" maxcount="3" />
-          <SpawnItem identifier="5.56mm_round_noff" spawnposition="ThisInventory" mincount="50" maxcount="75" />
+          <SpawnItem identifier="5.56mm_round_m856a1" spawnposition="ThisInventory" mincount="50" maxcount="75" />
           <SpawnItem identifier="bodyarmor_m" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifiers="tacticalhelmet" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="radiotoxin" spawnposition="ThisInventory" count="1" />
@@ -292,7 +292,7 @@
           <Clear />
           <SpawnItem identifier="545_aru" spawnposition="ThisInventory" />
           <SpawnItem identifier="5.45mm_magazine" spawnposition="ThisInventory" mincount="1" maxcount="3" />
-          <SpawnItem identifier="5.45mm_round_noff" spawnposition="ThisInventory" mincount="50" maxcount="75" />
+          <SpawnItem identifier="5.45mm_round_pp" spawnposition="ThisInventory" mincount="50" maxcount="75" />
           <SpawnItem identifier="bodyarmor_m" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifiers="tacticalhelmet" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="radiotoxin" spawnposition="ThisInventory" count="1" />
@@ -308,7 +308,7 @@
           <Clear />
           <SpawnItem identifier="556_ar_b" spawnposition="ThisInventory" />
           <SpawnItem identifier="5.56_magazine" spawnposition="ThisInventory" mincount="1" maxcount="3" />
-          <SpawnItem identifier="5.56mm_round_noff" spawnposition="ThisInventory" mincount="50" maxcount="75" />
+          <SpawnItem identifier="5.56mm_round_m856a1" spawnposition="ThisInventory" mincount="50" maxcount="75" />
           <SpawnItem identifier="bodyarmor_m" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifiers="tacticalhelmet" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="radiotoxin" spawnposition="ThisInventory" count="1" />
@@ -324,7 +324,7 @@
           <Clear />
           <SpawnItem identifier="545_ar_uw" spawnposition="ThisInventory" />
           <SpawnItem identifier="5.45mm_magazine" spawnposition="ThisInventory" mincount="1" maxcount="3" />
-          <SpawnItem identifier="5.45mm_round_noff" spawnposition="ThisInventory" mincount="50" maxcount="75" />
+          <SpawnItem identifier="5.45mm_round_pp" spawnposition="ThisInventory" mincount="50" maxcount="75" />
           <SpawnItem identifier="bodyarmor_m" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifiers="tacticalhelmet" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="radiotoxin" spawnposition="ThisInventory" count="1" />
@@ -356,7 +356,7 @@
           <Clear />
           <SpawnItem identifier="545_ar_uw_un" spawnposition="ThisInventory" />
           <SpawnItem identifier="5.45mm_magazine" spawnposition="ThisInventory" mincount="1" maxcount="3" />
-          <SpawnItem identifier="5.45mm_round_noff" spawnposition="ThisInventory" mincount="50" maxcount="75" />
+          <SpawnItem identifier="5.45mm_round_pp" spawnposition="ThisInventory" mincount="50" maxcount="75" />
           <SpawnItem identifier="tacticalhelmet_separatists" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="separatistbodyarmor_heavy" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="molotovcoctail" spawnposition="ThisInventory" mincount="2" maxcount="3" />
@@ -373,7 +373,7 @@
           <Clear />
           <SpawnItem identifier="groza45" spawnposition="ThisInventory" />
           <SpawnItem identifier="5.45mm_magazine" spawnposition="ThisInventory" mincount="1" maxcount="3" />
-          <SpawnItem identifier="5.45mm_round_noff" spawnposition="ThisInventory" mincount="50" maxcount="75" />
+          <SpawnItem identifier="5.45mm_round_pp" spawnposition="ThisInventory" mincount="50" maxcount="75" />
           <SpawnItem identifier="tacticalhelmet_separatists" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="separatistbodyarmor_heavy" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="40mmgrenadeincendiary_co" spawnposition="ThisInventory" mincount="2" maxcount="3" />
@@ -407,7 +407,7 @@
           <Clear />
           <SpawnItem identifier="machinegun_air" spawnposition="ThisInventory" />
           <SpawnItem identifier="mg_magazine" spawnposition="ThisInventory" mincount="1" maxcount="2" />
-          <SpawnItem identifier="mg_round_ripper" spawnposition="ThisInventory" mincount="80" maxcount="160" />
+          <SpawnItem identifier="mg_round_thermobaric" spawnposition="ThisInventory" mincount="80" maxcount="160" />
           <SpawnItem identifier="co_riotarmor_upgrade_injector" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifiers="heavyriothelmet_upgrade_armor" spawnposition="ThisInventory" count="1" />
           <SpawnItem identifier="steroids" spawnposition="ThisInventory" count="2" probability="0.25" />

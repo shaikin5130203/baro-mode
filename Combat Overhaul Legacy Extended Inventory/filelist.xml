@@ -1,5 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<contentpackage name="Combat Overhaul Legacy Extended Inventory" corepackage="false" modversion="1.0.9" gameversion="1.15.33.2" installtime="1795722691">
+<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="Combat Overhaul Legacy Extended Inventory" corepackage="false" modversion="1.0.9" gameversion="1.15.33.2">
   <DisembarkPerk file="%ModDir%/disembarkperks.xml" />
   <Afflictions file="%ModDir%/Override/Afflictions.xml" />
   <Particles file="%ModDir%/Particles/ParticlePrefabs.xml" />
@@ -9,6 +9,8 @@
   <UIStyle file="%ModDir%/style.xml" />
   <Corpses file="%ModDir%/Override/Corpses.xml" />
   <Item file="%ModDir%/Weapons/Weapons.xml" />
+  <Item file="%ModDir%/Weapons/EFT_Armor.xml" />
+  <Item file="%ModDir%/Weapons/EFT_RepairedVests.xml" />
   <Item file="%ModDir%/Weapons/gear_upgrades.xml" />
   <Item file="%ModDir%/Weapons/Turret_ammunition.xml" />
   <Item file="%ModDir%/Weapons/ammunition.xml" />

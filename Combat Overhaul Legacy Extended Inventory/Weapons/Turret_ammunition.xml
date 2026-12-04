@@ -69,10 +69,15 @@
           <Affliction identifier="stun" strength="1" />
         </Explosion>
       </StatusEffect>
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="6" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" />
       </StatusEffect>
       <StatusEffect type="OnNotContained" target="This">
         <Remove />
@@ -344,10 +349,15 @@
         <ParticleEmitter particle="weldspark" copyentityangle="true" anglemin="-40" anglemax="40" particleamount="8" velocitymin="-300" velocitymax="-800" scalemin="1" scalemax="2" />
         <ParticleEmitter particle="shrapnel" copyentityangle="true" anglemin="0" anglemax="360" particleamount="5" velocitymin="100" velocitymax="500" scalemin="0.4" scalemax="0.5" />
       </StatusEffect>
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="6" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" />
       </StatusEffect>
     </Projectile>
   </Item>
@@ -499,10 +509,15 @@
         <ParticleEmitter particle="weldspark" particleamount="5" anglemin="0" anglemax="360" velocitymin="300" velocitymax="350" scalemin="1.5" scalemax="1.9" drawontop="true" colormultiplier="255,60,225,180" />
         <ParticleEmitter particle="FlareBubbles" particleamount="3" anglemin="0" anglemax="360" velocitymin="0" velocitymax="50" colormultiplier="255,60,225,180" />
       </StatusEffect>
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="6" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" />
       </StatusEffect>
       <StatusEffect type="OnBroken" target="This" disabledeltatime="true">
         <Explosion range="150.0" structuredamage="30" itemdamage="25" force="10.0" flames="false" smoke="false" sparks="false" underwaterbubble="false" flashcolor="255,60,225,180">
@@ -795,10 +810,15 @@
         <ParticleEmitter particle="weldspark" copyentityangle="true" anglemin="-40" anglemax="40" particleamount="8" velocitymin="-300" velocitymax="-800" scalemin="1" scalemax="2" />
         <ParticleEmitter particle="shrapnel" copyentityangle="true" anglemin="0" anglemax="360" particleamount="5" velocitymin="100" velocitymax="500" scalemin="0.4" scalemax="0.5" />
       </StatusEffect>
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="6" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" />
       </StatusEffect>
     </Projectile>
   </Item>
@@ -1033,10 +1053,15 @@
         <ParticleEmitter particle="weldspark" particleamount="1" anglemin="0" anglemax="360" velocitymin="300" velocitymax="350" scalemin="1.5" scalemax="1.9" drawontop="true" colormultiplier="255,215,0,255" />
         <ParticleEmitter particle="FlareBubbles" particleamount="1" anglemin="0" anglemax="360" velocitymin="0" velocitymax="50" />
       </StatusEffect>
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="1" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="1" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" />
       </StatusEffect>
       <StatusEffect type="OnUse" target="This" disabledeltatime="true">
         <Explosion range="270.0" structuredamage="2.5" itemdamage="5" force="10.0" flames="false" smoke="false" sparks="false" underwaterbubble="false" flashcolor="255,0,0,255">
@@ -1114,10 +1139,15 @@
         <ParticleEmitter particle="weldspark" particleamount="5" anglemin="0" anglemax="360" velocitymin="300" velocitymax="350" scalemin="1.5" scalemax="1.9" drawontop="true" colormultiplier="0,110,210,180" />
         <ParticleEmitter particle="FlareBubbles" particleamount="3" anglemin="0" anglemax="360" velocitymin="0" velocitymax="50" />
       </StatusEffect>
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="6" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" />
       </StatusEffect>
       <StatusEffect type="OnUse" target="This" disabledeltatime="true">
         <Explosion range="150.0" structuredamage="25" itemdamage="25" force="10.0" flames="false" smoke="false" sparks="false" underwaterbubble="false" flashcolor="0,110,210,180">
@@ -1287,10 +1317,15 @@
         <ParticleEmitter particle="shrapnel" copyentityangle="true" anglemin="0" anglemax="360" particleamount="10" velocitymin="100" velocitymax="2000" scalemin="0.25" scalemax="0.5" />
         <Remove />
       </StatusEffect>
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="6" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" />
       </StatusEffect>
     </Projectile>
   </Item>
@@ -1352,10 +1387,15 @@
         <ParticleEmitter particle="weldspark" copyentityangle="true" anglemin="-40" anglemax="40" particleamount="8" velocitymin="-300" velocitymax="-800" scalemin="0.2" scalemax="1.2" />
         <ParticleEmitter particle="shrapnel" copyentityangle="true" anglemin="0" anglemax="360" particleamount="5" velocitymin="100" velocitymax="500" scalemin="0.1" scalemax="0.3" />
       </StatusEffect>
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="6" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" />
       </StatusEffect>
     </Projectile>
   </Item>
@@ -1645,10 +1685,15 @@
         <ParticleEmitter particle="weldspark" particleamount="5" anglemin="0" anglemax="360" velocitymin="300" velocitymax="350" scalemin="1.5" scalemax="1.9" drawontop="true" colormultiplier="10,250,10,180" />
         <ParticleEmitter particle="FlareBubbles" particleamount="3" anglemin="0" anglemax="360" velocitymin="0" velocitymax="50" colormultiplier="198,255,198,255" />
       </StatusEffect>
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="6" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" />
       </StatusEffect>
       <StatusEffect type="OnUse" target="This" disabledeltatime="true">
         <Explosion range="350.0" structuredamage="-45" itemdamage="25" force="10.0" flames="false" smoke="false" sparks="false" underwaterbubble="false" flashcolor="255,0,0,255">
@@ -1849,10 +1894,15 @@
         <ParticleEmitter particle="weldspark" copyentityangle="true" anglemin="-40" anglemax="40" particleamount="8" velocitymin="-300" velocitymax="-800" scalemin="1" scalemax="2" />
         <ParticleEmitter particle="shrapnel" copyentityangle="true" anglemin="0" anglemax="360" particleamount="5" velocitymin="100" velocitymax="500" scalemin="0.4" scalemax="0.5" />
       </StatusEffect>
-      <StatusEffect type="OnImpact" target="UseTarget">
+      <StatusEffect type="OnImpact" target="UseTarget" comparison="or">
         <Conditional entitytype="eq Structure" />
         <Conditional hastag="eq door" />
-        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        <Conditional hastag="eq cabinet" />
+        <Conditional hastag="eq machine" />
+        <Conditional hastag="eq reactor" />
+        <Conditional hastag="eq engine" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="6" velocitymin="170" velocitymax="440" scalemin="0.85" scalemax="1.25" />
+        <ParticleEmitter particle="weldspark" copyentityangle="false" anglemin="0" anglemax="360" particleamount="2" velocitymin="120" velocitymax="300" scalemin="0.16" scalemax="0.30" drawontop="true" />
       </StatusEffect>
     </Projectile>
   </Item>

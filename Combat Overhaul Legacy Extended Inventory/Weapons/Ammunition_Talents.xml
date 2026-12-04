@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <Talents>
   <Talent identifier="helm_debufftalent">
     <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="7,4" sheetelementsize="128,128" />
@@ -110,7 +110,6 @@
     <AbilityGroupEffect abilityeffecttype="OnUseRangedWeapon">
       <Conditions>
         <AbilityConditionItem tags="eternalhonk" />
-        <!--  <AbilityConditionServerRandom randomchance="0.5" /> -->
       </Conditions>
       <Abilities>
         <CharacterAbilityApplyStatusEffectsToAllies maxdistance="1000" allowself="false">
@@ -226,25 +225,20 @@
     <AddedRecipe itemidentifier="5.56mm_round" />
     <AddedRecipe itemidentifier="45_smg_uw" />
     <AddedRecipe itemidentifier="9mm_smg_blueprint" />
-    <AddedRecipe itemidentifier="7.62mm_round" />
-    <AddedRecipe itemidentifier="7.62mm_round_light" />
     <AddedRecipe itemidentifier="762_rifle_s" />
     <AddedRecipe itemidentifier="545_ar_burst" />
     <AddedRecipe itemidentifier="lasergun_co" />
     <AddedRecipe itemidentifier="machinegun_alt" />
     <AddedRecipe itemidentifier="exoskeleton" />
-    <AddedRecipe itemidentifier="762_rifle_s" />
     <AddedRecipe itemidentifier="45_pistol_uw2" />
     <AddedRecipe itemidentifier="powersword" />
     <AddedRecipe itemidentifier="bikehorn_919" />
     <AddedRecipe itemidentifier="57_pistol_tallent" />
-    <AddedRecipe itemidentifier="5.7mm_round" />
     <AddedRecipe itemidentifier="5.7mm_round_lb" />
-    <AddedRecipe itemidentifier="38_round" />
     <AddedRecipe itemidentifier="revolver_38_talent" />
-    <AddedRecipe itemidentifier="44_round_explosive" />
-    <AddedRecipe itemidentifier="38_round_explosive" />
-    <AddedRecipe itemidentifier="45_round_explosive" />
+    <AddedRecipe itemidentifier="44_round_ap" />
+    <AddedRecipe itemidentifier="38_round_jhp" />
+    <AddedRecipe itemidentifier="45_round_rip" />
     <AddedRecipe itemidentifier="revolver_762" />
     <AddedRecipe itemidentifier="flamer_co" />
     <AddedRecipe itemidentifier="556_compensator" />
@@ -262,17 +256,16 @@
     <AddedRecipe itemidentifier="guidedgrenade" />
     <AddedRecipe itemidentifier="coilgunammoboxdepletedfuel" />
     <AddedRecipe itemidentifier="chaingunammobox_depletedfuel" />
-    <AddedRecipe itemidentifier="7.62mm_round_df" />
-    <AddedRecipe itemidentifier="38_round_df" />
-    <AddedRecipe itemidentifier="44_round_df" />
-    <AddedRecipe itemidentifier="9x39mm_round_df" />
-    <AddedRecipe itemidentifier="5.7mm_round_piercing" />
+    <AddedRecipe itemidentifier="7.62mm_round_m61" />
+    <AddedRecipe itemidentifier="38_round_ap" />
+    <AddedRecipe itemidentifier="9x39mm_round_bp" />
+    <AddedRecipe itemidentifier="5.7mm_round_ss190" />
     <AddedRecipe itemidentifier="co_shotgunslug" />
     <AddedRecipe itemidentifier="nucleargun_alt" />
     <AddedRecipe itemidentifier="nucleargun_magazine" />
-    <AddedRecipe itemidentifier="5.56mm_round_homing" />
-    <AddedRecipe itemidentifier="9x39mm_round_homing" />
-    <AddedRecipe itemidentifier="44_round_homing" />
+    <AddedRecipe itemidentifier="5.56mm_round_raptorbane" />
+    <AddedRecipe itemidentifier="9x39mm_round_barbed" />
+    <AddedRecipe itemidentifier="44_round_fmj" />
     <AddedRecipe itemidentifier="assaultriflemagazine_window" />
     <AddedRecipe itemidentifier="7.62_magazine_window" />
     <AddedRecipe itemidentifier="38_magazine_window" />
@@ -280,7 +273,6 @@
     <AddedRecipe itemidentifier="smg45_magazine_window" />
     <AddedRecipe itemidentifier="5.45mm_magazine_window" />
     <AddedRecipe itemidentifier="5.56_magazine_glass" />
-    <AddedRecipe itemidentifier="exoskeleton" />
     <AddedRecipe itemidentifier="exoskeleton2" />
     <AddedRecipe itemidentifier="proximitymine_50" />
     <AddedRecipe itemidentifier="proximitymine_50_monster" />
@@ -313,8 +305,6 @@
     <AddedRecipe itemidentifier="rifle_co" />
     <AddedRecipe itemidentifier="7.62mm_round_incendiary" />
     <AddedRecipe itemidentifier="5.45mm_round_incendiary" />
-    <AddedRecipe itemidentifier="45_round" />
-    <AddedRecipe itemidentifier="shotgunshell" />
     <AddedRecipe itemidentifier="38_magazine_extended" />
     <AddedRecipe itemidentifier="57_magazine_extended" />
     <AddedRecipe itemidentifier="7.62_magazine_extended" />
@@ -325,7 +315,7 @@
     <AddedRecipe itemidentifier="9x39_magazine_extended" />
     <AddedRecipe itemidentifier="5.45mm_magazine_extended" />
     <AddedRecipe itemidentifier="5.56_magazine_extended" />
-    <AddedRecipe itemidentifier="45_round_rifle" />
+    <AddedRecipe itemidentifier="45_round_ap" />
     <AddedRecipe itemidentifier="sturmfaustrocket_cluster" />
     <AddedRecipe itemidentifier="sturmfaustrocket_grapeshot" />
     <AddedRecipe itemidentifier="sturmfaustrocket_heat" />
@@ -342,9 +332,8 @@
     <AddedRecipe itemidentifier="howdah_44" />
     <AddedRecipe itemidentifier="57_pistol_blueprint" />
     <AddedRecipe itemidentifier="rifle_machinegun" />
-    <AddedRecipe itemidentifier="mg_round_ripper" />
-    <AddedRecipe itemidentifier="5.56mm_round_df" />
-    <AddedRecipe itemidentifier="5.56_magazine_glass" />
+    <AddedRecipe itemidentifier="mg_round_thermobaric" />
+    <AddedRecipe itemidentifier="5.56mm_round_m995" />
     <AddedRecipe itemidentifier="9x39_magazine_window" />
     <AddedRecipe itemidentifier="co_physalloy" />
     <AddedRecipe itemidentifier="co_shotgunslug_acid" />
@@ -359,7 +348,6 @@
     <AddedRecipe itemidentifier="5.7mm_round_acid" />
     <AddedRecipe itemidentifier="mg_round_acid" />
     <AddedRecipe itemidentifier="9x39mm_round_acid" />
-    <AddedRecipe itemidentifier="co_shotgunslug_acid" />
     <AddedRecipe itemidentifier="alienspear" />
     <AddedRecipe itemidentifier="dontfallstim" />
     <AddedRecipe itemidentifier="sulphuricacidsyringe" />
@@ -378,6 +366,29 @@
     <AddedRecipe itemidentifier="makeshiftrailgunshellrack" />
     <AddedRecipe itemidentifier="makeshiftammoboxshelf" />
     <AddedRecipe itemidentifier="co_electromedicgun" />
+    <AddedRecipe itemidentifier="eft_plate_4_ceramic" />
+    <AddedRecipe itemidentifier="eft_plate_4_titanium" />
+    <AddedRecipe itemidentifier="eft_plate_5_uhmwpe" />
+    <AddedRecipe itemidentifier="eft_plate_6_coalition" />
+    <AddedRecipe itemidentifier="eft_plate_6_separatist" />
+    <AddedRecipe itemidentifier="5.45mm_round_pp" />
+    <AddedRecipe itemidentifier="5.45mm_round_bp" />
+    <AddedRecipe itemidentifier="5.45mm_round_bs" />
+    <AddedRecipe itemidentifier="5.45mm_round_igolnik" />
+    <AddedRecipe itemidentifier="5.56mm_round_m856a1" />
+    <AddedRecipe itemidentifier="5.56mm_round_m855a1" />
+    <AddedRecipe itemidentifier="5.56mm_round_ssa_ap" />
+    <AddedRecipe itemidentifier="7.62mm_round_m62" />
+    <AddedRecipe itemidentifier="7.62mm_round_m993" />
+    <AddedRecipe itemidentifier="9x39mm_round_pab9" />
+    <AddedRecipe itemidentifier="9x39mm_round_sp6" />
+    <AddedRecipe itemidentifier="mg_round_pp" />
+    <AddedRecipe itemidentifier="mg_round_bp" />
+    <AddedRecipe itemidentifier="mg_round_mai_ap" />
+    <AddedRecipe itemidentifier="9mm_round_pbp" />
+    <AddedRecipe itemidentifier="shotgunshell_magnum" />
+    <AddedRecipe itemidentifier="shotgunslug_piranha" />
+    <AddedRecipe itemidentifier="shotgunslug_dragonsbreath" />
   </Talent>
   <Talent identifier="co_physalloy_craft" name="">
     <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,1" sheetelementsize="128,128" />
