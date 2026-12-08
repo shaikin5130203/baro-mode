@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<huskappendage>
+ <limb Name="Boob 1 (15)" ID="15" Type="None" Notes="" Scale="1" Flip="True" MirrorVertically="False" MirrorHorizontally="False" Hide="False" SpriteOrientation="NaN" InheritLimbDepth="None" SteerForce="455" Radius="0" Height="28" Width="30" Density="10" IgnoreCollisions="False" AngularDamping="1" AttackPriority="1" PullPos="0,0" StepOffset="0,0" RefJoint="-1" MouthPos="0,0" ConstantTorque="0" ConstantAngle="0" AttackForceMultiplier="1" MinSeveranceDamage="1" CanBeSeveredAlive="True" SeveredFadeOutTime="10" ApplyTailAngle="False" SineFrequencyMultiplier="1" SineAmplitudeMultiplier="1" BlinkFrequency="0" BlinkDurationIn="0.2" BlinkDurationOut="0.5" BlinkHoldTime="0" BlinkRotationIn="0" BlinkRotationOut="45" BlinkForce="50" OnlyBlinkInWater="False" BlinkTransitionIn="Linear" BlinkTransitionOut="Linear" HealthIndex="0" Friction="0.3" Restitution="0.05">
+    <sprite SourceRect="436,51,50,50" Origin="0.5,0.5" Depth="0.06" texture="%ModDir%/Characters/Human/Human_[GENDER].png" IgnoreTint="False" Color="255,255,255,255" DeadColor="255,255,255,255" DeadColorTime="0" />
+    <tintmask texture="%ModDir%/Characters/Human/Human_female_mask.png" />
+  </limb>
+  <limb Name="Boob 2 (16)" ID="16" Type="None" Notes="" Scale="1" Flip="True" MirrorVertically="False" MirrorHorizontally="False" Hide="False" SpriteOrientation="NaN" InheritLimbDepth="None" SteerForce="0" Radius="0" Height="28" Width="30" Density="10" IgnoreCollisions="False" AngularDamping="7" AttackPriority="1" PullPos="0,0" StepOffset="0,0" RefJoint="-1" MouthPos="0,0" ConstantTorque="0" ConstantAngle="0" AttackForceMultiplier="1" MinSeveranceDamage="1" CanBeSeveredAlive="True" SeveredFadeOutTime="10" ApplyTailAngle="False" SineFrequencyMultiplier="1" SineAmplitudeMultiplier="1" BlinkFrequency="0" BlinkDurationIn="0.2" BlinkDurationOut="0.5" BlinkHoldTime="0" BlinkRotationIn="0" BlinkRotationOut="45" BlinkForce="50" OnlyBlinkInWater="False" BlinkTransitionIn="Linear" BlinkTransitionOut="Linear" HealthIndex="0" Friction="0.3" Restitution="0.05">
+    <sprite SourceRect="434,51,50,50" Origin="0.5,0.5" Depth="0.055" texture="%ModDir%/Characters/Human/Human_[GENDER].png" IgnoreTint="False" Color="255,255,255,255" DeadColor="255,255,255,255" DeadColorTime="0" />
+    <tintmask texture="%ModDir%/Characters/Human/Human_female_mask.png" />
+  </limb>
+  <limb name="pussy" id="17" type="Torso" width="10" height="10" notes="" flip="True" healthindex="0" attackpriority="0" steerforce="0" stepoffset="0,0" radius="20" mass="0" density="5" pullpos="0,0" refjoint="-1" ignorecollisions="False" friction="0.3" restitution="0.05" spriteorientation="NaN" mirrorvertically="False" mirrorhorizontally="False" hide="False" angulardamping="7" mouthpos="0,0" constanttorque="0" constantangle="0" scale="0.5" attackforcemultiplier="1" minseverancedamage="0.8" severedfadeouttime="0" applytailangle="False" applysinemovement="True">
+    <sprite sourcerect="89,110,50,50" origin="0.6,0.32" depth="0.125" color="255,255,255,0" deadcolor="255,255,255,255" deadcolortime="0" texture="%ModDir:SEX MOD%/erectionhuman.png" />
+    <attack cooldownrandomfactor="1" secondarycooldown="0" cooldown="0" afterattack="FollowThrough" targetlimbtype="None" priority="99" stickchance="0" severlimbsprobability="0" targetforceworld="0,0" targetimpulseworld="0,0" targetimpulse="3" applyforcesonlyonce="False" onlyhumans="False" stun="0" itemdamage="0" structuredamage="0" hitdetectiontype="Distance" targettype="Character" context="Any" torque="1" applyforceonlimbs="0" force="3" structuresoundtype="StructureBlunt" targetforce="0" duration="0.1" damagerange="25" range="25">
+      <StatusEffect target="Parent" type="OnFailure">
+	  <Affliction identifier="sex" strength="16" />
+	  <Affliction identifier="moan" strength="0.1" />
+	  <Affliction identifier="stun" strength="0.01" />
+      </StatusEffect>
+	  <Affliction identifier="sex" strength="14" />
+	  
+	  <StatusEffect target="Limb" type="OnFailure">
+	  <Conditional Limbtype="Tail" />
+	  
+	  <Affliction identifier="stun" strength="0.01" />
+	   <Affliction identifier="sex" strength="10" />
+	   <Explosion range="140" structuredamage="0" smoke="false" sparks="false" flash="false" camerashake="0" itemdamage="0" force="0" severlimbsprobability="0.0" decalsize="0" shockwave="false" flames="false" underwaterbubble="false" > 
+<Affliction identifier="sex" strength="10"/>	 
+<Affliction identifier="stun" strength="0.1"/>	
+</Explosion>  
+      </StatusEffect>
+	  
+	   <StatusEffect target="Character" type="OnFailure" comparison="Or">
+	  <Conditional speciesname="mudraptormale" />
+	  <Conditional speciesname="mudraptor_petmale" />
+	  <ReduceAffliction identifier="sex" strength="90" />
+	 <Affliction identifier="stun" strength="1.5" />
+	  <Affliction identifier="moan" strength="0.1" />
+	   <Explosion range="100" structuredamage="0" smoke="false" sparks="false" flash="false" camerashake="0" itemdamage="0" force="0" severlimbsprobability="0.0" decalsize="0" shockwave="false" flames="false" underwaterbubble="false" > 
+<Affliction identifier="maleraptorsex" strength="25"/>	 
+</Explosion>  
+      </StatusEffect>
+      
+    </attack>
+	 
+  </limb>
+  
+  
+  
+  
+  
+  <limb applysinemovement="True" Name="RightBoobArmor" ID="18" Type="None" Notes="" Scale="0.2" Flip="True" MirrorVertically="False" MirrorHorizontally="False" Hide="False" SpriteOrientation="180" InheritLimbDepth="None" SteerForce="0" Radius="50" Height="50" Width="0" Density="0.1" IgnoreCollisions="False" AngularDamping="7" AttackPriority="0" PullPos="0,0" StepOffset="0,0" RefJoint="-1" MouthPos="0,0" ConstantTorque="0" ConstantAngle="0" AttackForceMultiplier="1" MinSeveranceDamage="0.8" CanBeSeveredAlive="True" SeveredFadeOutTime="0" ApplyTailAngle="False" SineFrequencyMultiplier="1" SineAmplitudeMultiplier="1" BlinkFrequency="0" BlinkDurationIn="0.2" BlinkDurationOut="0.5" BlinkHoldTime="0" BlinkRotationIn="0" BlinkRotationOut="45" BlinkForce="50" OnlyBlinkInWater="False" BlinkTransitionIn="Linear" BlinkTransitionOut="Linear" HealthIndex="3" Friction="0.3" Restitution="0.05">
+    <sprite SourceRect="33,317,91,151" Origin="0.5,0.5" Depth="0.05" Texture="%ModDir%/Characters/Mudraptormale/Mudraptor.png" IgnoreTint="True" Color="255,255,255,255" DeadColor="255,255,255,255" DeadColorTime="0" />
+    <damagemodifier DamageSound="LimbArmor" DamageParticle="brownchunks" DamageMultiplier="0.05" ProbabilityMultiplier="1" ArmorSector="0,360" DeflectProjectiles="True" AfflictionIdentifiers="" AfflictionTypes="damage" />
+    <damagemodifier DamageSound="LimbArmor" DamageParticle="" DamageMultiplier="0" ProbabilityMultiplier="1" ArmorSector="0,360" DeflectProjectiles="True" AfflictionIdentifiers="" AfflictionTypes="bleeding" />
+    <damagemodifier DamageSound="" DamageParticle="" DamageMultiplier="0.25" ProbabilityMultiplier="1" ArmorSector="0,360" DeflectProjectiles="True" AfflictionIdentifiers="" AfflictionTypes="burn" />
+    <StatusEffect type="OnSevered" target="This">
+      <particleemitter particle="brownchunks" drawontop="true" particleamount="20" velocitymin="100" velocitymax="500" anglemin="0" anglemax="360" scalemin="0.1" scalemax="0.3" />
+    </StatusEffect>
+  </limb>
+  <limb applysinemovement="True" Name="LeftBoobArmor" ID="19" Type="None" Notes="" Scale="0.2" Flip="True" MirrorVertically="False" MirrorHorizontally="False" Hide="False" SpriteOrientation="180" InheritLimbDepth="None" SteerForce="0" Radius="50" Height="50" Width="0" Density="0.1" IgnoreCollisions="False" AngularDamping="7" AttackPriority="0" PullPos="0,0" StepOffset="0,0" RefJoint="-1" MouthPos="0,0" ConstantTorque="0" ConstantAngle="0" AttackForceMultiplier="1" MinSeveranceDamage="0.8" CanBeSeveredAlive="True" SeveredFadeOutTime="0" ApplyTailAngle="False" SineFrequencyMultiplier="1" SineAmplitudeMultiplier="1" BlinkFrequency="0" BlinkDurationIn="0.2" BlinkDurationOut="0.5" BlinkHoldTime="0" BlinkRotationIn="0" BlinkRotationOut="45" BlinkForce="50" OnlyBlinkInWater="False" BlinkTransitionIn="Linear" BlinkTransitionOut="Linear" HealthIndex="2" Friction="0.3" Restitution="0.05">
+    <sprite SourceRect="33,317,91,151" Origin="0.5,0.5" Depth="0.05" Texture="%ModDir%/Characters/Mudraptormale/Mudraptor.png" IgnoreTint="True" Color="255,255,255,255" DeadColor="255,255,255,255" DeadColorTime="0" />
+    <damagemodifier DamageSound="LimbArmor" DamageParticle="brownchunks" DamageMultiplier="0.05" ProbabilityMultiplier="1" ArmorSector="0,360" DeflectProjectiles="True" AfflictionIdentifiers="" AfflictionTypes="damage" />
+    <damagemodifier DamageSound="LimbArmor" DamageParticle="" DamageMultiplier="0" ProbabilityMultiplier="1" ArmorSector="0,360" DeflectProjectiles="True" AfflictionIdentifiers="" AfflictionTypes="bleeding" />
+    <damagemodifier DamageSound="" DamageParticle="" DamageMultiplier="0.25" ProbabilityMultiplier="1" ArmorSector="0,360" DeflectProjectiles="True" AfflictionIdentifiers="" AfflictionTypes="burn" />
+    <StatusEffect type="OnSevered" target="This">
+      <particleemitter particle="brownchunks" drawontop="true" particleamount="20" velocitymin="100" velocitymax="500" anglemin="0" anglemax="360" scalemin="0.1" scalemax="0.3" />
+    </StatusEffect>
+  </limb>
+  
+  
+  
+  
+  
+  <joint name="Waist To Pussy" limb1="12" limb2="17" limb1anchor="0,0" limb2anchor="0,0" upperlimit="26" weldjoint="True" lowerlimit="14" canbesevered="False" limitenabled="True" />
+  <joint Name="Joint 0 - 15" Limb1="0" Limb2="15" Limb1Anchor="6,29" Limb2Anchor="-10,15" CanBeSevered="True" SeveranceProbabilityModifier="0" BreakSound="gore" LimitEnabled="True" UpperLimit="72" LowerLimit="10" Stiffness="0.1" Scale="1" WeldJoint="False" ClockWiseRotation="False" />
+  <joint Name="Joint 16 - 0" Limb1="0" Limb2="16" Limb1Anchor="6,29" Limb2Anchor="-9,11" CanBeSevered="True" SeveranceProbabilityModifier="0" BreakSound="gore" LimitEnabled="True" UpperLimit="72" LowerLimit="10" Stiffness="0.1" Scale="1" WeldJoint="False" ClockWiseRotation="False" />
+   <joint Name="Joint 4 - 5" Limb1="19" Limb2="18" Limb1Anchor="15,5" Limb2Anchor="0,0" CanBeSevered="True" SeveranceProbabilityModifier="0" BreakSound="gore" LimitEnabled="True" UpperLimit="-10" LowerLimit="-10" Stiffness="100" Scale="0.4" WeldJoint="False" ClockWiseRotation="False"/>
+    <joint Name="Joint 4 - 5" Limb1="18" Limb2="19" Limb1Anchor="15,5rrrrrrrrrrrw" Limb2Anchor="0,0" CanBeSevered="True" SeveranceProbabilityModifier="0" BreakSound="gore" LimitEnabled="True" UpperLimit="-10" LowerLimit="-10" Stiffness="100" Scale="0.4" WeldJoint="False" ClockWiseRotation="False"/>
+</huskappendage>

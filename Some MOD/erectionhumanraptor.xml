@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<huskappendage>
+   <limb name="RaptorCock" id="17" type="Tail" width="150" height="10" notes="" flip="True" healthindex="0" attackpriority="0" steerforce="0" stepoffset="0,0" radius="20" mass="0" density="5" pullpos="0,0" refjoint="-1" ignorecollisions="False" friction="0.3" restitution="0.05" spriteorientation="NaN" mirrorvertically="False" mirrorhorizontally="False" hide="False" angulardamping="7" mouthpos="0,0" constanttorque="0" constantangle="0" scale="0.3" attackforcemultiplier="1" minseverancedamage="0.8" severedfadeouttime="0" applytailangle="False" applysinemovement="True">
+    <sprite texture="%ModDir:SEX MOD%/erectionhuman.png" SourceRect="273,82,237,94" Origin="0.4980379,0.5007725"  depth="0.125" IgnoreTint="True" Color="255,255,255,255" DeadColor="255,255,255,255" DeadColorTime="0" />
+  
+    <attack cooldownrandomfactor="1" secondarycooldown="0" cooldown="0" afterattack="FollowThrough" targetlimbtype="None" priority="99" stickchance="0" severlimbsprobability="0" targetforceworld="0,0" targetimpulseworld="0,0" targetimpulse="5" applyforcesonlyonce="False" onlyhumans="False" stun="0.1" itemdamage="0" structuredamage="0" hitdetectiontype="Distance" targettype="Character" context="Any" torque="2" applyforceonlimbs="0" force="8" structuresoundtype="StructureBlunt" targetforce="0" duration="0.1" damagerange="50" range="50">
+      <StatusEffect target="Character" type="OnFailure">
+	  <Affliction identifier="sex" strength="14" />
+      </StatusEffect>
+	  <Affliction identifier="sex" strength="18" />
+      <Affliction identifier="maleraptorsex" strength="20"/>
+	  <Affliction identifier="moan" strength="0.1" />
+   <Explosion range="100" structuredamage="0" smoke="false" sparks="false" flash="false" camerashake="10" itemdamage="0" force="0" severlimbsprobability="0.0" decalsize="0" shockwave="false" flames="false" underwaterbubble="false" /> 
+ <StatusEffect target="UseTarget" type="OnFailure" comparison="Or">
+	  <Conditional speciesname="mudraptorfemale" />
+	  <Conditional speciesname="mudraptor_petfemale" />
+	 
+	  <Affliction identifier="moan" strength="0.1" />
+	   <Explosion range="140" structuredamage="0" smoke="false" sparks="false" flash="false" camerashake="5" itemdamage="0" force="0" severlimbsprobability="0.0" decalsize="0" shockwave="false" flames="false" underwaterbubble="false" > 
+<Affliction identifier="femaleraptorsex" strength="20"/>
+
+</Explosion>  
+      </StatusEffect>
+	  
+   </attack>
+	 
+  </limb>
+   
+
+  <!-- <limb id="15" name="Cat Tail" type="None" inheritlimbdepth="Waist" width="240" height="240" notes="" flip="True" healthindex="0" attackpriority="0" steerforce="0" stepoffset="0,0" radius="240" mass="0" density="5" pullpos="0,0" refjoint="-1" ignorecollisions="False" friction="0.3" restitution="0.05" spriteorientation="NaN" mirrorvertically="False" mirrorhorizontally="False" hide="False" angulardamping="7" mouthpos="0,0" constanttorque="0" constantangle="0" scale="0.5" attackforcemultiplier="1" minseverancedamage="0.8" severedfadeouttime="0" applytailangle="True" applysinemovement="True"> -->
+  <!-- <sprite sourcerect="15,126,242,284" origin="0.5,0.3" depth="0.61" color="255,255,255,255" deadcolor="255,255,255,255" deadcolortime="0" texture="Mods/CatGene/Atlas.png" /> -->
+  <!-- </limb> -->
+  <joint name="Torso to Dick" limb1="12" limb2="17" limb1anchor="-10.3,-12.5" limb2anchor="-65,-0.8" upperlimit="26" weldjoint="false" lowerlimit="14" canbesevered="True" limitenabled="True" />
+  <!-- <joint name="Tail to Waist" limb1="12" limb2="15" limb1anchor="6,-5" limb2anchor="-2,0" upperlimit="90" weldjoint="false" lowerlimit="30" canbesevered="False" limitenabled="True" /> -->
+</huskappendage>

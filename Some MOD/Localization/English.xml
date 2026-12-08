@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="English" nowhitespace="false" translatedname="English">
+  <character.cat>Cat</character.cat>
+  <afflictionname.cat>Cat Gene</afflictionname.cat>
+  <afflictiondescription.cat>Subject grows ears like a cat, can do bite .</afflictiondescription.cat>
+  <afflictionname.cat_bite>Cat Bite :3</afflictionname.cat_bite>
+  <afflictiondescription.cat_bite>Patient received a bite from a cat, he feels peaceful.
+[Psychosis -]</afflictiondescription.cat_bite>
+</infotexts>
