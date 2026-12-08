@@ -3502,7 +3502,30 @@ namespace ApiMod
             }
             if (ApiHelpers.SafeGetItemAt(inventory, targetSlotIndex) != null)
             {
-                if (ApiHelpers.IsRestoringInventory && !(GameMain.NetworkMember?.IsClient == true)) { item.Drop(user); }
+                if (ApiHelpers.IsRestoringInventory && !(GameMain.NetworkMember?.IsClient == true))
+                {
+                    // 2026-12-07 -- le Drop() inconditionnel envoyait l'objet au
+                    // sol meme quand un emplacement libre existait ailleurs (le
+                    // Postfix ci-dessous tentait ensuite RelocateItemSafely, mais
+                    // l'objet avait deja touche le sol : Pickable cree puis
+                    // resynchronise, d'ou les objets qui "reviennent au sol" une
+                    // seconde apres le chargement d'une carte). On tente d'abord
+                    // le relogement (contenu tenu -> contenu porte -> emplacement
+                    // Any vide) ; Drop ne reste que le dernier recours de
+                    // RelocateItemSafely quand il n'y a vraiment aucune place.
+                    // Meme ordre que le Postfix (ici createNetworkEvent=false,
+                    // comme lui), donc meme resultat final, mais sans l'etape
+                    // intermediaire "au sol".
+                    Character owner = user ?? (inventory.Owner as Character);
+                    if (owner != null)
+                    {
+                        ApiHelpers.RelocateItemSafely(owner, item, false);
+                    }
+                    else
+                    {
+                        item.Drop(user);
+                    }
+                }
                 result = false;
                 return false;
             }
@@ -3778,23 +3801,72 @@ namespace ApiMod
     // Inventory.ApplyReceivedState -- voir le commentaire sur ce champ
     // pour le pourquoi (bug rapporte par un joueur : tous les objets
     // equipes au sol, uniquement en multijoueur). Methode non recursive
-    // (confirme via Cecil, simple boucle a plat) : un bool suffit, pas
-    // besoin d'un compteur de profondeur.
+    // (confirme via Cecil, simple boucle a plat).
+    // 2026-12-07 -- deux durcissements (meme pattern que le compteur de
+    // SpawnInventoryItemsRecursive plus bas) :
+    //  1) compteur de profondeur au lieu d'un simple bool : coute nul et
+    //     couvre tout appel imbrique (ou qu'un autre point d'entree ait
+    //     deja active le flag) -- la fin d'un appel imbrique ne doit pas
+    //     remettre IsRestoringInventory a false pendant que l'appel
+    //     exterieur place encore le reste de l'inventaire.
+    //  2) Finalizer au lieu de Postfix : un Postfix ne s'execute JAMAIS si
+    //     l'appel original leve une exception ; IsRestoringInventory
+    //     restait alors bloque a true, et chaque TryPutItem Ulterieur vers
+    //     un emplacement gere occupe finissait en Drop() -- y compris lors
+    //     d'un simple ramassage du joueur (l'objet retombait au sol une
+    //     seconde apres avoir ete pris en main). Le Finalizer s'execute
+    //     comme un finally, exception ou non.
     [HarmonyPatch(typeof(Inventory), nameof(Inventory.ApplyReceivedState))]
     static class Patch_ApplyReceivedState_ReentranceFlag
     {
-        static void Prefix() { ApiHelpers.IsRestoringInventory = true; }
-        static void Postfix() { ApiHelpers.IsRestoringInventory = false; }
+        private static int depth = 0;
+
+        static void Prefix()
+        {
+            depth++;
+            ApiHelpers.IsRestoringInventory = true;
+        }
+
+        static void Finalizer()
+        {
+            depth--;
+            if (depth <= 0)
+            {
+                depth = 0;
+                ApiHelpers.IsRestoringInventory = false;
+            }
+        }
     }
 
     // Meme garde-fou pour Item.ReadSpawnData : si l'inventaire est en cours
     // de restauration a la lecture d'un spawn reseau, on active
-    // IsRestoringInventory pendant la duree de l'appel.
+    // IsRestoringInventory pendant la duree de l'appel. Meme durcissement
+    // que ci-dessus (compteur de profondeur + Finalizer) : les conteneurs
+    // (ceintures, gilets a compartiments...) peuvent faire appel a cette
+    // methode de maniere imbriquee, et surtout un Postfix ne s'execute pas
+    // si l'appel original leve une exception -- le flag restait bloque a
+    // true et tout TryPutItem Ulterieur sur un emplacement occupe finissait
+    // en Drop() de l'objet.
     [HarmonyPatch(typeof(Item), nameof(Item.ReadSpawnData))]
     static class Patch_ReadSpawnData_ReentranceFlag
     {
-        static void Prefix() { ApiHelpers.IsRestoringInventory = true; }
-        static void Postfix() { ApiHelpers.IsRestoringInventory = false; }
+        private static int depth = 0;
+
+        static void Prefix()
+        {
+            depth++;
+            ApiHelpers.IsRestoringInventory = true;
+        }
+
+        static void Finalizer()
+        {
+            depth--;
+            if (depth <= 0)
+            {
+                depth = 0;
+                ApiHelpers.IsRestoringInventory = false;
+            }
+        }
     }
 
     // TROISIEME point d'entree (les deux precedents n'ont pas suffi --
@@ -3831,7 +3903,14 @@ namespace ApiMod
             ApiHelpers.IsRestoringInventory = true;
         }
 
-        static void Postfix()
+        // 2026-12-07 -- Finalizer au lieu de Postfix : si l'appel original
+        // leve une exception en plein placement, un Postfix ne s'execute
+        // jamais et "depth" restait > 0 -- IsRestoringInventory bloque a
+        // true pour le reste de la partie, et chaque TryPutItem Ulterieur
+        // vers un emplacement gere occupe finissait en Drop() (voir le
+        // commentaire de Patch_ApplyReceivedState_ReentranceFlag). Le
+        // Finalizer s'execute comme un finally.
+        static void Finalizer()
         {
             depth--;
             if (depth <= 0)

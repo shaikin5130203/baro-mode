@@ -862,6 +862,28 @@ namespace ApiMod
 
             bool isRemoteClient = GameMain.NetworkMember != null && GameMain.NetworkMember.IsClient;
 
+            // 2026-12-07 -- En solo, les assemblys Client et Server de ce mod sont
+            // chargees dans le meme processus, donc les DEUX patchent
+            // Character.DamageLimb. Le moteur serveur est autoritaire : il calcule
+            // les degats, l'usure des armures et diffuse les VFX d'impact au client
+            // local (comme en multijoueur). Si le moteur client executait aussi
+            // toute la balle ici, chaque tir serait traite deux fois : etat de
+            // l'armure use deux fois, VFX doubles, et le second passage recalculerait
+            // les degats avec un damageMultiplier deja remis a 1 par le premier --
+            // le multiplicateur d'origine serait ignore.
+            // GameMain.IsSingleplayer est le signal client fiable pour le solo :
+            // l'assembly GameMain cote client n'expose PAS de propriete Server
+            // (verifie par compilation contre Publicized\Barotrauma.dll -- CS0117),
+            // alors qu'IsSingleplayer/IsMultiplayer/IsHost y sont bien definis.
+            // Un serveur dedie ne charge jamais l'assembly client, et un client
+            // multijoueur a isRemoteClient == true : cette condition identifie
+            // uniquement le solo -- le client s'efface et le moteur serveur traite
+            // le coup une seule fois, exactement comme en multijoueur.
+            if (!isRemoteClient && GameMain.IsSingleplayer)
+            {
+                return true;
+            }
+
             string projId = CurrentProjectileId(attacker, afflictions);
             if (string.IsNullOrEmpty(projId) || !AmmoMap.TryGetValue(projId, out EftAmmoProfile ammo))
             {

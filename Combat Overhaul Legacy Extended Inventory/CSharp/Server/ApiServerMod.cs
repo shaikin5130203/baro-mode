@@ -1463,6 +1463,50 @@ namespace ApiMod
             }
         }
 
+        // ============================================================
+        // 2026-12-08 -- MP fix: ground toolbelt falls back to the floor
+        // ~1s after being picked up.
+        //
+        // A managed item lying on the ground next to an outpost NPC can keep a
+        // stale Pickable.picker pointing at a living NPC: it was set when the
+        // NPC's loadout equipped the item and never cleared when the item ended
+        // up back on the ground. Character.CanInteractWith on the server then
+        // refuses the pickup of any other character ("Picker != self && Picker
+        // != null && !Picker.IsDead"), so the server never stores the item in an
+        // inventory while the client has already predicted it into the belt slot.
+        // Around 1s later (syncItemsDelay) Inventory.ApplyReceivedState drops the
+        // predicted item because the server never confirmed it.
+        //
+        // ClearStaleGroundPickers removes such stale pickers so the vanilla
+        // pickup checks can succeed. It only touches items that are:
+        //   - on the ground (ParentInventory == null; worn/held items are left
+        //     untouched),
+        //   - managed API items (toolbelt, glasses, vest, back weapon, flashlight),
+        //   - not mid timed-pick (activePicker == null),
+        //   - picked by a living character other than the one interacting.
+        // ============================================================
+        private static readonly FieldInfo PickablePickerField =
+            typeof(Pickable).GetField("picker", BindingFlags.NonPublic | BindingFlags.Instance);
+
+        private static readonly FieldInfo PickableActivePickerField =
+            typeof(Pickable).GetField("activePicker", BindingFlags.NonPublic | BindingFlags.Instance);
+
+        public static void ClearStaleGroundPickers(Item item, Character self)
+        {
+            if (item == null || item.Removed || item.ParentInventory != null) { return; }
+            if (!TryGetManagedItem(item, out var def) || def == null) { return; }
+            List<ItemComponent> components = item.Components;
+            if (components == null) { return; }
+            foreach (ItemComponent component in components)
+            {
+                if (!(component is Pickable pickable) || PickablePickerField == null) { continue; }
+                Character picker = pickable.Picker;
+                if (picker == null || picker == self || picker.IsDead) { continue; }
+                if (PickableActivePickerField != null && PickableActivePickerField.GetValue(pickable) is Character) { continue; }
+                PickablePickerField.SetValue(pickable, null);
+            }
+        }
+
         public static void EnsureSyntheticWearable(Item item, ManagedItemDef def)
         {
             if (item?.Prefab == null || def == null) { return; }
@@ -1933,7 +1977,26 @@ namespace ApiMod
             }
             if (ApiHelpers.SafeGetItemAt(inventory, targetSlotIndex) != null)
             {
-                if (ApiHelpers.IsRestoringInventory) { item.Drop(user); }
+                if (ApiHelpers.IsRestoringInventory)
+                {
+                    // 2026-12-07 -- voir le commentaire equivalent cote client :
+                    // le Drop() inconditionnel envoyait l'objet au sol meme quand
+                    // un emplacement libre existait ailleurs ; le Postfix tentait
+                    // ensuite RelocateItemSafely, mais l'objet avait deja touche
+                    // le sol. Meme ordre de rattrapage (contenu tenu -> contenu
+                    // porte -> emplacement Any vide -> Drop en dernier recours),
+                    // sans l'etape intermediaire "au sol" -- ici avec
+                    // createNetworkEvent par defaut (true), comme le Postfix.
+                    Character owner = user ?? (inventory.Owner as Character);
+                    if (owner != null)
+                    {
+                        ApiHelpers.RelocateItemSafely(owner, item);
+                    }
+                    else
+                    {
+                        item.Drop(user);
+                    }
+                }
                 result = false;
                 return false;
             }
@@ -1987,7 +2050,14 @@ namespace ApiMod
             ApiHelpers.IsRestoringInventory = true;
         }
 
-        static void Postfix()
+        // 2026-12-07 -- Finalizer au lieu de Postfix (parite avec le client) :
+        // si l'appel original leve une exception en plein placement, un
+        // Postfix ne s'execute jamais et "depth" restait > 0 --
+        // IsRestoringInventory bloque a true pour le reste de la partie, et
+        // chaque TryPutItem Ulterieur vers un emplacement gere occupe
+        // finissait en Drop() de l'objet. Le Finalizer s'execute comme un
+        // finally.
+        static void Finalizer()
         {
             depth--;
             if (depth <= 0)
@@ -2317,6 +2387,35 @@ namespace ApiMod
                 + item.Prefab?.Identifier.Value
                 + "' n'est dans aucun inventaire -- repose au sol pour ne pas le perdre.");
             item.Drop(picker);
+        }
+    }
+
+    // ============================================================
+    // 2026-12-08 -- MP fix: ground toolbelt falls back to the floor ~1s after
+    // pickup. See ApiHelpers.ClearStaleGroundPickers for the full explanation.
+    // Character.CanInteractWith(Item, out float, bool, bool) is the server-side
+    // choke point of the pickup input path (UpdateNetInput -> thin overload ->
+    // this overload). Clearing stale pickers here, before the vanilla checks run,
+    // lets the server accept the pickup so its inventory state matches the
+    // client prediction and ApplyReceivedState stops dropping the item.
+    // ============================================================
+    [HarmonyPatch]
+    static class Patch_CharacterCanInteractWith_ClearStaleGroundPicker
+    {
+        // The 4-param overload (Item, out float, bool, bool) is resolved at runtime
+        // via TargetMethods: an "out float" parameter cannot be written as a
+        // compile-time constant inside the [HarmonyPatch] attribute, because
+        // typeof(float).MakeByRefType() is a method call, not a constant expression.
+        static IEnumerable<MethodBase> TargetMethods()
+        {
+            MethodInfo m = AccessTools.Method(typeof(Character), "CanInteractWith",
+                new Type[] { typeof(Item), typeof(float).MakeByRefType(), typeof(bool), typeof(bool) });
+            if (m != null) { yield return m; }
+        }
+
+        static void Prefix(Character __instance, Item item)
+        {
+            ApiHelpers.ClearStaleGroundPickers(item, __instance);
         }
     }
 
