@@ -1,0 +1,311 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Afflictions>
+  <Affliction name="horny" identifier="malehorny" description="you're fucking bricked up rn" type="buff" targets="human" huskedspeciesname="[speciesname]husk" causeofdeathdescription="Taken over by a husk parasite" selfcauseofdeathdescription="You have been taken over by the husk parasite." limbspecific="false" indicatorlimb="Head" showiconthreshold="60" karmachangeonapplied="-1" maxstrength="150" transferbuffs="true">
+    <Effect minstrength="75" maxstrength="150" maxvitalitydecrease="0">
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="false">
+        <Affliction identifier="erection" amount="1" />
+        <!-- nausea decreases by 1 per second, so effectively this increases it by 0.05 -->
+      </StatusEffect>
+      <StatusEffect onlyoutside="true" target="Character" multiplyafflictionsbymaxvitality="false">
+        <ReduceAffliction identifier="erection" amount="10" />
+        <ReduceAffliction identifier="erect" amount="10" />
+        <!-- nausea decreases by 1 per second, so effectively this increases it by 0.05 -->
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/hornyaffliction.png" color="255,192,209,255" origin="0.5,0.5" />
+  </Affliction>
+  <Affliction name="edge" identifier="edge" description="" type="buff" targets="human" huskedspeciesname="[speciesname]husk" causeofdeathdescription="Taken over by a husk parasite" selfcauseofdeathdescription="You have been taken over by the husk parasite." limbspecific="false" indicatorlimb="Torso" showiconthreshold="600" karmachangeonapplied="-1" maxstrength="150" transferbuffs="true">
+    <Effect minstrength="0" maxstrength="300" strengthchange="-2" maxvitalitydecrease="0"></Effect>
+    <icon texture="%ModDir%/hornyaffliction.png" color="255,192,209,255" origin="0.5,0.5" />
+  </Affliction>
+  <Affliction name="Male Genes" identifier="Male_Genes" description="You are a male." targets="human" limbspecific="false" indicatorlimb="Head" type="geneticmaterialbuff" isbuff="true" showiconthreshold="6" maxstrength="1">
+    <icon texture="%ModDir:SEX MOD%/Icons/malesymbol.png" sourcerect="0,0,0,0" color="200,50,200,255" origin="0,0" />
+    <Effect minstrength="0" maxstrength="2" mingrainstrength="0" maxgrainstrength="0" minbodytint="255,0,0,0" maxbodytint="255,0,0,0">
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="false">
+        <Affliction identifier="malehorny" amount="0.8" />
+        <!-- nausea decreases by 1 per second, so effectively this increases it by 0.05 -->
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+  <Affliction name="Female Genes" identifier="Female_Genes" description="You are a female." targets="human" limbspecific="false" indicatorlimb="Head" type="geneticmaterialbuff" isbuff="true" showiconthreshold="6" maxstrength="1">
+    <icon texture="%ModDir:SEX MOD%/Icons/femalesymbol.png" sourcerect="0,0,0,0" color="200,50,200,255" origin="0,0" />
+    <Effect minstrength="0" maxstrength="2" mingrainstrength="0" maxgrainstrength="0" minbodytint="255,0,0,0" maxbodytint="255,0,0,0">
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="false">
+        <Affliction identifier="femalehorny" amount="0.8" />
+        <!-- nausea decreases by 1 per second, so effectively this increases it by 0.05 -->
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+  <Affliction name="Sex" showiconthreshold="10" identifier="sex" description="" limbspecific="false" indicatorlimb="Torso" maxstrength="500" type="resistance" isbuff="true">
+    <Effect strengthchange="-8" minstrength="0" maxstrength="250" minbodytint="255,0,0,0" maxbodytint="255,40,40,60" minspeedmultiplier="1" maxspeedmultiplier="0.85" />
+    <Effect minspeedmultiplier="0.85" maxspeedmultiplier="0.5" minstrength="250" maxstrength="300" mingrainstrength="0.1" maxgrainstrength="2" strengthchange="-7" minbodytint="255,0,0,0" maxbodytint="255,40,40,100">
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="false">
+        <Affliction identifier="climax" amount="25" />
+      </StatusEffect>
+    </Effect>
+    <Effect minstrength="300" minspeedmultiplier="0.5" maxspeedmultiplier="0.35" maxstrength="400" mingrainstrength="0.1" maxgrainstrength="10" strengthchange="-9" minbodytint="255,40,40,100" maxbodytint="255,40,40,100">
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="false">
+        <Affliction identifier="climax" amount="25" />
+      </StatusEffect>
+    </Effect>
+    <Effect minstrength="400" minspeedmultiplier="0.35" maxspeedmultiplier="0.1" maxstrength="500" mingrainstrength="10" maxgrainstrength="1000" strengthchange="-11" minbodytint="255,40,40,100" maxbodytint="255,40,40,170">
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="false">
+        <Affliction identifier="climax" amount="25" />
+        <Affliction identifier="stun" amount="3" />
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+  <Affliction name="Mudraptor Cock" identifier="maleraptorsex" targets="human" description="" showiconthreshold="2000" limbspecific="false" maxstrength="260" type="resistance" isbuff="true">
+    <Effect strengthchange="-8" minstrength="0" maxstrength="250" minbodytint="255,0,0,0" maxbodytint="255,40,40,60" />
+    <Effect minstrength="250" maxstrength="260" mingrainstrength="0.1" maxgrainstrength="2" minbodytint="255,0,0,0" maxbodytint="255,40,40,60">
+      <StatusEffect target="Character" delay="3.00" stackable="false">
+        <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_death1.ogg" volume="2.0" range="1300" />
+        <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_death2.ogg" volume="2.0" range="1300" />
+        <SpawnItem identifier="raptorcum" spawnposition="ThisInventory" />
+        <Affliction identifier="maleraptorcum" amount="10000" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Affliction identifier="maleraptorcum" amount="10000" />
+        <Affliction identifier="stun" amount="5" />
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+  <Affliction name="Mudraptor Pussy" identifier="femaleraptorsex" targets="human" showiconthreshold="2000" description="L" limbspecific="false" maxstrength="260" type="resistance" isbuff="true">
+    <Effect strengthchange="-8" minstrength="0" maxstrength="250" minbodytint="255,0,0,0" maxbodytint="255,40,40,60">
+      <StatusEffect target="Character">
+        <ReduceAffliction identifier="sex" amount="300" />
+      </StatusEffect>
+    </Effect>
+    <Effect minstrength="250" maxstrength="260" mingrainstrength="0.1" maxgrainstrength="2" minbodytint="255,0,0,0" maxbodytint="255,40,40,60">
+      <StatusEffect target="Character" delay="3.00" stackable="false">
+        <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_death1.ogg" volume="2.0" range="1300" />
+        <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_death2.ogg" volume="2.0" range="1300" />
+        <Affliction identifier="stun" amount="5" />
+        <Affliction identifier="femaleraptorcum" amount="10000" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Affliction identifier="femaleraptorcum" amount="10000" />
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+  <Affliction name="Mudraptor Bred" identifier="maleraptorcum" description="You've been thoroughly bred by a mudraptor's beastial cock. your cervix needs time to recover." isbuff="true" limbspecific="false" maxstrength="100">
+    <icon texture="%ModDir:SEX MOD%/Icons/raptorcum.png" color="255,200,200,255" origin="0,0" />
+    <Effect minstrength="0" maxstrength="100" mingrainstrength="0.1" maxgrainstrength="2.5" strengthchange="-2" minbodytint="255,0,0,0" maxbodytint="255,40,40,120">
+      <StatusEffect target="Character">
+        <ReduceAffliction identifier="maleraptorsex" amount="1000" />
+        <ReduceAffliction identifier="femalehorny" amount="1000" />
+        <Affliction identifier="climax" amount="10" />
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+  <Affliction name="Mudraptor Breeder" identifier="femaleraptorcum" description="Your dick has been thoroughly drained by a mudraptor's unspeakably tight pussy." limbspecific="false" maxstrength="100" isbuff="true">
+    <icon texture="%ModDir:SEX MOD%/Icons/raptorcum.png" color="255,200,200,255" origin="0,0" />
+    <Effect minstrength="0" maxstrength="100" mingrainstrength="0.1" maxgrainstrength="2.5" strengthchange="-2" minbodytint="255,0,0,0" maxbodytint="255,40,40,120">
+      <StatusEffect target="Character">
+        <ReduceAffliction identifier="femaleraptorsex" amount="1000" />
+        <ReduceAffliction identifier="erection" amount="3" />
+        <ReduceAffliction identifier="erect" amount="1" />
+        <ReduceAffliction identifier="malehorny" amount="1000" />
+        <Affliction identifier="climax" amount="10" />
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+  <Affliction name="Moan" identifier="Moan" description="amogus" limbspecific="false" indicatorlimb="Head" maxstrength="1" type="geneticmaterialbuff" isbuff="true" showiconthreshold="1000">
+    <icon texture="%ModDir:SEX MOD%/Icons/malesymbol.png" sourcerect="0,0,0,0" color="200,50,200,255" origin="0,0" />
+    <Effect minstrength="0" maxstrength="1" mingrainstrength="0" maxgrainstrength="0.2" minfacetint="255,0,0,16" maxfacetint="255,70,70,255" strengthchange="-0.5">
+      <StatusEffect target="Character" comparison="and">
+        <Conditional ishuman="true" />
+        <Conditional hasspecifiertag="male" />
+        <Sound file="Content/Characters/Human/male_damage1.ogg" volume="2.0" range="800" selectionmode="Random" />
+        <Sound file="Content/Characters/Human/male_damage2.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Human/male_damage3.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Human/male_damage4.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Human/male_damage5.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Human/male_damage6.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Human/male_damage7.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Human/male_damage8.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Human/male_damage9.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Human/male_damage10.ogg" volume="2.0" range="800" />
+      </StatusEffect>
+      <StatusEffect target="Character" comparison="and">
+        <Conditional ishuman="true" />
+        <Conditional hasspecifiertag="female" />
+        <Sound file="Content/Characters/Human/female_damage1.ogg" volume="2.0" range="800" selectionmode="Random" />
+        <Sound file="Content/Characters/Human/female_damage2.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Human/female_damage3.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Human/female_damage4.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Human/female_damage5.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Human/female_damage6.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Human/female_damage7.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Human/female_damage8.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Human/female_damage9.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Human/female_damage10.ogg" volume="2.0" range="800" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Conditional speciesname="mudraptormale" />
+        <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_damage1.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_damage2.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_damage3.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_idle1.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_idle2.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_idle3.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_idle4.ogg" volume="2.0" range="800" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Conditional speciesname="mudraptor_petmale" />
+        <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_damage1.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_damage2.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_damage3.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_idle1.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_idle2.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_idle3.ogg" volume="2.0" range="800" />
+        <Sound file="Content/Characters/Mudraptor/MUDRAPTOR_idle4.ogg" volume="2.0" range="800" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Conditional speciesname="mudraptorfemale" />
+        <Sound file="Content/Characters/Variants/Mudraptor_pet/MUDRAPTOR_petHappy1.ogg" volume="2.0" pitch="1.2" range="800" />
+        <Sound file="Content/Characters/Variants/Mudraptor_pet/MUDRAPTOR_petHappy2.ogg" volume="2.0" pitch="1.2" range="800" />
+        <Sound file="Content/Characters/Variants/Mudraptor_pet/MUDRAPTOR_petHappy3.ogg" volume="2.0" pitch="1.2" range="800" />
+        <Sound file="Content/Characters/Variants/Mudraptor_pet/MUDRAPTOR_petHappy4.ogg" volume="2.0" pitch="1.2" range="800" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Conditional speciesname="mudraptor_petfemale" />
+        <Sound file="Content/Characters/Variants/Mudraptor_pet/MUDRAPTOR_petHappy1.ogg" volume="2.0" pitch="1.2" range="800" />
+        <Sound file="Content/Characters/Variants/Mudraptor_pet/MUDRAPTOR_petHappy2.ogg" volume="2.0" pitch="1.2" range="800" />
+        <Sound file="Content/Characters/Variants/Mudraptor_pet/MUDRAPTOR_petHappy3.ogg" volume="2.0" pitch="1.2" range="800" />
+        <Sound file="Content/Characters/Variants/Mudraptor_pet/MUDRAPTOR_petHappy4.ogg" volume="2.0" pitch="1.2" range="800" />
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+  <Affliction name="Climax" identifier="climax" description="You have orgasmed as a result of prolonged sexual stimulation." limbspecific="false" indicatorlimb="Torso" maxstrength="100" type="resistence" isbuff="true" showiconthreshold="1">
+    <icon texture="%ModDir%/hornyaffliction.png" color="200,50,200,255" origin="0.5,0.5" />
+    <Effect minstrength="0" maxstrength="100" mingrainstrength="0" maxgrainstrength="1" minfacetint="255,0,0,16" maxfacetint="255,70,70,50" strengthchange="-5">
+      <StatusEffect target="Character" targetlimbs="Waist" duration="2" comparison="or">
+        <Conditional hasspecifiertag="female" />
+        <Conditional speciesname="mudraptorfemale" />
+        <ParticleEmitter particle="waterdrop" copyentityangle="true" anglemin="-10" anglemax="10" particlespersecond="2" velocitymin="40" velocitymax="100" scalemin="0.1" scalemax="0.6" />
+      </StatusEffect>
+      <StatusEffect target="Character" targetlimbs="Tail" duration="2">
+        <Conditional speciesname="mudraptorfemale" />
+        <ParticleEmitter particle="waterdrop" copyentityangle="true" anglemin="-10" anglemax="10" particlespersecond="4" velocitymin="0" velocitymax="20" scalemin="0.1" scalemax="0.6" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <ReduceAffliction identifier="psychosis" amount="0.5" />
+        <ReduceAffliction identifier="damage" amount="0.5" />
+        <ReduceAffliction identifier="blunttrauma" amount="0.5" />
+        <ReduceAffliction identifier="lacerations" amount="0.5" />
+        <ReduceAffliction identifier="bitewounds" amount="0.5" />
+        <ReduceAffliction identifier="gunshotwound" amount="0.5" />
+        <ReduceAffliction identifier="explosiondamage" amount="0.5" />
+        <ReduceAffliction identifier="bleeding" amount="0.5" />
+        <ReduceAffliction identifier="burn" amount="0.5" />
+        <ReduceAffliction identifier="bloodloss" amount="0.5" />
+        <ReduceAffliction identifier="invertcontrols" amount="0.5" />
+        <ReduceAffliction identifier="opiatewithdrawal" amount="0.5" />
+        <ReduceAffliction identifier="malehorny" amount="200" />
+        <ReduceAffliction identifier="erection" amount="6" />
+        <ReduceAffliction identifier="erect" amount="0.15" />
+        <ReduceAffliction identifier="erectraptor" amount="0.15" />
+        <ReduceAffliction identifier="edge" amount="100" />
+        <Affliction identifier="strengthen" amount="5" />
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+  <Affliction name="you're not supposed to be in here, get out before I call the guards" identifier="gender" description="get out of my afflictions XML you bitch" targets="human" limbspecific="false" indicatorlimb="Head" maxstrength="1" showiconthreshold="10000" type="geneticmaterialbuff" isbuff="true">
+    <icon texture="%ModDir:SEX MOD%/Icons/malesymbol.png" sourcerect="0,0,0,0" color="75,75,255,255" origin="0,0" />
+    <Effect minstrength="0" maxstrength="1" strengthchange="-0.5" checkconditionalalways="True">
+      <StatusEffect target="Character" comparison="and">
+        <Conditional ishuman="true" />
+        <Conditional hasspecifiertag="female" />
+        <Affliction identifier="Female_Genes" strength="1" />
+      </StatusEffect>
+      <StatusEffect target="Character" comparison="and">
+        <Conditional ishuman="true" />
+        <Conditional hasspecifiertag="male" />
+        <Affliction identifier="Male_Genes" strength="1" />
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+  <Affliction name="huskdecide" identifier="huskhit" description="get out of my afflictions XML you bitch" targets="human" limbspecific="false" indicatorlimb="Head" maxstrength="1" showiconthreshold="10000" type="geneticmaterialbuff" isbuff="true">
+    <icon texture="%ModDir:SEX MOD%/Icons/malesymbol.png" sourcerect="0,0,0,0" color="75,75,255,255" origin="0,0" />
+    <Effect minstrength="0" maxstrength="1" strengthchange="-0.5" checkconditionalalways="True">
+      <StatusEffect target="Character" comparison="or">
+        <Conditional boobs="gt 0" />
+        <Conditional boobsraptor="gt 0" />
+        <Conditional erect="gt 0" />
+        <Conditional erectraptor="gt 0" />
+      </StatusEffect>
+      <StatusEffect target="Character" comparison="and">
+        <Conditional ishuman="true" />
+        <Conditional hasspecifiertag="male" />
+        <Affliction identifier="Male_Genes" strength="1" />
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+  <AfflictionHusk causespeechimpediment="false" sendmessages="false" name="Erect" identifier="erect" description="Your dick is unleashed, swinging side to side like a grandfather clock" type="alienonfection" targets="human" huskedspeciesname="[speciesname]sex" causeofdeathdescription="Taken over by a husk parasite" selfcauseofdeathdescription="You have been taken over by the husk parasite." limbspecific="false" indicatorlimb="Torso" showiconthreshold="0.5" karmachangeonapplied="-1" maxstrength="1" transferbuffs="true" dormantthreshold="0" activethreshold="0" transformthresholdondeath="1000" transitionthreshold="1000" treatmentthreshold="1000" iconcolors="170,200,255,255;170,200,255,255">
+    <icon texture="%ModDir:SEX MOD%/Icons/malesymbol.png" sourcerect="0,0,0,0" color="255,255,255,255" origin="0,0" />
+  </AfflictionHusk>
+  <AfflictionHusk causespeechimpediment="false" sendmessages="false" name="Erect (raptor)" identifier="erectraptor" description="Your dick is unleashed, swinging side to side like a grandfather clock" type="alienonfection" targets="human" huskedspeciesname="[speciesname]sex" causeofdeathdescription="Taken over by a husk parasite" selfcauseofdeathdescription="You have been taken over by the husk parasite." limbspecific="false" indicatorlimb="Torso" showiconthreshold="0.5" karmachangeonapplied="-1" maxstrength="1" transferbuffs="true" dormantthreshold="0" activethreshold="0" transformthresholdondeath="1000" transitionthreshold="1000" treatmentthreshold="1000" iconcolors="170,200,255,255;170,200,255,255">
+    <icon texture="%ModDir:SEX MOD%/Icons/malesymbol.png" sourcerect="0,0,0,0" color="255,255,255,255" origin="0,0" />
+  </AfflictionHusk>
+  <Affliction name="E" identifier="erection" showiconthreshold="3" maxstrength="2" description="Your dick is unleashed, swinging side to side like a grandfather clock" type="buff" targets="human">
+    <Effect minstrength="1.5" maxstrength="2" maxvitalitydecrease="0" onlyinside="true">
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="false">
+        <Conditional naturalmeleeweapon="gt 0" />
+        <Affliction identifier="erectraptor" amount="1" />
+      </StatusEffect>
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="false">
+        <Conditional naturalmeleeweapon="eq 0" />
+        <Affliction identifier="erect" amount="1" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir:SEX MOD%/Icons/malesymbol.png" sourcerect="0,0,0,0" color="255,255,255,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="Mudraptor Pheromones" identifier="mudraptorpheromones" showiconthreshold="2" maxstrength="300" description="These pheromones will trick mudraptors into mating with you." type="buff" targets="human">
+    <Effect minscreendistort="0" minscreenblur="0" maxscreendistort="0.1" maxscreenblur="0.1" minbodytint="40,40,255,5" maxbodytint="40,40,255,50" minstrength="0" maxstrength="300" strengthchange="-1" maxvitalitydecrease="0" onlyinside="false"></Effect>
+    <icon texture="%ModDir:SEX MOD%/Icons/raptorcum.png" color="255,255,255,255" origin="0,0" />
+  </Affliction>
+  <AfflictionHusk causespeechimpediment="false" sendmessages="false" name="Exposed" identifier="boobs" description="You've got your tits out, and your legs are open." type="alienonfection" targets="human" huskedspeciesname="[speciesname]sex" causeofdeathdescription="Taken over by a husk parasite" selfcauseofdeathdescription="You have been taken over by the husk parasite." limbspecific="false" indicatorlimb="Torso" showiconthreshold="0.5" karmachangeonapplied="-1" maxstrength="1" transferbuffs="true" dormantthreshold="0" activethreshold="0" transformthresholdondeath="1000" transitionthreshold="1000" treatmentthreshold="1000" iconcolors="255,180,200,255;255,180,200,255">
+    <icon texture="%ModDir:SEX MOD%/Icons/femalesymbol.png" sourcerect="0,0,0,0" color="255,255,255,255" origin="0,0" />
+  </AfflictionHusk>
+  <AfflictionHusk causespeechimpediment="false" sendmessages="false" name="Exposed (Raptress)" identifier="boobsraptor" description="You've got your tits out, and your legs are open." type="alienonfection" targets="human" huskedspeciesname="[speciesname]sex" causeofdeathdescription="Taken over by a husk parasite" selfcauseofdeathdescription="You have been taken over by the husk parasite." limbspecific="false" indicatorlimb="Torso" showiconthreshold="0.5" karmachangeonapplied="-1" maxstrength="1" transferbuffs="true" dormantthreshold="0" activethreshold="0" transformthresholdondeath="1000" transitionthreshold="1000" treatmentthreshold="1000" iconcolors="255,180,200,255;255,180,200,255">
+    <icon texture="%ModDir:SEX MOD%/Icons/femalesymbol.png" sourcerect="0,0,0,0" color="255,255,255,255" origin="0,0" />
+  </AfflictionHusk>
+  <Affliction name="E" identifier="femalehorny" indicatorlimb="Head" showiconthreshold="3" maxstrength="2" description="." type="buff" targets="human">
+    <Effect minstrength="1.5" maxstrength="2" maxvitalitydecrease="0" onlyinside="true">
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="false">
+        <Conditional naturalmeleeweapon="eq 0" />
+        <Affliction identifier="boobs" amount="1" />
+        <!-- nausea decreases by 1 per second, so effectively this increases it by 0.05 -->
+      </StatusEffect>
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="false">
+        <Conditional naturalmeleeweapon="gt 0" />
+        <Affliction identifier="boobsraptor" amount="1" />
+        <!-- nausea decreases by 1 per second, so effectively this increases it by 0.05 -->
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir:SEX MOD%/Icons/femalesymbol.png" sourcerect="0,0,0,0" color="255,255,255,255" origin="0,0" />
+  </Affliction>
+  <Affliction iconcolors="60,140,195,255;60,107,195,255;60,0,195,255" maxstrength="100" showicontoothersthreshold="1000" showiconthreshold="1000" showinhealthscannerthreshold="1000" indicatorlimb="Torso" limbspecific="false" type="raptorspawnrandomchance" description="" identifier="raptorgender" name="Randomness">
+    <Effect maxstrength="100" strengthchange="5.5" minstrength="0" />
+    <PeriodicEffect maxinterval="0.1" mininterval="0.1">
+      <StatusEffect target="Character" spawnitemrandomly="true" comparison="or">
+        <Conditional speciesname="mudraptor" />
+        <Conditional speciesname="mudraptor_unarmored" />
+        <Conditional speciesname="mudraptor_veteran" />
+        <SpawnItem identifier="femraptorspawn" count="1" spawnposition="This" />
+        <SpawnItem identifier="femraptorspawn" count="1" spawnposition="This" />
+        <SpawnItem identifier="maleraptorspawn" count="1" spawnposition="This" />
+        <RemoveCharacter />
+      </StatusEffect>
+      <StatusEffect target="Character" spawnitemrandomly="true" comparison="or">
+        <Conditional speciesname="mudraptor_pet" />
+        <SpawnItem identifier="fempetraptorspawn" count="1" spawnposition="This" />
+        <SpawnItem identifier="fempetraptorspawn" count="1" spawnposition="This" />
+        <SpawnItem identifier="malepetraptorspawn" count="1" spawnposition="This" />
+        <RemoveCharacter />
+      </StatusEffect>
+    </PeriodicEffect>
+    <icon origin="0,0" color="60,107,195,255" sourcerect="0,640,128,128" texture="Content/UI/MainIconsAtlas.png" />
+  </Affliction>
+</Afflictions>

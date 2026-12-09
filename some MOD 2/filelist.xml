@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="SEX MOD" steamworkshopid="3351972065" corepackage="false" modversion="1.0.2" gameversion="1.5.9.2" installtime="1729432846" expectedhash="BA562E162552CDBFBCE59EA14F2E4DDF">
+  <Other file="%ModDir%/erectionhuman.png" />
+  <Other file="%ModDir%/erectionhuman.xml" />
+  <Other file="%ModDir%/erectionhumantint.png" />
+  <Other file="%ModDir%/Genetic3.png" />
+  <Other file="%ModDir%/hornyaffliction.png" />
+  <Afflictions file="%ModDir%/hornyaffliction.xml" />
+  <Afflictions file="%ModDir%/genaffliction.xml" />
+  <Other file="%ModDir%/PreviewImage.png" />
+  <Item file="%ModDir%/headsetoverride.xml" />
+  <Other file="%ModDir%/Icons/femalesymbol.png" />
+  <Other file="%ModDir%/Icons/malesymbol.png" />
+  <Other file="%ModDir%/Icons/sexsymbol.png" />
+  <Text file="%ModDir%/Localization/English.xml" />
+  <Other file="%ModDir%/Characters/Human/Ragdolls/HumanDefaultRagdoll.xml" />
+  <Other file="%ModDir%/Characters/Human/Animations/HumanCrouch.xml" />
+  <Other file="%ModDir%/Characters/Human/Animations/HumanRun.xml" />
+  <Other file="%ModDir%/Characters/Human/Animations/HumanSwimFast.xml" />
+  <Other file="%ModDir%/Characters/Human/Animations/HumanSwimSlow.xml" />
+  <Other file="%ModDir%/Characters/Human/Animations/HumanWalk.xml" />
+  <Character file="%ModDir%/Characters/Human/Human.xml" />
+  <Other file="%ModDir%/Characters/Human/Human_male.png" />
+  <Other file="%ModDir%/Characters/Human/Human_female.png" />
+  <Other file="%ModDir%/Characters/Human/Human_male_mask.png" />
+  <Other file="%ModDir%/Characters/Human/Human_female_mask.png" />
+  <Character file="%ModDir%/Characters/Mudraptor/Mudraptor.xml" />
+  <Character file="%ModDir%/Characters/Mudraptor_unarmored/Mudraptor_unarmored.xml" />
+  <Character file="%ModDir%/Characters/Mudraptorfemale/Mudraptorfemale.xml" />
+  <Character file="%ModDir%/Characters/Mudraptor_petfemale/Mudraptor_petfemale.xml" />
+  <Character file="%ModDir%/Characters/Mudraptor_petmale/Mudraptor_petmale.xml" />
+  <Other file="%ModDir%/Characters/Mudraptor/Mudraptor.png" />
+  <Character file="%ModDir%/Characters/Mudraptormale/Mudraptormale.xml" />
+  <Submarine file="%ModDir%/pole concept.sub" />
+  <Character file="%ModDir%/Characters/Humansex/Humansex.xml" />
+  <Character file="%ModDir%/Characters/mudraptor_veteran/mudraptor_veteran.xml" />
+  <Character file="%ModDir%/Characters/mudraptor_pet/mudraptor_pet.xml" />
+  <Other file="%ModDir%/Characters/Humanhusk/Ragdolls/HumanhuskDefaultRagdoll.xml" />
+  <Other file="%ModDir%/Characters/Humanhusk/Animations/HumanhuskCrouch.xml" />
+  <Other file="%ModDir%/Characters/Humanhusk/Animations/HumanhuskRun.xml" />
+  <Other file="%ModDir%/Characters/Humanhusk/Animations/HumanhuskSwimFast.xml" />
+  <Other file="%ModDir%/Characters/Humanhusk/Animations/HumanhuskSwimSlow.xml" />
+  <Other file="%ModDir%/Characters/Humanhusk/Animations/HumanhuskWalk.xml" />
+  <Character file="%ModDir%/Characters/Humanhusk/Humanhusk.xml" />
+</contentpackage>
